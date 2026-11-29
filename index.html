@@ -1135,6 +1135,37 @@ footer:before{
 /* As duas novas áreas públicas também ficam acessíveis no modo jogador. */
 .player-mode #sector-development.active,.player-mode #sector-admin.active{display:block!important}
 .player-mode .sector-nav>[data-sector="development"],.player-mode .sector-nav>[data-sector="admin"]{display:inline-flex!important}
+
+/* AJUSTE DA BARRA DE NAVEGAÇÃO · SEM MOLDURA E PROPORÇÕES NATIVAS */
+.sector-nav{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ margin-top:22px!important;
+ padding-top:4px!important;
+ padding-bottom:4px!important;
+}
+.sector-nav>#playerProfileNav,
+.sector-nav>#storeBtn{
+ background-size:auto 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+.sector-nav>#playerProfileNav,
+.sector-nav>#storeBtn{
+ height:66px!important;
+ min-height:66px!important;
+}
+@media(max-width:900px){
+ .sector-nav>#playerProfileNav,
+ .sector-nav>#storeBtn{height:60px!important;min-height:60px!important}
+}
+@media(max-width:650px){
+ .sector-nav>#playerProfileNav,
+ .sector-nav>#storeBtn{height:58px!important;min-height:58px!important}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
