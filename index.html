@@ -1615,6 +1615,7 @@ function selectStorePackage(id,category='geral'){
  document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===row.id));
  $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description||'';
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
+ const buyButton=$('storeBuyButton');if(buyButton){const canOpen=isPlayer&&!staffPlayerPreviewMode;buyButton.disabled=!canOpen;buyButton.textContent=canOpen?'ABRIR PACOTE · '+coinFormat(pack.price)+' OURO':'ABERTURA DISPONÍVEL PARA JOGADORES';}
  $('storeRarityRates').innerHTML=(pack.rates||[]).map(([name,rate])=>'<div><span>'+escapeHtml(name)+'</span><b>'+escapeHtml(rate)+'</b></div>').join('');
  const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
