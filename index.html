@@ -742,6 +742,55 @@ footer:before{
 .player-store-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
 .store-categories{display:grid;gap:24px;min-width:0}
 .store-category-row{min-width:0;padding:0 0 18px;border-bottom:1px solid #59452d}
+
+/* Abertura cinematográfica dos pacotes */
+.pack-opening-modal{z-index:1200;backdrop-filter:blur(12px);background:rgba(5,4,3,.88)}
+.pack-opening-dialog{width:min(1120px,96vw);max-height:94vh;overflow:auto;padding:clamp(14px,2.4vw,28px);border:1px solid #8c7045;background:radial-gradient(ellipse at 50% 12%,#342719 0%,#17110c 48%,#0b0908 100%);box-shadow:0 0 0 1px #d3ae6730,0 24px 90px #000e,inset 0 0 55px #b88a3010}
+.pack-opening-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;border-bottom:1px solid #725536;padding-bottom:14px}
+.pack-opening-head h2{margin:5px 0;color:#f0d9a8;font:600 clamp(20px,3vw,29px) 'Cinzel',Georgia,serif;letter-spacing:.08em}
+.pack-opening-head p{margin:0;color:#bca985;font-size:12px}
+.pack-opening-head>button{width:38px;height:38px;border:1px solid #8d7048;background:#21180f;color:#e7d1a5;font-size:18px;cursor:pointer}
+.pack-opening-stage{position:relative;isolation:isolate;min-height:clamp(260px,43vh,430px);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden}
+.pack-opening-aura{position:absolute;z-index:-2;width:min(58vw,540px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c18a3b30 0%,#8e55221c 35%,transparent 70%);filter:blur(10px);animation:packAuraPulse 3.8s ease-in-out infinite}
+.pack-opening-art{position:relative;z-index:1;width:auto;height:clamp(210px,34vh,330px);max-width:65%;object-fit:contain;filter:drop-shadow(0 12px 24px #000d) drop-shadow(0 0 12px #d7a94c45);transition:transform .5s,filter .5s}
+.pack-opening-seal{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;display:grid;place-items:center;border:1px solid #f1d18a;border-radius:50%;background:radial-gradient(circle,#4a3218,#130e09);color:#ffe4a6;font-size:34px;text-shadow:0 0 16px #ffdb7c;box-shadow:0 0 0 7px #d5a64b18,0 0 36px #e0a94588;transition:opacity .5s,transform .6s}
+.pack-opening-stage-copy{position:absolute;bottom:18px;color:#d7c29b;font:12px 'Cinzel',Georgia,serif;letter-spacing:.13em;text-align:center;text-shadow:0 2px 8px #000}
+.pack-opening-sparks{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 22% 24%,#f5d58b99 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#f5d58b88 0 1px,transparent 2px),radial-gradient(circle at 65% 75%,#f5d58b88 0 1px,transparent 2px),radial-gradient(circle at 31% 78%,#f5d58b88 0 1px,transparent 2px);opacity:.65;animation:packSparkDrift 6s linear infinite}
+.pack-opening-modal.is-opening .pack-opening-art{animation:packShake .8s ease-in-out 2;filter:drop-shadow(0 0 30px #ffe09a) drop-shadow(0 0 65px #b8752b)}
+.pack-opening-modal.is-opening .pack-opening-seal{animation:packSealBurst .9s ease-out forwards}
+.pack-opening-modal.is-opened .pack-opening-art{transform:scale(.72) translateY(-16px);opacity:.2;filter:blur(7px)}
+.pack-opening-modal.is-opened .pack-opening-seal{opacity:0;transform:translate(-50%,-50%) scale(3)}
+.pack-opening-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #5b452b;border-bottom:1px solid #5b452b}
+.pack-opening-status{color:#d9c69f;font-size:12px;line-height:1.5}
+.pack-opening-main-action{min-width:230px;padding:13px 18px;border:1px solid #e3c17b;background:linear-gradient(135deg,#a87932,#67451d);color:#fff0cc;font:700 11px 'Cinzel',Georgia,serif;letter-spacing:.09em;cursor:pointer;box-shadow:0 0 20px #c08a3c35}
+.pack-opening-main-action:disabled{opacity:.5;cursor:wait}
+.pack-reveal-area{padding:18px 0 4px}
+.pack-reveal-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;color:#e9d2a0;font:12px 'Cinzel',Georgia,serif;letter-spacing:.12em}
+.pack-reveal-heading strong{color:#bfa77b;font-size:10px}
+.pack-reveal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:clamp(8px,1.6vw,18px);perspective:1200px}
+.pack-reveal-card{position:relative;min-width:0;aspect-ratio:408/771;perspective:1000px;opacity:0;transform:translateY(28px) scale(.92);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 12px #0009)}
+.pack-reveal-card.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.pack-reveal-card.is-revealed{filter:drop-shadow(0 8px 16px #000c) drop-shadow(0 0 12px var(--rarity-glow,#d0a85a55))}
+.pack-reveal-card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.15,1)}
+.pack-reveal-card.is-revealed .pack-reveal-card-inner{transform:rotateY(180deg)}
+.pack-reveal-card-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #b18b50;border-radius:8px;overflow:hidden}
+.pack-reveal-card-back{display:grid;place-items:center;background:radial-gradient(circle,#5c4528,#19120c 70%);box-shadow:inset 0 0 0 5px #1a120b,inset 0 0 0 7px #8e6d3e}
+.pack-reveal-card-back:before{content:'✦';display:grid;place-items:center;width:56%;aspect-ratio:1;border:1px solid #d4b476;border-radius:50%;color:#f0d69c;font-size:clamp(24px,4vw,42px);text-shadow:0 0 18px #e6bd6b;box-shadow:0 0 25px #c18b3d44,inset 0 0 20px #c18b3d22}
+.pack-reveal-card-back:after{content:'THARIS DOOM';position:absolute;bottom:10%;font:9px 'Cinzel',Georgia,serif;letter-spacing:.18em;color:#c5a875}
+.pack-reveal-card-front{transform:rotateY(180deg);background:#100d0a}
+.pack-reveal-card-front canvas{display:block;width:100%;height:100%;object-fit:contain}
+.pack-reveal-card-name{position:absolute;left:5px;right:5px;bottom:5px;padding:5px 3px;background:#0b0908e8;color:#f3dfb8;text-align:center;font-size:10px;line-height:1.2}
+.pack-reveal-card.is-revealed.rarity-Ouro{--rarity-glow:#e9bd55}
+.pack-reveal-card.is-revealed.rarity-Platina{--rarity-glow:#b7d9ff}
+.pack-reveal-card.is-revealed.rarity-Prata{--rarity-glow:#d6e1ed}
+.pack-reveal-card.is-revealed.rarity-Cobre{--rarity-glow:#d68a61}
+.pack-reveal-card.is-revealed.rarity-Bronze{--rarity-glow:#bd8c5d}
+.pack-opening-footer{padding-top:12px;color:#9e8b6b;font-size:10px;text-align:center}
+@keyframes packAuraPulse{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+@keyframes packSparkDrift{0%{transform:translateY(12px);opacity:.3}50%{opacity:.9}100%{transform:translateY(-12px);opacity:.3}}
+@keyframes packShake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-8px) rotate(-2deg)}30%{transform:translateX(8px) rotate(2deg)}45%{transform:translateX(-6px) rotate(-1deg)}60%{transform:translateX(6px) rotate(1deg)}75%{transform:translateX(-3px)}}
+@keyframes packSealBurst{0%{transform:translate(-50%,-50%) scale(1);opacity:1}70%{transform:translate(-50%,-50%) scale(2.8);opacity:.8}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+@media(max-width:650px){.pack-opening-dialog{width:98vw;padding:12px}.pack-opening-actions{align-items:stretch;flex-direction:column}.pack-opening-main-action{width:100%;min-width:0}.pack-reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pack-opening-stage{min-height:260px}.pack-opening-art{height:210px}.pack-reveal-heading{font-size:10px}}
 .store-category-row:last-child{border-bottom:0;padding-bottom:0}
 .store-category-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #705536}
 .store-category-heading h4{margin:0;color:#ead8b7;font:600 17px 'Cinzel',Georgia,serif;letter-spacing:.16em}
@@ -1043,7 +1092,7 @@ footer:before{
      <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
      <div class="store-detail-facts"><div><span>CONTEÚDO</span><strong>5 cartas</strong></div><div><span>PREÇO</span><strong id="storeDetailPrice">100 ouro</strong></div></div>
      <h5>CHANCES DE RARIDADE</h5><div id="storeRarityRates" class="store-rarity-rates"><div><span>Comum</span><b>65%</b></div><div><span>Incomum</span><b>25%</b></div><div><span>Rara</span><b>8%</b></div><div><span>Épica</span><b>1,8%</b></div><div><span>Lendária</span><b>0,2%</b></div></div>
-     <button type="button" class="store-buy-button" id="storeBuyButton" disabled>COMPRAS EM BREVE</button><small class="store-disclaimer">Valores e probabilidades ilustrativos. A compra será ativada quando o sistema de pacotes estiver integrado.</small>
+     <button type="button" class="store-buy-button" id="storeBuyButton">COMPRAR E ABRIR PACOTE</button><small class="store-disclaimer">Abertura oficial: o ouro será debitado e as cartas serão adicionadas à sua coleção.</small>
     </aside>
    </div>
   </section></div></section>
@@ -1062,6 +1111,18 @@ footer:before{
 <footer>Tharis Doom · Biblioteca compartilhada no Supabase · alterações sincronizadas entre colaboradores.</footer>
 
 
+<div class="modal pack-opening-modal" id="packOpeningModal" aria-hidden="true"><div class="dialog pack-opening-dialog">
+ <div class="pack-opening-head"><div><span class="store-kicker">RITUAL DE DESPERTAR</span><h2 id="packOpeningTitle">Abertura de pacote</h2><p id="packOpeningSubtitle">Um novo destino aguarda para ser revelado.</p></div><button type="button" id="packOpeningClose" aria-label="Fechar abertura">✕</button></div>
+ <div class="pack-opening-stage" id="packOpeningStage">
+  <div class="pack-opening-aura"></div><div class="pack-opening-sparks" aria-hidden="true"></div>
+  <img id="packOpeningArt" class="pack-opening-art" alt="Arte do pacote">
+  <div class="pack-opening-seal" id="packOpeningSeal">✦</div>
+  <div class="pack-opening-stage-copy" id="packOpeningStageCopy">O selo guarda aquilo que ainda não foi escrito.</div>
+ </div>
+ <div class="pack-opening-actions"><div class="pack-opening-status" id="packOpeningStatus">Escolha romper o selo para revelar seu conteúdo.</div><button type="button" class="primary pack-opening-main-action" id="packOpeningAction">COMPRAR E ROMPER O SELO</button></div>
+ <div class="pack-reveal-area" id="packRevealArea" style="display:none"><div class="pack-reveal-heading"><span>AS RELÍQUIAS DESPERTARAM</span><strong id="packRevealProgress">0 / 0 CARTAS REVELADAS</strong></div><div class="pack-reveal-grid" id="packRevealGrid"></div></div>
+ <div class="pack-opening-footer"><span id="packOpeningFootnote">Cada carta será registrada diretamente na sua coleção.</span></div>
+</div></div>
 <div class="modal" id="storeEditorModal"><div class="dialog store-editor-dialog"><div class="dialog-head"><div><h2 id="storeEditorTitle">Editar loja</h2><div class="hint">As alterações ficam no rascunho até você publicar.</div></div><button type="button" id="storeEditorClose">✕</button></div><form id="storeEditorForm"><div class="store-editor-grid">
 <div class="field store-row-field"><label for="storeEditRowName">Nome da fileira</label><input id="storeEditRowName" maxlength="60"></div>
 <div class="field store-row-field"><label for="storeEditRowKicker">Texto auxiliar</label><input id="storeEditRowKicker" maxlength="100"></div>
@@ -1250,6 +1311,7 @@ function initSectorNavigation(){
  $('profileAvatarSave').addEventListener('click',async()=>{if(!cloudUser)return;const url=$('profileAvatarUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){$('profileAvatarStatus').textContent='Use um endereço de imagem iniciado por https:// ou http://.';return}$('profileAvatarSave').disabled=true;$('profileAvatarStatus').textContent='Salvando…';try{const {data,error}=await sb.auth.updateUser({data:{avatar_url:url||null}});if(error)throw error;cloudUser=data.user;updateHeaderPlayerProfile($('headerPlayerName').textContent,$('headerPlayerGold').textContent);$('profileAvatarModal').classList.remove('open')}catch(error){$('profileAvatarStatus').textContent='Não foi possível salvar: '+error.message}finally{$('profileAvatarSave').disabled=false}});
  $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
  $('playerStoreSection').addEventListener('click',event=>{const adminButton=event.target.closest('[data-store-action]');if(adminButton){handleStoreAdminClick(event);return}const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
+ $('storeBuyButton').addEventListener('click',openSelectedStorePack);$('packOpeningAction').addEventListener('click',handlePackOpeningAction);$('packOpeningClose').addEventListener('click',closePackOpeningModal);
  $('storeAddRowBtn').addEventListener('click',addStoreRow);$('storeSaveDraftBtn').addEventListener('click',()=>persistStorefrontConfig(false));$('storePublishBtn').addEventListener('click',()=>{if(confirm('Publicar a versão atual da loja para os jogadores?'))persistStorefrontConfig(true)});
  $('storeEditorClose').addEventListener('click',closeStoreEditor);$('storeEditorCancel').addEventListener('click',closeStoreEditor);$('storeEditorForm').addEventListener('submit',applyStoreEditor);
  $('storeEditorForm').addEventListener('input',event=>{if(storeEditorContext?.type==='row'&&event.target.closest('.store-row-field'))updateStoreRowPreview()});
@@ -1402,6 +1464,7 @@ function updateHeaderPlayerProfile(displayName,balance){
  const avatar=cloudUser.user_metadata?.avatar_url||'';
  if(avatar){img.src=avatar;btn.classList.add('has-image')}else{img.removeAttribute('src');btn.classList.remove('has-image')}
 }
+let selectedStorePackage=null,packOpeningResult=null,packRevealIndex=0,packOpeningBusy=false,packOpeningRequestId=null;
 const storePackages={
  basic:{name:'Relíquias Antigas',description:'Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.',price:100,rates:[['Comum','65%'],['Incomum','25%'],['Rara','8%'],['Épica','1,8%'],['Lendária','0,2%']]},
  advanced:{name:'Segredos Arcanos',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
@@ -1548,7 +1611,7 @@ function handleStoreAdminClick(event){
 }
 function selectStorePackage(id,category='geral'){
  const row=storeVisibleRows().find(item=>item.id===category)||storeVisibleRows().find(item=>item.packages?.some(pack=>pack.id===id));
- const pack=row?.packages?.find(item=>item.id===id);if(!pack)return;
+ const pack=row?.packages?.find(item=>item.id===id);if(!pack)return;selectedStorePackage={...pack,rowId:row.id};
  document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===row.id));
  $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description||'';
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
@@ -1556,6 +1619,70 @@ function selectStorePackage(id,category='geral'){
  const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
 
+
+function openSelectedStorePack(){
+ const pack=selectedStorePackage;if(!pack)return;
+ if(!cloudUser||!sb){alert('Entre na sua conta de jogador para abrir pacotes.');$('authBtn').click();return}
+ if(!isPlayer||staffPlayerPreviewMode){alert('Para testar uma abertura real, entre com uma conta de jogador. A prévia da equipe não utiliza nem debita a carteira de um jogador.');return}
+ packOpeningResult=null;packRevealIndex=0;packOpeningBusy=false;packOpeningRequestId=crypto.randomUUID();
+ $('packOpeningTitle').textContent=pack.name;$('packOpeningSubtitle').textContent=(pack.count||5)+' cartas · '+coinFormat(pack.price)+' ouro';
+ $('packOpeningArt').src=pack.image||'';$('packOpeningArt').style.display=pack.image?'block':'none';
+ $('packOpeningSeal').style.display='grid';$('packOpeningStageCopy').textContent='O selo guarda aquilo que ainda não foi escrito.';
+ $('packOpeningStatus').textContent='Confirme a compra para romper o selo e revelar suas cartas.';
+ $('packOpeningFootnote').textContent='O ouro só será debitado após a confirmação do servidor.';
+ $('packOpeningAction').textContent='COMPRAR E ROMPER O SELO';$('packOpeningAction').disabled=false;
+ $('packRevealArea').style.display='none';$('packRevealGrid').innerHTML='';
+ $('packOpeningModal').classList.remove('is-opening','is-opened');$('packOpeningModal').classList.add('open');$('packOpeningModal').setAttribute('aria-hidden','false');
+}
+function closePackOpeningModal(){
+ if(packOpeningBusy)return;
+ $('packOpeningModal').classList.remove('open','is-opening','is-opened');$('packOpeningModal').setAttribute('aria-hidden','true');
+}
+async function handlePackOpeningAction(){
+ if(packOpeningBusy)return;
+ if(!packOpeningResult){
+  const pack=selectedStorePackage;if(!pack||!cloudUser||!isPlayer||staffPlayerPreviewMode)return;
+  packOpeningBusy=true;$('packOpeningAction').disabled=true;$('packOpeningStatus').textContent='Invocando o destino… verificando saldo e preparando as cartas.';
+  $('packOpeningModal').classList.add('is-opening');
+  try{
+   const {data,error}=await sb.rpc('open_player_pack',{p_pack_id:pack.id,p_request_id:packOpeningRequestId});
+   if(error)throw error;
+   packOpeningResult=data;
+   await Promise.all([loadPlayerCollection(),loadPlayerPortal()]);
+   const received=(data?.cards||[]).map(item=>({...cards.find(c=>c.id===item.id),...item})).filter(item=>item.id);
+   if(!received.length)throw new Error('O pacote foi processado, mas não foi possível carregar as cartas reveladas. Consulte sua coleção antes de tentar novamente.');
+   packOpeningResult.cards=received;
+   $('packOpeningModal').classList.remove('is-opening');$('packOpeningModal').classList.add('is-opened');
+   $('packOpeningStatus').textContent='O selo se rompeu. As cartas já foram adicionadas à sua coleção.';
+   $('packOpeningStageCopy').textContent='O destino foi escrito. Revele suas relíquias.';
+   $('packOpeningFootnote').textContent='As cartas já estão salvas. A revelação abaixo é apenas a apresentação visual.';
+   $('packRevealArea').style.display='block';$('packRevealGrid').innerHTML=received.map((card,index)=>'<div class="pack-reveal-card rarity-'+escapeHtml(card.rarity||'Bronze')+'" data-reveal-index="'+index+'"><div class="pack-reveal-card-inner"><div class="pack-reveal-card-face pack-reveal-card-back"></div><div class="pack-reveal-card-face pack-reveal-card-front"><canvas width="408" height="771" data-reveal-card="'+escapeHtml(card.id)+'"></canvas><div class="pack-reveal-card-name">'+escapeHtml(card.name||'Carta')+'</div></div></div></div>').join('');
+   $('packRevealGrid').querySelectorAll('canvas[data-reveal-card]').forEach(canvas=>{const card=received.find(item=>item.id===canvas.dataset.revealCard);if(card)drawCard(canvas,card)});
+   packRevealIndex=0;$('packRevealProgress').textContent='0 / '+received.length+' CARTAS REVELADAS';
+   $('packOpeningAction').textContent='REVELAR PRIMEIRA CARTA';$('packOpeningAction').disabled=false;
+  }catch(error){
+   console.error('Abertura de pacote:',error);$('packOpeningModal').classList.remove('is-opening');
+   $('packOpeningStatus').textContent=error.message||'Não foi possível abrir o pacote.';
+   $('packOpeningFootnote').textContent='Nenhuma cobrança será considerada concluída sem confirmação do servidor.';
+   $('packOpeningAction').textContent='TENTAR NOVAMENTE';$('packOpeningAction').disabled=false;
+   packOpeningRequestId=crypto.randomUUID();
+  }finally{packOpeningBusy=false}
+  return;
+ }
+ if(packRevealIndex<packOpeningResult.cards.length){
+  const item=$('packRevealGrid').querySelector('[data-reveal-index="'+packRevealIndex+'"]');
+  if(item){item.classList.add('is-visible');requestAnimationFrame(()=>item.classList.add('is-revealed'))}
+  packRevealIndex++;
+  $('packRevealProgress').textContent=packRevealIndex+' / '+packOpeningResult.cards.length+' CARTAS REVELADAS';
+  const last=packRevealIndex>=packOpeningResult.cards.length;
+  $('packOpeningAction').textContent=last?'CONFERIR MINHA COLEÇÃO':'REVELAR PRÓXIMA CARTA';
+  const card=packOpeningResult.cards[packRevealIndex-1];
+  $('packOpeningStatus').textContent='Carta '+packRevealIndex+': '+(card.name||'Relíquia')+' · '+(card.rarity||'Bronze');
+  if(['Ouro','Platina'].includes(card.rarity))$('packOpeningStageCopy').textContent='Uma relíquia extraordinária despertou.';
+  return;
+ }
+ libraryView='collection';closePackOpeningModal();setSector('library');render();window.scrollTo({top:0,behavior:'smooth'});
+}
 async function loadPlayerCollection(){
  if(!cloudUser||!sb){playerCollection=new Map();return}
  const {data,error}=await sb.from('player_card_collection').select('card_id,quantity').eq('user_id',cloudUser.id);
