@@ -1372,14 +1372,20 @@ function renderStoreRows(){
 function findStoreRow(id){return storeDraftRows.find(row=>row.id===id)}
 function findStorePack(rowId,packId){return findStoreRow(rowId)?.packages?.find(pack=>pack.id===packId)}
 async function loadStorefrontConfig(){
- if(!cloudUser||!sb){renderStoreRows();return}
- const {data,error}=await sb.from('manager_settings').select('settings').eq('id','storefront').maybeSingle();
- if(error)throw error;
  const defaults=defaultStoreRows();
- if(data?.settings?.publishedRows?.length)storePublishedRows=data.settings.publishedRows;
- else storePublishedRows=defaults;
- if(data?.settings?.draftRows?.length)storeDraftRows=data.settings.draftRows;
- else storeDraftRows=JSON.parse(JSON.stringify(storePublishedRows));
+ if(!cloudUser||!sb){storePublishedRows=defaults;storeDraftRows=JSON.parse(JSON.stringify(defaults));renderStoreRows();return}
+ if(isStaff){
+  const {data,error}=await sb.from('manager_settings').select('settings').eq('id','storefront').maybeSingle();
+  if(error)throw error;
+  storePublishedRows=data?.settings?.publishedRows?.length?data.settings.publishedRows:defaults;
+  storeDraftRows=data?.settings?.draftRows?.length?data.settings.draftRows:JSON.parse(JSON.stringify(storePublishedRows));
+ }else{
+  // Jogadores recebem somente a versão publicada; rascunhos ficam protegidos em manager_settings.
+  const {data,error}=await sb.from('storefront_public').select('published_rows').eq('id','storefront').maybeSingle();
+  if(error)throw error;
+  storePublishedRows=data?.published_rows?.length?data.published_rows:defaults;
+  storeDraftRows=JSON.parse(JSON.stringify(storePublishedRows));
+ }
  renderStoreRows();
 }
 async function persistStorefrontConfig(publish=false){
@@ -1391,6 +1397,10 @@ async function persistStorefrontConfig(publish=false){
   const settings={draftRows:storeDraftRows,publishedRows:nextPublished};
   const {error}=await sb.from('manager_settings').upsert({id:'storefront',settings,updated_by:cloudUser.id,updated_at:new Date().toISOString()});
   if(error)throw error;
+  if(publish){
+   const {error:publishError}=await sb.from('storefront_public').upsert({id:'storefront',published_rows:nextPublished,updated_by:cloudUser.id,updated_at:new Date().toISOString()});
+   if(publishError)throw publishError;
+  }
   storePublishedRows=nextPublished;
   $('storeAdminStatus').textContent=publish?'Loja publicada com sucesso.':'Rascunho salvo. Os jogadores continuam vendo a versão publicada.';
   if(!isStaff)renderStoreRows();
