@@ -1368,6 +1368,7 @@ function renderStoreRows(){
  }).join('');
  rows.forEach(row=>{const el=root.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(el&&row.banner)el.style.backgroundImage='linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%),url("'+String(row.banner).replace(/["\\]/g,'')+'")'});
  if($('storeAdminToolbar'))$('storeAdminToolbar').style.display=isStaff?'flex':'none';
+ const firstRow=rows[0],firstPack=firstRow?.packages?.[0];if(firstPack)selectStorePackage(firstPack.id,firstRow.id);
 }
 function findStoreRow(id){return storeDraftRows.find(row=>row.id===id)}
 function findStorePack(rowId,packId){return findStoreRow(rowId)?.packages?.find(pack=>pack.id===packId)}
