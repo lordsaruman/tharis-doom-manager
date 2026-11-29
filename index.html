@@ -1040,6 +1040,22 @@ footer:before{
 @media(max-width:760px){.pack-opening-dialog{width:100vw;height:100dvh;max-height:100dvh;padding:12px 10px}.pack-opening-head{min-height:56px;padding:8px 32px 0}.pack-opening-stage{min-height:0}.pack-opening-art{max-width:78vw;height:min(43vh,330px)}.pack-reveal-area{padding:26px 0 86px}.pack-reveal-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px 0}.pack-reveal-card-face{border-radius:4px}.pack-reveal-card-back:after{font-size:5px}.pack-opening-actions{bottom:16px;gap:7px}.pack-opening-main-action{min-width:0;flex:1;padding:12px 7px;font-size:9px}}
 @media(max-width:430px){.pack-reveal-grid{gap:3px}.pack-reveal-card-back:before{font-size:18px}.pack-reveal-card-name{font-size:7px}}
 
+
+/* NAVEGAÇÃO PRINCIPAL · ORDEM E ALINHAMENTO CONSISTENTES */
+.sector-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;justify-items:stretch;gap:8px;width:100%;max-width:1540px;margin:0 auto;padding:12px clamp(12px,2vw,28px)}
+.sector-nav>button{box-sizing:border-box;width:100%;min-width:0!important;max-width:100%;height:64px;min-height:64px;margin:0!important;top:0!important;display:inline-flex;align-items:center;justify-content:center;justify-self:stretch;align-self:center;white-space:nowrap;font-size:clamp(9px,.82vw,12px);letter-spacing:.055em}
+.sector-nav>.deck-library-nav-button{width:100%;min-width:0!important;height:64px;min-height:64px;padding:8px 5px!important;font-size:clamp(10px,.9vw,14px)}
+.sector-nav>.deck-library-nav-button span{transform:translateY(4px)}
+.sector-nav>.deck-library-nav-button:before{transform:scale(1.62)}
+.sector-nav>.deck-library-nav-button:hover:before{transform:scale(1.76)}
+.sector-nav>.header-store-button{width:100%;min-width:0!important;height:64px;min-height:64px;padding:8px 5px!important;font-size:clamp(10px,.9vw,14px)!important}
+.sector-nav>.header-store-button:before{transform:scale(1.5)}
+.sector-nav>.header-store-button:hover:before{transform:scale(1.62)}
+.player-mode .sector-nav>*{display:none!important}
+.player-mode .sector-nav>#playerProfileNav,.player-mode .sector-nav>[data-sector="library"],.player-mode .sector-nav>[data-sector="rules"],.player-mode .sector-nav>#deckLibraryBtn,.player-mode .sector-nav>#storeBtn{display:inline-flex!important}
+@media(max-width:900px){.sector-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px}.sector-nav>button{font-size:10px}.sector-nav>.deck-library-nav-button,.sector-nav>.header-store-button{height:60px;min-height:60px}}
+@media(max-width:560px){.sector-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px}.sector-nav>button{height:54px;min-height:54px;font-size:10px;letter-spacing:.035em}.sector-nav>.deck-library-nav-button,.sector-nav>.header-store-button{height:56px;min-height:56px}.sector-nav>.deck-library-nav-button:before{transform:scale(1.42)}.sector-nav>.header-store-button:before{transform:scale(1.38)}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -1053,7 +1069,7 @@ footer:before{
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Navegação do jogador e do gerenciador"><button type="button" data-sector="profile" id="playerProfileNav" style="display:none">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="admin">Administração</button></nav>
+<nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
@@ -1378,6 +1394,20 @@ function setSector(name){
  if(name==='admin'){loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}
 }
 function initSectorNavigation(){
+ $('playerProfileNav').addEventListener('click',event=>{
+  if(!cloudUser||!sb){
+   event.stopImmediatePropagation();
+   $('authMessage').textContent='Entre com seu e-mail e senha para acessar seu perfil.';
+   $('authModal').classList.add('open');
+   $('authEmail').focus();
+   return;
+  }
+  if(!isPlayer&&!staffPlayerPreviewMode){
+   event.stopImmediatePropagation();
+   $('headerAvatarButton').click();
+  }
+ });
+
  document.querySelectorAll('[data-sector]').forEach(btn=>btn.addEventListener('click',()=>setSector(btn.dataset.sector)));
  const move=(id,target)=>{const el=$(id),dest=$(target);if(el&&dest)dest.appendChild(el)};
  move('codexBtn','sector-rules');
