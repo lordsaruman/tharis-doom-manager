@@ -732,6 +732,13 @@ footer:before{
 .store-balance strong{color:#f0d08e;font:600 18px 'Cinzel',Georgia,serif}
 .player-store-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,310px);gap:18px;align-items:stretch}
 .player-store-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-content:start}
+.store-categories{display:grid;gap:24px;min-width:0}
+.store-category-row{min-width:0;padding:0 0 18px;border-bottom:1px solid #59452d}
+.store-category-row:last-child{border-bottom:0;padding-bottom:0}
+.store-category-heading{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #705536}
+.store-category-heading h4{margin:0;color:#ead8b7;font:600 17px 'Cinzel',Georgia,serif;letter-spacing:.16em}
+.store-category-heading .store-kicker{font-size:9px}
+.store-category-kalassiria .store-category-heading h4{color:#e7c78e;text-shadow:0 0 12px #b58b4b55}
 .store-pack-card{min-width:0;padding:8px;border:1px solid #55432d;border-radius:6px;background:linear-gradient(145deg,#211910,#100d0a);transition:border-color .2s,transform .2s,box-shadow .2s}
 .store-pack-card.selected{border-color:#d0ad70;box-shadow:0 0 0 1px #b8955940,0 0 20px #b8955920}
 .store-pack-card:hover{transform:translateY(-3px);border-color:#b89559}
@@ -913,10 +920,19 @@ footer:before{
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
    <div class="player-store-layout">
-    <div class="player-store-products">
-     <article class="store-pack-card selected" data-pack="basic"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><img class="store-pack-image" src="assets/referencias/PACOTE-COMUM1.png" alt="Pacote comum"><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic">100 OURO</button></article>
-     <article class="store-pack-card" data-pack="advanced"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><img class="store-pack-image" src="assets/referencias/PACOTE-RARO1.png" alt="Pacote raro"><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced">250 OURO</button></article>
-     <article class="store-pack-card" data-pack="legendary"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><img class="store-pack-image" src="assets/referencias/PACOTE-LENDARIO1.png" alt="Pacote lendário"><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary">500 OURO</button></article>
+    <div class="store-categories">
+     <section class="store-category-row" aria-labelledby="storeGeneralTitle">
+      <div class="store-category-heading"><span class="store-kicker">COLEÇÃO DE PACOTES</span><h4 id="storeGeneralTitle">GERAL</h4></div>
+      <div class="player-store-products"><article class="store-pack-card selected" data-pack="basic" data-category="geral"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><img class="store-pack-image" src="assets/referencias/PACOTE-COMUM1.png" alt="Pacote comum"><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic" data-category="geral">100 OURO</button></article>
+      <article class="store-pack-card" data-pack="advanced" data-category="geral"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><img class="store-pack-image" src="assets/referencias/PACOTE-RARO1.png" alt="Pacote raro"><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced" data-category="geral">250 OURO</button></article>
+      <article class="store-pack-card" data-pack="legendary" data-category="geral"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><img class="store-pack-image" src="assets/referencias/PACOTE-LENDARIO1.png" alt="Pacote lendário"><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary" data-category="geral">500 OURO</button></article></div>
+     </section>
+     <section class="store-category-row store-category-kalassiria" aria-labelledby="storeKalassiriaTitle">
+      <div class="store-category-heading"><span class="store-kicker">REINO DAS RAINHAS DOS DRAGÕES METÁLICOS</span><h4 id="storeKalassiriaTitle">KALASSIRIA</h4></div>
+      <div class="player-store-products"><article class="store-pack-card " data-pack="basic" data-category="kalassiria"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><img class="store-pack-image" src="assets/referencias/PACOTE-COMUM1.png" alt="Pacote comum Kalassiria"><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic" data-category="kalassiria">100 OURO</button></article>
+      <article class="store-pack-card" data-pack="advanced" data-category="kalassiria"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><img class="store-pack-image" src="assets/referencias/PACOTE-RARO1.png" alt="Pacote raro Kalassiria"><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced" data-category="kalassiria">250 OURO</button></article>
+      <article class="store-pack-card" data-pack="legendary" data-category="kalassiria"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><img class="store-pack-image" src="assets/referencias/PACOTE-LENDARIO1.png" alt="Pacote lendário Kalassiria"><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary" data-category="kalassiria">500 OURO</button></article></div>
+     </section>
     </div>
     <aside class="store-detail-panel" id="storeDetailPanel">
      <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
@@ -1097,7 +1113,7 @@ function initSectorNavigation(){
  $('profileAvatarUrl').addEventListener('input',()=>{const url=$('profileAvatarUrl').value.trim();$('profileAvatarPreview').src=url;$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url)});
  $('profileAvatarSave').addEventListener('click',async()=>{if(!cloudUser)return;const url=$('profileAvatarUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){$('profileAvatarStatus').textContent='Use um endereço de imagem iniciado por https:// ou http://.';return}$('profileAvatarSave').disabled=true;$('profileAvatarStatus').textContent='Salvando…';try{const {data,error}=await sb.auth.updateUser({data:{avatar_url:url||null}});if(error)throw error;cloudUser=data.user;updateHeaderPlayerProfile($('headerPlayerName').textContent,$('headerPlayerGold').textContent);$('profileAvatarModal').classList.remove('open')}catch(error){$('profileAvatarStatus').textContent='Não foi possível salvar: '+error.message}finally{$('profileAvatarSave').disabled=false}});
  $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
- $('playerStoreSection').addEventListener('click',event=>{const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack)});
+ $('playerStoreSection').addEventListener('click',event=>{const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
  $('playerStoreSection').addEventListener('pointermove',event=>{
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const card=event.target.closest('.store-pack-card');if(!card)return;
@@ -1111,7 +1127,7 @@ function initSectorNavigation(){
   $('playerStoreSection').querySelectorAll('.store-pack-image').forEach(art=>{art.style.setProperty('--tilt-x','0deg');art.style.setProperty('--tilt-y','0deg')});
  });
 
- selectStorePackage('basic');
+ selectStorePackage('basic','geral');
  $('deckLibraryBtn').addEventListener('click',async()=>{
   if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');$('authBtn').click();return}
   const button=$('deckLibraryBtn');button.disabled=true;
@@ -1250,9 +1266,9 @@ const storePackages={
  advanced:{name:'Segredos Arcanos',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
  legendary:{name:'Juramento das Moiras',description:'Um pacote especial voltado aos aventureiros que buscam cartas raras e lendárias.',price:500,rates:[['Comum','25%'],['Incomum','30%'],['Rara','27%'],['Épica','13%'],['Lendária','5%']]}
 };
-function selectStorePackage(id){
+function selectStorePackage(id,category='geral'){
  const pack=storePackages[id];if(!pack)return;
- document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id));
+ document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===category));
  $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description;
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
  $('storeRarityRates').innerHTML=pack.rates.map(([name,rate])=>'<div><span>'+name+'</span><b>'+rate+'</b></div>').join('');
