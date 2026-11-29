@@ -1166,6 +1166,55 @@ footer:before{
  .sector-nav>#storeBtn{height:58px!important;min-height:58px!important}
 }
 
+
+/* ALINHAMENTO ÓPTICO DOS BOTÕES PELA ÁREA VERDE */
+.sector-nav{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0!important;justify-items:center!important;align-items:center!important;
+ column-gap:8px!important;row-gap:6px!important;
+}
+.sector-nav>#playerProfileNav,
+.sector-nav>[data-sector="library"],
+.sector-nav>[data-sector="rules"],
+.sector-nav>[data-sector="development"],
+.sector-nav>[data-sector="admin"],
+.sector-nav>#storeBtn{
+ box-sizing:border-box!important;height:145px!important;min-height:145px!important;
+ width:100%!important;min-width:0!important;background-repeat:no-repeat!important;
+ background-color:transparent!important;border:0!important;box-shadow:none!important;
+ position:relative!important;overflow:visible!important;
+}
+.sector-nav>#playerProfileNav{background-size:210px auto!important;background-position:center center!important}
+.sector-nav>[data-sector="library"],
+.sector-nav>[data-sector="rules"],
+.sector-nav>[data-sector="development"],
+.sector-nav>[data-sector="admin"]{background-size:200px auto!important;background-position:center center!important}
+.sector-nav>#storeBtn{background-size:205px auto!important;background-position:center 95%!important}
+.sector-nav>.deck-library-nav-button{height:82px!important;min-height:82px!important;align-self:center!important;justify-self:center!important}
+@media(max-width:1120px){
+ .sector-nav>#playerProfileNav,.sector-nav>[data-sector="library"],.sector-nav>[data-sector="rules"],
+ .sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"],.sector-nav>#storeBtn{
+  height:120px!important;min-height:120px!important
+ }
+ .sector-nav>#playerProfileNav{background-size:176px auto!important}
+ .sector-nav>[data-sector="library"],.sector-nav>[data-sector="rules"],
+ .sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{background-size:170px auto!important}
+ .sector-nav>#storeBtn{background-size:170px auto!important;background-position:center 100%!important}
+ .sector-nav>[data-sector="library"],.sector-nav>[data-sector="rules"],
+ .sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"],
+ .sector-nav>#playerProfileNav{background-position:center center!important}
+}
+@media(max-width:650px){
+ .sector-nav>#playerProfileNav,.sector-nav>[data-sector="library"],.sector-nav>[data-sector="rules"],
+ .sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"],.sector-nav>#storeBtn{
+  height:110px!important;min-height:110px!important
+ }
+ .sector-nav>#playerProfileNav{background-size:165px auto!important}
+ .sector-nav>[data-sector="library"],.sector-nav>[data-sector="rules"],
+ .sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{background-size:155px auto!important}
+ .sector-nav>#storeBtn{background-size:160px auto!important;background-position:center 100%!important}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
