@@ -667,7 +667,15 @@ footer:before{
 .player-mode .sector-view{display:none!important}
 .player-mode .sector-nav{display:none!important}
 .player-mode #playerPortal{display:block!important}
-.player-mode header .actions :not(#authBtn):not(#logoutBtn):not(#gameAreaBtn):not(#cloudStatus){display:none!important}
+.player-mode #sector-store.active{display:block!important}
+.player-mode header .actions :not(#authBtn):not(#logoutBtn):not(#gameAreaBtn):not(#cloudStatus):not(#storeBtn):not(#headerPlayerProfile){display:none!important}
+.header-store-button{order:-20;margin-right:auto;border-color:#927343!important;color:#e8ca91!important;background:linear-gradient(180deg,#332719,#1b140d)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.12em}
+.header-store-button:hover{border-color:#d5b879!important;box-shadow:0 0 14px #b8955940}
+.header-game-button{order:30;margin-left:auto;border-color:#927343!important;color:#f0d9ac!important;background:linear-gradient(180deg,#40301d,#21170e)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.06em}
+.header-player-profile{order:20}
+.store-sector{max-width:1250px;margin:30px auto 50px;padding:0 18px}
+.store-sector-inner .player-store-section{margin-top:0}
+@media(max-width:850px){.header-store-button,.header-game-button{font-size:10px!important;padding:8px 9px!important}.store-sector{margin-top:18px}}
 .player-portal{display:none;max-width:1050px;margin:34px auto;padding:0 18px 50px}
 .player-hero{background:linear-gradient(135deg,#28202c,#17191f 70%);border:1px solid #665039;border-radius:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .player-hero h2{font-family:Georgia,serif;font-size:clamp(24px,4vw,36px);margin:0 0 5px;color:#e5c58b}
@@ -762,7 +770,7 @@ footer:before{
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
  <div class="actions">
-  <span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="gameAreaBtn" style="display:none">Minha área de jogo</button><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button>
+  <button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button><span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button><button id="gameAreaBtn" class="header-game-button" style="display:none">Minha área de jogo</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
@@ -863,22 +871,7 @@ footer:before{
    <h3>HISTÓRICO DA CARTEIRA</h3>
    <div id="playerTransactions" class="player-transactions"><div class="player-empty">Carregando movimentações…</div></div>
   </div>
-  <section class="player-store-section" id="playerStoreSection">
-   <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
-   <div class="player-store-layout">
-    <div class="player-store-products">
-     <article class="store-pack-card selected" data-pack="basic"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><div class="pack-glyph">✦</div><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic">100 OURO</button></article>
-     <article class="store-pack-card" data-pack="advanced"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><div class="pack-glyph">⚜</div><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced">250 OURO</button></article>
-     <article class="store-pack-card" data-pack="legendary"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><div class="pack-glyph">♜</div><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary">500 OURO</button></article>
-    </div>
-    <aside class="store-detail-panel" id="storeDetailPanel">
-     <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
-     <div class="store-detail-facts"><div><span>CONTEÚDO</span><strong>5 cartas</strong></div><div><span>PREÇO</span><strong id="storeDetailPrice">100 ouro</strong></div></div>
-     <h5>CHANCES DE RARIDADE</h5><div id="storeRarityRates" class="store-rarity-rates"><div><span>Comum</span><b>65%</b></div><div><span>Incomum</span><b>25%</b></div><div><span>Rara</span><b>8%</b></div><div><span>Épica</span><b>1,8%</b></div><div><span>Lendária</span><b>0,2%</b></div></div>
-     <button type="button" class="store-buy-button" id="storeBuyButton" disabled>COMPRAS EM BREVE</button><small class="store-disclaimer">Valores e probabilidades ilustrativos. A compra será ativada quando o sistema de pacotes estiver integrado.</small>
-    </aside>
-   </div>
-  </section>
+
   <div class="player-panel" id="playerDecksPanel" style="margin-top:16px">
    <h3>MEUS DECKS</h3>
    <p class="hint">Monte e salve seus baralhos. Seus decks são privados e ficam vinculados à sua conta.</p>
@@ -899,6 +892,22 @@ footer:before{
    <p class="hint" style="margin-top:10px">Por enquanto, a montagem utiliza o catálogo de cartas do jogo. Quando a coleção individual estiver pronta, conectaremos o editor às cartas efetivamente adquiridas e às regras oficiais de construção.</p>
   </div>
  </section>
+  <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
+   <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
+   <div class="player-store-layout">
+    <div class="player-store-products">
+     <article class="store-pack-card selected" data-pack="basic"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><div class="pack-glyph">✦</div><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic">100 OURO</button></article>
+     <article class="store-pack-card" data-pack="advanced"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><div class="pack-glyph">⚜</div><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced">250 OURO</button></article>
+     <article class="store-pack-card" data-pack="legendary"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><div class="pack-glyph">♜</div><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary">500 OURO</button></article>
+    </div>
+    <aside class="store-detail-panel" id="storeDetailPanel">
+     <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
+     <div class="store-detail-facts"><div><span>CONTEÚDO</span><strong>5 cartas</strong></div><div><span>PREÇO</span><strong id="storeDetailPrice">100 ouro</strong></div></div>
+     <h5>CHANCES DE RARIDADE</h5><div id="storeRarityRates" class="store-rarity-rates"><div><span>Comum</span><b>65%</b></div><div><span>Incomum</span><b>25%</b></div><div><span>Rara</span><b>8%</b></div><div><span>Épica</span><b>1,8%</b></div><div><span>Lendária</span><b>0,2%</b></div></div>
+     <button type="button" class="store-buy-button" id="storeBuyButton" disabled>COMPRAS EM BREVE</button><small class="store-disclaimer">Valores e probabilidades ilustrativos. A compra será ativada quando o sistema de pacotes estiver integrado.</small>
+    </aside>
+   </div>
+  </section></div></section>
 </main>
 <button class="notes-edge-toggle" id="notesToggle" type="button" aria-label="Abrir minhas anotações" aria-expanded="false" title="Minhas anotações">‹</button>
 <aside class="notes-drawer" id="notesDrawer" aria-label="Anotações compartilhadas" aria-hidden="true">
@@ -1093,6 +1102,7 @@ function initSectorNavigation(){
  deckDrop.addEventListener('dragleave',event=>{if(!deckDrop.contains(event.relatedTarget))deckDrop.classList.remove('drag-over')});
  deckDrop.addEventListener('drop',handleDeckDrop);
  $('returnManagerBtn').addEventListener('click',()=>{document.body.classList.remove('player-mode');render();});
+ $('storeBtn').addEventListener('click',()=>{document.body.classList.remove('player-mode');setSector('store');});
  $('gameAreaBtn').addEventListener('click',async()=>{document.body.classList.add('player-mode');try{await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar seus decks: '+escapeHtml(error.message)+'</div>'}});
  $('playersList').addEventListener('click',e=>{const button=e.target.closest('[data-player-adjust]');if(button)adjustPlayerWallet(button.dataset.playerAdjust)});
  $('activitySearch').addEventListener('input',renderActivityLog);
