@@ -1464,7 +1464,7 @@ function updateHeaderPlayerProfile(displayName,balance){
  const avatar=cloudUser.user_metadata?.avatar_url||'';
  if(avatar){img.src=avatar;btn.classList.add('has-image')}else{img.removeAttribute('src');btn.classList.remove('has-image')}
 }
-let selectedStorePackage=null,packOpeningResult=null,packRevealIndex=0,packOpeningBusy=false,packOpeningRequestId=null;
+let selectedStorePackage=null,packOpeningResult=null,packRevealIndex=0,packOpeningBusy=false,packOpeningRequestId=null,packOpeningSimulation=false;
 const storePackages={
  basic:{name:'Relíquias Antigas',description:'Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.',price:100,rates:[['Comum','65%'],['Incomum','25%'],['Rara','8%'],['Épica','1,8%'],['Lendária','0,2%']]},
  advanced:{name:'Segredos Arcanos',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
@@ -1615,7 +1615,7 @@ function selectStorePackage(id,category='geral'){
  document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===row.id));
  $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description||'';
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
- const buyButton=$('storeBuyButton');if(buyButton){const canOpen=isPlayer&&!staffPlayerPreviewMode;buyButton.disabled=!canOpen;buyButton.textContent=canOpen?'ABRIR PACOTE · '+coinFormat(pack.price)+' OURO':'ABERTURA DISPONÍVEL PARA JOGADORES';}
+ const buyButton=$('storeBuyButton');if(buyButton){const canOpen=isPlayer&&!staffPlayerPreviewMode,canSimulate=isStaff&&!staffPlayerPreviewMode;buyButton.disabled=!(canOpen||canSimulate);buyButton.textContent=canOpen?'ABRIR PACOTE · '+coinFormat(pack.price)+' OURO':canSimulate?'SIMULAR ABERTURA · SEM CUSTO':'ABERTURA DISPONÍVEL PARA JOGADORES';}
  $('storeRarityRates').innerHTML=(pack.rates||[]).map(([name,rate])=>'<div><span>'+escapeHtml(name)+'</span><b>'+escapeHtml(rate)+'</b></div>').join('');
  const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
@@ -1623,15 +1623,16 @@ function selectStorePackage(id,category='geral'){
 
 function openSelectedStorePack(){
  const pack=selectedStorePackage;if(!pack)return;
- if(!cloudUser||!sb){alert('Entre na sua conta de jogador para abrir pacotes.');$('authBtn').click();return}
- if(!isPlayer||staffPlayerPreviewMode){alert('Para testar uma abertura real, entre com uma conta de jogador. A prévia da equipe não utiliza nem debita a carteira de um jogador.');return}
- packOpeningResult=null;packRevealIndex=0;packOpeningBusy=false;packOpeningRequestId=crypto.randomUUID();
- $('packOpeningTitle').textContent=pack.name;$('packOpeningSubtitle').textContent=(pack.count||5)+' cartas · '+coinFormat(pack.price)+' ouro';
+ const simulation=isStaff&&!staffPlayerPreviewMode;
+ if(!simulation&&(!cloudUser||!sb)){alert('Entre na sua conta de jogador para abrir pacotes.');$('authBtn').click();return}
+ if(!simulation&&(!isPlayer||staffPlayerPreviewMode)){alert('A abertura real está disponível somente para contas de jogador.');return}
+ packOpeningSimulation=simulation;packOpeningResult=null;packRevealIndex=0;packOpeningBusy=false;packOpeningRequestId=crypto.randomUUID();
+ $('packOpeningTitle').textContent=pack.name;$('packOpeningSubtitle').textContent=(pack.count||5)+' cartas · '+(simulation?'SIMULAÇÃO · SEM COBRANÇA':coinFormat(pack.price)+' ouro');
  $('packOpeningArt').src=pack.image||'';$('packOpeningArt').style.display=pack.image?'block':'none';
  $('packOpeningSeal').style.display='grid';$('packOpeningStageCopy').textContent='O selo guarda aquilo que ainda não foi escrito.';
- $('packOpeningStatus').textContent='Confirme a compra para romper o selo e revelar suas cartas.';
- $('packOpeningFootnote').textContent='O ouro só será debitado após a confirmação do servidor.';
- $('packOpeningAction').textContent='COMPRAR E ROMPER O SELO';$('packOpeningAction').disabled=false;
+ $('packOpeningStatus').textContent=simulation?'Simulação administrativa: nenhuma compra ou alteração de dados será realizada.':'Confirme a compra para romper o selo e revelar suas cartas.';
+ $('packOpeningFootnote').textContent=simulation?'Sorteio visual com as probabilidades e cartas configuradas. Saldo e coleção permanecem intactos.':'O ouro só será debitado após a confirmação do servidor.';
+ $('packOpeningAction').textContent=simulation?'INICIAR SIMULAÇÃO':'COMPRAR E ROMPER O SELO';$('packOpeningAction').disabled=false;
  $('packRevealArea').style.display='none';$('packRevealGrid').innerHTML='';
  $('packOpeningModal').classList.remove('is-opening','is-opened');$('packOpeningModal').classList.add('open');$('packOpeningModal').setAttribute('aria-hidden','false');
 }
@@ -1642,7 +1643,32 @@ function closePackOpeningModal(){
 async function handlePackOpeningAction(){
  if(packOpeningBusy)return;
  if(!packOpeningResult){
-  const pack=selectedStorePackage;if(!pack||!cloudUser||!isPlayer||staffPlayerPreviewMode)return;
+  const pack=selectedStorePackage;if(!pack)return;
+  if(packOpeningSimulation){
+   packOpeningBusy=true;$('packOpeningAction').disabled=true;$('packOpeningStatus').textContent='Consultando os presságios e sorteando as cartas…';$('packOpeningModal').classList.add('is-opening');
+   await new Promise(resolve=>setTimeout(resolve,1550));
+   const rarityMap=label=>({comum:'Bronze',incomum:'Cobre',rara:'Prata','épica':'Ouro',epica:'Ouro','lendária':'Platina',lendaria:'Platina',bronze:'Bronze',cobre:'Cobre',prata:'Prata',ouro:'Ouro',platina:'Platina'})[String(label||'').toLocaleLowerCase('pt-BR')]||String(label||'Bronze');
+   const weighted=(pack.rates||[]).map(([label,rate])=>({rarity:rarityMap(label),weight:Math.max(0,Number(String(rate||'0').replace('%','').replace(',','.'))||0)})).filter(x=>x.weight>0);
+   const pool=Array.isArray(cards)?cards:[];
+   if(!pool.length){packOpeningBusy=false;$('packOpeningModal').classList.remove('is-opening');$('packOpeningStatus').textContent='A biblioteca ainda não carregou cartas para a simulação.';$('packOpeningAction').disabled=false;return}
+   const simulated=[];
+   for(let i=0;i<Math.max(1,Math.min(20,Number(pack.count)||5));i++){
+    let roll=Math.random()*100,sum=0,rarity=weighted[weighted.length-1]?.rarity||'Bronze';
+    for(const item of weighted){sum+=item.weight;if(roll<sum){rarity=item.rarity;break}}
+    const candidates=pool.filter(card=>card.rarity===rarity);const chosen=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:pool[Math.floor(Math.random()*pool.length)];
+    simulated.push({...chosen,rarity:chosen.rarity||rarity});
+   }
+   packOpeningResult={cards:simulated,simulation:true};packRevealIndex=0;
+   $('packOpeningModal').classList.remove('is-opening');$('packOpeningModal').classList.add('is-opened');
+   $('packOpeningStatus').textContent='Simulação pronta. Nenhuma moeda foi debitada e nenhuma carta foi adicionada à coleção.';
+   $('packOpeningStageCopy').textContent='O destino foi simulado. Revele as cartas.';
+   $('packOpeningFootnote').textContent='MODO SIMULAÇÃO · resultados aleatórios demonstrativos · sem gravação no banco.';
+   $('packRevealArea').style.display='block';
+   $('packRevealGrid').innerHTML=simulated.map((card,index)=>'<div class="pack-reveal-card rarity-'+escapeHtml(card.rarity||'Bronze')+'" data-reveal-index="'+index+'"><div class="pack-reveal-card-inner"><div class="pack-reveal-card-face pack-reveal-card-back"></div><div class="pack-reveal-card-face pack-reveal-card-front"><canvas width="408" height="771" data-reveal-card="'+escapeHtml(card.id||('sim-'+index))+'"></canvas><div class="pack-reveal-card-name">'+escapeHtml(card.name||'Carta')+'</div></div></div></div>').join('');
+   $('packRevealGrid').querySelectorAll('canvas[data-reveal-card]').forEach((canvas,index)=>drawCard(canvas,simulated[index]));
+   $('packRevealProgress').textContent='0 / '+simulated.length+' CARTAS REVELADAS';$('packOpeningAction').textContent='REVELAR PRIMEIRA CARTA';$('packOpeningAction').disabled=false;packOpeningBusy=false;return;
+  }
+  if(!cloudUser||!isPlayer||staffPlayerPreviewMode)return;
   packOpeningBusy=true;$('packOpeningAction').disabled=true;$('packOpeningStatus').textContent='Invocando o destino… verificando saldo e preparando as cartas.';
   let data;
   try{
@@ -1686,6 +1712,7 @@ async function handlePackOpeningAction(){
   if(['Ouro','Platina'].includes(card.rarity))$('packOpeningStageCopy').textContent='Uma relíquia extraordinária despertou.';
   return;
  }
+ if(packOpeningSimulation){closePackOpeningModal();return}
  libraryView='collection';closePackOpeningModal();setSector('library');render();window.scrollTo({top:0,behavior:'smooth'});
 }
 async function loadPlayerCollection(){
