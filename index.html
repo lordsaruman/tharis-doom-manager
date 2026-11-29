@@ -960,6 +960,40 @@ footer:before{
 @media(max-width:850px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:var(--store-products-width,72%)}}\n@media(max-width:560px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:100%}}
 
 .library-view-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 10px;border:1px solid #5b472e;border-radius:6px;background:linear-gradient(145deg,#211910,#120e0a)}.library-view-tabs button{padding:7px 13px;font:600 11px 'Cinzel',Georgia,serif;letter-spacing:.08em}.library-view-tabs button.active{border-color:#d5b879;background:linear-gradient(180deg,#594126,#24180e);color:#f0d9ac}.collection-filter-toggle{display:flex;align-items:center;gap:7px;margin:0 0 0 auto;color:#d2bd96;font-size:12px}.collection-filter-toggle input{width:auto;accent-color:#b89559}.collection-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 13px}.collection-summary>div{padding:10px 13px;border:1px solid #6b5435;border-radius:6px;background:linear-gradient(145deg,#292117,#17120e)}.collection-summary strong{display:block;color:#e0c184;font:600 22px 'Cinzel',Georgia,serif}.collection-summary span{color:#b5a58d;font-size:11px}.collection-owned-badge{display:inline-block;margin:4px 0;padding:3px 7px;border:1px solid #927343;border-radius:3px;color:#e6c98d;font-size:10px}.player-mode .card-inspector .inspector-edit,.player-mode #newBtn{display:none!important}.player-mode #gameAreaBtn{display:none!important}@media(max-width:600px){.collection-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.collection-summary>div{padding:8px}.collection-summary strong{font-size:17px}.collection-summary span{font-size:9px}.collection-filter-toggle{width:100%;margin:4px 0 0}}
+
+/* AJUSTE DE DESTAQUE DA NAVEGAÇÃO */
+.deck-library-nav-button{top:0;margin-inline:auto}
+.header-store-button{
+ position:relative!important;isolation:isolate;display:inline-flex!important;
+ align-items:center;justify-content:center;flex:0 0 auto;
+ width:206px;height:70px;min-width:206px;min-height:70px;
+ padding:10px 24px!important;border:0!important;border-radius:0!important;
+ color:#fff0c9!important;font-family:'Cinzel',Georgia,serif!important;
+ font-size:17px!important;font-weight:800;letter-spacing:.16em!important;
+ text-shadow:0 2px 4px #080604,0 0 9px #ffe0a0;
+ background:transparent!important;overflow:visible!important;
+ filter:drop-shadow(0 0 6px rgba(255,177,75,.78)) drop-shadow(0 0 15px rgba(184,91,39,.58));
+ transition:transform .22s ease,filter .22s ease;
+}
+.header-store-button:before{
+ content:"";position:absolute;inset:-8px;z-index:-1;
+ background:url('assets/insignias/BOTAO-DECK2.png') center/contain no-repeat;
+ transform:scale(1.72);filter:sepia(.32) saturate(1.45) hue-rotate(-10deg) brightness(1.08);
+ pointer-events:none;transition:transform .25s ease,filter .25s ease;
+}
+.header-store-button:after{display:none!important;content:none!important}
+.header-store-button:hover{
+ transform:translateY(-2px)!important;
+ filter:drop-shadow(0 0 9px rgba(255,205,112,.98)) drop-shadow(0 0 20px rgba(210,112,48,.8));
+}
+.header-store-button:hover:before{transform:scale(1.9);filter:sepia(.2) saturate(1.7) hue-rotate(-8deg) brightness(1.2)}
+.header-store-button.active{color:#fff8df!important;filter:drop-shadow(0 0 10px rgba(255,218,145,.95)) drop-shadow(0 0 22px rgba(206,123,55,.82))}
+@media(max-width:720px){
+ .deck-library-nav-button{top:0;margin-inline:auto}
+ .header-store-button{width:176px;height:62px;min-width:176px;min-height:62px;font-size:14px!important;padding:8px 16px!important}
+ .header-store-button:before{transform:scale(1.72)}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
