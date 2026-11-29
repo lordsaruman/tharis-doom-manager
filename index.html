@@ -764,6 +764,8 @@ footer:before{
 .pack-reveal-grid{width:100%;max-height:100%;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));align-content:center;padding:5px 9px 12px}
 .pack-opening-sparks{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 22% 24%,#f5d58b99 0 1px,transparent 2px),radial-gradient(circle at 76% 18%,#f5d58b88 0 1px,transparent 2px),radial-gradient(circle at 65% 75%,#f5d58b88 0 1px,transparent 2px),radial-gradient(circle at 31% 78%,#f5d58b88 0 1px,transparent 2px);opacity:.65;animation:packSparkDrift 6s linear infinite}
 .pack-opening-modal.is-opening .pack-opening-art{animation:packShake .8s ease-in-out 2;filter:drop-shadow(0 0 30px #ffe09a) drop-shadow(0 0 65px #b8752b)}
+.pack-opening-modal.gsap-managed.is-opening .pack-opening-art,.pack-opening-modal.gsap-managed.is-opening .pack-opening-seal{animation:none!important}
+.pack-opening-modal.gsap-managed .pack-opening-sparks{animation:none!important}
 .pack-opening-modal.is-opening .pack-opening-seal{animation:packSealBurst .9s ease-out forwards}
 .pack-opening-modal.is-opened .pack-opening-art{transform:scale(.72) translateY(-16px);opacity:.2;filter:blur(7px)}
 .pack-opening-modal.is-opened .pack-opening-seal{opacity:0;transform:translate(-50%,-50%) scale(3)}
@@ -961,6 +963,7 @@ footer:before{
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 </head>
 <body>
 <header>
@@ -1633,6 +1636,32 @@ function selectStorePackage(id,category='geral'){
 }
 
 
+function packGsapEnabled(){return !!(window.gsap&&window.gsap.timeline)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function animatePackRupture(){
+ if(!packGsapEnabled())return new Promise(resolve=>setTimeout(resolve,1550));
+ const gsap=window.gsap,stage=$('packOpeningStage'),art=$('packOpeningArt'),seal=$('packOpeningSeal'),aura=stage?.querySelector('.pack-opening-aura'),sparks=stage?.querySelector('.pack-opening-sparks');
+ $('packOpeningModal').classList.add('gsap-managed');gsap.killTweensOf([art,seal,aura,sparks]);
+ const tl=gsap.timeline({defaults:{overwrite:'auto'},onComplete:()=>{$('packOpeningModal').classList.remove('is-opening')}});
+ if(art)tl.fromTo(art,{x:0,rotation:0,scale:1,filter:'brightness(1)'},{duration:.12,x:-7,rotation:-2,repeat:5,yoyo:true,ease:'sine.inOut'},0).to(art,{duration:.42,x:0,rotation:0,scale:1.13,filter:'brightness(1.8) drop-shadow(0 0 32px #ffe09a)',ease:'power2.in'},.72).to(art,{duration:.5,scale:.65,y:-24,opacity:.08,filter:'blur(8px)',ease:'power3.out'},1.05);
+ if(seal)tl.fromTo(seal,{scale:1,opacity:1},{duration:.28,scale:1.25,repeat:1,yoyo:true,ease:'power1.inOut'},.65).to(seal,{duration:.55,scale:3.2,opacity:0,ease:'power3.out'},1.12);
+ if(aura)tl.fromTo(aura,{scale:.65,opacity:.2},{duration:.45,scale:1.35,opacity:1,ease:'power2.out'},.82).to(aura,{duration:.5,scale:1.8,opacity:0,ease:'power2.out'},1.2);
+ if(sparks)tl.fromTo(sparks,{opacity:.2,scale:.8},{duration:.35,opacity:1,scale:1.15,ease:'power2.out'},.8).to(sparks,{duration:.55,opacity:.15,scale:1.5,ease:'power2.out'},1.25);
+ return new Promise(resolve=>tl.eventCallback('onComplete',resolve));
+}
+function animatePackRevealEntrance(){
+ if(!packGsapEnabled())return;
+ const gsap=window.gsap,area=$('packRevealArea'),heading=area?.querySelector('.pack-reveal-heading'),items=area?.querySelectorAll('.pack-reveal-card');
+ if(heading)gsap.fromTo(heading,{y:16,opacity:0},{y:0,opacity:1,duration:.45,ease:'power3.out'});
+ if(items?.length)gsap.fromTo(items,{y:30,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:.55,stagger:.09,ease:'back.out(1.5)',delay:.12});
+}
+function revealPackCard(item,card){
+ if(!item)return;
+ if(!packGsapEnabled()){item.classList.add('is-visible');requestAnimationFrame(()=>item.classList.add('is-revealed'));return}
+ const gsap=window.gsap,inner=item.querySelector('.pack-reveal-card-inner');gsap.killTweensOf([item,inner]);item.classList.add('is-visible');
+ gsap.fromTo(item,{y:24,scale:.94,opacity:0},{y:0,scale:1,opacity:1,duration:.48,ease:'power3.out'});
+ if(inner)gsap.fromTo(inner,{rotationY:0},{rotationY:180,duration:.82,ease:'power2.inOut',delay:.12});
+ if(['Ouro','Platina'].includes(card?.rarity))gsap.fromTo(item,{filter:'brightness(1)'},{filter:'brightness(1.55) drop-shadow(0 0 22px '+(card.rarity==='Platina'?'#e7e4ff':'#f0c66b')+')',duration:.35,yoyo:true,repeat:1,delay:.45});
+}
 function openSelectedStorePack(){
  const pack=selectedStorePackage;if(!pack)return;
  const simulation=isStaff&&!staffPlayerPreviewMode;
@@ -1650,7 +1679,8 @@ function openSelectedStorePack(){
 }
 function closePackOpeningModal(){
  if(packOpeningBusy)return;
- $('packOpeningModal').classList.remove('open','is-opening','is-opened');$('packOpeningModal').setAttribute('aria-hidden','true');
+ if(window.gsap)window.gsap.killTweensOf($('packOpeningStage').querySelectorAll('*'));
+ $('packOpeningModal').classList.remove('open','is-opening','is-opened','gsap-managed');$('packOpeningModal').setAttribute('aria-hidden','true');
 }
 async function handlePackOpeningAction(){
  if(packOpeningBusy)return;
@@ -1658,7 +1688,7 @@ async function handlePackOpeningAction(){
   const pack=selectedStorePackage;if(!pack)return;
   if(packOpeningSimulation){
    packOpeningBusy=true;$('packOpeningAction').disabled=true;$('packOpeningStatus').textContent='Consultando os presságios e sorteando as cartas…';$('packOpeningModal').classList.add('is-opening');
-   await new Promise(resolve=>setTimeout(resolve,1550));
+   await animatePackRupture();
    const rarityMap=label=>({comum:'Bronze',incomum:'Cobre',rara:'Prata','épica':'Ouro',epica:'Ouro','lendária':'Platina',lendaria:'Platina',bronze:'Bronze',cobre:'Cobre',prata:'Prata',ouro:'Ouro',platina:'Platina'})[String(label||'').toLocaleLowerCase('pt-BR')]||String(label||'Bronze');
    const weighted=(pack.rates||[]).map(([label,rate])=>({rarity:rarityMap(label),weight:Math.max(0,Number(String(rate||'0').replace('%','').replace(',','.'))||0)})).filter(x=>x.weight>0);
    const pool=Array.isArray(cards)?cards:[];
@@ -1676,6 +1706,7 @@ async function handlePackOpeningAction(){
    $('packOpeningStageCopy').textContent='O destino foi simulado. Revele as cartas.';
    $('packOpeningFootnote').textContent='MODO SIMULAÇÃO · resultados aleatórios demonstrativos · sem gravação no banco.';
    $('packRevealArea').style.display='block';
+  animatePackRevealEntrance();
    $('packRevealGrid').innerHTML=simulated.map((card,index)=>'<div class="pack-reveal-card rarity-'+escapeHtml(card.rarity||'Bronze')+'" data-reveal-index="'+index+'"><div class="pack-reveal-card-inner"><div class="pack-reveal-card-face pack-reveal-card-back"></div><div class="pack-reveal-card-face pack-reveal-card-front"><canvas width="408" height="771" data-reveal-card="'+escapeHtml(card.id||('sim-'+index))+'"></canvas><div class="pack-reveal-card-name">'+escapeHtml(card.name||'Carta')+'</div></div></div></div>').join('');
    $('packRevealGrid').querySelectorAll('canvas[data-reveal-card]').forEach((canvas,index)=>drawCard(canvas,simulated[index]));
    $('packRevealProgress').textContent='0 / '+simulated.length+' CARTAS REVELADAS';$('packOpeningAction').textContent='REVELAR PRIMEIRA CARTA';$('packOpeningAction').disabled=false;packOpeningBusy=false;return;
@@ -1697,7 +1728,7 @@ async function handlePackOpeningAction(){
   packOpeningResult=data||{};
   $('packOpeningModal').classList.add('is-opening');
   const openingRefresh=Promise.all([loadPlayerCollection(),loadPlayerPortal()]).catch(error=>console.warn('Atualização do perfil após abertura:',error));
-  await new Promise(resolve=>setTimeout(resolve,1550));
+  await animatePackRupture();
   const received=(data?.cards||[]).map(item=>({...cards.find(c=>c.id===item.id),...item})).filter(item=>item.id);
   packOpeningResult.cards=received;
   $('packOpeningModal').classList.remove('is-opening');$('packOpeningModal').classList.add('is-opened');
@@ -1705,6 +1736,7 @@ async function handlePackOpeningAction(){
   $('packOpeningStageCopy').textContent='O destino foi escrito. Revele suas relíquias.';
   $('packOpeningFootnote').textContent='As cartas já estão salvas. A revelação abaixo é apenas a apresentação visual.';
   $('packRevealArea').style.display='block';
+  animatePackRevealEntrance();
   $('packRevealGrid').innerHTML=received.map((card,index)=>'<div class="pack-reveal-card rarity-'+escapeHtml(card.rarity||'Bronze')+'" data-reveal-index="'+index+'"><div class="pack-reveal-card-inner"><div class="pack-reveal-card-face pack-reveal-card-back"></div><div class="pack-reveal-card-face pack-reveal-card-front"><canvas width="408" height="771" data-reveal-card="'+escapeHtml(card.id)+'"></canvas><div class="pack-reveal-card-name">'+escapeHtml(card.name||'Carta')+'</div></div></div></div>').join('');
   $('packRevealGrid').querySelectorAll('canvas[data-reveal-card]').forEach(canvas=>{const card=received.find(item=>item.id===canvas.dataset.revealCard);if(card)drawCard(canvas,card)});
   packRevealIndex=0;$('packRevealProgress').textContent='0 / '+received.length+' CARTAS REVELADAS';
@@ -1714,7 +1746,7 @@ async function handlePackOpeningAction(){
  }
  if(packRevealIndex<packOpeningResult.cards.length){
   const item=$('packRevealGrid').querySelector('[data-reveal-index="'+packRevealIndex+'"]');
-  if(item){item.classList.add('is-visible');requestAnimationFrame(()=>item.classList.add('is-revealed'))}
+  if(item)revealPackCard(item,packOpeningResult.cards[packRevealIndex]);
   packRevealIndex++;
   $('packRevealProgress').textContent=packRevealIndex+' / '+packOpeningResult.cards.length+' CARTAS REVELADAS';
   const last=packRevealIndex>=packOpeningResult.cards.length;
