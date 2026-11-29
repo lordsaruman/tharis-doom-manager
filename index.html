@@ -829,6 +829,35 @@ footer:before{
  .store-category-kalassiria .store-pack-art{height:155px}
 }
 
+
+/* Editor administrativo da loja */
+.store-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid #806541;border-radius:6px;background:linear-gradient(145deg,#2b2116,#15100c);box-shadow:inset 0 0 0 2px #100d0a}
+.store-admin-toolbar>div:first-child strong{display:block;color:#e8d2a8;font:600 12px 'Cinzel',Georgia,serif;letter-spacing:.12em}
+.store-admin-toolbar>div:first-child small{display:block;color:#ad9b7b;font-size:12px}
+.store-admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+#storeAdminStatus{width:100%;font-size:11px;color:#bda77d}
+.store-category-row{position:relative}
+.store-row-admin{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:7px;border:1px dashed #8a7048;background:#100d0ac9;border-radius:4px}
+.store-row-admin strong{color:#e1c58f;font:600 10px 'Cinzel',Georgia,serif;letter-spacing:.1em}
+.store-row-admin-actions{display:flex;gap:5px;flex-wrap:wrap}
+.store-row-admin button,.store-pack-admin button{font-size:11px;padding:6px 9px}
+.store-pack-admin{display:flex;justify-content:center;gap:5px;padding:6px 3px 1px;border-top:1px solid #59452d}
+.store-pack-card .store-pack-art strong{overflow-wrap:anywhere}
+.store-row-banner{position:relative;isolation:isolate;min-height:340px;padding:14px 16px 18px;border:1px solid #69502f;border-radius:7px;overflow:hidden;background-size:cover;background-position:center center;background-repeat:no-repeat;box-shadow:inset 0 0 0 3px #100d0a,inset 0 0 0 4px #5b472e,0 7px 22px #0005}
+.store-row-banner .store-category-heading{position:absolute;top:17px;left:22px;z-index:2;width:37%;margin:0;padding:0;border:0;display:block}
+.store-row-banner .store-category-heading .store-kicker{display:block;max-width:95%;text-shadow:0 2px 5px #000}
+.store-row-banner .store-category-heading h4{margin-top:5px;text-shadow:0 2px 8px #000}
+.store-row-banner .player-store-products{position:relative;z-index:1;width:64%;margin-left:auto;padding-top:30px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-content:end}
+.store-row-banner .store-pack-card{background:linear-gradient(145deg,rgba(25,19,13,.96),rgba(7,6,5,.98));border-color:#806541;box-shadow:0 5px 16px #0009,inset 0 0 0 1px #d0ad7020}
+.store-row-banner .store-pack-art{background-color:#100d0a}
+.store-row-banner .store-category-heading h4{color:#e7c78e;text-shadow:0 0 12px #b58b4b55}
+.store-editor-dialog{width:min(760px,100%)!important}
+.store-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.store-editor-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:14px;border-top:1px solid #5b472e}
+@media(max-width:1050px){.store-row-banner .player-store-products{width:69%;gap:7px}.store-row-banner .store-pack-card{padding:6px}.store-row-banner .store-pack-art{height:220px}}
+@media(max-width:850px){.store-row-banner{min-height:320px}.store-row-banner .player-store-products{width:66%}.store-row-banner .store-pack-art{height:200px}}
+@media(max-width:560px){.store-admin-actions{width:100%}.store-admin-actions button{flex:1}.store-row-banner{min-height:0;padding:66px 10px 12px;background-position:24% center}.store-row-banner .store-category-heading{top:12px;left:14px;width:calc(100% - 28px)}.store-row-banner .player-store-products{width:100%;padding-top:0;grid-template-columns:1fr;gap:9px}.store-row-banner .store-pack-card{padding:6px}.store-row-banner .store-pack-art{height:155px}.store-editor-grid{grid-template-columns:1fr}.store-editor-grid .span2{grid-column:auto}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -961,21 +990,9 @@ footer:before{
  </section>
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
-   <div class="player-store-layout">
-    <div class="store-categories">
-     <section class="store-category-row" aria-labelledby="storeGeneralTitle">
-      <div class="store-category-heading"><span class="store-kicker">COLEÇÃO DE PACOTES</span><h4 id="storeGeneralTitle">GERAL</h4></div>
-      <div class="player-store-products"><article class="store-pack-card selected" data-pack="basic" data-category="geral"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><img class="store-pack-image" src="assets/referencias/PACOTE-COMUM1.png" alt="Pacote comum"><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic" data-category="geral">100 OURO</button></article>
-      <article class="store-pack-card" data-pack="advanced" data-category="geral"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><img class="store-pack-image" src="assets/referencias/PACOTE-RARO1.png" alt="Pacote raro"><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced" data-category="geral">250 OURO</button></article>
-      <article class="store-pack-card" data-pack="legendary" data-category="geral"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><img class="store-pack-image" src="assets/referencias/PACOTE-LENDARIO1.png" alt="Pacote lendário"><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary" data-category="geral">500 OURO</button></article></div>
-     </section>
-     <section class="store-category-row store-category-kalassiria" aria-labelledby="storeKalassiriaTitle">
-      <div class="store-category-heading"><span class="store-kicker">REINO DAS RAINHAS DOS DRAGÕES METÁLICOS</span><h4 id="storeKalassiriaTitle">KALASSIRIA</h4></div>
-      <div class="player-store-products"><article class="store-pack-card " data-pack="basic" data-category="kalassiria"><div class="store-pack-art store-pack-basic"><span class="pack-ribbon">COMUM</span><img class="store-pack-image" src="assets/referencias/PACOTE-COMUM1.png" alt="Pacote comum Kalassiria"><strong>Relíquias Antigas</strong><small>Pacote de entrada</small></div><button type="button" class="store-price-button" data-select-pack="basic" data-category="kalassiria">100 OURO</button></article>
-      <article class="store-pack-card" data-pack="advanced" data-category="kalassiria"><div class="store-pack-art store-pack-advanced"><span class="pack-ribbon">RARA</span><img class="store-pack-image" src="assets/referencias/PACOTE-RARO1.png" alt="Pacote raro Kalassiria"><strong>Segredos Arcanos</strong><small>Pacote avançado</small></div><button type="button" class="store-price-button" data-select-pack="advanced" data-category="kalassiria">250 OURO</button></article>
-      <article class="store-pack-card" data-pack="legendary" data-category="kalassiria"><div class="store-pack-art store-pack-legendary"><span class="pack-ribbon">ÉPICA</span><img class="store-pack-image" src="assets/referencias/PACOTE-LENDARIO1.png" alt="Pacote lendário Kalassiria"><strong>Juramento das Moiras</strong><small>Pacote superior</small></div><button type="button" class="store-price-button" data-select-pack="legendary" data-category="kalassiria">500 OURO</button></article></div>
-     </section>
-    </div>
+<div class="store-admin-toolbar" id="storeAdminToolbar" style="display:none"><div><strong>EDITOR DA LOJA</strong><small>Estas ferramentas aparecem somente para administradores e colaboradores.</small></div><div class="store-admin-actions"><button type="button" id="storeAddRowBtn">＋ Adicionar fileira</button><button type="button" id="storeSaveDraftBtn">Salvar rascunho</button><button type="button" class="primary" id="storePublishBtn">Publicar loja</button></div><span id="storeAdminStatus" role="status">Editando rascunho</span></div>
+      <div class="player-store-layout">
+    <div class="store-categories" id="storeCategories"></div>
     </div>
     <aside class="store-detail-panel" id="storeDetailPanel">
      <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
@@ -999,6 +1016,19 @@ footer:before{
 <footer>Tharis Doom · Biblioteca compartilhada no Supabase · alterações sincronizadas entre colaboradores.</footer>
 
 
+<div class="modal" id="storeEditorModal"><div class="dialog store-editor-dialog"><div class="dialog-head"><div><h2 id="storeEditorTitle">Editar loja</h2><div class="hint">As alterações ficam no rascunho até você publicar.</div></div><button type="button" id="storeEditorClose">✕</button></div><form id="storeEditorForm"><div class="store-editor-grid">
+<div class="field store-row-field"><label for="storeEditRowName">Nome da fileira</label><input id="storeEditRowName" maxlength="60"></div>
+<div class="field store-row-field"><label for="storeEditRowKicker">Texto auxiliar</label><input id="storeEditRowKicker" maxlength="100"></div>
+<div class="field store-row-field span2"><label for="storeEditBanner">Imagem de fundo (caminho ou URL)</label><input id="storeEditBanner" placeholder="assets/insignias/back-faccao.jpg"><small class="hint">Envie a arte pelo Gerenciador de Imagens, na pasta imagens-loja ou insignias, e cole o caminho aqui.</small></div>
+<div class="field store-pack-field"><label for="storeEditPackName">Nome do pacote</label><input id="storeEditPackName" maxlength="70"></div>
+<div class="field store-pack-field"><label for="storeEditPackSubtitle">Subtítulo</label><input id="storeEditPackSubtitle" maxlength="90"></div>
+<div class="field store-pack-field span2"><label for="storeEditPackDescription">Descrição</label><textarea id="storeEditPackDescription" maxlength="400"></textarea></div>
+<div class="field store-pack-field"><label for="storeEditPackPrice">Preço em ouro</label><input id="storeEditPackPrice" type="number" min="0" step="1"></div>
+<div class="field store-pack-field"><label for="storeEditPackCount">Quantidade de cartas</label><input id="storeEditPackCount" type="number" min="1" step="1"></div>
+<div class="field store-pack-field span2"><label for="storeEditPackImage">Imagem do pacote (caminho ou URL)</label><input id="storeEditPackImage" placeholder="assets/imagens-loja/pacote.png"><small class="hint">Use PNG com transparência para obter o melhor resultado.</small></div>
+<div class="field store-pack-field span2"><label for="storeEditPackRibbon">Selo / raridade exibida</label><input id="storeEditPackRibbon" maxlength="30" placeholder="COMUM, RARA, ÉPICA…"></div>
+<div class="field store-pack-field span2"><label for="storeEditPackRates">Chances por raridade (uma por linha: nome|porcentagem)</label><textarea id="storeEditPackRates" placeholder="Comum|65%&#10;Incomum|25%&#10;Rara|8%&#10;Épica|1,8%&#10;Lendária|0,2%"></textarea></div>
+</div><div class="store-editor-footer"><button type="button" id="storeEditorCancel">Cancelar</button><button type="submit" class="primary">Aplicar ao rascunho</button></div></form></div></div>
 <div class="modal" id="codexModal"><div class="dialog codex-dialog"><div class="dialog-head"><div><h2>Códice da Coleção</h2><div class="hint">Indicadores da coleção para análise e balanceamento</div></div><button id="codexCloseBtn">✕ Fechar</button></div><div id="codexContent"><div class="empty">Carregando indicadores…</div></div></div></div>
 <div class="modal" id="glossaryModal"><div class="dialog glossary-dialog"><div class="dialog-head"><div><h2>Glossário do Jogo</h2><div class="hint">Termos, características e conceitos oficiais de Tharis Doom</div></div><button id="glossaryCloseBtn">✕ Fechar</button></div><div class="glossary-toolbar"><input id="glossarySearch" placeholder="Buscar termo ou palavra na explicação…"><select id="glossaryFilter"><option value="">Todas as categorias</option><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div><div class="glossary-count" id="glossaryCount">Carregando termos…</div><div class="glossary-layout" style="margin-top:10px"><div class="glossary-list" id="glossaryList"><div class="glossary-empty">Carregando glossário…</div></div><form class="glossary-editor" id="glossaryForm"><h3 id="glossaryFormTitle">Adicionar novo termo</h3><input type="hidden" id="glossaryId"><div class="field"><label for="glossaryTerm">Termo</label><input id="glossaryTerm" maxlength="90" placeholder="Ex.: Atordoamento" required></div><div class="field"><label for="glossaryCategory">Categoria</label><select id="glossaryCategory"><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div><div class="field"><label for="glossaryDefinition">Explicação</label><textarea id="glossaryDefinition" rows="6" maxlength="1800" placeholder="Explique o significado e como funciona durante o jogo…" required></textarea></div><div class="actions"><button class="primary" id="glossarySaveBtn" type="submit">Salvar termo</button><button type="button" id="glossaryCancelBtn">Limpar</button></div><div class="asset-status" id="glossaryStatus" aria-live="polite"></div></form></div></div></div>
 <div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Cole o endereço de uma imagem pública para usar como retrato do seu perfil.</p><div class="field"><label for="profileAvatarUrl">URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
@@ -1156,7 +1186,9 @@ function initSectorNavigation(){
  $('profileAvatarUrl').addEventListener('input',()=>{const url=$('profileAvatarUrl').value.trim();$('profileAvatarPreview').src=url;$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url)});
  $('profileAvatarSave').addEventListener('click',async()=>{if(!cloudUser)return;const url=$('profileAvatarUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){$('profileAvatarStatus').textContent='Use um endereço de imagem iniciado por https:// ou http://.';return}$('profileAvatarSave').disabled=true;$('profileAvatarStatus').textContent='Salvando…';try{const {data,error}=await sb.auth.updateUser({data:{avatar_url:url||null}});if(error)throw error;cloudUser=data.user;updateHeaderPlayerProfile($('headerPlayerName').textContent,$('headerPlayerGold').textContent);$('profileAvatarModal').classList.remove('open')}catch(error){$('profileAvatarStatus').textContent='Não foi possível salvar: '+error.message}finally{$('profileAvatarSave').disabled=false}});
  $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
- $('playerStoreSection').addEventListener('click',event=>{const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
+ $('playerStoreSection').addEventListener('click',event=>{const adminButton=event.target.closest('[data-store-action]');if(adminButton){handleStoreAdminClick(event);return}const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
+ $('storeAddRowBtn').addEventListener('click',addStoreRow);$('storeSaveDraftBtn').addEventListener('click',()=>persistStorefrontConfig(false));$('storePublishBtn').addEventListener('click',()=>{if(confirm('Publicar a versão atual da loja para os jogadores?'))persistStorefrontConfig(true)});
+ $('storeEditorClose').addEventListener('click',closeStoreEditor);$('storeEditorCancel').addEventListener('click',closeStoreEditor);$('storeEditorForm').addEventListener('submit',applyStoreEditor);
  $('playerStoreSection').addEventListener('pointermove',event=>{
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const card=event.target.closest('.store-pack-card');if(!card)return;
@@ -1170,7 +1202,7 @@ function initSectorNavigation(){
   $('playerStoreSection').querySelectorAll('.store-pack-image').forEach(art=>{art.style.setProperty('--tilt-x','0deg');art.style.setProperty('--tilt-y','0deg')});
  });
 
- selectStorePackage('basic','geral');
+ renderStoreRows();selectStorePackage('basic','geral');
  $('deckLibraryBtn').addEventListener('click',async()=>{
   if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');$('authBtn').click();return}
   const button=$('deckLibraryBtn');button.disabled=true;
@@ -1309,12 +1341,119 @@ const storePackages={
  advanced:{name:'Segredos Arcanos',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
  legendary:{name:'Juramento das Moiras',description:'Um pacote especial voltado aos aventureiros que buscam cartas raras e lendárias.',price:500,rates:[['Comum','25%'],['Incomum','30%'],['Rara','27%'],['Épica','13%'],['Lendária','5%']]}
 };
+
+const defaultStoreRows=()=>[
+ {id:'geral',title:'GERAL',kicker:'COLEÇÃO DE PACOTES',banner:'',packages:[
+  {id:'basic',name:'Relíquias Antigas',subtitle:'Pacote de entrada',description:'Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.',price:100,count:5,ribbon:'COMUM',image:'assets/referencias/PACOTE-COMUM1.png',rates:[['Comum','65%'],['Incomum','25%'],['Rara','8%'],['Épica','1,8%'],['Lendária','0,2%']]},
+  {id:'advanced',name:'Segredos Arcanos',subtitle:'Pacote avançado',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,count:5,ribbon:'RARA',image:'assets/referencias/PACOTE-RARO1.png',rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
+  {id:'legendary',name:'Juramento das Moiras',subtitle:'Pacote superior',description:'Um pacote especial voltado aos aventureiros que buscam cartas raras e lendárias.',price:500,count:5,ribbon:'ÉPICA',image:'assets/referencias/PACOTE-LENDARIO1.png',rates:[['Comum','25%'],['Incomum','30%'],['Rara','27%'],['Épica','13%'],['Lendária','5%']]}
+ ]},
+ {id:'kalassiria',title:'KALASSIRIA',kicker:'REINO DAS RAINHAS DOS DRAGÕES METÁLICOS',banner:'assets/insignias/back-kalassiria1.jpg',packages:[
+  {id:'basic',name:'Relíquias Antigas',subtitle:'Pacote de entrada',description:'Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.',price:100,count:5,ribbon:'COMUM',image:'assets/referencias/PACOTE-COMUM1.png',rates:[['Comum','65%'],['Incomum','25%'],['Rara','8%'],['Épica','1,8%'],['Lendária','0,2%']]},
+  {id:'advanced',name:'Segredos Arcanos',subtitle:'Pacote avançado',description:'Um conjunto aprimorado, com maior possibilidade de encontrar cartas de raridade elevada.',price:250,count:5,ribbon:'RARA',image:'assets/referencias/PACOTE-RARO1.png',rates:[['Comum','45%'],['Incomum','30%'],['Rara','18%'],['Épica','5,5%'],['Lendária','1,5%']]},
+  {id:'legendary',name:'Juramento das Moiras',subtitle:'Pacote superior',description:'Um pacote especial voltado aos aventureiros que buscam cartas raras e lendárias.',price:500,count:5,ribbon:'ÉPICA',image:'assets/referencias/PACOTE-LENDARIO1.png',rates:[['Comum','25%'],['Incomum','30%'],['Rara','27%'],['Épica','13%'],['Lendária','5%']]}
+ ]}
+];
+let storeDraftRows=defaultStoreRows(),storePublishedRows=defaultStoreRows(),storeEditorContext=null;
+function storeVisibleRows(){return isStaff?storeDraftRows:storePublishedRows}
+function storeRateLines(rates){return (rates||[]).map(r=>r[0]+'|'+r[1]).join('\n')}
+function renderStoreRows(){
+ const root=$('storeCategories');if(!root)return;
+ const rows=storeVisibleRows();
+ if(!rows.length){root.innerHTML='<div class="empty">Nenhuma fileira publicada.</div>';return}
+ root.innerHTML=rows.map((row,index)=>{
+  const bannerClass=row.banner?'store-row-banner':'';
+  const cards=(row.packages||[]).slice(0,3).map(pack=>'<article class="store-pack-card" data-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'"><div class="store-pack-art"><span class="pack-ribbon">'+escapeHtml(pack.ribbon||'PACOTE')+'</span>'+(pack.image?'<img class="store-pack-image" src="'+escapeHtml(pack.image)+'" alt="'+escapeHtml(pack.name)+'" onerror="this.style.opacity=.2">':'<div class="pack-glyph">✦</div>')+'<strong>'+escapeHtml(pack.name)+'</strong><small>'+escapeHtml(pack.subtitle||'')+'</small></div><button type="button" class="store-price-button" data-select-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'">'+coinFormat(pack.price)+' OURO</button>'+(isStaff?'<div class="store-pack-admin"><button type="button" data-store-action="edit-pack" data-row="'+escapeHtml(row.id)+'" data-pack="'+escapeHtml(pack.id)+'">✎ Editar pacote</button></div>':'')+'</article>').join('');
+  return '<section class="store-category-row '+bannerClass+'" data-store-row="'+escapeHtml(row.id)+'"><div class="store-category-heading"><span class="store-kicker">'+escapeHtml(row.kicker||'COLEÇÃO DE PACOTES')+'</span><h4>'+escapeHtml(row.title||'NOVA FILEIRA')+'</h4></div>'+(isStaff?'<div class="store-row-admin"><strong>FILEIRA '+(index+1)+'</strong><div class="store-row-admin-actions"><button type="button" data-store-action="edit-row" data-row="'+escapeHtml(row.id)+'">✎ Editar nome / banner</button><button type="button" data-store-action="move-up" data-row="'+escapeHtml(row.id)+'" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-store-action="move-down" data-row="'+escapeHtml(row.id)+'" '+(index===rows.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-store-action="delete-row" data-row="'+escapeHtml(row.id)+'">Excluir</button></div></div>':'')+'<div class="player-store-products">'+cards+'</div></section>'
+ }).join('');
+ rows.forEach(row=>{const el=root.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(el&&row.banner)el.style.backgroundImage='linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%),url("'+String(row.banner).replace(/["\\]/g,'')+'")'});
+ if($('storeAdminToolbar'))$('storeAdminToolbar').style.display=isStaff?'flex':'none';
+}
+function findStoreRow(id){return storeDraftRows.find(row=>row.id===id)}
+function findStorePack(rowId,packId){return findStoreRow(rowId)?.packages?.find(pack=>pack.id===packId)}
+async function loadStorefrontConfig(){
+ if(!cloudUser||!sb){renderStoreRows();return}
+ const {data,error}=await sb.from('manager_settings').select('settings').eq('id','storefront').maybeSingle();
+ if(error)throw error;
+ const defaults=defaultStoreRows();
+ if(data?.settings?.publishedRows?.length)storePublishedRows=data.settings.publishedRows;
+ else storePublishedRows=defaults;
+ if(data?.settings?.draftRows?.length)storeDraftRows=data.settings.draftRows;
+ else storeDraftRows=JSON.parse(JSON.stringify(storePublishedRows));
+ renderStoreRows();
+}
+async function persistStorefrontConfig(publish=false){
+ if(!isStaff||!cloudUser){$('storeAdminStatus').textContent='Apenas administradores e colaboradores podem salvar a loja.';return false}
+ const button=$('storeSaveDraftBtn');if(button)button.disabled=true;
+ $('storeAdminStatus').textContent=publish?'Publicando loja…':'Salvando rascunho…';
+ try{
+  const nextPublished=publish?JSON.parse(JSON.stringify(storeDraftRows)):storePublishedRows;
+  const settings={draftRows:storeDraftRows,publishedRows:nextPublished};
+  const {error}=await sb.from('manager_settings').upsert({id:'storefront',settings,updated_by:cloudUser.id,updated_at:new Date().toISOString()});
+  if(error)throw error;
+  storePublishedRows=nextPublished;
+  $('storeAdminStatus').textContent=publish?'Loja publicada com sucesso.':'Rascunho salvo. Os jogadores continuam vendo a versão publicada.';
+  if(!isStaff)renderStoreRows();
+  return true;
+ }catch(error){$('storeAdminStatus').textContent='Falha ao salvar: '+error.message;return false}
+ finally{if(button)button.disabled=false}
+}
+function openStoreEditor(type,rowId,packId){
+ if(!isStaff)return;
+ const row=findStoreRow(rowId);if(!row)return;
+ const pack=type==='pack'?findStorePack(rowId,packId):null;if(type==='pack'&&!pack)return;
+ storeEditorContext={type,rowId,packId};
+ document.querySelectorAll('.store-row-field').forEach(el=>el.style.display=type==='row'?'block':'none');
+ document.querySelectorAll('.store-pack-field').forEach(el=>el.style.display=type==='pack'?'block':'none');
+ $('storeEditorTitle').textContent=type==='row'?'Editar fileira':'Editar pacote';
+ $('storeEditRowName').value=row.title||'';$('storeEditRowKicker').value=row.kicker||'';$('storeEditBanner').value=row.banner||'';
+ $('storeEditPackName').value=pack?.name||'';$('storeEditPackSubtitle').value=pack?.subtitle||'';$('storeEditPackDescription').value=pack?.description||'';
+ $('storeEditPackPrice').value=pack?.price??0;$('storeEditPackCount').value=pack?.count??5;$('storeEditPackImage').value=pack?.image||'';
+ $('storeEditPackRibbon').value=pack?.ribbon||'';$('storeEditPackRates').value=storeRateLines(pack?.rates||[]);
+ $('storeEditorModal').classList.add('open');
+}
+function closeStoreEditor(){$('storeEditorModal').classList.remove('open');storeEditorContext=null}
+function applyStoreEditor(event){
+ event.preventDefault();if(!isStaff||!storeEditorContext)return;
+ const {type,rowId,packId}=storeEditorContext,row=findStoreRow(rowId);if(!row)return;
+ if(type==='row'){
+  row.title=$('storeEditRowName').value.trim()||'NOVA FILEIRA';
+  row.kicker=$('storeEditRowKicker').value.trim();
+  row.banner=$('storeEditBanner').value.trim();
+ }else{
+  const pack=findStorePack(rowId,packId);if(!pack)return;
+  const price=Number($('storeEditPackPrice').value),count=Number($('storeEditPackCount').value);
+  if(!Number.isSafeInteger(price)||price<0||!Number.isSafeInteger(count)||count<1){alert('Informe um preço e uma quantidade válidos.');return}
+  const rates=$('storeEditPackRates').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split('|');return [parts[0].trim(),(parts.slice(1).join('|')||'').trim()]});
+  if(rates.some(rate=>!rate[0]||!rate[1])){alert('Use o formato nome|porcentagem em cada linha das chances.');return}
+  Object.assign(pack,{name:$('storeEditPackName').value.trim()||'Novo pacote',subtitle:$('storeEditPackSubtitle').value.trim(),description:$('storeEditPackDescription').value.trim(),price,count,image:$('storeEditPackImage').value.trim(),ribbon:$('storeEditPackRibbon').value.trim()||'PACOTE',rates});
+ }
+ closeStoreEditor();renderStoreRows();$('storeAdminStatus').textContent='Alteração aplicada ao rascunho. Salve ou publique quando estiver pronto.';
+}
+function addStoreRow(){
+ if(!isStaff)return;
+ const templates=defaultStoreRows()[0].packages;
+ const row={id:'row-'+crypto.randomUUID(),title:'NOVA FACÇÃO',kicker:'COLEÇÃO DE PACOTES',banner:'',packages:templates.map((pack,i)=>({...JSON.parse(JSON.stringify(pack)),id:['basic','advanced','legendary'][i],name:'Novo pacote '+(i+1)}))};
+ storeDraftRows.push(row);renderStoreRows();$('storeAdminStatus').textContent='Nova fileira criada com três espaços de pacote. Edite cada um para personalizar.';
+}
+function handleStoreAdminClick(event){
+ if(!isStaff)return;
+ const button=event.target.closest('[data-store-action]');if(!button)return;
+ const {storeAction:action,row:rowId,pack:packId}=button.dataset,index=storeDraftRows.findIndex(row=>row.id===rowId);if(index<0)return;
+ if(action==='edit-row')openStoreEditor('row',rowId);
+ if(action==='edit-pack')openStoreEditor('pack',rowId,packId);
+ if(action==='delete-row'){if(storeDraftRows.length===1){alert('A loja precisa ter pelo menos uma fileira.');return}if(confirm('Excluir a fileira '+storeDraftRows[index].title+' do rascunho?')){storeDraftRows.splice(index,1);renderStoreRows()}}
+ if(action==='move-up'&&index>0){[storeDraftRows[index-1],storeDraftRows[index]]=[storeDraftRows[index],storeDraftRows[index-1]];renderStoreRows()}
+ if(action==='move-down'&&index<storeDraftRows.length-1){[storeDraftRows[index+1],storeDraftRows[index]]=[storeDraftRows[index],storeDraftRows[index+1]];renderStoreRows()}
+}
 function selectStorePackage(id,category='geral'){
- const pack=storePackages[id];if(!pack)return;
- document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===category));
- $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description;
+ const row=storeVisibleRows().find(item=>item.id===category)||storeVisibleRows().find(item=>item.packages?.some(pack=>pack.id===id));
+ const pack=row?.packages?.find(item=>item.id===id);if(!pack)return;
+ document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===row.id));
+ $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description||'';
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
- $('storeRarityRates').innerHTML=pack.rates.map(([name,rate])=>'<div><span>'+name+'</span><b>'+rate+'</b></div>').join('');
+ $('storeRarityRates').innerHTML=(pack.rates||[]).map(([name,rate])=>'<div><span>'+escapeHtml(name)+'</span><b>'+escapeHtml(rate)+'</b></div>').join('');
+ const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
 
 async function loadPlayerPortal(){
@@ -3061,10 +3200,10 @@ async function handleSession(session){
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer)document.body.classList.add('player-mode');
  if(cloudUser&&isPlayer){
-  try{await loadCloudCards();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
+  try{await loadCloudCards();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
   catch(error){$('playerTransactions').innerHTML='<div class="player-empty">Não foi possível carregar o perfil: '+escapeHtml(error.message)+'</div>';console.error(error)}
  }else if(cloudUser){
-  try{await loadCollaboratorDirectory();fillTaskAssignees();await loadSharedNotes();await loadCreatureTraits();await loadVisualSettings();await loadCloudCards();startCardsRealtime();await loadPlayerPortal();$('authModal').classList.remove('open')}
+  try{await loadCollaboratorDirectory();fillTaskAssignees();await loadSharedNotes();await loadCreatureTraits();await loadVisualSettings();await loadStorefrontConfig();await loadCloudCards();startCardsRealtime();await loadPlayerPortal();$('authModal').classList.remove('open')}
   catch(error){cards=[];$('cloudStatus').textContent='Erro na sincronização';$('authMessage').textContent='Falha ao carregar biblioteca: '+error.message;console.error(error)}
  }else{
   stopCardsRealtime();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
