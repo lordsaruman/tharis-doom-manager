@@ -1226,6 +1226,34 @@ footer:before{
  .sector-nav>#storeBtn{background-size:auto 98px!important;background-position:center 100%!important}
 }
 
+
+/* CORREÇÃO DEFINITIVA · MESMA ESCALA VISUAL DOS BOTÕES LATERAIS */
+.sector-nav>button[data-sector="library"],
+.sector-nav>button[data-sector="rules"],
+.sector-nav>button[data-sector="development"],
+.sector-nav>button[data-sector="admin"]{
+ background-size:auto 86px!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
+@media(max-width:1120px){
+ .sector-nav>button[data-sector="library"],
+ .sector-nav>button[data-sector="rules"],
+ .sector-nav>button[data-sector="development"],
+ .sector-nav>button[data-sector="admin"]{
+  background-size:auto 78px!important;
+  background-position:center center!important;
+ }
+}
+@media(max-width:650px){
+ .sector-nav>button[data-sector="library"],
+ .sector-nav>button[data-sector="rules"],
+ .sector-nav>button[data-sector="development"],
+ .sector-nav>button[data-sector="admin"]{
+  background-size:auto 72px!important;
+  background-position:center center!important;
+ }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
