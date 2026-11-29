@@ -904,7 +904,7 @@ footer:before{
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">PERFIL</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
+<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">VISUALIZAR COMO JOGADOR</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
@@ -1271,9 +1271,9 @@ function initSectorNavigation(){
  deckDrop.addEventListener('dragover',event=>{event.preventDefault();deckDrop.classList.add('drag-over')});
  deckDrop.addEventListener('dragleave',event=>{if(!deckDrop.contains(event.relatedTarget))deckDrop.classList.remove('drag-over')});
  deckDrop.addEventListener('drop',handleDeckDrop);
- $('returnManagerBtn').addEventListener('click',()=>{document.body.classList.remove('player-mode');render();});
- $('storeBtn').addEventListener('click',()=>{document.body.classList.remove('player-mode');setSector('store');});
- $('gameAreaBtn').addEventListener('click',async()=>{document.body.classList.add('player-mode');try{await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar seus decks: '+escapeHtml(error.message)+'</div>'}});
+ $('returnManagerBtn').addEventListener('click',()=>{if(isStaff&&staffPlayerPreviewMode){staffPlayerPreviewMode=false;document.body.classList.remove('player-mode');setSector(staffPreviewReturnSector||'library');renderStoreRows();render();}});
+ $('storeBtn').addEventListener('click',()=>{if(isStaff&&staffPlayerPreviewMode){setSector('store');return}document.body.classList.remove('player-mode');setSector('store');});
+ $('gameAreaBtn').addEventListener('click',async()=>{if(!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPlayerPreviewMode=true;setSector('store');renderStoreRows();document.body.classList.add('player-mode');try{await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar a prévia do perfil: '+escapeHtml(error.message)+'</div>'}});
  $('playersList').addEventListener('click',e=>{const button=e.target.closest('[data-player-adjust]');if(button)adjustPlayerWallet(button.dataset.playerAdjust)});
  $('activitySearch').addEventListener('input',renderActivityLog);
  $('activityTableFilter').addEventListener('change',renderActivityLog);
@@ -1403,20 +1403,21 @@ const defaultStoreRows=()=>[
  ]}
 ];
 let storeDraftRows=defaultStoreRows(),storePublishedRows=defaultStoreRows(),storeEditorContext=null;
-function storeVisibleRows(){return isStaff?storeDraftRows:storePublishedRows}
+function storeVisibleRows(){return isStaff&&!staffPlayerPreviewMode?storeDraftRows:storePublishedRows}
 function storeRateLines(rates){return (rates||[]).map(r=>r[0]+'|'+r[1]).join('\n')}
 function renderStoreRows(){
  const root=$('storeCategories');if(!root)return;
+ const canEditStore=isStaff&&!staffPlayerPreviewMode;
  const rows=storeVisibleRows();
  if(!rows.length){root.innerHTML='<div class="empty">Nenhuma fileira publicada.</div>';return}
  root.innerHTML=rows.map((row,index)=>{
   const bannerClass=row.banner?'store-row-banner':'';
-  const cards=(row.packages||[]).slice(0,3).map(pack=>'<article class="store-pack-card" data-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'"><div class="store-pack-art"><span class="pack-ribbon">'+escapeHtml(pack.ribbon||'PACOTE')+'</span>'+(pack.image?'<img class="store-pack-image" src="'+escapeHtml(pack.image)+'" alt="'+escapeHtml(pack.name)+'" onerror="this.style.opacity=.2">':'<div class="pack-glyph">✦</div>')+'<strong>'+escapeHtml(pack.name)+'</strong><small>'+escapeHtml(pack.subtitle||'')+'</small></div><button type="button" class="store-price-button" data-select-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'">'+coinFormat(pack.price)+' OURO</button>'+(isStaff?'<div class="store-pack-admin"><button type="button" data-store-action="edit-pack" data-row="'+escapeHtml(row.id)+'" data-pack="'+escapeHtml(pack.id)+'">✎ Editar pacote</button></div>':'')+'</article>').join('');
+  const cards=(row.packages||[]).slice(0,3).map(pack=>'<article class="store-pack-card" data-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'"><div class="store-pack-art"><span class="pack-ribbon">'+escapeHtml(pack.ribbon||'PACOTE')+'</span>'+(pack.image?'<img class="store-pack-image" src="'+escapeHtml(pack.image)+'" alt="'+escapeHtml(pack.name)+'" onerror="this.style.opacity=.2">':'<div class="pack-glyph">✦</div>')+'<strong>'+escapeHtml(pack.name)+'</strong><small>'+escapeHtml(pack.subtitle||'')+'</small></div><button type="button" class="store-price-button" data-select-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'">'+coinFormat(pack.price)+' OURO</button>'+(canEditStore?'<div class="store-pack-admin"><button type="button" data-store-action="edit-pack" data-row="'+escapeHtml(row.id)+'" data-pack="'+escapeHtml(pack.id)+'">✎ Editar pacote</button></div>':'')+'</article>').join('');
   const visual={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,productsX:0,productsY:0,gradient:true,...(row.visual||{})};
-  return '<section class="store-category-row '+bannerClass+'" data-store-row="'+escapeHtml(row.id)+'" style="--store-row-height:'+visual.rowHeight+'px;--store-products-width:'+visual.productsWidth+'%;--store-products-gap:'+visual.productsGap+'px;--store-banner-x:'+visual.bannerX+'%;--store-banner-y:'+visual.bannerY+'%;--store-banner-zoom:'+visual.bannerZoom+'%;--store-art-height:'+visual.artHeight+'px;--store-heading-top:'+visual.headingTop+'px"><div class="store-category-heading"><span class="store-kicker">'+escapeHtml(row.kicker||'COLEÇÃO DE PACOTES')+'</span><h4>'+escapeHtml(row.title||'NOVA FILEIRA')+'</h4></div>'+(isStaff?'<div class="store-row-admin"><strong>FILEIRA '+(index+1)+'</strong><div class="store-row-admin-actions"><button type="button" data-store-action="edit-row" data-row="'+escapeHtml(row.id)+'">✎ Editar fileira</button><button type="button" data-store-action="move-up" data-row="'+escapeHtml(row.id)+'" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-store-action="move-down" data-row="'+escapeHtml(row.id)+'" '+(index===rows.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-store-action="delete-row" data-row="'+escapeHtml(row.id)+'">Excluir</button></div></div>':'')+'<div class="player-store-products">'+cards+'</div></section>'
+  return '<section class="store-category-row '+bannerClass+'" data-store-row="'+escapeHtml(row.id)+'" style="--store-row-height:'+visual.rowHeight+'px;--store-products-width:'+visual.productsWidth+'%;--store-products-gap:'+visual.productsGap+'px;--store-banner-x:'+visual.bannerX+'%;--store-banner-y:'+visual.bannerY+'%;--store-banner-zoom:'+visual.bannerZoom+'%;--store-art-height:'+visual.artHeight+'px;--store-heading-top:'+visual.headingTop+'px"><div class="store-category-heading"><span class="store-kicker">'+escapeHtml(row.kicker||'COLEÇÃO DE PACOTES')+'</span><h4>'+escapeHtml(row.title||'NOVA FILEIRA')+'</h4></div>'+(canEditStore?'<div class="store-row-admin"><strong>FILEIRA '+(index+1)+'</strong><div class="store-row-admin-actions"><button type="button" data-store-action="edit-row" data-row="'+escapeHtml(row.id)+'">✎ Editar fileira</button><button type="button" data-store-action="move-up" data-row="'+escapeHtml(row.id)+'" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-store-action="move-down" data-row="'+escapeHtml(row.id)+'" '+(index===rows.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-store-action="delete-row" data-row="'+escapeHtml(row.id)+'">Excluir</button></div></div>':'')+'<div class="player-store-products">'+cards+'</div></section>'
  }).join('');
  rows.forEach(row=>{const el=root.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(!el)return;const v={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,productsX:0,productsY:0,gradient:true,...(row.visual||{})};el.style.minHeight=v.rowHeight+'px';el.style.backgroundPosition=v.bannerX+'% '+v.bannerY+'%';el.style.backgroundSize=v.bannerZoom+'% auto';el.style.setProperty('--store-products-width',v.productsWidth+'%');el.style.setProperty('--store-products-gap',v.productsGap+'px');el.style.setProperty('--store-art-height',v.artHeight+'px');el.style.setProperty('--store-products-x',v.productsX+'px');el.style.setProperty('--store-products-y',v.productsY+'px');const products=el.querySelector('.player-store-products');if(products){products.querySelectorAll('.store-pack-image').forEach(img=>img.style.height=v.artHeight+'px')}if(row.banner){const fade=v.gradient?'linear-gradient(to left,rgba(5,4,3,1) 0%,rgba(5,4,3,1) 50%,rgba(5,4,3,0) 85%)':'linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%)';el.style.backgroundImage=fade+',url("'+String(row.banner).split('"').join('').split('\\').join('')+'")'}});
- if($('storeAdminToolbar'))$('storeAdminToolbar').style.display=isStaff?'flex':'none';
+ if($('storeAdminToolbar'))$('storeAdminToolbar').style.display=canEditStore?'flex':'none';
  const firstRow=rows[0],firstPack=firstRow?.packages?.[0];if(firstPack)selectStorePackage(firstPack.id,firstRow.id);
 }
 function findStoreRow(id){return storeDraftRows.find(row=>row.id===id)}
@@ -1541,8 +1542,8 @@ async function loadPlayerPortal(){
  if(!cloudUser)return;
  const [profile,wallet,transactions]=await Promise.all([sb.from('player_profiles').select('display_name').eq('user_id',cloudUser.id).maybeSingle(),sb.from('player_wallets').select('balance,lifetime_earned,lifetime_spent').eq('user_id',cloudUser.id).maybeSingle(),sb.from('wallet_transactions').select('amount,balance_after,reason,transaction_type,created_at').eq('player_id',cloudUser.id).order('created_at',{ascending:false}).limit(30)]);
  if(profile.error)throw profile.error;if(wallet.error)throw wallet.error;if(transactions.error)throw transactions.error;
- $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?'Área de jogo da equipe · ':'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
- $('returnManagerBtn').style.display=isStaff?'inline-block':'none';
+ $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?(staffPlayerPreviewMode?'Pré-visualização do perfil de jogador · ':'Área de jogo da equipe · ':'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
+ $('returnManagerBtn').style.display=isStaff?'inline-block':'none';$('returnManagerBtn').textContent='← Voltar ao gerenciador';
  $('playerBalance').textContent=coinFormat(wallet.data?.balance);$('playerEarned').textContent=coinFormat(wallet.data?.lifetime_earned);$('playerSpent').textContent=coinFormat(wallet.data?.lifetime_spent);updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  const rows=transactions.data||[];
  $('playerTransactions').innerHTML=rows.length?rows.map(tx=>'<div class="player-transaction"><div><strong>'+escapeHtml(tx.reason)+'</strong><small>'+new Date(tx.created_at).toLocaleString('pt-BR')+'</small></div><div style="text-align:right"><span class="'+(tx.amount>0?'positive':'negative')+'">'+(tx.amount>0?'+':'')+coinFormat(tx.amount)+'</span><small>Saldo: '+coinFormat(tx.balance_after)+'</small></div></div>').join(''):'<div class="player-empty">Sua carteira ainda não possui movimentações.</div>';
@@ -1799,7 +1800,7 @@ const KEY='tharisDoomManagerV2',VISUAL_KEY='tharisDoomCardVisualsV1';
 let cards=[],editingId=null,imageData='',imagePath='',imageOriginalData='',cloudUser=null,selectedCardId=null,glossaryEntries=[];
 let defaultCardArt='',cardBackArt='',defaultCardArtPath=null,cardBackArtPath=null;
 let collaboratorDirectory={},cardsRealtimeChannel=null,traitCatalog=[];
-let isAdmin=false,isPlayer=false,isStaff=false,profileRole=null,assetFileObject=null;
+let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null;
 const SUPABASE_URL='https://zzwabaaeexidmzyzuvdd.supabase.co';
 const SUPABASE_KEY='sb_publishable_hOAgiQUZtzOg0kolL606mQ_RGoootVu';
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -3271,7 +3272,7 @@ function startCardsRealtime(){
 function stopCardsRealtime(){if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
 async function handleSession(session){
  cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
- cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;profileRole=null;document.body.classList.remove('player-mode');
+ cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;profileRole=null;document.body.classList.remove('player-mode');
  if(cloudUser){
   $('authModal').classList.remove('open');$('cloudStatus').textContent='Online · verificando acesso…';
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
