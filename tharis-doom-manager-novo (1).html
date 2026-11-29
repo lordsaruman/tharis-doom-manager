@@ -569,7 +569,7 @@ footer:before{
 .glossary-editor h3{font:600 15px 'Cinzel',Georgia,serif;color:#e2c995;margin:0 0 12px}
 .glossary-empty{padding:28px 14px;text-align:center;border:1px dashed #6b5435;color:#aa9b83;border-radius:5px}
 .glossary-count{color:#aa9b83;font-size:12px}
-@media(max-width:760px){.glossary-layout{grid-template-columns:1fr}.glossary-editor{position:static}.glossary-list{max-height:42vh}.glossary-toolbar{grid-template-columns:1fr}.glossary-entry{grid-template-columns:1fr auto;gap:5px}.glossary-entry-definition{grid-column:1/-1;grid-row:2}.glossary-entry-actions{grid-column:2;grid-row:1}}
+@media(max-width:760px){.glossary-layout{grid-template-columns:1fr}.glossary-editor{position:static}.glossary-list{max-height:42vh}.glossary-toolbar{grid-template-columns:1fr}.glossary-entry{grid-template-columns:1fr auto;gap:5px}.glossary-entry-definition{grid-column:1/-1;grid-row:2}.glossary-entry-actions{grid-column:2;grid-row:1}}.glossary-sector-panel{padding:20px!important}.glossary-sector-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.glossary-sector-heading h3{margin:0 0 4px;color:#e2c995;font:600 16px 'Cinzel',Georgia,serif}.glossary-sector-heading .hint{margin:0}.glossary-sector-list{max-height:none;overflow:visible;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px}.glossary-sector-list .glossary-entry{grid-template-columns:minmax(125px,.55fr) minmax(0,1.45fr);gap:14px;padding:15px;background:linear-gradient(145deg,#292117,#17120e);border-color:#725a38}.glossary-sector-list .glossary-entry-term{font-size:16px}.glossary-sector-list .glossary-entry-definition{font-size:16px;line-height:1.5}.glossary-sector-list .glossary-entry-actions{grid-column:1/-1;justify-content:flex-end}.glossary-editor{margin-top:18px}.glossary-sector-panel .glossary-editor[hidden],.glossary-sector-panel .glossary-toolbar[hidden]{display:none!important}.glossary-readonly .glossary-sector-panel .glossary-toolbar,.glossary-readonly .glossary-sector-panel .glossary-entry-actions,.glossary-readonly .glossary-sector-panel .glossary-editor{display:none!important}.glossary-readonly .glossary-sector-list{margin-top:14px}@media(max-width:760px){.glossary-sector-list{grid-template-columns:1fr}.glossary-sector-list .glossary-entry{grid-template-columns:1fr;gap:7px}.glossary-sector-list .glossary-entry-actions{grid-column:1}}
 
 /* ANOTAÇÕES PESSOAIS DA BIBLIOTECA */
 .notes-edge-toggle{position:fixed;z-index:1200;right:0;top:46%;width:29px;height:76px;border:1px solid #8b6d42;border-right:0;border-radius:8px 0 0 8px;background:linear-gradient(180deg,#392a19,#17110b);color:#d9bc83;box-shadow:-4px 3px 14px #0008;cursor:pointer;font:20px Georgia,serif;transition:right .28s ease,background .2s ease}
@@ -1024,9 +1024,12 @@ footer:before{
   </div>
  </section>
  <section id="sector-rules" class="sector-view">
-  <div class="sector-heading"><div><h2>Regras e Glossário</h2><p>Consulte e mantenha os conceitos oficiais do jogo organizados.</p></div></div>
-  <div class="sector-panel"><h3>GLOSSÁRIO DO JOGO</h3><p class="hint">Características, palavras-chave, combate, regras e tipos de carta.</p><button class="primary" type="button" id="openGlossarySector">Abrir glossário completo</button></div>
- </section>
+  <div class="sector-heading"><div><h2>Regras e Glossário</h2><p>Consulte os termos, características e conceitos oficiais de Tharis Doom.</p></div></div>
+  <div class="sector-panel glossary-sector-panel"><div class="glossary-sector-heading"><div><h3>GLOSSÁRIO DO JOGO</h3><p class="hint">Definições oficiais cadastradas pela equipe, organizadas por ordem alfabética.</p></div><span class="glossary-count" id="glossaryCount">Carregando definições…</span></div>
+   <div class="glossary-toolbar" id="glossaryToolbar"><input id="glossarySearch" placeholder="Buscar termo ou palavra na explicação…"><select id="glossaryFilter"><option value="">Todas as categorias</option><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div>
+   <div class="glossary-list glossary-sector-list" id="glossaryList"><div class="glossary-empty">Carregando definições…</div></div>
+   <form class="glossary-editor" id="glossaryForm"><h3 id="glossaryFormTitle">Adicionar novo termo</h3><input type="hidden" id="glossaryId"><div class="field"><label for="glossaryTerm">Termo</label><input id="glossaryTerm" maxlength="90" placeholder="Ex.: Atordoamento" required></div><div class="field"><label for="glossaryCategory">Categoria</label><select id="glossaryCategory"><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div><div class="field"><label for="glossaryDefinition">Explicação</label><textarea id="glossaryDefinition" rows="6" maxlength="1800" placeholder="Explique o significado e como funciona durante o jogo…" required></textarea></div><div class="actions"><button class="primary" id="glossarySaveBtn" type="submit">Salvar termo</button><button type="button" id="glossaryCancelBtn">Limpar</button></div><div class="asset-status" id="glossaryStatus" aria-live="polite"></div></form>
+  </div></section>
  <section id="sector-admin" class="sector-view">
   <div class="sector-heading"><div><h2>Administração</h2><p>Configurações gerais e rastreabilidade das alterações feitas pela equipe.</p></div></div>
   <div class="sector-panel"><h3>FERRAMENTAS ADMINISTRATIVAS</h3><div class="sector-tools" id="adminTools"></div></div>
@@ -1151,7 +1154,6 @@ footer:before{
 <div class="field store-pack-field span2"><label for="storeEditPackRates">Chances por raridade (uma por linha: nome|porcentagem)</label><textarea id="storeEditPackRates" placeholder="Comum|65%&#10;Incomum|25%&#10;Rara|8%&#10;Épica|1,8%&#10;Lendária|0,2%"></textarea></div>
 </div><div class="store-editor-footer"><button type="button" id="storeEditorCancel">Cancelar</button><button type="submit" class="primary">Aplicar ao rascunho</button></div></form></div></div>
 <div class="modal" id="codexModal"><div class="dialog codex-dialog"><div class="dialog-head"><div><h2>Códice da Coleção</h2><div class="hint">Indicadores da coleção para análise e balanceamento</div></div><button id="codexCloseBtn">✕ Fechar</button></div><div id="codexContent"><div class="empty">Carregando indicadores…</div></div></div></div>
-<div class="modal" id="glossaryModal"><div class="dialog glossary-dialog"><div class="dialog-head"><div><h2>Glossário do Jogo</h2><div class="hint">Termos, características e conceitos oficiais de Tharis Doom</div></div><button id="glossaryCloseBtn">✕ Fechar</button></div><div class="glossary-toolbar"><input id="glossarySearch" placeholder="Buscar termo ou palavra na explicação…"><select id="glossaryFilter"><option value="">Todas as categorias</option><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div><div class="glossary-count" id="glossaryCount">Carregando termos…</div><div class="glossary-layout" style="margin-top:10px"><div class="glossary-list" id="glossaryList"><div class="glossary-empty">Carregando glossário…</div></div><form class="glossary-editor" id="glossaryForm"><h3 id="glossaryFormTitle">Adicionar novo termo</h3><input type="hidden" id="glossaryId"><div class="field"><label for="glossaryTerm">Termo</label><input id="glossaryTerm" maxlength="90" placeholder="Ex.: Atordoamento" required></div><div class="field"><label for="glossaryCategory">Categoria</label><select id="glossaryCategory"><option>Características</option><option>Palavras-chave</option><option>Combate</option><option>Regras</option><option>Tipos de carta</option><option>Outros</option></select></div><div class="field"><label for="glossaryDefinition">Explicação</label><textarea id="glossaryDefinition" rows="6" maxlength="1800" placeholder="Explique o significado e como funciona durante o jogo…" required></textarea></div><div class="actions"><button class="primary" id="glossarySaveBtn" type="submit">Salvar termo</button><button type="button" id="glossaryCancelBtn">Limpar</button></div><div class="asset-status" id="glossaryStatus" aria-live="polite"></div></form></div></div></div>
 <div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Cole o endereço de uma imagem pública para usar como retrato do seu perfil.</p><div class="field"><label for="profileAvatarUrl">URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
 <div class="modal" id="authModal">
  <div class="dialog" style="width:min(430px,100%)">
@@ -1282,11 +1284,13 @@ $('loginBtn').addEventListener('click',async()=>{
 const sectorNames={library:'Biblioteca',development:'Desenvolvimento',rules:'Regras e Glossário',admin:'Administração'};
 let developmentTasks=[],activityRows=[];
 function setSector(name){
+ document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if(isPlayer&&!['library','rules','store'].includes(name))return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  const portal=$('playerPortal');if(portal&&(isPlayer||staffPlayerPreviewMode))portal.style.display=name==='store'?'block':'none';
  if(name==='development')loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));
+ if(name==='rules')loadGlossary().catch(e=>{$('glossaryList').innerHTML='<div class="glossary-empty">Não foi possível carregar as definições: '+escapeHtml(e.message)+'</div>'});
  if(name==='admin'){loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}
 }
 function initSectorNavigation(){
@@ -1295,9 +1299,9 @@ function initSectorNavigation(){
  move('codexBtn','sector-rules');
  move('gameAreaBtn','notesDrawer');
  move('teamBtn','adminTools');
- ['glossaryBtn'].forEach(id=>move(id,'sector-rules'));
+ $('glossaryBtn').style.display='none';
  ['cardVisualsBtn','assetsBtn','importBtn','exportBtn'].forEach(id=>move(id,'adminTools'));
- const openGlossary=$('openGlossarySector');if(openGlossary)openGlossary.addEventListener('click',()=>openGlossaryModal());
+
  $('playerForm').addEventListener('submit',createPlayer);
  $('playerDeckCreateForm').addEventListener('submit',createPlayerDeck);
  $('playerDecksList').addEventListener('click',handlePlayerDeckListClick);
@@ -1362,7 +1366,7 @@ function initSectorNavigation(){
  $('taskBoard').addEventListener('change',e=>{const select=e.target.closest('[data-task-status]');if(select)updateTaskStatus(select.dataset.taskStatus,select.value)});
  $('taskBoard').addEventListener('click',e=>{const del=e.target.closest('[data-task-delete]');if(del)deleteDevelopmentTask(del.dataset.taskDelete)});
 }
-async function openGlossaryModal(){ $('glossaryModal').classList.add('open');$('glossaryStatus').textContent='';try{await loadGlossary()}catch(e){$('glossaryList').innerHTML='<div class="glossary-empty">Falha: '+escapeHtml(e.message)+'</div>'} }
+
 function fillTaskAssignees(){
  const select=$('taskAssignee');if(!select)return;
  const current=select.value;
@@ -3308,10 +3312,12 @@ function resetGlossaryForm(){
  $('glossaryFormTitle').textContent='Adicionar novo termo';$('glossarySaveBtn').textContent='Salvar termo';
 }
 function renderGlossary(){
- const query=$('glossarySearch').value.trim().toLocaleLowerCase('pt-BR'),category=$('glossaryFilter').value;
+ const readOnly=isPlayer||staffPlayerPreviewMode,search=$('glossarySearch'),filter=$('glossaryFilter'),form=$('glossaryForm');
+ if(search)search.closest('.glossary-toolbar').hidden=readOnly;if(form)form.hidden=readOnly;
+ const query=readOnly?'':(search?.value||'').trim().toLocaleLowerCase('pt-BR'),category=readOnly?'':(filter?.value||'');
  const entries=glossaryEntries.filter(entry=>(!category||entry.category===category)&&(!query||(entry.term+' '+entry.definition+' '+entry.category).toLocaleLowerCase('pt-BR').includes(query))).sort((a,b)=>a.term.localeCompare(b.term,'pt-BR'));
- $('glossaryCount').textContent=entries.length+' de '+glossaryEntries.length+' termos';
- $('glossaryList').innerHTML=entries.length?entries.map(entry=>'<article class="glossary-entry"><div><div class="glossary-entry-term">'+escapeHtml(entry.term)+'</div><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span></div><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div><div class="glossary-entry-actions"><button type="button" data-glossary-edit="'+escapeHtml(entry.id)+'" title="Editar termo">✎</button><button type="button" class="danger" data-glossary-delete="'+escapeHtml(entry.id)+'" title="Excluir termo">×</button></div></article>').join(''):'<div class="glossary-empty">Nenhum termo encontrado. Adicione o primeiro pelo formulário ao lado.</div>';
+ $('glossaryCount').textContent=readOnly?entries.length+' definições':entries.length+' de '+glossaryEntries.length+' termos';
+ $('glossaryList').innerHTML=entries.length?entries.map(entry=>'<article class="glossary-entry"><div><div class="glossary-entry-term">'+escapeHtml(entry.term)+'</div><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span></div><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div>'+(readOnly?'':'<div class="glossary-entry-actions"><button type="button" data-glossary-edit="'+escapeHtml(entry.id)+'" title="Editar termo">✎</button><button type="button" class="danger" data-glossary-delete="'+escapeHtml(entry.id)+'" title="Excluir termo">×</button></div>')+'</article>').join(''):'<div class="glossary-empty">'+(readOnly?'Ainda não há definições cadastradas.':'Nenhum termo encontrado. Adicione o primeiro pelo formulário abaixo.')+'</div>';
 }
 async function loadGlossary(){
  if(!cloudUser||!sb){glossaryEntries=[];renderGlossary();$('glossaryStatus').textContent='Entre na biblioteca compartilhada para consultar e editar o glossário.';return}
@@ -3320,10 +3326,8 @@ async function loadGlossary(){
  if(error)throw error;
  glossaryEntries=data||[];renderGlossary();
 }
-async function openGlossary(){
- $('glossaryModal').classList.add('open');$('glossaryStatus').textContent='';
- try{await loadGlossary()}catch(error){$('glossaryList').innerHTML='<div class="glossary-empty">Não foi possível carregar o glossário: '+escapeHtml(error.message)+'</div>'}
-}
+async function openGlossary(){ $('glossaryStatus').textContent='';try{await loadGlossary()}catch(error){$('glossaryList').innerHTML='<div class="glossary-empty">Não foi possível carregar o glossário: '+escapeHtml(error.message)+'</div>'} }
+
 async function saveGlossaryEntry(event){
  event.preventDefault();
  if(!cloudUser||!sb){$('glossaryStatus').textContent='Entre na biblioteca compartilhada antes de salvar.';return}
@@ -3451,7 +3455,7 @@ function startCardsRealtime(){
    if(cloudUser)loadCreatureTraits().catch(error=>console.warn('Falha ao sincronizar catálogo de características:',error));
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'game_glossary'},()=>{
-   if(cloudUser&&$('glossaryModal').classList.contains('open'))loadGlossary().catch(error=>console.warn('Falha ao sincronizar glossário:',error));
+   if(cloudUser&&$('sector-rules').classList.contains('active'))loadGlossary().catch(error=>console.warn('Falha ao sincronizar glossário:',error));
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'shared_library_notes'},()=>{
    if(cloudUser)loadSharedNotes().catch(error=>console.warn('Falha ao sincronizar anotações compartilhadas:',error));
@@ -3476,6 +3480,7 @@ async function handleSession(session){
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
+ document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  libraryView='library';collectionHighlight=false;playerCollection=new Map();
  if(cloudUser&&isPlayer){
   try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
@@ -3505,10 +3510,11 @@ $('sharedNotesList').addEventListener('click',e=>{
  if(remove)deleteSharedNote(remove.dataset.noteDelete);
 });
 $('codexBtn').onclick=openCodex;$('codexCloseBtn').onclick=()=>$('codexModal').classList.remove('open');
-$('glossaryBtn').onclick=openGlossary;$('glossaryCloseBtn').onclick=()=>$('glossaryModal').classList.remove('open');
+$('glossaryBtn').onclick=openGlossary;
 $('glossarySearch').addEventListener('input',renderGlossary);$('glossaryFilter').addEventListener('change',renderGlossary);
 $('glossaryForm').addEventListener('submit',saveGlossaryEntry);$('glossaryCancelBtn').onclick=resetGlossaryForm;
 $('glossaryList').addEventListener('click',e=>{
+ if(isPlayer||staffPlayerPreviewMode)return;
  const edit=e.target.closest('[data-glossary-edit]'),remove=e.target.closest('[data-glossary-delete]');
  if(edit){const item=glossaryEntries.find(entry=>entry.id===edit.dataset.glossaryEdit);if(!item)return;
   $('glossaryId').value=item.id;$('glossaryTerm').value=item.term;$('glossaryCategory').value=item.category;$('glossaryDefinition').value=item.definition;
