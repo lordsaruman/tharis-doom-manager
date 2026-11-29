@@ -665,7 +665,15 @@ footer:before{
 @media(max-width:760px){.deck-builder{padding:8px}.deck-builder-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(260px,.9fr);overflow:auto}.deck-catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-catalog-filters input{grid-column:1/-1}.deck-catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.deck-card canvas{width:min(100%,110px)}.deck-analysis-panel{min-height:260px}.deck-builder-head-actions .hint{display:none}}
 
 .player-mode .sector-view{display:none!important}
-.player-mode .sector-nav{display:flex!important}.player-mode .sector-nav>*:not(#storeBtn){display:none!important}
+.player-mode #sector-library.active,.player-mode #sector-rules.active,.player-mode #sector-store.active{display:block!important}
+.player-mode .sector-nav{display:flex!important}.player-mode .sector-nav>*{display:none!important}.player-mode .sector-nav>[data-sector="library"],.player-mode .sector-nav>[data-sector="rules"],.player-mode .sector-nav>#storeBtn{display:inline-flex!important}
+.player-mode #playerPortal{display:block!important}
+.player-mode #sector-library .stats,.player-mode #sector-library .toolbar{display:flex}
+.player-mode #editSelectedBtn,.player-mode #newBtn,.player-mode #cardVisualsBtn,.player-mode #importBtn,.player-mode #exportBtn{display:none!important}
+.player-mode .cardtile.is-unowned{filter:grayscale(1);opacity:.55}
+.player-mode .cardtile.is-unowned:hover{transform:none}
+.player-mode .library-view-tabs{display:flex!important}
+.player-mode .library-view-tabs [data-library-view],.player-mode .collection-filter-toggle{display:flex!important}
 .player-mode #playerPortal{display:block!important}
 .player-mode #sector-store.active{display:block!important}
 .player-mode header .actions :not(#authBtn):not(#logoutBtn):not(#cloudStatus):not(#headerPlayerProfile){display:none!important}
@@ -892,6 +900,8 @@ footer:before{
 .store-row-banner,.store-category-kalassiria{background-position:var(--store-banner-x,50%) var(--store-banner-y,50%);background-size:var(--store-banner-zoom,100%) auto}
 @media(max-width:1050px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:var(--store-products-width,78%)}}
 @media(max-width:850px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:var(--store-products-width,72%)}}\n@media(max-width:560px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:100%}}
+
+.library-view-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:9px 10px;border:1px solid #5b472e;border-radius:6px;background:linear-gradient(145deg,#211910,#120e0a)}.library-view-tabs button{padding:7px 13px;font:600 11px 'Cinzel',Georgia,serif;letter-spacing:.08em}.library-view-tabs button.active{border-color:#d5b879;background:linear-gradient(180deg,#594126,#24180e);color:#f0d9ac}.collection-filter-toggle{display:flex;align-items:center;gap:7px;margin:0 0 0 auto;color:#d2bd96;font-size:12px}.collection-filter-toggle input{width:auto;accent-color:#b89559}.collection-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 13px}.collection-summary>div{padding:10px 13px;border:1px solid #6b5435;border-radius:6px;background:linear-gradient(145deg,#292117,#17120e)}.collection-summary strong{display:block;color:#e0c184;font:600 22px 'Cinzel',Georgia,serif}.collection-summary span{color:#b5a58d;font-size:11px}.collection-owned-badge{display:inline-block;margin:4px 0;padding:3px 7px;border:1px solid #927343;border-radius:3px;color:#e6c98d;font-size:10px}.player-mode .card-inspector .inspector-edit,.player-mode #newBtn{display:none!important}.player-mode #gameAreaBtn{display:none!important}@media(max-width:600px){.collection-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.collection-summary>div{padding:8px}.collection-summary strong{font-size:17px}.collection-summary span{font-size:9px}.collection-filter-toggle{width:100%;margin:4px 0 0}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -904,7 +914,7 @@ footer:before{
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">VISUALIZAR COMO JOGADOR</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
+<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
@@ -925,6 +935,8 @@ footer:before{
    <select id="filterNew"><option value="">Todas as cartas</option><option value="new">Apenas cartas novas</option></select>
    <select id="sort"><option value="new-first">Padrão · cartas novas primeiro</option><option value="name">Nome (A–Z)</option><option value="newest">Mais recentes</option><option value="cost">Custo</option></select>
   </div>
+  <div class="library-view-tabs"><button type="button" class="active" data-library-view="library">BIBLIOTECA</button><button type="button" data-library-view="collection">MINHA COLEÇÃO</button><label class="collection-filter-toggle"><input id="collectionFilter" type="checkbox"> Destacar cartas que possuo</label></div>
+  <div id="collectionSummary" class="collection-summary" style="display:none"></div>
   <div class="faction-options" id="factionLegend"></div>
   <div class="library-workspace">
    <div id="library" class="grid"></div>
@@ -1039,6 +1051,7 @@ footer:before{
 <button class="notes-edge-toggle" id="notesToggle" type="button" aria-label="Abrir minhas anotações" aria-expanded="false" title="Minhas anotações">‹</button>
 <aside class="notes-drawer" id="notesDrawer" aria-label="Anotações compartilhadas" aria-hidden="true">
  <div class="notes-drawer-head"><div><h2>QUADRO DE ANOTAÇÕES</h2><div class="notes-owner" id="notesOwner">Compartilhado com a equipe</div></div><button class="notes-close" id="notesClose" type="button" aria-label="Fechar anotações">✕</button></div>
+ <button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">VISUALIZAR COMO JOGADOR</button>
  <div class="hint">Todas as anotações ficam visíveis para a equipe. Cada registro mostra quem o criou; todos podem complementar, editar ou excluir.</div>
  <div class="notes-compose"><textarea id="sharedNoteInput" spellcheck="false" placeholder="Registre uma ideia, lembrete ou sugestão para Tharis Doom…"></textarea><button class="primary" id="addSharedNoteBtn" type="button">＋ Adicionar anotação</button></div>
  <div class="notes-list-heading"><strong>ANOTAÇÕES DA EQUIPE</strong><span id="sharedNotesCount">0 registros</span></div>
@@ -1208,6 +1221,7 @@ $('loginBtn').addEventListener('click',async()=>{
 const sectorNames={library:'Biblioteca',development:'Desenvolvimento',rules:'Regras e Glossário',admin:'Administração'};
 let developmentTasks=[],activityRows=[];
 function setSector(name){
+ if(isPlayer&&!['library','rules','store'].includes(name))return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  if(name==='development')loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));
@@ -1216,7 +1230,8 @@ function setSector(name){
 function initSectorNavigation(){
  document.querySelectorAll('[data-sector]').forEach(btn=>btn.addEventListener('click',()=>setSector(btn.dataset.sector)));
  const move=(id,target)=>{const el=$(id),dest=$(target);if(el&&dest)dest.appendChild(el)};
- move('codexBtn','developmentTools');
+ move('codexBtn','sector-rules');
+ move('gameAreaBtn','notesDrawer');
  move('teamBtn','adminTools');
  ['glossaryBtn'].forEach(id=>move(id,'sector-rules'));
  ['cardVisualsBtn','assetsBtn','importBtn','exportBtn'].forEach(id=>move(id,'adminTools'));
@@ -1278,6 +1293,8 @@ function initSectorNavigation(){
  $('activitySearch').addEventListener('input',renderActivityLog);
  $('activityTableFilter').addEventListener('change',renderActivityLog);
  $('activityOperationFilter').addEventListener('change',renderActivityLog);
+ document.querySelectorAll('[data-library-view]').forEach(btn=>btn.addEventListener('click',()=>{libraryView=btn.dataset.libraryView;render()}));
+ $('collectionFilter').addEventListener('change',e=>{collectionHighlight=e.target.checked;render()});
  $('taskForm').addEventListener('submit',createDevelopmentTask);
  $('taskBoard').addEventListener('change',e=>{const select=e.target.closest('[data-task-status]');if(select)updateTaskStatus(select.dataset.taskStatus,select.value)});
  $('taskBoard').addEventListener('click',e=>{const del=e.target.closest('[data-task-delete]');if(del)deleteDevelopmentTask(del.dataset.taskDelete)});
@@ -1538,6 +1555,16 @@ function selectStorePackage(id,category='geral'){
  const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
 
+async function loadPlayerCollection(){
+ if(!cloudUser||!sb){playerCollection=new Map();return}
+ const {data,error}=await sb.from('player_card_collection').select('card_id,quantity').eq('user_id',cloudUser.id);
+ if(error)throw error;playerCollection=new Map((data||[]).map(row=>[row.card_id,Number(row.quantity)||0]));render();
+}
+async function addCardsToPlayerCollection(cardId,quantity=1){
+ if(!cloudUser||!sb)throw new Error('É necessário entrar na conta do jogador.');
+ const {error}=await sb.rpc('grant_player_card',{p_card_id:cardId,p_quantity:quantity});if(error)throw error;await loadPlayerCollection();
+}
+window.addCardsToPlayerCollection=addCardsToPlayerCollection;
 async function loadPlayerPortal(){
  if(!cloudUser)return;
  const [profile,wallet,transactions]=await Promise.all([sb.from('player_profiles').select('display_name').eq('user_id',cloudUser.id).maybeSingle(),sb.from('player_wallets').select('balance,lifetime_earned,lifetime_spent').eq('user_id',cloudUser.id).maybeSingle(),sb.from('wallet_transactions').select('amount,balance_after,reason,transaction_type,created_at').eq('player_id',cloudUser.id).order('created_at',{ascending:false}).limit(30)]);
@@ -1798,6 +1825,7 @@ function renderActivityLog(){
 const FACTIONS=['Kalassiria','Monte Celéstia','Baator','Moiras','Caras Galadhon','Yalugoth','Thay',"Baldur's Gate"];
 const KEY='tharisDoomManagerV2',VISUAL_KEY='tharisDoomCardVisualsV1';
 let cards=[],editingId=null,imageData='',imagePath='',imageOriginalData='',cloudUser=null,selectedCardId=null,glossaryEntries=[];
+let playerCollection=new Map(),libraryView='library',collectionHighlight=false;
 let defaultCardArt='',cardBackArt='',defaultCardArtPath=null,cardBackArtPath=null;
 let collaboratorDirectory={},cardsRealtimeChannel=null,traitCatalog=[];
 let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null;
@@ -2009,9 +2037,15 @@ function render(){
  $('statRarities').textContent=new Set(cards.map(c=>c.rarity).filter(Boolean)).size;
    let list=cards.slice(),q=$('search').value.toLowerCase(),f=$('filterFaction').value,r=$('filterRarity').value,t=$('filterType')?.value||'',n=$('filterNew').value;
   list=list.filter(c=>(!q||[c.name,c.description,c.trait,c.effect,c.flavor,c.faction].join(' ').toLowerCase().includes(q))&&(!f||c.faction===f)&&(!r||c.rarity===r)&&(!t||c.type===t)&&(!n||c.isNew));
+  if(libraryView==='collection')list=list.filter(c=>(playerCollection.get(c.id)||0)>0);
+  const ownedCount=playerCollection.size,ownedCopies=[...playerCollection.values()].reduce((sum,n)=>sum+n,0),progress=cards.length?Math.round(ownedCount/cards.length*100):0;
+  const summary=$('collectionSummary');if(summary){summary.style.display=(isPlayer||staffPlayerPreviewMode)?'grid':'none';summary.innerHTML=`<div><strong>${ownedCount}</strong><span>Cartas diferentes</span></div><div><strong>${ownedCopies}</strong><span>Cartas no total</span></div><div><strong>${progress}%</strong><span>Da biblioteca</span></div>`;}
+  document.querySelectorAll('[data-library-view]').forEach(btn=>btn.classList.toggle('active',btn.dataset.libraryView===libraryView));
+  const filterWrap=$('collectionFilter')?.closest('.collection-filter-toggle');if(filterWrap)filterWrap.style.display=(isPlayer||staffPlayerPreviewMode)?'flex':'none';
+  if($('collectionFilter'))$('collectionFilter').checked=collectionHighlight;
   const sort=$('sort').value;if(sort==='new-first')list.sort((a,b)=>(Number(!!b.isNew)-Number(!!a.isNew))||(a.name||'').localeCompare(b.name||''));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='newest')list.sort((a,b)=>(b.updated||0)-(a.updated||0));if(sort==='cost')list.sort((a,b)=>(+a.cost||0)-(+b.cost||0));
- $('resultCount').textContent=`${list.length} de ${cards.length} cartas`;
- $('library').innerHTML=list.length?list.map(c=>`<article class="cardtile" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${c.createdBy?'':'unknown'}" title="${escapeHtml(creatorLabel(c.createdBy))}">${escapeHtml(creatorMark(c.createdBy))}</span></div>${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">Nenhuma carta encontrada.<br><br><button class="primary" onclick="document.getElementById('newBtn').click()">Criar primeira carta</button></div>`;
+ $('resultCount').textContent=libraryView==='collection'?`${list.length} cartas na sua coleção`:`${list.length} de ${cards.length} cartas`;
+ $('library').innerHTML=list.length?list.map(c=>{const qty=playerCollection.get(c.id)||0,unowned=(isPlayer||staffPlayerPreviewMode)&&collectionHighlight&&!qty;return `<article class="cardtile ${unowned?'is-unowned':''}" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${c.createdBy?'':'unknown'}" title="${escapeHtml(creatorLabel(c.createdBy))}">${escapeHtml(creatorMark(c.createdBy))}</span></div>${qty?`<div class="collection-owned-badge">✦ Na coleção · ${qty}x</div>`:''}${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${libraryView==='collection'?'Você ainda não possui cartas nesta coleção.':'Nenhuma carta encontrada.'}</div>`;
  document.querySelectorAll('canvas[data-card]').forEach(cv=>{const c=cards.find(x=>x.id===cv.dataset.card);if(c)drawCard(cv,c)});
  if(!list.some(x=>x.id===selectedCardId))selectedCardId=list[0]?.id||null;
  document.querySelectorAll('.cardtile[data-id]').forEach(tile=>tile.classList.toggle('is-selected',tile.dataset.id===selectedCardId));
@@ -3281,11 +3315,12 @@ async function handleSession(session){
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer)document.body.classList.add('player-mode');
+ libraryView='library';collectionHighlight=false;playerCollection=new Map();
  if(cloudUser&&isPlayer){
-  try{await loadCloudCards();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
+  try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
   catch(error){$('playerTransactions').innerHTML='<div class="player-empty">Não foi possível carregar o perfil: '+escapeHtml(error.message)+'</div>';console.error(error)}
  }else if(cloudUser){
-  try{await loadCollaboratorDirectory();fillTaskAssignees();await loadSharedNotes();await loadCreatureTraits();await loadVisualSettings();await loadStorefrontConfig();await loadCloudCards();startCardsRealtime();await loadPlayerPortal();$('authModal').classList.remove('open')}
+  try{await loadCollaboratorDirectory();fillTaskAssignees();await loadSharedNotes();await loadCreatureTraits();await loadVisualSettings();await loadStorefrontConfig();await loadCloudCards();await loadPlayerCollection();startCardsRealtime();await loadPlayerPortal();$('authModal').classList.remove('open')}
   catch(error){cards=[];$('cloudStatus').textContent='Erro na sincronização';$('authMessage').textContent='Falha ao carregar biblioteca: '+error.message;console.error(error)}
  }else{
   stopCardsRealtime();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
