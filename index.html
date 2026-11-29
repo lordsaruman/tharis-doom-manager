@@ -1924,11 +1924,13 @@ function selectStorePackage(id,category='geral'){
  document.querySelectorAll('.store-pack-card').forEach(card=>card.classList.toggle('selected',card.dataset.pack===id&&card.dataset.category===row.id));
  $('storeDetailName').textContent=pack.name;$('storeDetailDescription').textContent=pack.description||'';
  $('storeDetailPrice').textContent=coinFormat(pack.price)+' ouro';
- const buyButton=$('storeBuyButton');if(buyButton){const canOpen=isPlayer&&!staffPlayerPreviewMode,canSimulate=isStaff&&!staffPlayerPreviewMode;buyButton.disabled=!(canOpen||canSimulate);buyButton.textContent=canOpen?'ABRIR PACOTE · '+coinFormat(pack.price)+' OURO':canSimulate?'SIMULAR ABERTURA · SEM CUSTO':'ABERTURA DISPONÍVEL PARA JOGADORES';}
+ const buyButton=$('storeBuyButton');if(buyButton){const canOpen=isPlayer&&!staffPlayerPreviewMode,canSimulate=canStaffSimulatePack();buyButton.disabled=!(canOpen||canSimulate);buyButton.textContent=canOpen?'ABRIR PACOTE · '+coinFormat(pack.price)+' OURO':canSimulate?'SIMULAR ABERTURA · SEM CUSTO':'ABERTURA DISPONÍVEL PARA JOGADORES';}
  $('storeRarityRates').innerHTML=(pack.rates||[]).map(([name,rate])=>'<div><span>'+escapeHtml(name)+'</span><b>'+escapeHtml(rate)+'</b></div>').join('');
  const content=$('storeDetailPanel').querySelector('.store-detail-facts div:first-child strong');if(content)content.textContent=(pack.count||5)+' cartas';
 }
 
+
+function canStaffSimulatePack(){return !!cloudUser&&(isAdmin||profileRole==='collaborator')&&!staffPlayerPreviewMode}
 
 function packGsapEnabled(){return !!(window.gsap&&window.gsap.timeline)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function animatePackRupture(){
@@ -1965,14 +1967,14 @@ function buildPackRevealCards(received){
 }
 function openSelectedStorePack(){
  const pack=selectedStorePackage;if(!pack)return;
- const simulation=isStaff&&!staffPlayerPreviewMode;
+ const simulation=canStaffSimulatePack();
  if(!simulation&&(!cloudUser||!sb)){alert('Entre na sua conta de jogador para abrir pacotes.');$('authBtn').click();return}
  if(!simulation&&(!isPlayer||staffPlayerPreviewMode)){alert('A abertura real está disponível somente para contas de jogador.');return}
  packOpeningSimulation=simulation;packOpeningResult=null;packRevealIndex=0;packOpeningBusy=false;packOpeningRequestId=crypto.randomUUID();
  $('packOpeningTitle').textContent=pack.name;$('packOpeningSubtitle').textContent=(pack.count||5)+' cartas · '+(simulation?'SIMULAÇÃO · SEM COBRANÇA':coinFormat(pack.price)+' ouro');
  $('packOpeningArt').src=pack.image||'';$('packOpeningArt').style.display=pack.image?'block':'none';
  $('packOpeningSeal').style.display='grid';$('packOpeningStageCopy').textContent='O selo guarda aquilo que ainda não foi escrito.';
- $('packOpeningStatus').textContent=simulation?'Simulação administrativa: nenhuma compra ou alteração de dados será realizada.':'Confirme a compra para romper o selo e revelar suas cartas.';
+ $('packOpeningStatus').textContent=simulation?'Simulação da equipe: nenhuma compra ou alteração de dados será realizada.':'Confirme a compra para romper o selo e revelar suas cartas.';
  $('packOpeningFootnote').textContent=simulation?'Sorteio visual com as probabilidades e cartas configuradas. Saldo e coleção permanecem intactos.':'O ouro só será debitado após a confirmação do servidor.';
  $('packOpeningAction').textContent=simulation?'INICIAR SIMULAÇÃO':'COMPRAR E ROMPER O SELO';$('packOpeningAction').disabled=false;
  $('packRevealArea').style.display='none';$('packRevealGrid').innerHTML='';$('packOpeningAction').style.display='inline-flex';$('packAddCollectionButton').style.display='none';$('packOpenAnotherButton').style.display='none';$('packAddCollectionButton').classList.remove('pack-actions-ready');$('packOpenAnotherButton').classList.remove('pack-actions-ready');
