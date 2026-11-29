@@ -1237,7 +1237,7 @@ footer:before{
 <div class="field store-pack-field span2"><label for="storeEditPackRates">Chances por raridade (uma por linha: nome|porcentagem)</label><textarea id="storeEditPackRates" placeholder="Comum|65%&#10;Incomum|25%&#10;Rara|8%&#10;Épica|1,8%&#10;Lendária|0,2%"></textarea></div>
 </div><div class="store-editor-footer"><button type="button" id="storeEditorCancel">Cancelar</button><button type="submit" class="primary">Aplicar ao rascunho</button></div></form></div></div>
 <div class="modal" id="codexModal"><div class="dialog codex-dialog"><div class="dialog-head"><div><h2>Códice da Coleção</h2><div class="hint">Indicadores da coleção para análise e balanceamento</div></div><button id="codexCloseBtn">✕ Fechar</button></div><div id="codexContent"><div class="empty">Carregando indicadores…</div></div></div></div>
-<div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Cole o endereço de uma imagem pública para usar como retrato do seu perfil.</p><div class="field"><label for="profileAvatarUrl">URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
+<div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="field" style="margin-top:12px"><label>Melhorar qualidade da imagem</label><div class="actions"><button type="button" id="assetUpscaleLocalBtn">Melhorar resolução (local)</button><button type="button" id="assetUpscaleAiBtn">Aprimorar com IA</button><button type="button" id="assetResetImageBtn">Restaurar original</button></div><small class="hint" id="assetQualityStatus">Selecione uma imagem para habilitar as melhorias. A versão original é preservada até o envio.</small></div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Cole o endereço de uma imagem pública para usar como retrato do seu perfil.</p><div class="field"><label for="profileAvatarUrl">URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
 <div class="modal" id="authModal">
  <div class="dialog" style="width:min(430px,100%)">
   <div class="dialog-head"><h2>Acesso ao Tharis Doom</h2><button id="authCloseBtn">✕ Fechar</button></div>
@@ -2097,7 +2097,7 @@ let cards=[],editingId=null,imageData='',imagePath='',imageOriginalData='',cloud
 let playerCollection=new Map(),libraryView='library',collectionHighlight=false;
 let defaultCardArt='',cardBackArt='',defaultCardArtPath=null,cardBackArtPath=null;
 let collaboratorDirectory={},cardsRealtimeChannel=null,traitCatalog=[];
-let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null;
+let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null,assetOriginalFile=null;
 const SUPABASE_URL='https://zzwabaaeexidmzyzuvdd.supabase.co';
 const SUPABASE_KEY='sb_publishable_hOAgiQUZtzOg0kolL606mQ_RGoootVu';
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -3654,13 +3654,57 @@ $('inviteBtn').onclick=async()=>{
 };
 $('assetsCloseBtn').onclick=()=>$('assetsModal').classList.remove('open');
 $('assetFile').onchange=e=>{
- const file=e.target.files?.[0];assetFileObject=file||null;
+ const file=e.target.files?.[0];assetFileObject=file||null;assetOriginalFile=file||null;
  $('assetPreview').innerHTML='';
  if(!file){$('assetPreview').innerHTML='<span class="hint">Selecione uma imagem para visualizar.</span>';return}
  if(!['image/png','image/jpeg','image/webp'].includes(file.type)){e.target.value='';assetFileObject=null;$('assetStatus').textContent='Formato inválido. Use PNG, JPG ou WEBP.';return}
  if(file.size>8*1024*1024){e.target.value='';assetFileObject=null;$('assetStatus').textContent='A imagem ultrapassa o limite de 8 MB.';return}
  const img=document.createElement('img');img.alt='Pré-visualização da imagem selecionada';img.src=URL.createObjectURL(file);$('assetPreview').appendChild(img);
  if(!$('assetName').value.trim())$('assetName').value=file.name.replace(/\.(png|jpe?g|webp)$/i,'').replace(/[^\p{L}\p{N}._ -]/gu,'-');
+};
+async function assetFileToDataUrl(file){
+ return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));reader.readAsDataURL(file)});
+}
+function showAssetPreview(file){
+ $('assetPreview').innerHTML='';
+ const img=document.createElement('img');img.alt='Pré-visualização da imagem selecionada';img.src=URL.createObjectURL(file);$('assetPreview').appendChild(img);
+}
+async function improveAssetLocally(){
+ if(!assetFileObject){$('assetQualityStatus').textContent='Selecione uma imagem primeiro.';return}
+ $('assetUpscaleLocalBtn').disabled=true;$('assetQualityStatus').textContent='Ampliando imagem localmente…';
+ try{
+  const img=new Image();img.src=await assetFileToDataUrl(assetFileObject);await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
+  const factor=Math.min(2,4096/Math.max(img.naturalWidth,img.naturalHeight));
+  if(factor<=1){$('assetQualityStatus').textContent='A imagem já está no limite de 4096 px; nenhuma ampliação adicional é necessária.';return}
+  const canvas=document.createElement('canvas');canvas.width=Math.round(img.naturalWidth*factor);canvas.height=Math.round(img.naturalHeight*factor);
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Falha ao gerar a imagem ampliada.')),'image/png'));
+  assetFileObject=new File([blob],assetOriginalFile.name.replace(/\.[^.]+$/,'')+'.png',{type:'image/png'});
+  showAssetPreview(assetFileObject);$('assetQualityStatus').textContent='Ampliação local concluída: '+img.naturalWidth+' × '+img.naturalHeight+' → '+canvas.width+' × '+canvas.height+' px. O original continua disponível em Restaurar original.';
+ }catch(error){$('assetQualityStatus').textContent='Não foi possível ampliar: '+error.message}
+ finally{$('assetUpscaleLocalBtn').disabled=false}
+}
+async function improveAssetWithAI(){
+ if(!assetFileObject){$('assetQualityStatus').textContent='Selecione uma imagem primeiro.';return}
+ if(!sb||!cloudUser){$('assetQualityStatus').textContent='Entre na sua conta administradora para usar o aprimoramento por IA.';return}
+ $('assetUpscaleAiBtn').disabled=true;$('assetQualityStatus').textContent='Enviando imagem ao Upscale Media…';
+ try{
+  const dataUrl=await assetFileToDataUrl(assetFileObject);
+  const {data,error}=await sb.functions.invoke('upscale-image',{body:{image:dataUrl,scale:2}});
+  if(error)throw error;
+  if(!data?.image||!data.image.startsWith('data:image/'))throw new Error(data?.error||'O serviço não retornou uma imagem válida.');
+  const response=await fetch(data.image);const blob=await response.blob();
+  const ext=blob.type==='image/jpeg'?'jpg':blob.type==='image/webp'?'webp':'png';
+  assetFileObject=new File([blob],assetOriginalFile.name.replace(/\.[^.]+$/,'')+'.'+ext,{type:blob.type||'image/png'});
+  showAssetPreview(assetFileObject);$('assetQualityStatus').textContent='Aprimoramento por IA concluído. O original pode ser restaurado antes do envio.';
+ }catch(error){$('assetQualityStatus').textContent='Falha no aprimoramento por IA: '+(error?.context?.error||error?.message||'Erro inesperado.')}
+ finally{$('assetUpscaleAiBtn').disabled=false}
+}
+$('assetUpscaleLocalBtn').onclick=improveAssetLocally;
+$('assetUpscaleAiBtn').onclick=improveAssetWithAI;
+$('assetResetImageBtn').onclick=()=>{
+ if(!assetOriginalFile){$('assetQualityStatus').textContent='Nenhuma imagem original disponível.';return}
+ assetFileObject=assetOriginalFile;showAssetPreview(assetFileObject);$('assetQualityStatus').textContent='Imagem original restaurada.';
 };
 async function sendAsset(replace=false){
  if(!cloudUser||!isAdmin){alert('Entre com a conta administradora para enviar imagens.');return}
@@ -3671,7 +3715,7 @@ async function sendAsset(replace=false){
  try{
   const {data:sessionData,error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;
   const token=sessionData.session?.access_token;if(!token)throw new Error('Sua sessão expirou. Entre novamente.');
-  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a imagem.'));reader.readAsDataURL(file)});
+  const dataUrl=await assetFileToDataUrl(file);
   const response=await fetch(SUPABASE_URL+'/functions/v1/github-image-upload',{method:'POST',headers:{'Authorization':'Bearer '+token,'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({fileName:name,folder,mimeType:file.type,base64:dataUrl,replace})});
   const result=await response.json().catch(()=>({}));
   if(response.status===409&&result.exists&&!replace){
@@ -3681,7 +3725,7 @@ async function sendAsset(replace=false){
   }
   if(!response.ok)throw new Error((result.error||'Falha ao enviar a imagem.')+(result.detail?' Detalhe do GitHub: '+result.detail:'')+' (HTTP '+response.status+')');
   $('assetStatus').textContent=(result.replaced?'Imagem substituída':'Imagem enviada')+' com sucesso: '+result.path;
-  $('assetFile').value='';assetFileObject=null;
+  $('assetFile').value='';assetFileObject=null;assetOriginalFile=null;$('assetPreview').innerHTML='<span class="hint">Selecione uma imagem para visualizar.</span>';$('assetQualityStatus').textContent='Selecione uma imagem para habilitar as melhorias.';
   if(result.commit)console.info('Commit do GitHub:',result.commit);
  }catch(error){$('assetStatus').textContent='Erro: '+error.message}
  finally{$('assetUploadBtn').disabled=false}
