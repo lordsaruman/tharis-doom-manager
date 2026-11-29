@@ -1653,7 +1653,7 @@ async function handlePackOpeningAction(){
    if(!pool.length){packOpeningBusy=false;$('packOpeningModal').classList.remove('is-opening');$('packOpeningStatus').textContent='A biblioteca ainda não carregou cartas para a simulação.';$('packOpeningAction').disabled=false;return}
    const simulated=[];
    for(let i=0;i<Math.max(1,Math.min(20,Number(pack.count)||5));i++){
-    const total=weighted.reduce((sum,x)=>sum+x.weight,0);let roll=Math.random()*Math.max(total,100),sum=0,rarity='Bronze';
+    let roll=Math.random()*100,sum=0,rarity=weighted[weighted.length-1]?.rarity||'Bronze';
     for(const item of weighted){sum+=item.weight;if(roll<sum){rarity=item.rarity;break}}
     const candidates=pool.filter(card=>card.rarity===rarity);const chosen=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:pool[Math.floor(Math.random()*pool.length)];
     simulated.push({...chosen,rarity:chosen.rarity||rarity});
