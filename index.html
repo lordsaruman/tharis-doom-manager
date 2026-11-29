@@ -4105,3 +4105,13 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 </body></html>
+
+/* AJUSTE HORIZONTAL · PRESERVA A ALTURA E EXIBE A ARTE COMPLETA */
+.sector-nav>button[data-sector="library"],
+.sector-nav>button[data-sector="rules"],
+.sector-nav>button[data-sector="development"],
+.sector-nav>button[data-sector="admin"]{
+ background-size:auto 100%!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
