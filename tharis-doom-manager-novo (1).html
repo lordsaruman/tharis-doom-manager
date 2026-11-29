@@ -1287,8 +1287,8 @@ function initSectorNavigation(){
  deckDrop.addEventListener('dragleave',event=>{if(!deckDrop.contains(event.relatedTarget))deckDrop.classList.remove('drag-over')});
  deckDrop.addEventListener('drop',handleDeckDrop);
  $('returnManagerBtn').addEventListener('click',()=>{if(isStaff&&staffPlayerPreviewMode){staffPlayerPreviewMode=false;document.body.classList.remove('player-mode');setSector(staffPreviewReturnSector||'library');renderStoreRows();render();}});
- $('storeBtn').addEventListener('click',()=>{if(isStaff&&staffPlayerPreviewMode){setSector('store');return}document.body.classList.remove('player-mode');setSector('store');});
- $('gameAreaBtn').addEventListener('click',async()=>{if(!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPlayerPreviewMode=true;setSector('store');renderStoreRows();document.body.classList.add('player-mode');try{await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar a prévia do perfil: '+escapeHtml(error.message)+'</div>'}});
+ $('storeBtn').addEventListener('click',()=>{if(isPlayer||isStaff&&staffPlayerPreviewMode){setSector('store');return}document.body.classList.remove('player-mode');setSector('store');});
+ $('gameAreaBtn').addEventListener('click',async()=>{if(!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPlayerPreviewMode=true;setSector('store');renderStoreRows();document.body.classList.add('player-mode');try{await loadPlayerCollection();await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar a prévia do perfil: '+escapeHtml(error.message)+'</div>'}});
  $('playersList').addEventListener('click',e=>{const button=e.target.closest('[data-player-adjust]');if(button)adjustPlayerWallet(button.dataset.playerAdjust)});
  $('activitySearch').addEventListener('input',renderActivityLog);
  $('activityTableFilter').addEventListener('change',renderActivityLog);
@@ -2041,7 +2041,8 @@ function render(){
   const ownedCount=playerCollection.size,ownedCopies=[...playerCollection.values()].reduce((sum,n)=>sum+n,0),progress=cards.length?Math.round(ownedCount/cards.length*100):0;
   const summary=$('collectionSummary');if(summary){summary.style.display=(isPlayer||staffPlayerPreviewMode)?'grid':'none';summary.innerHTML=`<div><strong>${ownedCount}</strong><span>Cartas diferentes</span></div><div><strong>${ownedCopies}</strong><span>Cartas no total</span></div><div><strong>${progress}%</strong><span>Da biblioteca</span></div>`;}
   document.querySelectorAll('[data-library-view]').forEach(btn=>btn.classList.toggle('active',btn.dataset.libraryView===libraryView));
-  const filterWrap=$('collectionFilter')?.closest('.collection-filter-toggle');if(filterWrap)filterWrap.style.display=(isPlayer||staffPlayerPreviewMode)?'flex':'none';
+  const canSeeCollection=isPlayer||staffPlayerPreviewMode;const collectionTab=document.querySelector('[data-library-view="collection"]');if(collectionTab)collectionTab.style.display=canSeeCollection?'inline-flex':'none';
+  const filterWrap=$('collectionFilter')?.closest('.collection-filter-toggle');if(filterWrap)filterWrap.style.display=canSeeCollection?'flex':'none';
   if($('collectionFilter'))$('collectionFilter').checked=collectionHighlight;
   const sort=$('sort').value;if(sort==='new-first')list.sort((a,b)=>(Number(!!b.isNew)-Number(!!a.isNew))||(a.name||'').localeCompare(b.name||''));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='newest')list.sort((a,b)=>(b.updated||0)-(a.updated||0));if(sort==='cost')list.sort((a,b)=>(+a.cost||0)-(+b.cost||0));
  $('resultCount').textContent=libraryView==='collection'?`${list.length} cartas na sua coleção`:`${list.length} de ${cards.length} cartas`;
