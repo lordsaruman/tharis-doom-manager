@@ -787,6 +787,48 @@ footer:before{
 @media(max-width:850px){.player-store-layout{grid-template-columns:1fr}.store-detail-panel{max-width:none}.store-pack-art{height:220px}}
 @media(max-width:560px){.player-store-section{padding:14px}.player-store-heading{align-items:flex-start;flex-direction:column}.player-store-products{grid-template-columns:1fr}.store-pack-card{display:grid;grid-template-columns:minmax(0,1fr) 125px;gap:9px;align-items:center}.store-pack-art{height:155px}.store-price-button{margin:0}.header-player-profile{margin-left:0}.header-player-meta{min-width:75px}.header-player-meta strong{max-width:110px}}
 
+/* Banners horizontais por fileira de facção; cada linha poderá definir sua própria arte. */
+.store-category-row{--store-banner:none}
+.store-category-kalassiria{
+ position:relative;isolation:isolate;min-height:340px;padding:14px 16px 18px;
+ border:1px solid #69502f;border-radius:7px;overflow:hidden;
+ background-image:linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%),url('assets/insignias/back-kalassiria1.jpg');
+ background-size:cover;background-position:center center;background-repeat:no-repeat;
+ box-shadow:inset 0 0 0 3px #100d0a,inset 0 0 0 4px #5b472e,0 7px 22px #0005
+}
+.store-category-kalassiria .store-category-heading{
+ position:absolute;top:17px;left:22px;z-index:2;width:37%;
+ margin:0;padding:0;border:0;display:block
+}
+.store-category-kalassiria .store-category-heading .store-kicker{display:block;max-width:95%;text-shadow:0 2px 5px #000}
+.store-category-kalassiria .store-category-heading h4{margin-top:5px;text-shadow:0 2px 8px #000}
+.store-category-kalassiria .player-store-products{
+ position:relative;z-index:1;width:64%;margin-left:auto;padding-top:30px;
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-content:end
+}
+.store-category-kalassiria .store-pack-card{
+ background:linear-gradient(145deg,rgba(25,19,13,.96),rgba(7,6,5,.98));
+ border-color:#806541;box-shadow:0 5px 16px #0009,inset 0 0 0 1px #d0ad7020
+}
+.store-category-kalassiria .store-pack-art{background-color:#100d0a}
+@media(max-width:1050px){
+ .store-category-kalassiria .player-store-products{width:69%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .store-category-kalassiria .store-pack-card{padding:6px}
+ .store-category-kalassiria .store-pack-art{height:220px}
+}
+@media(max-width:850px){
+ .store-category-kalassiria{min-height:320px;background-position:center center}
+ .store-category-kalassiria .player-store-products{width:66%;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .store-category-kalassiria .store-pack-art{height:200px}
+}
+@media(max-width:560px){
+ .store-category-kalassiria{min-height:0;padding:66px 10px 12px;background-position:24% center}
+ .store-category-kalassiria .store-category-heading{top:12px;left:14px;width:calc(100% - 28px)}
+ .store-category-kalassiria .player-store-products{width:100%;padding-top:0;grid-template-columns:1fr;gap:9px}
+ .store-category-kalassiria .store-pack-card{padding:6px}
+ .store-category-kalassiria .store-pack-art{height:155px}
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
