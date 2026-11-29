@@ -736,6 +736,28 @@ footer:before{
 .store-pack-card.selected{border-color:#d0ad70;box-shadow:0 0 0 1px #b8955940,0 0 20px #b8955920}
 .store-pack-card:hover{transform:translateY(-3px);border-color:#b89559}
 .store-pack-art{height:250px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 9px;border:1px solid #8b7049;background:radial-gradient(ellipse at 50% 35%,#59452a,#21180f 65%,#100d0a);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #705536}
+
+/* Efeitos de raridade e inclinação interativa dos pacotes */
+.store-pack-card{--pack-glow:rgba(88,164,255,.28);--pack-glow-strong:rgba(88,164,255,.48);--tilt-x:0deg;--tilt-y:0deg;perspective:900px;transform-style:preserve-3d}
+.store-pack-card[data-pack="advanced"]{--pack-glow:rgba(255,65,58,.38);--pack-glow-strong:rgba(255,45,35,.72)}
+.store-pack-card[data-pack="legendary"]{--pack-glow:rgba(255,190,55,.5);--pack-glow-strong:rgba(255,188,48,.9)}
+.store-pack-art{transform:perspective(850px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s ease,border-color .3s ease;will-change:transform;isolation:isolate}
+.store-pack-art:after{content:"";position:absolute;inset:-45%;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.04) 43%,rgba(255,255,255,.42) 49%,rgba(255,255,255,.06) 55%,transparent 64%);transform:translateX(-75%) rotate(12deg);opacity:.3;animation:packShimmer 5.5s ease-in-out infinite}
+.store-pack-art:before{z-index:2;pointer-events:none;text-shadow:0 0 8px var(--pack-glow-strong)}
+.store-pack-image{z-index:1;transform:translateZ(22px);transition:filter .35s ease,transform .35s ease;filter:drop-shadow(0 5px 9px #0009) drop-shadow(0 0 5px var(--pack-glow))}
+.store-pack-card[data-pack="basic"] .store-pack-art{box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #705536,0 0 13px var(--pack-glow);animation:commonGlow 4s ease-in-out infinite}
+.store-pack-card[data-pack="advanced"] .store-pack-art{box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #8b3733,0 0 21px var(--pack-glow);animation:rareGlow 3.1s ease-in-out infinite}
+.store-pack-card[data-pack="legendary"] .store-pack-art{box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #a77c37,0 0 30px var(--pack-glow);animation:legendaryGlow 2.4s ease-in-out infinite}
+.store-pack-card:hover .store-pack-art,.store-pack-card.selected .store-pack-art{border-color:var(--pack-glow-strong);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px var(--pack-glow-strong),0 0 28px var(--pack-glow-strong)}
+.store-pack-card:hover .store-pack-image,.store-pack-card.selected .store-pack-image{filter:drop-shadow(0 7px 12px #000b) drop-shadow(0 0 13px var(--pack-glow-strong));transform:translateZ(34px) scale(1.035)}
+.store-pack-card[data-pack="legendary"] .store-pack-art:after{opacity:.75;animation-duration:2.8s}
+@keyframes packShimmer{0%,18%{transform:translateX(-85%) rotate(12deg)}62%,100%{transform:translateX(85%) rotate(12deg)}}
+@keyframes commonGlow{0%,100%{filter:brightness(1);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #705536,0 0 10px var(--pack-glow)}50%{filter:brightness(1.06);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #8bbcff,0 0 18px var(--pack-glow)}}
+@keyframes rareGlow{0%,100%{filter:brightness(1.02);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #8e3832,0 0 17px var(--pack-glow)}50%{filter:brightness(1.16);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #ff6558,0 0 32px var(--pack-glow-strong)}}
+@keyframes legendaryGlow{0%,100%{filter:brightness(1.06);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #a77c37,0 0 25px var(--pack-glow)}50%{filter:brightness(1.24);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #ffe19a,0 0 44px var(--pack-glow-strong),0 0 68px rgba(255,191,55,.28)}}
+@media (hover:hover) and (pointer:fine){.store-pack-card:hover{transform:translateY(-3px);z-index:3}}
+@media (prefers-reduced-motion:reduce){.store-pack-art,.store-pack-image,.store-pack-art:after{animation:none!important;transition:none!important}}
+
 .store-pack-image{display:block;position:relative;z-index:1;width:100%;height:154px;object-fit:contain;margin:18px 0 8px;filter:drop-shadow(0 5px 9px #0009)}
 .pack-ribbon{z-index:2}
 .store-pack-art:before,.store-pack-art:after{content:"✧";position:absolute;color:#d8bb7d;font:30px Georgia,serif;opacity:.7}
@@ -1082,6 +1104,19 @@ function initSectorNavigation(){
  $('profileAvatarSave').addEventListener('click',async()=>{if(!cloudUser)return;const url=$('profileAvatarUrl').value.trim();if(url&&!/^https?:\/\//i.test(url)){$('profileAvatarStatus').textContent='Use um endereço de imagem iniciado por https:// ou http://.';return}$('profileAvatarSave').disabled=true;$('profileAvatarStatus').textContent='Salvando…';try{const {data,error}=await sb.auth.updateUser({data:{avatar_url:url||null}});if(error)throw error;cloudUser=data.user;updateHeaderPlayerProfile($('headerPlayerName').textContent,$('headerPlayerGold').textContent);$('profileAvatarModal').classList.remove('open')}catch(error){$('profileAvatarStatus').textContent='Não foi possível salvar: '+error.message}finally{$('profileAvatarSave').disabled=false}});
  $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
  $('playerStoreSection').addEventListener('click',event=>{const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack)});
+ $('playerStoreSection').addEventListener('pointermove',event=>{
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const card=event.target.closest('.store-pack-card');if(!card)return;
+  const art=card.querySelector('.store-pack-art');if(!art)return;
+  const rect=art.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+  const max=card.dataset.pack==='legendary'?11:card.dataset.pack==='advanced'?9:6;
+  art.style.setProperty('--tilt-x',((.5-y)*max*2).toFixed(2)+'deg');
+  art.style.setProperty('--tilt-y',((x-.5)*max*2).toFixed(2)+'deg');
+ });
+ $('playerStoreSection').addEventListener('pointerleave',()=>{
+  $('playerStoreSection').querySelectorAll('.store-pack-art').forEach(art=>{art.style.setProperty('--tilt-x','0deg');art.style.setProperty('--tilt-y','0deg')});
+ });
+
  selectStorePackage('basic');
  $('deckLibraryBtn').addEventListener('click',async()=>{
   if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');$('authBtn').click();return}
