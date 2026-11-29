@@ -743,6 +743,15 @@ footer:before{
 .store-pack-card.selected{border-color:#d0ad70;box-shadow:0 0 0 1px #b8955940,0 0 20px #b8955920}
 .store-pack-card:hover{transform:translateY(-3px);border-color:#b89559}
 .store-pack-art{height:250px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15px 9px;border:1px solid #8b7049;background:radial-gradient(ellipse at 50% 35%,#59452a,#21180f 65%,#100d0a);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #705536}
+.store-pack-card,.store-pack-card:hover,.store-pack-card.selected{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none}
+.store-pack-art{height:270px;padding:0;border:0;background:transparent!important;box-shadow:none;overflow:visible}
+.store-pack-art:before,.store-pack-art:after,.store-pack-art strong,.store-pack-art small,.store-pack-art .pack-ribbon,.store-pack-art .pack-glyph{display:none!important}
+.store-pack-image{width:100%;height:260px;max-height:30vw;object-fit:contain;margin:0;filter:drop-shadow(0 7px 12px #000b)}
+.store-pack-card:hover .store-pack-image,.store-pack-card.selected .store-pack-image{transform:none;filter:drop-shadow(0 8px 15px #000c) drop-shadow(0 0 9px var(--pack-glow))}
+.store-pack-admin{border:0;padding:5px 0 0}
+.store-price-button{margin-top:7px}
+@media(max-width:560px){.store-pack-art{height:155px}.store-pack-image{height:150px;max-height:none}}
+
 
 /* Efeitos de raridade aplicados exclusivamente à arte do pacote */
 .store-pack-card{--pack-glow:rgba(88,164,255,.28);--pack-glow-strong:rgba(88,164,255,.48)}
@@ -803,7 +812,7 @@ footer:before{
 .store-category-kalassiria .store-category-heading .store-kicker{display:block;max-width:95%;text-shadow:0 2px 5px #000}
 .store-category-kalassiria .store-category-heading h4{margin-top:5px;text-shadow:0 2px 8px #000}
 .store-category-kalassiria .player-store-products{
- position:relative;z-index:1;width:64%;margin-left:auto;padding-top:30px;
+ position:relative;z-index:1;width:76%;margin-left:auto;padding-top:30px;
  grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-content:end
 }
 .store-category-kalassiria .store-pack-card{
@@ -812,13 +821,13 @@ footer:before{
 }
 .store-category-kalassiria .store-pack-art{background-color:#100d0a}
 @media(max-width:1050px){
- .store-category-kalassiria .player-store-products{width:69%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .store-category-kalassiria .player-store-products{width:78%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .store-category-kalassiria .store-pack-card{padding:6px}
  .store-category-kalassiria .store-pack-art{height:220px}
 }
 @media(max-width:850px){
  .store-category-kalassiria{min-height:320px;background-position:center center}
- .store-category-kalassiria .player-store-products{width:66%;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .store-category-kalassiria .player-store-products{width:72%;grid-template-columns:repeat(3,minmax(0,1fr))}
  .store-category-kalassiria .store-pack-art{height:200px}
 }
 @media(max-width:560px){
@@ -847,17 +856,41 @@ footer:before{
 .store-row-banner .store-category-heading{position:absolute;top:17px;left:22px;z-index:2;width:37%;margin:0;padding:0;border:0;display:block}
 .store-row-banner .store-category-heading .store-kicker{display:block;max-width:95%;text-shadow:0 2px 5px #000}
 .store-row-banner .store-category-heading h4{margin-top:5px;text-shadow:0 2px 8px #000}
-.store-row-banner .store-row-admin{position:relative;z-index:2;width:64%;margin:0 0 0 auto;background:#100d0ad9}.store-row-banner .player-store-products{position:relative;z-index:1;width:64%;margin-left:auto;padding-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-content:end}
+.store-row-banner .store-row-admin{position:relative;z-index:2;width:76%;margin:0 0 0 auto;background:#100d0ad9}.store-row-banner .player-store-products{position:relative;z-index:1;width:76%;margin-left:auto;padding-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;justify-content:end}
 .store-row-banner .store-pack-card{background:linear-gradient(145deg,rgba(25,19,13,.96),rgba(7,6,5,.98));border-color:#806541;box-shadow:0 5px 16px #0009,inset 0 0 0 1px #d0ad7020}
 .store-row-banner .store-pack-art{background-color:#100d0a}
 .store-row-banner .store-category-heading h4{color:#e7c78e;text-shadow:0 0 12px #b58b4b55}
 .store-editor-dialog{width:min(760px,100%)!important}
 .store-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .store-editor-footer{display:flex;justify-content:flex-end;gap:8px;padding-top:14px;border-top:1px solid #5b472e}
+.store-row-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:4px}
+.store-row-controls .field{margin-bottom:10px}
+.store-range-line{display:flex;align-items:center;gap:10px}
+.store-range-line input{flex:1;min-width:0;padding:0;accent-color:#c5a36b}
+.store-range-line output{min-width:48px;text-align:right;color:#e3c58e;font:600 12px 'Cinzel',Georgia,serif}
+.store-row-preview-wrap{grid-column:1/-1;margin:8px 0 14px;padding:12px;border:1px solid #806541;border-radius:5px;background:#100d0a}
+.store-row-preview-title{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;color:#d8bd88;font:600 10px 'Cinzel',Georgia,serif;letter-spacing:.13em}
+.store-row-preview{position:relative;min-height:190px;padding:10px;overflow:hidden;background:#17120e center/cover no-repeat;border:1px solid #59452d}
+.store-row-preview .store-row-preview-heading{position:absolute;left:12px;top:12px;width:22%;z-index:1;color:#e8d2a8;text-shadow:0 2px 5px #000;font:600 11px 'Cinzel',Georgia,serif}
+.store-row-preview .store-row-preview-products{position:relative;margin-left:auto;width:76%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.store-row-preview .store-row-preview-products img{width:100%;height:125px;object-fit:contain;filter:drop-shadow(0 4px 7px #000b)}
+.store-row-preview .store-row-preview-products span{display:block;margin-top:4px;color:#e7d4b0;text-align:center;font-size:10px}
+.store-row-preview .store-row-preview-admin{position:absolute;left:8px;bottom:6px;color:#d5b97f;font-size:9px}
+@media(max-width:560px){.store-row-controls{grid-template-columns:1fr}.store-row-preview-wrap{grid-column:auto}.store-row-preview .store-row-preview-products{width:72%}.store-row-preview .store-row-preview-products img{height:85px}}
+
 @media(max-width:1050px){.store-row-banner .player-store-products{width:69%;gap:7px}.store-row-banner .store-pack-card{padding:6px}.store-row-banner .store-pack-art{height:220px}}
 @media(max-width:850px){.store-row-banner{min-height:320px}.store-row-banner .player-store-products{width:66%}.store-row-banner .store-pack-art{height:200px}}
 @media(max-width:560px){.store-admin-actions{width:100%}.store-admin-actions button{flex:1}.store-row-banner{min-height:0;padding:66px 10px 12px;background-position:24% center}.store-row-banner .store-category-heading{top:12px;left:14px;width:calc(100% - 28px)}.store-row-banner .store-row-admin{width:100%}.store-row-banner .player-store-products{width:100%;padding-top:0;grid-template-columns:1fr;gap:9px}.store-row-banner .store-pack-card{padding:6px}.store-row-banner .store-pack-art{height:155px}.store-editor-grid{grid-template-columns:1fr}.store-editor-grid .span2{grid-column:auto}}
 
+.store-row-banner{min-height:var(--store-row-height,340px)}
+.store-row-banner .store-category-heading{top:var(--store-heading-top,17px)}
+.store-row-banner .player-store-products{width:var(--store-products-width,76%);gap:var(--store-products-gap,10px)}
+.store-row-banner .store-pack-image{height:var(--store-art-height,260px)}
+.store-category-kalassiria .player-store-products{width:var(--store-products-width,76%);gap:var(--store-products-gap,10px)}
+.store-category-kalassiria .store-pack-image{height:var(--store-art-height,260px)}
+.store-row-banner,.store-category-kalassiria{background-position:var(--store-banner-x,50%) var(--store-banner-y,50%);background-size:var(--store-banner-zoom,100%) auto}
+@media(max-width:1050px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:var(--store-products-width,78%)}}
+@media(max-width:850px){.store-row-banner .player-store-products,.store-category-kalassiria .player-store-products{width:var(--store-products-width,72%)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -1019,6 +1052,17 @@ footer:before{
 <div class="field store-row-field"><label for="storeEditRowName">Nome da fileira</label><input id="storeEditRowName" maxlength="60"></div>
 <div class="field store-row-field"><label for="storeEditRowKicker">Texto auxiliar</label><input id="storeEditRowKicker" maxlength="100"></div>
 <div class="field store-row-field span2"><label for="storeEditBanner">Imagem de fundo (caminho ou URL)</label><input id="storeEditBanner" placeholder="assets/insignias/back-faccao.jpg"><small class="hint">Envie a arte pelo Gerenciador de Imagens, na pasta imagens-loja ou insignias, e cole o caminho aqui.</small></div>
+<div class="store-row-field span2 store-row-controls">
+ <div class="field"><label for="storeEditBannerX">Posição horizontal do banner</label><div class="store-range-line"><input id="storeEditBannerX" type="range" min="0" max="100" value="50"><output id="storeEditBannerXValue">50%</output></div></div>
+ <div class="field"><label for="storeEditBannerY">Posição vertical do banner</label><div class="store-range-line"><input id="storeEditBannerY" type="range" min="0" max="100" value="50"><output id="storeEditBannerYValue">50%</output></div></div>
+ <div class="field"><label for="storeEditBannerZoom">Ampliação da imagem</label><div class="store-range-line"><input id="storeEditBannerZoom" type="range" min="100" max="180" value="100"><output id="storeEditBannerZoomValue">100%</output></div></div>
+ <div class="field"><label for="storeEditRowHeight">Altura da fileira</label><div class="store-range-line"><input id="storeEditRowHeight" type="range" min="220" max="560" step="10" value="340"><output id="storeEditRowHeightValue">340 px</output></div></div>
+ <div class="field"><label for="storeEditProductsWidth">Largura da área dos pacotes</label><div class="store-range-line"><input id="storeEditProductsWidth" type="range" min="48" max="92" value="76"><output id="storeEditProductsWidthValue">76%</output></div></div>
+ <div class="field"><label for="storeEditProductsGap">Espaço entre pacotes</label><div class="store-range-line"><input id="storeEditProductsGap" type="range" min="0" max="28" value="10"><output id="storeEditProductsGapValue">10 px</output></div></div>
+ <div class="field"><label for="storeEditArtHeight">Altura das imagens dos pacotes</label><div class="store-range-line"><input id="storeEditArtHeight" type="range" min="120" max="320" step="5" value="260"><output id="storeEditArtHeightValue">260 px</output></div></div>
+ <div class="field"><label for="storeEditHeadingTop">Posição vertical do título</label><div class="store-range-line"><input id="storeEditHeadingTop" type="range" min="0" max="120" step="2" value="17"><output id="storeEditHeadingTopValue">17 px</output></div></div>
+</div>
+<div class="store-row-field store-row-preview-wrap"><div class="store-row-preview-title"><span>PRÉ-VISUALIZAÇÃO DA FILEIRA</span><span>ATUALIZAÇÃO EM TEMPO REAL</span></div><div id="storeRowLivePreview" class="store-row-preview"><div class="store-row-preview-heading"><span id="storeRowPreviewKicker">COLEÇÃO DE PACOTES</span><div id="storeRowPreviewTitle">NOVA FILEIRA</div></div><div id="storeRowPreviewProducts" class="store-row-preview-products"></div><small class="store-row-preview-admin">PRÉVIA · SOMENTE EQUIPE</small></div></div>
 <div class="field store-pack-field"><label for="storeEditPackName">Nome do pacote</label><input id="storeEditPackName" maxlength="70"></div>
 <div class="field store-pack-field"><label for="storeEditPackSubtitle">Subtítulo</label><input id="storeEditPackSubtitle" maxlength="90"></div>
 <div class="field store-pack-field span2"><label for="storeEditPackDescription">Descrição</label><textarea id="storeEditPackDescription" maxlength="400"></textarea></div>
@@ -1188,6 +1232,7 @@ function initSectorNavigation(){
  $('playerStoreSection').addEventListener('click',event=>{const adminButton=event.target.closest('[data-store-action]');if(adminButton){handleStoreAdminClick(event);return}const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
  $('storeAddRowBtn').addEventListener('click',addStoreRow);$('storeSaveDraftBtn').addEventListener('click',()=>persistStorefrontConfig(false));$('storePublishBtn').addEventListener('click',()=>{if(confirm('Publicar a versão atual da loja para os jogadores?'))persistStorefrontConfig(true)});
  $('storeEditorClose').addEventListener('click',closeStoreEditor);$('storeEditorCancel').addEventListener('click',closeStoreEditor);$('storeEditorForm').addEventListener('submit',applyStoreEditor);
+ $('storeEditorForm').addEventListener('input',event=>{if(storeEditorContext?.type==='row'&&event.target.closest('.store-row-field'))updateStoreRowPreview()});
  $('playerStoreSection').addEventListener('pointermove',event=>{
   if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
   const card=event.target.closest('.store-pack-card');if(!card)return;
@@ -1363,9 +1408,10 @@ function renderStoreRows(){
  root.innerHTML=rows.map((row,index)=>{
   const bannerClass=row.banner?'store-row-banner':'';
   const cards=(row.packages||[]).slice(0,3).map(pack=>'<article class="store-pack-card" data-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'"><div class="store-pack-art"><span class="pack-ribbon">'+escapeHtml(pack.ribbon||'PACOTE')+'</span>'+(pack.image?'<img class="store-pack-image" src="'+escapeHtml(pack.image)+'" alt="'+escapeHtml(pack.name)+'" onerror="this.style.opacity=.2">':'<div class="pack-glyph">✦</div>')+'<strong>'+escapeHtml(pack.name)+'</strong><small>'+escapeHtml(pack.subtitle||'')+'</small></div><button type="button" class="store-price-button" data-select-pack="'+escapeHtml(pack.id)+'" data-category="'+escapeHtml(row.id)+'">'+coinFormat(pack.price)+' OURO</button>'+(isStaff?'<div class="store-pack-admin"><button type="button" data-store-action="edit-pack" data-row="'+escapeHtml(row.id)+'" data-pack="'+escapeHtml(pack.id)+'">✎ Editar pacote</button></div>':'')+'</article>').join('');
-  return '<section class="store-category-row '+bannerClass+'" data-store-row="'+escapeHtml(row.id)+'"><div class="store-category-heading"><span class="store-kicker">'+escapeHtml(row.kicker||'COLEÇÃO DE PACOTES')+'</span><h4>'+escapeHtml(row.title||'NOVA FILEIRA')+'</h4></div>'+(isStaff?'<div class="store-row-admin"><strong>FILEIRA '+(index+1)+'</strong><div class="store-row-admin-actions"><button type="button" data-store-action="edit-row" data-row="'+escapeHtml(row.id)+'">✎ Editar nome / banner</button><button type="button" data-store-action="move-up" data-row="'+escapeHtml(row.id)+'" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-store-action="move-down" data-row="'+escapeHtml(row.id)+'" '+(index===rows.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-store-action="delete-row" data-row="'+escapeHtml(row.id)+'">Excluir</button></div></div>':'')+'<div class="player-store-products">'+cards+'</div></section>'
+  const visual={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,...(row.visual||{})};
+  return '<section class="store-category-row '+bannerClass+'" data-store-row="'+escapeHtml(row.id)+'" style="--store-row-height:'+visual.rowHeight+'px;--store-products-width:'+visual.productsWidth+'%;--store-products-gap:'+visual.productsGap+'px;--store-banner-x:'+visual.bannerX+'%;--store-banner-y:'+visual.bannerY+'%;--store-banner-zoom:'+visual.bannerZoom+'%;--store-art-height:'+visual.artHeight+'px;--store-heading-top:'+visual.headingTop+'px"><div class="store-category-heading"><span class="store-kicker">'+escapeHtml(row.kicker||'COLEÇÃO DE PACOTES')+'</span><h4>'+escapeHtml(row.title||'NOVA FILEIRA')+'</h4></div>'+(isStaff?'<div class="store-row-admin"><strong>FILEIRA '+(index+1)+'</strong><div class="store-row-admin-actions"><button type="button" data-store-action="edit-row" data-row="'+escapeHtml(row.id)+'">✎ Editar fileira</button><button type="button" data-store-action="move-up" data-row="'+escapeHtml(row.id)+'" '+(index===0?'disabled':'')+'>↑</button><button type="button" data-store-action="move-down" data-row="'+escapeHtml(row.id)+'" '+(index===rows.length-1?'disabled':'')+'>↓</button><button type="button" class="danger" data-store-action="delete-row" data-row="'+escapeHtml(row.id)+'">Excluir</button></div></div>':'')+'<div class="player-store-products">'+cards+'</div></section>'
  }).join('');
- rows.forEach(row=>{const el=root.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(el&&row.banner)el.style.backgroundImage='linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%),url("'+String(row.banner).replace(/["\\]/g,'')+'")'});
+ rows.forEach(row=>{const el=root.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(!el)return;const v={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,...(row.visual||{})};el.style.minHeight=v.rowHeight+'px';el.style.backgroundPosition=v.bannerX+'% '+v.bannerY+'%';el.style.backgroundSize=v.bannerZoom+'% auto';const products=el.querySelector('.player-store-products');if(products){products.style.width=v.productsWidth+'%';products.style.gap=v.productsGap+'px';products.querySelectorAll('.store-pack-image').forEach(img=>img.style.height=v.artHeight+'px')}if(row.banner)el.style.backgroundImage='linear-gradient(90deg,rgba(8,6,5,.06) 0%,rgba(8,6,5,.04) 38%,rgba(5,4,3,.12) 58%,rgba(5,4,3,.08) 100%),url("'+String(row.banner).split('"').join('').split('\\').join('')+'")'});
  if($('storeAdminToolbar'))$('storeAdminToolbar').style.display=isStaff?'flex':'none';
  const firstRow=rows[0],firstPack=firstRow?.packages?.[0];if(firstPack)selectStorePackage(firstPack.id,firstRow.id);
 }
@@ -1408,6 +1454,21 @@ async function persistStorefrontConfig(publish=false){
  }catch(error){$('storeAdminStatus').textContent='Falha ao salvar: '+error.message;return false}
  finally{if(button)button.disabled=false}
 }
+function updateStoreRowPreview(){
+ const context=storeEditorContext;if(!context||context.type!=='row')return;
+ const row=findStoreRow(context.rowId);if(!row)return;
+ const val=id=>Number($(id).value),visual={bannerX:val('storeEditBannerX'),bannerY:val('storeEditBannerY'),bannerZoom:val('storeEditBannerZoom'),rowHeight:val('storeEditRowHeight'),productsWidth:val('storeEditProductsWidth'),productsGap:val('storeEditProductsGap'),artHeight:val('storeEditArtHeight'),headingTop:val('storeEditHeadingTop')};
+ const labels={storeEditBannerX:'%',storeEditBannerY:'%',storeEditBannerZoom:'%',storeEditRowHeight:' px',storeEditProductsWidth:'%',storeEditProductsGap:' px',storeEditArtHeight:' px',storeEditHeadingTop:' px'};
+ Object.entries({storeEditBannerX:visual.bannerX,storeEditBannerY:visual.bannerY,storeEditBannerZoom:visual.bannerZoom,storeEditRowHeight:visual.rowHeight,storeEditProductsWidth:visual.productsWidth,storeEditProductsGap:visual.productsGap,storeEditArtHeight:visual.artHeight,storeEditHeadingTop:visual.headingTop}).forEach(([id,value])=>$(id+'Value').textContent=value+labels[id]);
+ $('storeRowPreviewTitle').textContent=$('storeEditRowName').value||'NOVA FILEIRA';$('storeRowPreviewKicker').textContent=$('storeEditRowKicker').value||'COLEÇÃO DE PACOTES';
+ const preview=$('storeRowLivePreview');preview.style.minHeight=Math.max(150,visual.rowHeight*.58)+'px';
+ const banner=$('storeEditBanner').value.trim().replaceAll('"','').replaceAll('\\','');
+ preview.style.backgroundImage=banner?'linear-gradient(90deg,rgba(5,4,3,.04),rgba(5,4,3,.12)),url("'+banner+'")':'none';preview.style.backgroundSize=visual.bannerZoom+'% auto';preview.style.backgroundPosition=visual.bannerX+'% '+visual.bannerY+'%';
+ preview.querySelector('.store-row-preview-heading').style.top=(visual.headingTop*.58)+'px';
+ const products=$('storeRowPreviewProducts');products.style.width=visual.productsWidth+'%';products.style.gap=Math.max(1,visual.productsGap*.58)+'px';
+ products.innerHTML=(row.packages||[]).slice(0,3).map(pack=>'<div>'+(pack.image?'<img src="'+escapeHtml(pack.image)+'" alt="">':'<div style="height:90px;display:grid;place-items:center;color:#d7b878">✦</div>')+'<span>'+escapeHtml(pack.name||'Pacote')+'</span></div>').join('');
+ products.querySelectorAll('img').forEach(img=>img.style.height=Math.max(65,visual.artHeight*.48)+'px');
+}
 function openStoreEditor(type,rowId,packId){
  if(!isStaff)return;
  const row=findStoreRow(rowId);if(!row)return;
@@ -1417,6 +1478,9 @@ function openStoreEditor(type,rowId,packId){
  document.querySelectorAll('.store-pack-field').forEach(el=>el.style.display=type==='pack'?'block':'none');
  $('storeEditorTitle').textContent=type==='row'?'Editar fileira':'Editar pacote';
  $('storeEditRowName').value=row.title||'';$('storeEditRowKicker').value=row.kicker||'';$('storeEditBanner').value=row.banner||'';
+ const visual={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,...(row.visual||{})};
+ [['storeEditBannerX',visual.bannerX],['storeEditBannerY',visual.bannerY],['storeEditBannerZoom',visual.bannerZoom],['storeEditRowHeight',visual.rowHeight],['storeEditProductsWidth',visual.productsWidth],['storeEditProductsGap',visual.productsGap],['storeEditArtHeight',visual.artHeight],['storeEditHeadingTop',visual.headingTop]].forEach(([id,value])=>$(id).value=value);
+ updateStoreRowPreview();
  $('storeEditPackName').value=pack?.name||'';$('storeEditPackSubtitle').value=pack?.subtitle||'';$('storeEditPackDescription').value=pack?.description||'';
  $('storeEditPackPrice').value=pack?.price??0;$('storeEditPackCount').value=pack?.count??5;$('storeEditPackImage').value=pack?.image||'';
  $('storeEditPackRibbon').value=pack?.ribbon||'';$('storeEditPackRates').value=storeRateLines(pack?.rates||[]);
@@ -1430,6 +1494,7 @@ function applyStoreEditor(event){
   row.title=$('storeEditRowName').value.trim()||'NOVA FILEIRA';
   row.kicker=$('storeEditRowKicker').value.trim();
   row.banner=$('storeEditBanner').value.trim();
+  row.visual={bannerX:Number($('storeEditBannerX').value),bannerY:Number($('storeEditBannerY').value),bannerZoom:Number($('storeEditBannerZoom').value),rowHeight:Number($('storeEditRowHeight').value),productsWidth:Number($('storeEditProductsWidth').value),productsGap:Number($('storeEditProductsGap').value),artHeight:Number($('storeEditArtHeight').value),headingTop:Number($('storeEditHeadingTop').value)};
  }else{
   const pack=findStorePack(rowId,packId);if(!pack)return;
   const price=Number($('storeEditPackPrice').value),count=Number($('storeEditPackCount').value);
