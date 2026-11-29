@@ -1644,7 +1644,6 @@ async function handlePackOpeningAction(){
  if(!packOpeningResult){
   const pack=selectedStorePackage;if(!pack||!cloudUser||!isPlayer||staffPlayerPreviewMode)return;
   packOpeningBusy=true;$('packOpeningAction').disabled=true;$('packOpeningStatus').textContent='Invocando o destino… verificando saldo e preparando as cartas.';
-  $('packOpeningModal').classList.add('is-opening');
   let data;
   try{
    const response=await sb.rpc('open_player_pack',{p_pack_id:pack.id,p_request_id:packOpeningRequestId});
@@ -1658,9 +1657,11 @@ async function handlePackOpeningAction(){
    packOpeningRequestId=crypto.randomUUID();packOpeningBusy=false;return;
   }
   packOpeningResult=data||{};
+  $('packOpeningModal').classList.add('is-opening');
+  const openingRefresh=Promise.all([loadPlayerCollection(),loadPlayerPortal()]).catch(error=>console.warn('Atualização do perfil após abertura:',error));
+  await new Promise(resolve=>setTimeout(resolve,1550));
   const received=(data?.cards||[]).map(item=>({...cards.find(c=>c.id===item.id),...item})).filter(item=>item.id);
   packOpeningResult.cards=received;
-  Promise.all([loadPlayerCollection(),loadPlayerPortal()]).catch(error=>console.warn('Atualização do perfil após abertura:',error));
   $('packOpeningModal').classList.remove('is-opening');$('packOpeningModal').classList.add('is-opened');
   $('packOpeningStatus').textContent='O selo se rompeu. As cartas já foram adicionadas à sua coleção.';
   $('packOpeningStageCopy').textContent='O destino foi escrito. Revele suas relíquias.';
