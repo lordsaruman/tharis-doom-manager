@@ -1224,6 +1224,7 @@ function setSector(name){
  if(isPlayer&&!['library','rules','store'].includes(name))return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
+ const portal=$('playerPortal');if(portal&&(isPlayer||staffPlayerPreviewMode))portal.style.display=name==='store'?'block':'none';
  if(name==='development')loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));
  if(name==='admin'){loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}
 }
@@ -3315,7 +3316,7 @@ async function handleSession(session){
  }
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
- if(isPlayer)document.body.classList.add('player-mode');
+ if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  libraryView='library';collectionHighlight=false;playerCollection=new Map();
  if(cloudUser&&isPlayer){
   try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
