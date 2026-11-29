@@ -665,17 +665,17 @@ footer:before{
 @media(max-width:760px){.deck-builder{padding:8px}.deck-builder-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(260px,.9fr);overflow:auto}.deck-catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.deck-catalog-filters input{grid-column:1/-1}.deck-catalog-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.deck-card canvas{width:min(100%,110px)}.deck-analysis-panel{min-height:260px}.deck-builder-head-actions .hint{display:none}}
 
 .player-mode .sector-view{display:none!important}
-.player-mode .sector-nav{display:none!important}
+.player-mode .sector-nav{display:flex!important}.player-mode .sector-nav>*:not(#storeBtn){display:none!important}
 .player-mode #playerPortal{display:block!important}
 .player-mode #sector-store.active{display:block!important}
-.player-mode header .actions :not(#authBtn):not(#logoutBtn):not(#gameAreaBtn):not(#cloudStatus):not(#storeBtn):not(#headerPlayerProfile){display:none!important}
-.header-store-button{order:-20;margin-right:auto;border-color:#927343!important;color:#e8ca91!important;background:linear-gradient(180deg,#332719,#1b140d)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.12em}
+.player-mode header .actions :not(#authBtn):not(#logoutBtn):not(#cloudStatus):not(#headerPlayerProfile){display:none!important}
+.header-store-button{border-color:#927343!important;color:#e8ca91!important;background:linear-gradient(180deg,#332719,#1b140d)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.12em}
 .header-store-button:hover{border-color:#d5b879!important;box-shadow:0 0 14px #b8955940}
-.header-game-button{order:30;margin-left:auto;border-color:#927343!important;color:#f0d9ac!important;background:linear-gradient(180deg,#40301d,#21170e)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.06em}
+.header-game-button{border-color:#927343!important;color:#f0d9ac!important;background:linear-gradient(180deg,#40301d,#21170e)!important;font-family:'Cinzel',Georgia,serif!important;letter-spacing:.06em}
 .header-player-profile{order:20}
 .store-sector{max-width:1250px;margin:30px auto 50px;padding:0 18px}
 .store-sector-inner .player-store-section{margin-top:0}
-@media(max-width:850px){.header-store-button,.header-game-button{font-size:10px!important;padding:8px 9px!important}.store-sector{margin-top:18px}}
+@media(max-width:850px){.header-store-button,.header-game-button{font-size:10px!important;padding:8px 9px!important;min-width:0}.sector-nav{gap:6px;padding:10px 8px}.sector-nav button{min-width:120px}.store-sector{margin-top:18px}}
 .player-portal{display:none;max-width:1050px;margin:34px auto;padding:0 18px 50px}
 .player-hero{background:linear-gradient(135deg,#28202c,#17191f 70%);border:1px solid #665039;border-radius:14px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .player-hero h2{font-family:Georgia,serif;font-size:clamp(24px,4vw,36px);margin:0 0 5px;color:#e5c58b}
@@ -770,11 +770,11 @@ footer:before{
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
  <div class="actions">
-  <button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button><span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button><button id="gameAreaBtn" class="header-game-button" style="display:none">Minha área de jogo</button>
+<span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button></nav>
+<nav class="sector-nav" aria-label="Setores do gerenciador"><button type="button" data-sector="library" class="active">Biblioteca</button><button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">MINHA ÁREA DO JOGO</button><button type="button" data-sector="development">Desenvolvimento</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="rules">Regras e Glossário</button><button type="button" data-sector="admin">Administração</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
