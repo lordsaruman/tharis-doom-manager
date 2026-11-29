@@ -1542,7 +1542,7 @@ async function loadPlayerPortal(){
  if(!cloudUser)return;
  const [profile,wallet,transactions]=await Promise.all([sb.from('player_profiles').select('display_name').eq('user_id',cloudUser.id).maybeSingle(),sb.from('player_wallets').select('balance,lifetime_earned,lifetime_spent').eq('user_id',cloudUser.id).maybeSingle(),sb.from('wallet_transactions').select('amount,balance_after,reason,transaction_type,created_at').eq('player_id',cloudUser.id).order('created_at',{ascending:false}).limit(30)]);
  if(profile.error)throw profile.error;if(wallet.error)throw wallet.error;if(transactions.error)throw transactions.error;
- $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?(staffPlayerPreviewMode?'Pré-visualização do perfil de jogador · ':'Área de jogo da equipe · ':'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
+ $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?(staffPlayerPreviewMode?'Pré-visualização do perfil de jogador · ':'Área de jogo da equipe · '):'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  $('returnManagerBtn').style.display=isStaff?'inline-block':'none';$('returnManagerBtn').textContent='← Voltar ao gerenciador';
  $('playerBalance').textContent=coinFormat(wallet.data?.balance);$('playerEarned').textContent=coinFormat(wallet.data?.lifetime_earned);$('playerSpent').textContent=coinFormat(wallet.data?.lifetime_spent);updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  const rows=transactions.data||[];
