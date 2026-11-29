@@ -1400,6 +1400,7 @@ function initSectorNavigation(){
  $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
  $('playerStoreSection').addEventListener('click',event=>{const adminButton=event.target.closest('[data-store-action]');if(adminButton){handleStoreAdminClick(event);return}const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
  $('storeBuyButton').addEventListener('click',openSelectedStorePack);$('packOpeningAction').addEventListener('click',handlePackOpeningAction);
+$('packOpeningArt').addEventListener('click',()=>{if(!$('packOpeningAction').disabled)handlePackOpeningAction()});
 $('packAddCollectionButton').addEventListener('click',()=>{if(packOpeningSimulation){closePackOpeningModal();return}libraryView='collection';closePackOpeningModal();setSector('library');render();window.scrollTo({top:0,behavior:'smooth'})});
 $('packOpenAnotherButton').addEventListener('click',()=>{closePackOpeningModal();openSelectedStorePack()});
 $('packOpeningClose').addEventListener('click',closePackOpeningModal);
