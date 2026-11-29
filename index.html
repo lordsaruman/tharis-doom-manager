@@ -3868,8 +3868,28 @@ async function handleSession(session){
   try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
   catch(error){$('playerTransactions').innerHTML='<div class="player-empty">Não foi possível carregar o perfil: '+escapeHtml(error.message)+'</div>';console.error(error)}
  }else if(cloudUser){
-  try{await loadCollaboratorDirectory();fillTaskAssignees();await loadSharedNotes();await loadCreatureTraits();await loadVisualSettings();await loadStorefrontConfig();await loadCloudCards();await loadPlayerCollection();startCardsRealtime();await loadPlayerPortal();$('authModal').classList.remove('open')}
-  catch(error){cards=[];$('cloudStatus').textContent='Erro na sincronização';$('authMessage').textContent='Falha ao carregar biblioteca: '+error.message;console.error(error)}
+  // A biblioteca e a coleção são carregadas primeiro. Falhas em módulos auxiliares
+  // não podem apagar as cartas já sincronizadas.
+  try{
+   await loadCloudCards();
+   await loadPlayerCollection();
+   startCardsRealtime();
+   $('authModal').classList.remove('open');
+  }catch(error){
+   cards=[];$('cloudStatus').textContent='Erro ao carregar biblioteca';
+   $('authMessage').textContent='Falha ao sincronizar cartas: '+error.message;
+   console.error('Falha crítica na biblioteca:',error);
+  }
+  const optionalLoads=[
+   ['diretório da equipe',async()=>{await loadCollaboratorDirectory();fillTaskAssignees()}],
+   ['anotações compartilhadas',loadSharedNotes],
+   ['características',loadCreatureTraits],
+   ['configurações visuais',loadVisualSettings],
+   ['loja',loadStorefrontConfig]
+  ];
+  for(const [label,loader] of optionalLoads){
+   try{await loader()}catch(error){console.warn('Falha ao carregar '+label+':',error)}
+  }
  }else{
   stopCardsRealtime();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
