@@ -1041,6 +1041,78 @@ footer:before{
 @media(max-width:430px){.pack-reveal-grid{gap:3px}.pack-reveal-card-back:before{font-size:18px}.pack-reveal-card-name{font-size:7px}}
 
 
+
+/* BARRA DE NAVEGAÇÃO ESMERALDA · ARTES REFERENCIAIS */
+.sector-nav{
+ display:grid!important;
+ grid-template-columns:minmax(112px,166fr) minmax(130px,190fr) minmax(130px,190fr) minmax(205px,260fr) minmax(130px,190fr) minmax(130px,190fr) minmax(88px,100fr);
+ align-items:center;justify-items:stretch;gap:7px;
+ width:calc(100% - 28px);max-width:1540px;margin:12px auto 18px;padding:9px 13px;
+ border:2px solid #c6a45f;border-radius:13px;
+ background:linear-gradient(180deg,#174c39 0%,#0d3529 48%,#08251d 100%);
+ box-shadow:inset 0 1px 0 #e8d49a66,inset 0 -5px 12px #03140f99,0 5px 18px #0008,0 0 0 2px #49351e;
+ position:relative;z-index:2;
+}
+.sector-nav>button{
+ box-sizing:border-box;position:relative!important;isolation:isolate;
+ width:100%;min-width:0!important;max-width:100%;height:66px;min-height:66px;
+ margin:0!important;padding:7px 5px!important;top:0!important;
+ display:inline-flex;align-items:center;justify-content:center;justify-self:stretch;align-self:center;
+ border:0!important;border-radius:0!important;background-color:transparent!important;
+ color:#f5e7c3!important;font:700 clamp(9px,.78vw,12px) 'Cinzel',Georgia,serif!important;
+ letter-spacing:.055em!important;text-shadow:0 2px 3px #071a12,0 0 7px #071a12;
+ box-shadow:none!important;filter:drop-shadow(0 2px 2px #0008);
+ transition:transform .18s ease,filter .18s ease;
+}
+.sector-nav>button:hover{transform:translateY(-2px)!important;filter:drop-shadow(0 3px 5px #000b) brightness(1.12)}
+.sector-nav>button.active{filter:drop-shadow(0 0 7px #f4d78b) brightness(1.12)}
+.sector-nav>#playerProfileNav{background:url('assets/referencias/botao-perfil1.png') center/100% 100% no-repeat!important}
+.sector-nav>button[data-sector="library"],
+.sector-nav>button[data-sector="rules"],
+.sector-nav>button[data-sector="development"],
+.sector-nav>button[data-sector="admin"]{background:url('assets/referencias/botao-meio1.png') center/100% 100% no-repeat!important}
+.sector-nav>#storeBtn{background:url('assets/referencias/botao-loja1.png') center/100% 100% no-repeat!important}
+.sector-nav>.deck-library-nav-button{
+ width:100%;height:82px;min-height:82px;padding:8px 5px!important;
+ font-size:clamp(11px,.95vw,15px)!important;z-index:2;
+ filter:drop-shadow(0 3px 5px #000b) drop-shadow(0 0 7px #d7b56d66);
+}
+.sector-nav>.deck-library-nav-button:before{transform:scale(2.52)}
+.sector-nav>.deck-library-nav-button:hover:before{transform:scale(2.7675)}
+.sector-nav>.deck-library-nav-button span{transform:translateY(4px)}
+.sector-nav>.header-store-button{height:66px;min-height:66px;font-size:clamp(9px,.75vw,12px)!important}
+.sector-nav>.header-store-button:before,.sector-nav>.header-store-button:after{display:none!important;content:none!important}
+.sector-nav>.header-store-button.active{color:#fff7dc!important}
+.player-mode .sector-nav>*{display:none!important}
+.player-mode .sector-nav>#playerProfileNav,
+.player-mode .sector-nav>[data-sector="library"],
+.player-mode .sector-nav>[data-sector="rules"],
+.player-mode .sector-nav>#deckLibraryBtn,
+.player-mode .sector-nav>[data-sector="development"],
+.player-mode .sector-nav>[data-sector="admin"],
+.player-mode .sector-nav>#storeBtn{display:inline-flex!important}
+@media(max-width:1120px){
+ .sector-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .sector-nav>.deck-library-nav-button{grid-column:span 2;grid-row:1;height:78px;min-height:78px}
+ .sector-nav>#playerProfileNav{grid-column:1;grid-row:1}
+ .sector-nav>[data-sector="library"]{grid-column:2;grid-row:1}
+ .sector-nav>[data-sector="rules"]{grid-column:3;grid-row:1}
+ .sector-nav>[data-sector="development"]{grid-column:1;grid-row:2}
+ .sector-nav>[data-sector="admin"]{grid-column:2;grid-row:2}
+ .sector-nav>#storeBtn{grid-column:4;grid-row:2}
+}
+@media(max-width:650px){
+ .sector-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:calc(100% - 16px);padding:7px}
+ .sector-nav>button{height:58px;min-height:58px;font-size:9px!important}
+ .sector-nav>.deck-library-nav-button{grid-column:1/-1;grid-row:2;height:76px;min-height:76px}
+ .sector-nav>#playerProfileNav{grid-column:1;grid-row:1}
+ .sector-nav>[data-sector="library"]{grid-column:2;grid-row:1}
+ .sector-nav>[data-sector="rules"]{grid-column:1;grid-row:3}
+ .sector-nav>[data-sector="development"]{grid-column:2;grid-row:3}
+ .sector-nav>[data-sector="admin"]{grid-column:1;grid-row:4}
+ .sector-nav>#storeBtn{grid-column:2;grid-row:4}
+}
+
 /* NAVEGAÇÃO PRINCIPAL · ORDEM E ALINHAMENTO CONSISTENTES */
 .sector-nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;justify-items:stretch;gap:8px;width:100%;max-width:1540px;margin:0 auto;padding:12px clamp(12px,2vw,28px)}
 .sector-nav>button{box-sizing:border-box;width:100%;min-width:0!important;max-width:100%;height:64px;min-height:64px;margin:0!important;top:0!important;display:inline-flex;align-items:center;justify-content:center;justify-self:stretch;align-self:center;white-space:nowrap;font-size:clamp(9px,.82vw,12px);letter-spacing:.055em}
