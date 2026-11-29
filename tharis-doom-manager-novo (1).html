@@ -1417,7 +1417,7 @@ function setSector(name){
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
- $('adminPlayerView').style.display=name==='admin'?'block':'none';
+ $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
  $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
  if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));}}
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
