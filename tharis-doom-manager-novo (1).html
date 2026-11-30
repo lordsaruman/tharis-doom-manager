@@ -1479,6 +1479,7 @@ footer:before{
  <section id="sector-admin" class="sector-view">
   <div class="sector-heading"><div><h2>Administração</h2><p>Canal de contato com a equipe de Tharis Doom.</p></div></div>
 <div id="adminPlayerView" class="admin-player-view"><div class="admin-contact-hero"><span>✦ MENSAGEIRO REAL</span><h3>Fale com a Administração</h3><p>Envie dúvidas, sugestões ou relate problemas diretamente à equipe. Suas mensagens ficam vinculadas ao seu perfil.</p></div><div class="sector-panel"><form id="adminMessageForm" class="admin-message-form"><div class="field"><label for="adminMessageSubject">Assunto</label><input id="adminMessageSubject" maxlength="120" required placeholder="Sobre o que deseja falar?"></div><div class="field"><label for="adminMessageBody">Mensagem</label><textarea id="adminMessageBody" rows="5" maxlength="3000" required placeholder="Escreva sua mensagem para a equipe…"></textarea></div><button class="primary" id="adminMessageSend" type="submit">✉ Enviar mensagem</button><div id="adminMessageStatus" class="asset-status"></div></form></div><div class="sector-panel" style="margin-top:14px"><h3>MINHAS MENSAGENS</h3><div id="myAdminMessages" class="admin-message-list"></div></div></div><div id="adminStaffView" style="display:none">
+  <div class="sector-panel td-admin-shortcuts"><h3>✦ CENTRAL DA EQUIPE</h3><p class="hint">Acesse as ferramentas compartilhadas com colaboradores, acompanhe suas próprias conquistas e consulte as medalhas de toda a equipe.</p><div class="actions"><button type="button" id="tdAdminOpenMissions" class="primary">Missões e conquistas</button><button type="button" id="tdAdminOpenMedals">Meu salão de medalhas</button><button type="button" id="tdAdminOpenNotifications">Notificações</button></div><div class="hint">O painel de presença da equipe fica no rodapé da página.</div></div>
   <div class="sector-panel"><h3>FERRAMENTAS ADMINISTRATIVAS</h3><div class="sector-tools" id="adminTools"></div></div>
   <div class="sector-panel" style="margin-top:14px">
    <h3>PERFIS DE JOGADORES</h3>
@@ -1792,7 +1793,7 @@ function setSector(name){
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
  $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
  $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
- if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));tdPrepareMissionForm();tdLoadMissions().catch(e=>console.warn('Missões:',e));}}
+ if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));tdPrepareMissionForm();tdPrepareMedalUserSelect();tdLoadMissions().catch(e=>console.warn('Missões:',e));}}
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
 
  
@@ -4304,6 +4305,9 @@ $('tdMarkAllRead').addEventListener('click',tdMarkAllRead);
 $('tdAnnouncementForm').addEventListener('submit',tdSendAnnouncement);
 $('tdMissionCreateForm').addEventListener('submit',tdCreateMission);
 $('tdMedalUserSelect').addEventListener('change',e=>tdLoadMedalProfile(e.target.value||null));
+$('tdAdminOpenMissions').addEventListener('click',()=>{setSector('development');requestAnimationFrame(()=>document.getElementById('tdMissionList')?.scrollIntoView({behavior:'smooth',block:'start'}))});
+$('tdAdminOpenMedals').addEventListener('click',()=>{setSector('development');requestAnimationFrame(()=>document.getElementById('tdMedalHall')?.scrollIntoView({behavior:'smooth',block:'center'}))});
+$('tdAdminOpenNotifications').addEventListener('click',()=>$('tdNotificationsBtn').click());
 $('tdMissionList').addEventListener('change',e=>{const sel=e.target.closest('[data-td-mission-status]');if(sel)tdUpdateMission(sel.dataset.tdMissionStatus,sel.value)});
 $('tdMissionList').addEventListener('click',e=>{const btn=e.target.closest('[data-td-mission-delete]');if(btn)tdDeleteMission(btn.dataset.tdMissionDelete)});
 
@@ -4551,7 +4555,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-24">
+<meta name="td-app-version" content="20261130-25">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
