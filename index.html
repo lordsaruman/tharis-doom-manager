@@ -1418,7 +1418,7 @@ footer:before{
    </form>
    <div class="td-progress-summary" id="tdMyProgress"><div class="td-progress-chip"><b>0</b> pontos</div><div class="td-progress-chip"><b>0</b> missões concluídas</div></div>
    <div class="td-mission-grid" id="tdMissionList"><div class="activity-empty">Carregando missões…</div></div>
-   <div style="margin-top:18px"><h3>🏅 CONQUISTAS</h3><p class="hint">Medalhas permanentes desbloqueadas por contribuições reais aprovadas pela administração.</p><div class="td-achievement-grid" id="tdAchievementList"><div class="activity-empty">Carregando conquistas…</div></div></div>
+   <div style="margin-top:18px"><h3>🏅 CONQUISTAS</h3><p class="hint">Medalhas permanentes desbloqueadas por contribuições reais aprovadas pela administração.</p><div class="td-achievement-grid" id="tdAchievementList"><div class="activity-empty">Carregando conquistas…</div></div><div style="margin-top:18px"><h3>⚑ QUADRO DE CONTRIBUIÇÕES</h3><div id="tdContributionLeaderboard" class="td-achievement-grid"><div class="activity-empty">Carregando ranking…</div></div></div></div>
   </div>
   </div>
  </section>
@@ -4025,6 +4025,7 @@ async function tdStartPresence(){
  tdStaffChannel.on('postgres_changes',{event:'INSERT',schema:'public',table:'staff_notifications',filter:'user_id=eq.'+cloudUser.id},payload=>{
   tdNotifications.unshift(payload.new);tdRenderNotifications();tdUpdateNotificationBadge();
  });
+ tdStaffChannel.on('postgres_changes',{event:'*',schema:'public',table:'collaborator_missions'},()=>{if($('sector-development').classList.contains('active'))tdLoadMissions().catch(e=>console.warn('Sincronização de missões:',e))});
  tdStaffChannel.subscribe(async status=>{
   if(status==='SUBSCRIBED'){
    await tdStaffChannel.track({user_id:cloudUser.id,display_name:displayName,role:profileRole,online_at:new Date().toISOString()});
@@ -4075,6 +4076,8 @@ async function tdLoadMissions(){
  if(error)throw error;if(progressError)throw progressError;if(catalogError)throw catalogError;if(earnedError)throw earnedError;
  tdMissions=missions||[];tdAchievementCatalog=catalog||[];tdEarnedAchievements=earned||[];
  const mine=(progress||[]).find(p=>p.user_id===cloudUser.id)||{points:0,missions_completed:0};
+ const ranking=[...(progress||[])].sort((a,b)=>b.points-a.points||b.missions_completed-a.missions_completed).slice(0,8);
+ $('tdContributionLeaderboard').innerHTML=ranking.length?ranking.map((p,i)=>'<article class="td-achievement earned"><div class="td-ach-icon">'+(['🥇','🥈','🥉'][i]||'✦')+'</div><strong>'+escapeHtml(tdStaffName(p.user_id))+'</strong><p>'+p.points+' pontos · '+p.missions_completed+' missões aprovadas</p></article>').join(''):'<div class="activity-empty">Ainda não há contribuições pontuadas.</div>';
  $('tdMyProgress').innerHTML='<div class="td-progress-chip"><b>'+mine.points+'</b> pontos de contribuição</div><div class="td-progress-chip"><b>'+mine.missions_completed+'</b> missões aprovadas</div><div class="td-progress-chip"><b>'+tdEarnedAchievements.length+'</b> conquistas</div>';
  tdRenderMissions();tdRenderAchievements();
 }
@@ -4114,7 +4117,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
- $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';
+ $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
@@ -4410,7 +4413,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-17">
+<meta name="td-app-version" content="20261130-18">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
