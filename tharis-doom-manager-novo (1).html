@@ -1270,17 +1270,19 @@ footer:before{
 .td-animation-controls .field{margin-bottom:7px}
 .td-animation-controls output{color:#d8bd83;margin-left:5px}
 .td-animation-preview{font:12px 'Crimson Pro',Georgia,serif;color:#ad9e84;margin-top:6px}
-#preview.td-card-animated{transform-origin:center;will-change:filter,transform}
-#preview.td-card-animated[data-animation-style="glow"]{animation:tdCardGlow var(--td-animation-duration,4s) ease-in-out infinite}
-#preview.td-card-animated[data-animation-style="pulse"]{animation:tdCardPulse var(--td-animation-duration,4s) ease-in-out infinite}
-#preview.td-card-animated[data-animation-style="float"]{animation:tdCardFloat var(--td-animation-duration,4s) ease-in-out infinite}
-#preview.td-card-animated[data-animation-style="embers"]{animation:tdCardEmbers var(--td-animation-duration,4s) ease-in-out infinite}
+.preview-wrap{position:relative}
+#tdCardArtAnimationOverlay{position:absolute;left:50%;top:0;width:min(100%,408px);height:auto;aspect-ratio:408/771;transform:translateX(-50%);pointer-events:none;opacity:0;z-index:2;will-change:filter,transform;clip-path:inset(6.6% 6.1% 31.2% 6.1%);display:none}
+#tdCardArtAnimationOverlay.td-card-animated{display:block;opacity:1;transform:translateX(-50%);transform-origin:center}
+#tdCardArtAnimationOverlay.td-card-animated[data-animation-style="glow"]{animation:tdCardGlow var(--td-animation-duration,4s) ease-in-out infinite}
+#tdCardArtAnimationOverlay.td-card-animated[data-animation-style="pulse"]{animation:tdCardPulse var(--td-animation-duration,4s) ease-in-out infinite}
+#tdCardArtAnimationOverlay.td-card-animated[data-animation-style="float"]{animation:tdCardFloat var(--td-animation-duration,4s) ease-in-out infinite}
+#tdCardArtAnimationOverlay.td-card-animated[data-animation-style="embers"]{animation:tdCardEmbers var(--td-animation-duration,4s) ease-in-out infinite}
 @keyframes tdCardGlow{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #c99a4a00)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) drop-shadow(0 0 12px #d9a84a88)}}
 @keyframes tdCardPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12)));transform:scale(1.008)}}
 @keyframes tdCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-5px * var(--td-animation-strength,.5)))}}
 @keyframes tdCardEmbers{0%,100%{filter:brightness(1) sepia(0)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) sepia(.12)}}
 @media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#preview.td-card-animated{animation:none!important;filter:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){#tdCardArtAnimationOverlay.td-card-animated{animation:none!important;filter:none!important;transform:translateX(-50%)!important}}
 </style>
 </head>
 <body>
@@ -1565,6 +1567,7 @@ footer:before{
     </div>
    </div>
    <div class="preview-wrap">
+    <canvas id="tdCardArtAnimationOverlay" width="408" height="771" aria-hidden="true"></canvas>
     <div class="preview-actions card-secondary-actions preview-actions-top"><button id="saveBtnBottom" class="primary">Salvar carta</button><button id="pngBtnBottom">Exportar PNG</button><button id="deleteBtn" class="danger" style="display:none">Excluir</button></div>
     <canvas id="preview" width="408" height="771"></canvas>
     <div class="crop-controls" id="cropControls">
@@ -3341,17 +3344,29 @@ function openEditor(c=null){
  Object.keys(vals).forEach(k=>{const el=$(k);let value=c?.[k]??vals[k];if(k==='rarity')value=rarityKey(value);if((k==='faction'||k==='alignment')&&value&&el.options&&!Array.from(el.options).some(o=>o.value===value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.appendChild(opt)}if(el.type==='checkbox')el.checked=!!value;else el.value=value});renderTraitPicker(c?.trait||'');$('traitStatus').textContent='Marque todas as características aplicáveis à criatura.';$('newTraitInput').value='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';updateEffectLabel();updateCropLabels();$('modal').classList.add('open');updateCreationMode();updateCardAnimationPreview();drawCard($('preview'),{...vals,...(c||{}),image:imageData});
 }
 
+let tdAnimationFrame=0,tdAnimationLastCopy=0;
+function syncCardArtAnimationOverlay(timestamp=0){
+ const overlay=$('tdCardArtAnimationOverlay'),source=$('preview');
+ if(!$('modal').classList.contains('open')||!$('cardAnimationEnabled').checked){
+  if(tdAnimationFrame)cancelAnimationFrame(tdAnimationFrame);tdAnimationFrame=0;overlay?.classList.remove('td-card-animated');return;
+ }
+ if(timestamp-tdAnimationLastCopy>90){
+  const ctx=overlay.getContext('2d');
+  if(overlay.width!==source.width||overlay.height!==source.height){overlay.width=source.width;overlay.height=source.height}
+  ctx.clearRect(0,0,overlay.width,overlay.height);ctx.drawImage(source,0,0);tdAnimationLastCopy=timestamp;
+ }
+ tdAnimationFrame=requestAnimationFrame(syncCardArtAnimationOverlay);
+}
 function updateCardAnimationPreview(){
- const canvas=$('preview'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
- canvas.classList.toggle('td-card-animated',enabled);
- canvas.dataset.animationStyle=style;
- canvas.style.setProperty('--td-animation-strength',String(intensity/100));
- canvas.style.setProperty('--td-animation-duration',(8/(speed/50))+'s');
- $('cardAnimationControls').style.opacity=enabled?'1':'.48';
- $('cardAnimationControls').style.pointerEvents=enabled?'auto':'none';
- $('cardAnimationIntensityValue').textContent=intensity+'%';
- $('cardAnimationSpeedValue').textContent=speed+'%';
- $('cardAnimationStatus').textContent=enabled?'Prévia animada ativa: '+({glow:'brilho mágico',pulse:'pulso de energia',float:'flutuação sutil',embers:'brilho de brasas'}[style]||style)+'. O efeito envolve a carta inteira nesta primeira versão.':'Animação desativada. Ative para visualizar o efeito na prévia.';
+ const overlay=$('tdCardArtAnimationOverlay'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
+ overlay.classList.toggle('td-card-animated',enabled);overlay.dataset.animationStyle=style;
+ overlay.style.setProperty('--td-animation-strength',String(intensity/100));
+ overlay.style.setProperty('--td-animation-duration',(8/(speed/50))+'s');
+ $('cardAnimationControls').style.opacity=enabled?'1':'.48';$('cardAnimationControls').style.pointerEvents=enabled?'auto':'none';
+ $('cardAnimationIntensityValue').textContent=intensity+'%';$('cardAnimationSpeedValue').textContent=speed+'%';
+ $('cardAnimationStatus').textContent=enabled?'Efeito aplicado somente à ilustração. Moldura, bordas, ornamentos e textos permanecem estáticos.':'Animação desativada. Ative para visualizar o efeito somente na ilustração.';
+ if(enabled&&!tdAnimationFrame){tdAnimationLastCopy=0;tdAnimationFrame=requestAnimationFrame(syncCardArtAnimationOverlay)}
+ else if(!enabled&&tdAnimationFrame){cancelAnimationFrame(tdAnimationFrame);tdAnimationFrame=0;overlay.getContext('2d').clearRect(0,0,overlay.width,overlay.height)}
 }
 ['cardAnimationEnabled','cardAnimationStyle','cardAnimationIntensity','cardAnimationSpeed'].forEach(id=>$(id).addEventListener('input',updateCardAnimationPreview));
 
@@ -4210,7 +4225,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-14">
+<meta name="td-app-version" content="20261130-15">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
