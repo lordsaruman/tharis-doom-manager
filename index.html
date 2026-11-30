@@ -1554,6 +1554,13 @@ footer:before{
 <div class="modal" id="tdHubModal"><div class="dialog">
  <div class="dialog-head"><h2>Central de notificações</h2><button type="button" id="tdHubClose">✕ Fechar</button></div>
  <div class="hint">Avisos pessoais, novas missões, aprovações e conquistas.</div>
+ <form id="tdAnnouncementForm" class="sector-panel" style="display:none;margin-top:12px">
+  <h3>ENVIAR COMUNICADO À EQUIPE</h3>
+  <div class="field"><label for="tdAnnouncementTitle">Título</label><input id="tdAnnouncementTitle" maxlength="140" required placeholder="Ex.: Reunião de desenvolvimento"></div>
+  <div class="field"><label for="tdAnnouncementBody">Mensagem</label><textarea id="tdAnnouncementBody" rows="3" maxlength="1000" placeholder="Escreva um aviso para os colaboradores."></textarea></div>
+  <button type="submit" class="primary" id="tdAnnouncementSend">Enviar para todos os colaboradores</button>
+  <div class="hint" id="tdAnnouncementStatus" aria-live="polite"></div>
+ </form>
  <div class="td-hub-tabs"><button type="button" class="active" data-hub-tab="all">Todas</button><button type="button" data-hub-tab="unread">Não lidas</button><button type="button" id="tdMarkAllRead">Marcar todas como lidas</button></div>
  <div class="td-hub-list" id="tdNotificationList"><div class="activity-empty">Entre para consultar suas notificações.</div></div>
 </div></div>
@@ -4043,6 +4050,20 @@ function tdRenderNotifications(){
  const rows=tdNotifications.filter(n=>tdNotificationTab==='all'||!n.read_at);
  $('tdNotificationList').innerHTML=rows.length?rows.map(n=>'<article class="td-notification '+(!n.read_at?'unread':'')+'"><strong>'+escapeHtml(n.title)+'</strong><p>'+escapeHtml(n.body||'')+'</p><small>'+escapeHtml(tdFormatDate(n.created_at))+(n.read_at?' · Lida':' · Não lida')+'</small></article>').join(''):'<div class="activity-empty">Nenhuma notificação nesta aba.</div>';
 }
+async function tdSendAnnouncement(e){
+ e.preventDefault();if(!isAdmin||!cloudUser)return;
+ const title=$('tdAnnouncementTitle').value.trim(),body=$('tdAnnouncementBody').value.trim();
+ if(!title)return;
+ const btn=$('tdAnnouncementSend');btn.disabled=true;$('tdAnnouncementStatus').textContent='Enviando…';
+ const {data:recipients,error:recipientError}=await sb.from('profiles').select('id').eq('role','collaborator');
+ if(recipientError){btn.disabled=false;$('tdAnnouncementStatus').textContent='Falha ao localizar colaboradores: '+recipientError.message;return}
+ if(!recipients?.length){btn.disabled=false;$('tdAnnouncementStatus').textContent='Não há colaboradores cadastrados para receber o comunicado.';return}
+ const payload=recipients.map(p=>({user_id:p.id,title,body,kind:'info'}));
+ const {error}=await sb.from('staff_notifications').insert(payload);
+ btn.disabled=false;
+ if(error){$('tdAnnouncementStatus').textContent='Falha ao enviar: '+error.message;return}
+ $('tdAnnouncementForm').reset();$('tdAnnouncementStatus').textContent='Comunicado enviado para '+payload.length+' colaborador(es).';await tdLoadNotifications();
+}
 async function tdLoadNotifications(){
  if(!cloudUser||!isStaff)return;
  const {data,error}=await sb.from('staff_notifications').select('id,user_id,title,body,kind,read_at,created_at').eq('user_id',cloudUser.id).order('created_at',{ascending:false}).limit(60);
@@ -4111,7 +4132,7 @@ function tdPrepareMissionForm(){
 
 async function handleSession(session){
  cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
- cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;profileRole=null;tdStopPresence();document.body.classList.remove('player-mode');
+ cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;profileRole=null;tdStopPresence();$('tdAnnouncementForm').style.display='none';document.body.classList.remove('player-mode');
  if(cloudUser){
   $('authModal').classList.remove('open');$('cloudStatus').textContent='Online · verificando acesso…';
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
@@ -4148,7 +4169,7 @@ async function handleSession(session){
   for(const [label,loader] of optionalLoads){
    try{await loader()}catch(error){console.warn('Falha ao carregar '+label+':',error)}
   }
-  if(isStaff){try{tdPrepareMissionForm();$('tdMissionCreateForm').style.display=isAdmin?'grid':'none';await tdLoadNotifications();await tdLoadMissions();tdStartPresence()}catch(error){console.warn('Falha ao iniciar central de colaboradores:',error)}}
+  if(isStaff){try{tdPrepareMissionForm();$('tdMissionCreateForm').style.display=isAdmin?'grid':'none';$('tdAnnouncementForm').style.display=isAdmin?'block':'none';await tdLoadNotifications();await tdLoadMissions();tdStartPresence()}catch(error){console.warn('Falha ao iniciar central de colaboradores:',error)}}
  }else{
   stopCardsRealtime();tdStopPresence();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
@@ -4165,6 +4186,7 @@ $('tdHubClose').addEventListener('click',()=>$('tdHubModal').classList.remove('o
 $('tdHubModal').addEventListener('click',e=>{if(e.target===$('tdHubModal'))$('tdHubModal').classList.remove('open')});
 document.querySelectorAll('[data-hub-tab]').forEach(btn=>btn.addEventListener('click',()=>{tdNotificationTab=btn.dataset.hubTab;document.querySelectorAll('[data-hub-tab]').forEach(b=>b.classList.toggle('active',b===btn));tdRenderNotifications()}));
 $('tdMarkAllRead').addEventListener('click',tdMarkAllRead);
+$('tdAnnouncementForm').addEventListener('submit',tdSendAnnouncement);
 $('tdMissionCreateForm').addEventListener('submit',tdCreateMission);
 $('tdMissionList').addEventListener('change',e=>{const sel=e.target.closest('[data-td-mission-status]');if(sel)tdUpdateMission(sel.dataset.tdMissionStatus,sel.value)});
 $('tdMissionList').addEventListener('click',e=>{const btn=e.target.closest('[data-td-mission-delete]');if(btn)tdDeleteMission(btn.dataset.tdMissionDelete)});
@@ -4413,7 +4435,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-18">
+<meta name="td-app-version" content="20261130-19">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
