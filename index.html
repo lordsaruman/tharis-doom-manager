@@ -1241,6 +1241,24 @@ footer:before{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+<style id="card-editor-independent-scroll">
+/* Editor de cartas: campos e prévia com rolagens independentes */
+#modal > .dialog{height:94vh;max-height:94vh;overflow:hidden;display:flex;flex-direction:column;}
+#modal > .dialog > .dialog-head{flex:0 0 auto;}
+#modal .editor{flex:1 1 auto;min-height:0;overflow:hidden;align-items:stretch;}
+#modal .editor > div:first-child{min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 10px 18px 0;}
+#modal .preview-wrap{min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;align-content:start;justify-items:center;padding:12px;}
+#modal .preview-wrap canvas{flex:0 0 auto;}
+#modal .preview-wrap .crop-controls,#modal .preview-wrap .image-tools,#modal .preview-wrap .image-quality-status{flex:0 0 auto;}
+@media(max-width:800px){
+ #modal > .dialog{height:94dvh;max-height:94dvh;}
+ #modal .editor{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+ #modal .preview-wrap{order:-1;width:100%;}
+ #modal .editor > div:first-child{width:100%;}
+ #modal .preview-wrap canvas{width:min(58vw,220px);max-height:none;}
+}
+</style>
 </head>
 <body>
 <header>
@@ -4143,7 +4161,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-10">
+<meta name="td-app-version" content="20261130-11">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
