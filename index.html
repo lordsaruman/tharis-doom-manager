@@ -1327,7 +1327,44 @@ footer:before{
 .td-progress-chip b{font:600 18px 'Cinzel',Georgia,serif;margin-right:4px}
 @media(max-width:760px){.td-mission-admin-form{grid-template-columns:1fr 1fr}.td-mission-admin-form .field:first-child{grid-column:1/-1}#tdOnlinePanel{bottom:8px;left:8px} }
 </style>
-</head>
+
+<style id="td-medal-hall-styles">
+.td-medal-hall{margin-top:20px;padding:16px;border:1px solid #765c35;border-radius:9px;background:radial-gradient(ellipse at 50% -25%,#70532b55,transparent 60%),linear-gradient(145deg,#21190f,#100d09);box-shadow:inset 0 1px #d4b87922,0 10px 25px #0005}
+.td-medal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.td-medal-heading h3{margin:0;color:#e7d1a4;font:600 16px 'Cinzel',Georgia,serif;letter-spacing:.09em}
+.td-medal-heading p{margin:5px 0;color:#b8a585;font-size:13px}
+.td-medal-user-select{min-width:210px;max-width:100%}
+.td-medal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.td-medal-stat{padding:10px;border:1px solid #5c472c;border-radius:6px;background:#100d0a;text-align:center}
+.td-medal-stat span{display:block;color:#ad9876;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.td-medal-stat strong{display:block;color:#ead6ac;font:600 24px 'Cinzel',Georgia,serif;margin-top:3px}
+.td-medal-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.td-medal-category{padding:12px;border:1px solid #59452d;border-radius:7px;background:linear-gradient(145deg,#2a2117,#17120d)}
+.td-medal-category h4{margin:0 0 3px;color:#e2c998;font:600 12px 'Cinzel',Georgia,serif;letter-spacing:.08em}
+.td-medal-category>p{margin:0 0 8px;color:#ad9c7e;font-size:12px}
+.td-medal-ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.td-medal-rank{text-align:center;min-width:0;padding:5px 2px;border:1px solid #4b3c29;border-radius:5px;background:#100d0a;opacity:.43;filter:saturate(.35)}
+.td-medal-rank.earned{opacity:1;filter:none;border-color:var(--medal-edge);background:linear-gradient(180deg,var(--medal-bg),#100d0a 75%);box-shadow:0 0 13px var(--medal-glow),inset 0 0 10px var(--medal-glow)}
+.td-medal-rank svg{display:block;width:100%;max-width:72px;height:auto;margin:0 auto 2px;overflow:visible}
+.td-medal-rank strong{display:block;font:600 10px 'Cinzel',Georgia,serif;color:var(--medal-text)}
+.td-medal-rank small{display:block;color:#bba98a;font-size:9px;line-height:1.2;margin-top:2px}
+.td-medal-rank.earned .td-medal-art{animation:tdMedalBreath 4.8s ease-in-out infinite}
+.td-medal-rank.earned[data-rank="silver"] .td-medal-art{animation:tdMedalSilver 3.2s ease-in-out infinite}
+.td-medal-rank.earned[data-rank="gold"] .td-medal-art{animation:tdMedalGold 2.4s ease-in-out infinite}
+.td-medal-rank.earned[data-rank="platinum"] .td-medal-art{animation:tdMedalPlatinum 1.65s ease-in-out infinite}
+.td-medal-rank.earned[data-rank="gold"] .td-medal-spark,.td-medal-rank.earned[data-rank="platinum"] .td-medal-spark{animation:tdMedalSpark 1.3s linear infinite;transform-origin:50% 50%}
+.td-medal-progress{height:5px;margin-top:12px;border-radius:8px;background:#080706;overflow:hidden}
+.td-medal-progress span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8b6937,#e9ce8c);box-shadow:0 0 8px #d7ae61}
+.td-medal-next{margin-top:5px;color:#b8a585;font-size:11px}
+.td-medal-empty{padding:12px;border:1px dashed #6a5434;border-radius:6px;color:#bca984;font-size:13px}
+@keyframes tdMedalBreath{0%,100%{filter:drop-shadow(0 0 2px var(--medal-glow));transform:translateY(0)}50%{filter:drop-shadow(0 0 5px var(--medal-glow));transform:translateY(-1px)}}
+@keyframes tdMedalSilver{0%,100%{filter:drop-shadow(0 0 3px #aebbc9);transform:translateY(0)}50%{filter:drop-shadow(0 0 9px #d8e2ee);transform:translateY(-2px)}}
+@keyframes tdMedalGold{0%,100%{filter:drop-shadow(0 0 5px #dba83e);transform:scale(1)}50%{filter:drop-shadow(0 0 14px #ffe18a);transform:scale(1.045)}}
+@keyframes tdMedalPlatinum{0%,100%{filter:drop-shadow(0 0 7px #b9d9f5) drop-shadow(0 0 2px #fff);transform:scale(1)}50%{filter:drop-shadow(0 0 18px #c9eaff) drop-shadow(0 0 8px #fff);transform:scale(1.075)}}
+@keyframes tdMedalSpark{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.td-medal-rank.earned .td-medal-art,.td-medal-rank.earned .td-medal-spark{animation:none!important}}
+@media(max-width:560px){.td-medal-stats{grid-template-columns:1fr 1fr}.td-medal-ranks{gap:2px}.td-medal-rank{padding:4px 1px}.td-medal-rank strong{font-size:9px}}
+</style></head>
 <body>
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
@@ -1418,7 +1455,14 @@ footer:before{
    </form>
    <div class="td-progress-summary" id="tdMyProgress"><div class="td-progress-chip"><b>0</b> pontos</div><div class="td-progress-chip"><b>0</b> missões concluídas</div></div>
    <div class="td-mission-grid" id="tdMissionList"><div class="activity-empty">Carregando missões…</div></div>
-   <div style="margin-top:18px"><h3>🏅 CONQUISTAS</h3><p class="hint">Medalhas permanentes desbloqueadas por contribuições reais aprovadas pela administração.</p><div class="td-achievement-grid" id="tdAchievementList"><div class="activity-empty">Carregando conquistas…</div></div><div style="margin-top:18px"><h3>⚑ QUADRO DE CONTRIBUIÇÕES</h3><div id="tdContributionLeaderboard" class="td-achievement-grid"><div class="activity-empty">Carregando ranking…</div></div></div></div>
+   <div style="margin-top:18px"><h3>🏅 CONQUISTAS</h3><p class="hint">Medalhas permanentes desbloqueadas por contribuições reais aprovadas pela administração.</p><div class="td-achievement-grid" id="tdAchievementList"><div class="activity-empty">Carregando conquistas…</div></div><section class="td-medal-hall" id="tdMedalHall">
+ <div class="td-medal-heading"><div><h3>✧ SALÃO DE MEDALHAS</h3><p>Conquistas individuais, registradas permanentemente no histórico de cada colaborador.</p></div>
+  <select id="tdMedalUserSelect" class="td-medal-user-select" aria-label="Selecionar colaborador" style="display:none"><option value="">Meu perfil</option></select>
+ </div>
+ <div class="td-medal-stats" id="tdMedalStats"><div class="td-medal-stat"><span>Cartas criadas</span><strong>—</strong></div><div class="td-medal-stat"><span>Missões aprovadas</span><strong>—</strong></div><div class="td-medal-stat"><span>Pontos</span><strong>—</strong></div></div>
+ <div id="tdMedalCategories" class="td-medal-categories"><div class="td-medal-empty">Carregando medalhas pessoais…</div></div>
+ <p class="hint" style="margin:12px 0 0">Bronze · Prata · Ouro · Platina. A intensidade da aura e do movimento cresce conforme o nível conquistado.</p>
+</section><div style="margin-top:18px"><h3>⚑ QUADRO DE CONTRIBUIÇÕES</h3><div id="tdContributionLeaderboard" class="td-achievement-grid"><div class="activity-empty">Carregando ranking…</div></div></div></div>
   </div>
   </div>
  </section>
@@ -4089,6 +4133,44 @@ function tdRenderMissions(){
   return '<article class="td-mission-card"><h4>'+escapeHtml(m.title)+'</h4><p>'+escapeHtml(m.description||'Sem descrição adicional.')+'</p><div class="td-mission-meta"><span>'+diffLabel[m.difficulty]+'</span><span>✦ '+m.points+' pontos</span><span>'+escapeHtml(tdStaffName(m.assigned_to))+'</span><span>'+statusLabel[m.status]+'</span>'+(m.due_at?'<span>Prazo: '+new Date(m.due_at+'T12:00:00').toLocaleDateString('pt-BR')+'</span>':'')+'</div>'+(canEdit?'<select data-td-mission-status="'+m.id+'" aria-label="Andamento da missão">'+options.map(v=>'<option value="'+v+'" '+(m.status===v?'selected':'')+'>'+statusLabel[v]+'</option>').join('')+'</select>':'')+(isAdmin?'<button type="button" class="danger" data-td-mission-delete="'+m.id+'" style="margin-top:8px">Excluir missão</button>':'')+'</article>';
  }).join(''):'<div class="activity-empty">Nenhuma missão atribuída a você no momento.</div>';
 }
+
+let tdMedalProfile=null,tdMedalTarget=null;
+const tdMedalRankNames={bronze:'Bronze',silver:'Prata',gold:'Ouro',platinum:'Platina'};
+const tdMedalRankColors={
+ bronze:{edge:'#a66a3d',bg:'#59351f',glow:'#9b5b31',text:'#d9a477',metal1:'#e5a66d',metal2:'#78401f',gem:'#f2c18b'},
+ silver:{edge:'#b7c4d1',bg:'#34404c',glow:'#aebdce',text:'#dce6ef',metal1:'#f4f8fc',metal2:'#748493',gem:'#e7f4ff'},
+ gold:{edge:'#d4a842',bg:'#60451b',glow:'#e6b84d',text:'#ffe3a0',metal1:'#fff0a5',metal2:'#a56b16',gem:'#fff7cf'},
+ platinum:{edge:'#b8dcf4',bg:'#354d65',glow:'#9cdbff',text:'#e4f5ff',metal1:'#ffffff',metal2:'#7c9eb9',gem:'#e9fbff'}
+};
+function tdMedalSvg(rank){
+ const c=tdMedalRankColors[rank]||tdMedalRankColors.bronze,uid='medal'+rank;
+ return '<svg class="td-medal-art" viewBox="0 0 100 112" role="img" aria-label="Medalha '+tdMedalRankNames[rank]+'"><defs><linearGradient id="'+uid+'Metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.metal1+'"/><stop offset=".48" stop-color="'+c.edge+'"/><stop offset="1" stop-color="'+c.metal2+'"/></linearGradient><radialGradient id="'+uid+'Gem"><stop stop-color="#fff"/><stop offset=".4" stop-color="'+c.gem+'"/><stop offset="1" stop-color="'+c.metal2+'"/></radialGradient><linearGradient id="'+uid+'Ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.metal1+'"/><stop offset="1" stop-color="'+c.metal2+'"/></linearGradient></defs><g opacity=".96"><path d="M31 5h15l4 28-14 10-13-12z" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M54 5h15l8 26-13 12-14-10z" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M31 5l10 6-9 20-9-1zM69 5l-10 6 9 20 9-1z" fill="#fff" opacity=".22"/></g><g class="td-medal-spark" fill="none" stroke="'+c.gem+'" stroke-width="1.2" opacity=".9"><path d="M50 1v12M44 7h12M83 28v10M78 33h10M17 29v9M13 33h9"/></g><circle cx="50" cy="65" r="36" fill="#100d0a" stroke="'+c.edge+'" stroke-width="3"/><circle cx="50" cy="65" r="32" fill="url(#'+uid+'Metal)" stroke="'+c.metal1+'" stroke-width="1.2"/><circle cx="50" cy="65" r="27" fill="#17120c" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M50 41l5.5 12 13 1.5-9.5 9 2.5 13-11.5-6.5-11.5 6.5 2.5-13-9.5-9L45 53z" fill="url(#'+uid+'Gem)" stroke="'+c.metal1+'" stroke-width="1"/><circle cx="50" cy="65" r="5" fill="#fff" opacity=".75"/><path d="M25 61q3-17 18-21M75 61q-3-17-18-21" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/><path d="M18 88l-4 17 13-6 9 8 5-17M82 88l4 17-13-6-9 8-5-17" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><circle cx="50" cy="65" r="40" fill="none" stroke="'+c.gem+'" stroke-width=".8" stroke-dasharray="2 4" opacity=".75"/></svg>';
+}
+function tdRenderMedalProfile(data){
+ tdMedalProfile=data;const stats=data.stats||{},medals=data.medals||[];
+ $('tdMedalStats').innerHTML=[['Cartas criadas',stats.cards_created||0],['Missões aprovadas',stats.missions_completed||0],['Pontos',stats.points||0]].map(([label,value])=>'<div class="td-medal-stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+ const groups=[{metric:'cards_created',title:'ARTÍFICE DE CARTAS',desc:'Produção de cartas originais para o jogo.',value:stats.cards_created||0},{metric:'missions_completed',title:'CAMPEÃO DE MISSÕES',desc:'Missões concluídas e aprovadas pela administração.',value:stats.missions_completed||0},{metric:'points',title:'DEDICAÇÃO À FORJA',desc:'Pontos recebidos por contribuições aprovadas.',value:stats.points||0}];
+ $('tdMedalCategories').innerHTML=groups.map(g=>{
+  const ranks=['bronze','silver','gold','platinum'].map(rank=>{
+   const m=medals.find(x=>x.metric===g.metric&&x.rank===rank),earned=!!m?.awarded_at,threshold=m?.threshold||0,c=tdMedalRankColors[rank];
+   return '<div class="td-medal-rank '+(earned?'earned':'')+'" data-rank="'+rank+'" style="--medal-edge:'+c.edge+';--medal-bg:'+c.bg+';--medal-glow:'+c.glow+';--medal-text:'+c.text+'">'+tdMedalSvg(rank)+'<strong>'+tdMedalRankNames[rank]+'</strong><small>'+threshold+' '+(g.metric==='cards_created'?'cartas':g.metric==='missions_completed'?'missões':'pontos')+'</small></div>';
+  }).join('');
+  const next=medals.filter(x=>x.metric===g.metric&&!x.awarded_at).sort((a,b)=>a.threshold-b.threshold)[0],prev=medals.filter(x=>x.metric===g.metric&&x.awarded_at).sort((a,b)=>b.threshold-a.threshold)[0],base=prev?.threshold||0,goal=next?.threshold||base,percent=next?Math.max(0,Math.min(100,((g.value-base)/(goal-base||1))*100)):100;
+  return '<article class="td-medal-category"><h4>'+g.title+'</h4><p>'+g.desc+'</p><div class="td-medal-ranks">'+ranks+'</div><div class="td-medal-progress"><span style="width:'+percent+'%"></span></div><div class="td-medal-next">'+(next?'Próxima: '+tdMedalRankNames[next.rank]+' · '+g.value+'/'+next.threshold:'Todas as medalhas desta categoria conquistadas!')+'</div></article>';
+ }).join('');
+}
+async function tdLoadMedalProfile(targetId){
+ if(!cloudUser||!isStaff)return;
+ const {data,error}=await sb.rpc('get_collaborator_medal_profile',{p_user_id:targetId||null});
+ if(error){console.warn('Falha ao carregar salão de medalhas:',error);$('tdMedalCategories').innerHTML='<div class="td-medal-empty">Não foi possível carregar as medalhas: '+escapeHtml(error.message)+'</div>';return}
+ tdMedalTarget=targetId||cloudUser.id;tdRenderMedalProfile(data);
+}
+function tdPrepareMedalUserSelect(){
+ const sel=$('tdMedalUserSelect');if(!sel)return;
+ if(isAdmin){sel.style.display='';sel.innerHTML='<option value="">Meu perfil</option>'+Object.keys(collaboratorDirectory).map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(collaboratorDirectory[id].display_name||'Colaborador')+'</option>').join('')}
+ else{sel.style.display='none';sel.innerHTML=''}
+}
+
 async function tdLoadMissions(){
  if(!cloudUser||!isStaff)return;
  const [{data:missions,error},{data:progress,error:progressError},{data:catalog,error:catalogError},{data:earned,error:earnedError}]=await Promise.all([
@@ -4103,7 +4185,7 @@ async function tdLoadMissions(){
  const ranking=[...(progress||[])].sort((a,b)=>b.points-a.points||b.missions_completed-a.missions_completed).slice(0,8);
  $('tdContributionLeaderboard').innerHTML=ranking.length?ranking.map((p,i)=>'<article class="td-achievement earned"><div class="td-ach-icon">'+(['🥇','🥈','🥉'][i]||'✦')+'</div><strong>'+escapeHtml(tdStaffName(p.user_id))+'</strong><p>'+p.points+' pontos · '+p.missions_completed+' missões aprovadas</p></article>').join(''):'<div class="activity-empty">Ainda não há contribuições pontuadas.</div>';
  $('tdMyProgress').innerHTML='<div class="td-progress-chip"><b>'+mine.points+'</b> pontos de contribuição</div><div class="td-progress-chip"><b>'+mine.missions_completed+'</b> missões aprovadas</div><div class="td-progress-chip"><b>'+tdEarnedAchievements.length+'</b> conquistas</div>';
- tdRenderMissions();tdRenderAchievements();
+ tdRenderMissions();tdRenderAchievements();await tdLoadMedalProfile($('tdMedalUserSelect').value||null);
 }
 function tdRenderAchievements(){
  const earned=new Set(tdEarnedAchievements.map(a=>a.achievement_id));
@@ -4172,7 +4254,7 @@ async function handleSession(session){
   for(const [label,loader] of optionalLoads){
    try{await loader()}catch(error){console.warn('Falha ao carregar '+label+':',error)}
   }
-  if(isStaff){try{tdPrepareMissionForm();$('tdMissionCreateForm').style.display=isAdmin?'grid':'none';$('tdAnnouncementForm').style.display=isAdmin?'block':'none';await tdLoadNotifications();await tdLoadMissions();tdStartPresence()}catch(error){console.warn('Falha ao iniciar central de colaboradores:',error)}}
+  if(isStaff){try{tdPrepareMissionForm();tdPrepareMedalUserSelect();$('tdMissionCreateForm').style.display=isAdmin?'grid':'none';$('tdAnnouncementForm').style.display=isAdmin?'block':'none';await tdLoadNotifications();await tdLoadMissions();tdStartPresence()}catch(error){console.warn('Falha ao iniciar central de colaboradores:',error)}}
  }else{
   stopCardsRealtime();tdStopPresence();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
@@ -4191,6 +4273,7 @@ document.querySelectorAll('[data-hub-tab]').forEach(btn=>btn.addEventListener('c
 $('tdMarkAllRead').addEventListener('click',tdMarkAllRead);
 $('tdAnnouncementForm').addEventListener('submit',tdSendAnnouncement);
 $('tdMissionCreateForm').addEventListener('submit',tdCreateMission);
+$('tdMedalUserSelect').addEventListener('change',e=>tdLoadMedalProfile(e.target.value||null));
 $('tdMissionList').addEventListener('change',e=>{const sel=e.target.closest('[data-td-mission-status]');if(sel)tdUpdateMission(sel.dataset.tdMissionStatus,sel.value)});
 $('tdMissionList').addEventListener('click',e=>{const btn=e.target.closest('[data-td-mission-delete]');if(btn)tdDeleteMission(btn.dataset.tdMissionDelete)});
 
@@ -4438,7 +4521,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-21">
+<meta name="td-app-version" content="20261130-22">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
