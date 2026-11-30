@@ -1330,6 +1330,40 @@ footer:before{
 .td-progress-chip b{font:600 18px 'Cinzel',Georgia,serif;margin-right:4px}
 @media(max-width:760px){.td-mission-admin-form{grid-template-columns:1fr 1fr}.td-mission-admin-form .field:first-child{grid-column:1/-1}#tdOnlinePanel{bottom:8px;left:8px} }
 </style>
+<style id="td-team-window-styles">
+.td-team-window-modal{z-index:25000;padding:clamp(8px,2vw,22px);background:radial-gradient(ellipse at 50% 0,#392a19a8,#050403ed 72%);backdrop-filter:blur(8px)}
+.td-team-window-dialog{width:min(1280px,100%);height:min(94vh,1050px);max-height:94vh;padding:0!important;overflow:hidden!important;border:1px solid #987544!important;border-radius:12px!important;background:linear-gradient(145deg,#241b12,#100d09 70%)!important;box-shadow:0 25px 90px #000d,inset 0 0 0 4px #0b0907,inset 0 0 0 5px #594329!important}
+.td-team-window-frame{height:100%;display:flex;flex-direction:column;min-height:0}
+.td-team-window-header{display:flex;align-items:center;gap:16px;padding:17px 22px;border-bottom:1px solid #6b5231;background:radial-gradient(ellipse at 12% 50%,#b28b4930,transparent 55%),linear-gradient(90deg,#2c2115,#17110c)}
+.td-team-window-emblem{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #c5a269;border-radius:50%;color:#f0d59b;font:32px Georgia,serif;text-shadow:0 0 16px #e6bf6b;box-shadow:0 0 22px #b58b4938,inset 0 0 12px #b58b4928}
+.td-team-window-title{min-width:0;flex:1}
+.td-team-window-title>span{color:#b99a68;font:600 9px 'Cinzel',Georgia,serif;letter-spacing:.24em}
+.td-team-window-title h2{margin:3px 0;color:#f0d7a7;font:700 clamp(18px,2.4vw,27px) 'Cinzel',Georgia,serif;letter-spacing:.1em;text-shadow:0 2px 12px #000}
+.td-team-window-title p{margin:0;color:#b9a789;font-size:12px}
+.td-team-window-header>button{width:38px;height:38px;padding:0;border:1px solid #80633a;border-radius:5px;background:#17110c;color:#e8d1a5;font-size:18px}
+.td-team-window-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid #59452c;background:#15100b}
+.td-team-window-tabs button{padding:9px 14px;border:1px solid #5e482b;border-radius:4px;background:linear-gradient(180deg,#302315,#19120b);color:#c8b38b;font:600 11px 'Cinzel',Georgia,serif;letter-spacing:.04em}
+.td-team-window-tabs button.active,.td-team-window-tabs button:hover{border-color:#c19b5c;background:linear-gradient(180deg,#6d512d,#342414);color:#ffebc1;box-shadow:0 0 13px #b98b4433}
+.td-team-window-scroll{flex:1;min-height:0;overflow:auto;padding:18px 22px 28px;overscroll-behavior:contain;scroll-behavior:smooth}
+.td-team-window-scroll>#tdMissionCenter{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.td-team-window-scroll>#tdMissionCenter>h3{color:#e9d1a2;font:600 17px 'Cinzel',Georgia,serif;letter-spacing:.08em}
+.td-team-window-scroll>#tdMissionCenter>.hint{color:#b4a181}
+.td-team-window-scroll #tdMedalHall{scroll-margin-top:18px}
+.td-team-window-scroll #tdMissionCreateForm,.td-team-window-scroll #tdMyProgress,.td-team-window-scroll #tdMissionList,.td-team-window-scroll #tdAchievementList,.td-team-window-scroll #tdMedalHall,.td-team-window-scroll #tdContributionLeaderboard{scroll-margin-top:18px}
+.td-team-window-scroll #tdMedalHall{margin-top:16px}
+.td-team-window-scroll .td-achievement-grid,.td-team-window-scroll .td-mission-grid{margin-top:10px}
+.td-team-window-loading{padding:42px;text-align:center;color:#c3a878;font:600 13px 'Cinzel',Georgia,serif}
+.td-team-window-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;border-top:1px solid #5c472d;background:#100d09}
+.td-team-window-footer span{color:#9d8864;font:600 9px 'Cinzel',Georgia,serif;letter-spacing:.13em}
+.td-team-window-footer button{padding:7px 14px;border:1px solid #745a34;border-radius:4px;background:#21180f;color:#e4c991;font:600 10px 'Cinzel',Georgia,serif}
+.td-admin-shortcuts{padding:20px!important;border:1px solid #8c6b3d!important;border-radius:8px!important;background:radial-gradient(ellipse at 0 0,#9c75382a,transparent 55%),linear-gradient(145deg,#2b2116,#15100b)!important;box-shadow:inset 0 0 0 3px #100d0a,inset 0 0 0 4px #634b2d,0 9px 24px #0006!important}
+.td-admin-shortcuts h3{color:#e8d2a8!important;font:600 14px 'Cinzel',Georgia,serif!important;letter-spacing:.13em}
+.td-admin-shortcuts .actions{gap:9px}
+.td-admin-shortcuts button{min-height:40px;border-color:#8d6c3e;background:linear-gradient(180deg,#3b2b19,#1a130c);color:#ead4a8;font:600 10px 'Cinzel',Georgia,serif;letter-spacing:.04em}
+.td-admin-shortcuts button.primary{background:linear-gradient(180deg,#b99458,#76532a);color:#1d140a;border-color:#d7b777}
+@media(max-width:650px){.td-team-window-modal{padding:5px}.td-team-window-dialog{height:96vh;max-height:96vh;border-radius:7px!important}.td-team-window-header{padding:12px;gap:10px}.td-team-window-emblem{width:42px;height:42px;flex-basis:42px;font-size:25px}.td-team-window-title>span{font-size:8px;letter-spacing:.12em}.td-team-window-title p{font-size:10px}.td-team-window-tabs{padding:8px;gap:5px}.td-team-window-tabs button{flex:1 1 calc(50% - 5px);padding:9px 5px;font-size:9px}.td-team-window-scroll{padding:12px 10px 22px}.td-team-window-footer span{font-size:7px;letter-spacing:.06em}.td-team-window-footer{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.td-team-window-scroll{scroll-behavior:auto}}
+</style>
 
 <style id="td-medal-hall-styles">
 .td-medal-hall{margin-top:20px;padding:16px;border:1px solid #765c35;border-radius:9px;background:radial-gradient(ellipse at 50% -25%,#70532b55,transparent 60%),linear-gradient(145deg,#21190f,#100d09);box-shadow:inset 0 1px #d4b87922,0 10px 25px #0005}
@@ -1599,6 +1633,15 @@ footer:before{
 <div class="modal" id="codexModal"><div class="dialog codex-dialog"><div class="dialog-head"><div><h2>Códice da Coleção</h2><div class="hint">Indicadores da coleção para análise e balanceamento</div></div><button id="codexCloseBtn">✕ Fechar</button></div><div id="codexContent"><div class="empty">Carregando indicadores…</div></div></div></div>
 <div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label for="assetImageUrl">Ou carregar imagem por link direto</label><div class="actions" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="assetImageUrl" type="url" placeholder="https://site.com/imagem.png" autocomplete="url"><button type="button" id="assetLoadUrlBtn">Carregar link</button></div><small class="hint">Links diretos PNG, JPG ou WEBP. Pinterest (i.pinimg.com) é importado pelo servidor, sem depender de CORS; outros sites podem exigir permissão de acesso externo.</small></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="field" style="margin-top:12px"><label>Melhorar qualidade da imagem</label><div class="actions"><button type="button" id="assetUpscaleLocalBtn">Melhorar resolução (local)</button><button type="button" id="assetUpscaleAiBtn">Aprimorar com IA</button><button type="button" id="assetResetImageBtn">Restaurar original</button></div><small class="hint" id="assetQualityStatus">Selecione uma imagem para habilitar as melhorias. A versão original é preservada até o envio.</small></div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Escolha uma imagem do seu dispositivo (JPG, PNG, WEBP ou GIF, até 5 MB) ou informe uma URL pública.</p><div class="field"><label for="profileAvatarFile">Carregar imagem do dispositivo</label><input id="profileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div><div class="field"><label for="profileAvatarUrl">Ou URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
 
+<div class="modal td-team-window-modal" id="tdTeamWindowModal" aria-hidden="true"><div class="dialog td-team-window-dialog">
+ <div class="td-team-window-frame">
+  <header class="td-team-window-header"><div class="td-team-window-emblem">✦</div><div class="td-team-window-title"><span>THARIS DOOM · ORDEM DA FORJA</span><h2>MISSÕES &amp; CONQUISTAS</h2><p>Central de progressão, feitos e honrarias dos colaboradores</p></div><button type="button" id="tdTeamWindowClose" aria-label="Fechar janela">✕</button></header>
+  <nav class="td-team-window-tabs" aria-label="Seções da central"><button type="button" class="active" data-team-tab="missions">⚑ Missões</button><button type="button" data-team-tab="achievements">✧ Conquistas</button><button type="button" data-team-tab="medals">🏅 Salão de Medalhas</button><button type="button" data-team-tab="ranking">♛ Classificação</button></nav>
+  <div class="td-team-window-scroll" id="tdTeamWindowContent"><div class="td-team-window-loading">Preparando os registros da Ordem…</div></div>
+  <footer class="td-team-window-footer"><span>✦ THARIS DOOM · REGISTRO PERMANENTE DE CONTRIBUIÇÕES</span><button type="button" id="tdTeamWindowFooterClose">Fechar janela</button></footer>
+ </div>
+</div></div>
+
 <div class="modal" id="tdHubModal"><div class="dialog">
  <div class="dialog-head"><h2>Central de notificações</h2><button type="button" id="tdHubClose">✕ Fechar</button></div>
  <div class="hint">Avisos pessoais, novas missões, aprovações e conquistas.</div>
@@ -1781,6 +1824,21 @@ async function sendAdminMessage(e){e.preventDefault();if(!isPlayer||!cloudUser)r
 async function loadAdminInbox(){if(!isStaff||staffPlayerPreviewMode)return;const {data,error}=await sb.from('player_admin_messages').select('id,user_id,subject,message,status,staff_reply,created_at').order('created_at',{ascending:false});if(error)throw error;$('adminInbox').innerHTML=(data||[]).map(m=>'<article class="admin-message-card"><strong>'+escapeHtml(m.subject)+'</strong><p>'+escapeHtml(m.message)+'</p><div class="admin-message-meta"><span>Jogador '+m.user_id.slice(0,8)+'</span><span>'+new Date(m.created_at).toLocaleString('pt-BR')+'</span><span>'+m.status+'</span></div><div class="admin-message-reply"><textarea data-admin-reply-text="'+m.id+'" maxlength="3000" placeholder="Escreva uma resposta…">'+escapeHtml(m.staff_reply||'')+'</textarea><button type="button" class="primary" data-admin-reply="'+m.id+'">Salvar resposta</button></div></article>').join('')||'<div class="activity-empty">Nenhuma mensagem recebida.</div>'}
 async function saveAdminReply(id){if(!isStaff||staffPlayerPreviewMode)return;const f=document.querySelector('[data-admin-reply-text="'+id+'"]');if(!f||!f.value.trim())return alert('Escreva uma resposta antes de salvar.');const {error}=await sb.from('player_admin_messages').update({staff_reply:f.value.trim(),status:'answered',replied_by:cloudUser.id,replied_at:new Date().toISOString()}).eq('id',id);if(error){alert('Falha ao responder: '+error.message);return}await loadAdminInbox()}
 
+function tdMountMissionWindow(){const content=$('tdTeamWindowContent'),center=$('tdMissionCenter');if(content&&center&&center.parentElement!==content){content.innerHTML='';content.appendChild(center)}}
+async function tdOpenMissionWindow(tab='missions'){
+ if(!isStaff||staffPlayerPreviewMode)return;
+ tdMountMissionWindow();$('tdTeamWindowModal').classList.add('open');$('tdTeamWindowModal').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ tdPrepareMissionForm();tdPrepareMedalUserSelect();
+ try{await tdLoadMissions()}catch(e){console.warn('Central de missões:',e);$('tdMissionList').innerHTML='<div class="activity-empty">Não foi possível carregar as missões: '+escapeHtml(e.message)+'</div>'}
+ tdSelectMissionWindowTab(tab);
+}
+function tdSelectMissionWindowTab(tab){
+ const targets={missions:'tdMissionList',achievements:'tdAchievementList',medals:'tdMedalHall',ranking:'tdContributionLeaderboard'};
+ document.querySelectorAll('[data-team-tab]').forEach(b=>b.classList.toggle('active',b.dataset.teamTab===tab));
+ const target=$(targets[tab]||targets.missions);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');$('tdTeamWindowModal').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin'].includes(name))return;
@@ -1793,7 +1851,7 @@ function setSector(name){
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
  $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
  $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
- if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));tdPrepareMissionForm();tdPrepareMedalUserSelect();tdLoadMissions().catch(e=>console.warn('Missões:',e));}}
+ if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));}}
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
 
  
@@ -4305,8 +4363,13 @@ $('tdMarkAllRead').addEventListener('click',tdMarkAllRead);
 $('tdAnnouncementForm').addEventListener('submit',tdSendAnnouncement);
 $('tdMissionCreateForm').addEventListener('submit',tdCreateMission);
 $('tdMedalUserSelect').addEventListener('change',e=>tdLoadMedalProfile(e.target.value||null));
-$('tdAdminOpenMissions').addEventListener('click',()=>{setSector('development');requestAnimationFrame(()=>document.getElementById('tdMissionList')?.scrollIntoView({behavior:'smooth',block:'start'}))});
-$('tdAdminOpenMedals').addEventListener('click',()=>{setSector('development');requestAnimationFrame(()=>document.getElementById('tdMedalHall')?.scrollIntoView({behavior:'smooth',block:'center'}))});
+$('tdAdminOpenMissions').addEventListener('click',()=>tdOpenMissionWindow('missions'));
+$('tdAdminOpenMedals').addEventListener('click',()=>tdOpenMissionWindow('medals'));
+$('tdTeamWindowClose').addEventListener('click',tdCloseMissionWindow);
+$('tdTeamWindowFooterClose').addEventListener('click',tdCloseMissionWindow);
+$('tdTeamWindowModal').addEventListener('click',e=>{if(e.target===$('tdTeamWindowModal'))tdCloseMissionWindow()});
+document.querySelectorAll('[data-team-tab]').forEach(btn=>btn.addEventListener('click',()=>tdSelectMissionWindowTab(btn.dataset.teamTab)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tdTeamWindowModal').classList.contains('open'))tdCloseMissionWindow()});
 $('tdAdminOpenNotifications').addEventListener('click',()=>$('tdNotificationsBtn').click());
 $('tdMissionList').addEventListener('change',e=>{const sel=e.target.closest('[data-td-mission-status]');if(sel)tdUpdateMission(sel.dataset.tdMissionStatus,sel.value)});
 $('tdMissionList').addEventListener('click',e=>{const btn=e.target.closest('[data-td-mission-delete]');if(btn)tdDeleteMission(btn.dataset.tdMissionDelete)});
@@ -4555,7 +4618,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-25">
+<meta name="td-app-version" content="20261130-26">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
