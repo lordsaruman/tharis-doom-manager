@@ -1242,11 +1242,11 @@ footer:before{
 }
 
 /* Alternância visual segura entre administrador e colaborador */
-.td-role-preview-controls{position:fixed;top:14px;right:18px;z-index:30010;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 36px)}
+.td-role-preview-controls{position:static;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;max-width:100%;margin:8px 0 12px}
 .td-role-preview-controls button{border:1px solid #c6a45e;border-radius:5px;padding:10px 14px;background:linear-gradient(180deg,#254b3b,#10291f);color:#f5dfaa;font:700 11px Cinzel,Georgia,serif;letter-spacing:.6px;box-shadow:0 3px 14px #0009;cursor:pointer}
 .td-role-preview-controls button:hover{filter:brightness(1.2)}
 body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #assetsBtn,body.td-collaborator-preview-mode #sector-admin,body.td-collaborator-preview-mode [data-sector="admin"]{display:none!important}
-@media(max-width:650px){.td-role-preview-controls{top:8px;right:8px}.td-role-preview-controls button{font-size:9px;padding:8px 10px}}
+@media(max-width:650px){.td-role-preview-controls{gap:6px}.td-role-preview-controls button{font-size:9px;padding:8px 10px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -1417,10 +1417,6 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<div class="td-role-preview-controls" id="tdRolePreviewControls" style="display:none">
- <button type="button" id="tdCollaboratorPreviewBtn">VER COMO COLABORADOR</button>
- <button type="button" id="tdAdminReturnBtn" style="display:none">VOLTAR AO MODO ADMINISTRADOR</button>
-</div>
 <nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
@@ -1599,6 +1595,10 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 <aside class="notes-drawer" id="notesDrawer" aria-label="Anotações compartilhadas" aria-hidden="true">
  <div class="notes-drawer-head"><div><h2>QUADRO DE ANOTAÇÕES</h2><div class="notes-owner" id="notesOwner">Compartilhado com a equipe</div></div><button class="notes-close" id="notesClose" type="button" aria-label="Fechar anotações">✕</button></div>
  <button type="button" id="gameAreaBtn" class="header-game-button" style="display:none">VISUALIZAR COMO JOGADOR</button>
+ <div class="td-role-preview-controls" id="tdRolePreviewControls" style="display:none">
+  <button type="button" id="tdCollaboratorPreviewBtn">VER COMO COLABORADOR</button>
+  <button type="button" id="tdAdminReturnBtn" style="display:none">VOLTAR AO MODO ADMINISTRADOR</button>
+ </div>
  <div class="hint">Todas as anotações ficam visíveis para a equipe. Cada registro mostra quem o criou; todos podem complementar, editar ou excluir.</div>
  <div class="notes-compose"><textarea id="sharedNoteInput" spellcheck="false" placeholder="Registre uma ideia, lembrete ou sugestão para Tharis Doom…"></textarea><button class="primary" id="addSharedNoteBtn" type="button">＋ Adicionar anotação</button></div>
  <div class="notes-list-heading"><strong>ANOTAÇÕES DA EQUIPE</strong><span id="sharedNotesCount">0 registros</span></div>
@@ -1853,6 +1853,7 @@ function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin'].includes(name))return;
+ if(name==='admin'&&!isAdmin)return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
@@ -1949,8 +1950,8 @@ $('packOpeningClose').addEventListener('click',closePackOpeningModal);
  deckDrop.addEventListener('dragleave',event=>{if(!deckDrop.contains(event.relatedTarget))deckDrop.classList.remove('drag-over')});
  deckDrop.addEventListener('drop',handleDeckDrop);
  $('returnManagerBtn').addEventListener('click',()=>{if(isStaff&&staffPlayerPreviewMode){staffPlayerPreviewMode=false;document.body.classList.remove('player-mode');setSector(staffPreviewReturnSector||'library');renderStoreRows();render();}});
- $('tdCollaboratorPreviewBtn').addEventListener('click',()=>{if(!isAdmin||!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPreviewWasAdmin=true;staffCollaboratorPreviewMode=true;isAdmin=false;document.body.classList.add('td-collaborator-preview-mode');$('tdCollaboratorPreviewBtn').style.display='none';$('tdAdminReturnBtn').style.display='inline-block';$('assetsBtn').style.display='none';$('teamBtn').style.display='none';setSector('library');render();});
- $('tdAdminReturnBtn').addEventListener('click',()=>{if(!staffCollaboratorPreviewMode||!staffPreviewWasAdmin)return;staffCollaboratorPreviewMode=false;isAdmin=true;document.body.classList.remove('td-collaborator-preview-mode');$('tdCollaboratorPreviewBtn').style.display='inline-block';$('tdAdminReturnBtn').style.display='none';$('assetsBtn').style.display='inline-block';$('teamBtn').style.display='inline-block';setSector(staffPreviewReturnSector||'library');render();});
+ $('tdCollaboratorPreviewBtn').addEventListener('click',()=>{if(!isAdmin||!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPreviewWasAdmin=true;staffCollaboratorPreviewMode=true;isAdmin=false;document.querySelector('[data-sector="admin"]').style.display='none';document.body.classList.add('td-collaborator-preview-mode');$('tdCollaboratorPreviewBtn').style.display='none';$('tdAdminReturnBtn').style.display='inline-block';$('assetsBtn').style.display='none';$('teamBtn').style.display='none';setSector('library');render();});
+ $('tdAdminReturnBtn').addEventListener('click',()=>{if(!staffCollaboratorPreviewMode||!staffPreviewWasAdmin)return;staffCollaboratorPreviewMode=false;isAdmin=true;document.querySelector('[data-sector="admin"]').style.display='';document.body.classList.remove('td-collaborator-preview-mode');$('tdCollaboratorPreviewBtn').style.display='inline-block';$('tdAdminReturnBtn').style.display='none';$('assetsBtn').style.display='inline-block';$('teamBtn').style.display='inline-block';setSector(staffPreviewReturnSector||'library');render();});
  $('storeBtn').addEventListener('click',()=>{if(isPlayer||isStaff&&staffPlayerPreviewMode){setSector('store');return}document.body.classList.remove('player-mode');setSector('store');});
  $('gameAreaBtn').addEventListener('click',async()=>{if(!isStaff||!cloudUser)return;staffPreviewReturnSector=document.querySelector('.sector-view.active')?.id.replace('sector-','')||'library';staffPlayerPreviewMode=true;document.body.classList.add('player-mode');setSector('store');renderStoreRows();try{await loadPlayerCollection();await loadPlayerPortal()}catch(error){console.error(error);$('playerDecksList').innerHTML='<div class="player-empty">Não foi possível carregar a prévia do perfil: '+escapeHtml(error.message)+'</div>'}});
  $('playersList').addEventListener('click',e=>{const button=e.target.closest('[data-player-adjust]');if(button)adjustPlayerWallet(button.dataset.playerAdjust)});
@@ -4325,7 +4326,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
- $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
+ $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=isAdmin?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
@@ -4631,7 +4632,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-27">
+<meta name="td-app-version" content="20261130-28">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
