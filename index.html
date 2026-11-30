@@ -3032,8 +3032,8 @@ function drawCard(canvas,c){
  ctx.textAlign='left';ctx.fillStyle='#e9d9bc';ctx.font='bold '+(w*.036)+'px sans-serif';ctx.fillText((c.faction||'SEM FACÇÃO').toUpperCase().slice(0,30),w*.11,h*.65);
  ctx.fillStyle='#d9d3dc';ctx.font=(w*.027)+'px sans-serif';
  const wrap=(text,x,y,max,lh,limit=4)=>{let words=String(text||'').split(/\s+/),line='',n=0;for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,x,y+n*lh);line=word;n++;if(n>=limit-1)break}else line=test}if(line&&n<limit)ctx.fillText(line,x,y+n*lh)};
- wrap(c.trait||' ',w*.11,h*.685,w*.76,h*.03,1);ctx.font=(w*.025)+'px sans-serif';wrap(c.effect||c.description||' ',w*.11,h*(.73+(+c.effectOffsetY||0)),w*.76,h*.034,4);
- if(c.flavor){ctx.font='italic '+(w*.023)+'px Georgia';ctx.fillStyle='#b9aebd';wrap(c.flavor,w*.11,h*.87,w*.76,h*.025,2)}
+ wrap(c.trait||' ',w*.11,h*.685,w*.76,h*.03,1);const effectScale=(+c.effectFontScale||100)/100;ctx.font=(w*.025*effectScale)+'px sans-serif';wrap(c.effect||c.description||' ',w*.11,h*(.73+(+c.effectOffsetY||0)),w*.76,h*.034*effectScale,4);
+ if(c.flavor){const flavorScale=(+c.flavorFontScale||100)/100;ctx.font='italic '+(w*.023*flavorScale)+'px Georgia';ctx.fillStyle='#b9aebd';wrap(c.flavor,w*.11,h*.87,w*.76,h*.025*flavorScale,2)}
  ctx.fillStyle='#f1d58c';ctx.textAlign='right';ctx.font='bold '+(w*.04)+'px sans-serif';ctx.fillText(String(c.cost??0),w*.87,h*.955);
  ctx.textAlign='left';ctx.font=(w*.025)+'px sans-serif';ctx.fillStyle='#ddd';ctx.fillText([c.life?'V '+c.life:'',c.power?'A '+c.power:'',c.defense?'D '+c.defense:''].filter(Boolean).join('  '),w*.11,h*.955);
  if(c.faction==='Monte Celéstia'||c.faction==='Baator'){ctx.beginPath();ctx.arc(w*.88,h*.075,w*.035,0,Math.PI*2);ctx.fillStyle='#15151b';ctx.fill();ctx.strokeStyle=c.faction==='Baator'?'#c64b50':'#e5c77b';ctx.stroke();ctx.fillStyle=c.faction==='Baator'?'#c64b50':'#e5c77b';ctx.font='bold '+(w*.045)+'px Georgia';ctx.textAlign='center';ctx.fillText(c.faction==='Baator'?'⌁':'✧',w*.88,h*.091)}
