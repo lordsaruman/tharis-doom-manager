@@ -1853,7 +1853,7 @@ function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin'].includes(name))return;
- if(name==='admin'&&!isAdmin)return;
+ if(name==='admin'&&!isAdmin&&!isPlayer&&profileRole!=='collaborator')return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
@@ -4326,7 +4326,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
- $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=isAdmin?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
+ $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=(isAdmin||isPlayer||profileRole==='collaborator')?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
@@ -4632,7 +4632,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-28">
+<meta name="td-app-version" content="20261130-29">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
