@@ -1271,8 +1271,13 @@ footer:before{
 .td-animation-controls output{color:#d8bd83;margin-left:5px}
 .td-animation-preview{font:12px 'Crimson Pro',Georgia,serif;color:#ad9e84;margin-top:6px}
 .preview-wrap{position:relative}
-#tdCardArtAnimationOverlay{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:408/771;transform:none;pointer-events:none;opacity:0;z-index:2;will-change:filter,transform;clip-path:inset(6.6% 6.1% 31.2% 6.1%);display:none}
+.td-card-preview-stage{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:408/771;isolation:isolate}
+.td-card-preview-stage>#preview{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
+#tdCardArtAnimationOverlay{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;opacity:0;z-index:2;will-change:filter,transform;clip-path:inset(6.6% 6.1% 31.2% 6.1%)}
 #tdCardArtAnimationOverlay.td-card-animated{display:block;opacity:1;transform-origin:center}
+#tdCardParticleOverlay{position:absolute;inset:0;z-index:3;display:none;pointer-events:none;opacity:0;clip-path:inset(6.6% 6.1% 31.2% 6.1%);background-image:radial-gradient(circle,rgba(255,218,133,.95) 0 1.3px,transparent 2px),radial-gradient(circle,rgba(255,143,53,.9) 0 1.7px,transparent 2.5px),radial-gradient(circle,rgba(255,235,174,.85) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(218,116,40,.9) 0 1.4px,transparent 2.2px);background-size:83px 107px,119px 139px,67px 91px,151px 123px;background-position:0 100%,35px 100%,18px 100%,72px 100%;filter:drop-shadow(0 0 3px #ffb44b)}
+#tdCardParticleOverlay.td-card-particles{display:block;opacity:.9;animation:tdCardParticleRise var(--td-animation-duration,4s) linear infinite}
+@keyframes tdCardParticleRise{0%{background-position:0 100%,35px 100%,18px 100%,72px 100%;opacity:.15}45%{opacity:.95}100%{background-position:17px 0,8px -20px,42px -10px,3px -30px;opacity:.12}}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="glow"]{animation:tdCardGlow var(--td-animation-duration,4s) ease-in-out infinite}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="pulse"]{animation:tdCardPulse var(--td-animation-duration,4s) ease-in-out infinite}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="float"]{animation:tdCardFloat var(--td-animation-duration,4s) ease-in-out infinite}
@@ -1281,7 +1286,7 @@ footer:before{
 @keyframes tdCardPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12)));transform:scale(1.008)}}
 @keyframes tdCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-5px * var(--td-animation-strength,.5)))}}
 @keyframes tdCardEmbers{0%,100%{filter:brightness(1) sepia(0)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) sepia(.12)}}
-@media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}}
+@media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}.td-card-preview-stage{width:min(70vw,270px)}}
 @media(prefers-reduced-motion:reduce){#tdCardArtAnimationOverlay.td-card-animated{animation:none!important;filter:none!important;transform:none!important}}
 </style>
 </head>
@@ -1567,9 +1572,12 @@ footer:before{
     </div>
    </div>
    <div class="preview-wrap">
-    <canvas id="tdCardArtAnimationOverlay" width="408" height="771" aria-hidden="true"></canvas>
     <div class="preview-actions card-secondary-actions preview-actions-top"><button id="saveBtnBottom" class="primary">Salvar carta</button><button id="pngBtnBottom">Exportar PNG</button><button id="deleteBtn" class="danger" style="display:none">Excluir</button></div>
-    <canvas id="preview" width="408" height="771"></canvas>
+    <div class="td-card-preview-stage">
+     <canvas id="preview" width="408" height="771"></canvas>
+     <canvas id="tdCardArtAnimationOverlay" width="408" height="771" aria-hidden="true"></canvas>
+     <div id="tdCardParticleOverlay" aria-hidden="true"></div>
+    </div>
     <div class="crop-controls" id="cropControls">
      <details class="image-adjust-group">
       <summary>Ajustes de posicionamento</summary>
@@ -3358,8 +3366,9 @@ function syncCardArtAnimationOverlay(timestamp=0){
  tdAnimationFrame=requestAnimationFrame(syncCardArtAnimationOverlay);
 }
 function updateCardAnimationPreview(){
- const overlay=$('tdCardArtAnimationOverlay'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
- overlay.classList.toggle('td-card-animated',enabled);overlay.dataset.animationStyle=style;overlay.style.clipPath=$('creationMode').value==='ready'?'inset(8% 8% 8% 8%)':$('type').value==='Criatura'?'inset(6.6% 6.1% 31.2% 6.1%)':$('type').value==='Magias'?'inset(5% 6% 31% 6%)':'inset(19% 10% 42% 10%)';
+ const overlay=$('tdCardArtAnimationOverlay'),particles=$('tdCardParticleOverlay'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
+ const artClip=$('creationMode').value==='ready'?'inset(8% 8% 8% 8%)':$('type').value==='Criatura'?'inset(6.6% 6.1% 31.2% 6.1%)':$('type').value==='Magias'?'inset(5% 6% 31% 6%)':'inset(19% 10% 42% 10%)';
+ overlay.classList.toggle('td-card-animated',enabled);overlay.dataset.animationStyle=style;overlay.style.clipPath=artClip;particles.style.clipPath=artClip;particles.classList.toggle('td-card-particles',enabled&&style==='embers');
  overlay.style.setProperty('--td-animation-strength',String(intensity/100));
  overlay.style.setProperty('--td-animation-duration',(8/(speed/50))+'s');
  $('cardAnimationControls').style.opacity=enabled?'1':'.48';$('cardAnimationControls').style.pointerEvents=enabled?'auto':'none';
@@ -4225,7 +4234,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-15">
+<meta name="td-app-version" content="20261130-16">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
