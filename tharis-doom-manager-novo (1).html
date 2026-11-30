@@ -4082,4 +4082,58 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
  field.setAttribute('autocapitalize','off');
 });
 </script>
+
+<meta name="td-app-version" content="20261129-01">
+<script>
+/* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
+(()=>{
+ const currentVersion=document.querySelector('meta[name="td-app-version"]')?.content;
+ if(!currentVersion)return;
+ let updateAvailable=false;
+ let checking=false;
+ const checkForUpdate=async()=>{
+  if(checking||updateAvailable||document.visibilityState==='hidden')return;
+  checking=true;
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set('td-version-check',String(Date.now()));
+   const response=await fetch(url.pathname+url.search,{method:'GET',cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache'}});
+   if(!response.ok)return;
+   const html=await response.text();
+   const match=html.match(/<meta\s+name=["']td-app-version["']\s+content=["']([^"']+)["']/i);
+   if(!match||match[1]===currentVersion)return;
+   updateAvailable=true;
+   showUpdateNotice();
+  }catch(error){
+   console.debug('Verificação de atualização indisponível:',error);
+  }finally{checking=false}
+ };
+ const showUpdateNotice=()=>{
+  if(document.getElementById('tdUpdateNotice'))return;
+  const style=document.createElement('style');
+  style.textContent='#tdUpdateNotice{position:fixed;z-index:30000;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1px solid #b89559;border-radius:7px;background:linear-gradient(145deg,#302519,#17120e);box-shadow:0 10px 35px #000b;color:#eadfc9;font:15px Georgia,serif}#tdUpdateNotice button{flex:none;background:linear-gradient(180deg,#c5a66c,#987342);color:#1b140b;border:1px solid #d2b47c;padding:9px 13px;border-radius:4px;font-weight:700;cursor:pointer}#tdUpdateNotice button:hover{filter:brightness(1.08)}@media(max-width:460px){#tdUpdateNotice{align-items:stretch;flex-direction:column}#tdUpdateNotice button{width:100%}}';
+  document.head.appendChild(style);
+  const notice=document.createElement('div');
+  notice.id='tdUpdateNotice';
+  notice.setAttribute('role','status');
+  notice.setAttribute('aria-live','polite');
+  const message=document.createElement('span');
+  message.textContent='Uma nova versão do Tharis Doom está disponível.';
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent='Atualizar agora';
+  button.addEventListener('click',()=>{
+   const freshUrl=new URL(location.href);
+   freshUrl.searchParams.set('td-refresh',String(Date.now()));
+   location.replace(freshUrl.toString());
+  });
+  notice.append(message,button);
+  document.body.appendChild(notice);
+ };
+ checkForUpdate();
+ window.setInterval(checkForUpdate,45000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
+})();
+</script>
+
 </body></html>
