@@ -4083,7 +4083,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261129-04">
+<meta name="td-app-version" content="20261129-05">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -4091,6 +4091,48 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
  if(!currentVersion)return;
  let updateAvailable=false;
  let checking=false;
+ let syncChecking=false;
+ const syncDot=document.createElement('span');
+ syncDot.id='tdSyncIndicator';
+ syncDot.setAttribute('role','status');
+ syncDot.setAttribute('aria-live','polite');
+ syncDot.setAttribute('aria-label','Verificando atualizações');
+ syncDot.title='Verificando atualizações do Tharis Doom…';
+ syncDot.style.cssText='position:fixed;right:18px;bottom:18px;width:15px;height:15px;border-radius:50%;background:#b68b36;border:2px solid #f0d79b;box-shadow:0 0 10px #d6a84b99;z-index:29999;pointer-events:none;transition:background .2s,box-shadow .2s';
+ document.body.appendChild(syncDot);
+ const setSyncState=(pending)=>{
+  const color=pending?'#d83232':'#27a85b';
+  const glow=pending?'#ef454599':'#38d87999';
+  const label=pending?'Atualização enviada ao GitHub, aguardando publicação.':'Gerenciador sincronizado com a última versão enviada.';
+  syncDot.style.background=color;
+  syncDot.style.boxShadow='0 0 11px '+glow;
+  syncDot.style.borderColor=pending?'#ffaaaa':'#a8f0c1';
+  syncDot.title=label;
+  syncDot.setAttribute('aria-label',label);
+ };
+ const checkGitHubSync=async()=>{
+  if(syncChecking||document.visibilityState==='hidden')return;
+  syncChecking=true;
+  try{
+   const rawUrl='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/index.html?td-sync='+Date.now();
+   const response=await fetch(rawUrl,{cache:'no-store'});
+   if(!response.ok)throw new Error('GitHub respondeu '+response.status);
+   const html=await response.text();
+   const match=html.match(/<meta\\s+name=["']td-app-version["']\\s+content=["']([^"']+)["']/i);
+   if(!match)throw new Error('Versão remota não encontrada');
+   setSyncState(match[1]!==currentVersion);
+  }catch(error){
+   syncDot.style.background='#b68b36';
+   syncDot.style.boxShadow='0 0 10px #d6a84b99';
+   syncDot.style.borderColor='#f0d79b';
+   syncDot.title='Não foi possível verificar a sincronização. Tentarei novamente.';
+   syncDot.setAttribute('aria-label',syncDot.title);
+   console.debug('Verificação GitHub indisponível:',error);
+  }finally{syncChecking=false}
+ };
+ checkGitHubSync();
+ window.setInterval(checkGitHubSync,15000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkGitHubSync()});
  const checkForUpdate=async()=>{
   if(checking||updateAvailable||document.visibilityState==='hidden')return;
   checking=true;
