@@ -4027,7 +4027,7 @@ async function tdStartPresence(){
  tdStopPresence();if(!cloudUser||!isStaff||!sb||staffPlayerPreviewMode)return;
  $('tdOnlinePanel').style.display='block';
  const displayName=tdStaffName(cloudUser.id);
- tdStaffChannel=sb.channel('tharis-staff-presence',{config:{presence:{key:cloudUser.id}}});
+ tdStaffChannel=sb.channel('tharis-staff-presence',{config:{private:true,presence:{key:cloudUser.id}}});
  tdStaffChannel.on('presence',{event:'sync'},()=>tdRenderPresence(tdStaffChannel.presenceState()));
  tdStaffChannel.on('postgres_changes',{event:'INSERT',schema:'public',table:'staff_notifications',filter:'user_id=eq.'+cloudUser.id},payload=>{
   tdNotifications.unshift(payload.new);tdRenderNotifications();tdUpdateNotificationBadge();
@@ -4435,7 +4435,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-19">
+<meta name="td-app-version" content="20261130-20">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
