@@ -1258,6 +1258,29 @@ footer:before{
  #modal .editor > div:first-child{width:100%;}
  #modal .preview-wrap canvas{width:min(58vw,220px);max-height:none;}
 }
+
+/* THARIS DOOM · ANIMAÇÕES GRATUITAS DE CARTAS */
+.td-animation-panel{padding:13px;border:1px solid #806541;border-radius:5px;background:linear-gradient(145deg,#21190f,#120e0a);box-shadow:inset 0 0 0 1px #b8955918}
+.td-animation-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.td-animation-heading label{margin:0;color:#d8bd83;letter-spacing:.12em}
+.td-free-tag{font:10px 'Cinzel',Georgia,serif;color:#a8c28c;border:1px solid #627b4d;padding:3px 6px;border-radius:3px}
+.td-animation-toggle{display:flex;align-items:center;gap:8px;color:#e4d7bf;font:14px 'Crimson Pro',Georgia,serif}
+.td-animation-toggle input{width:auto;accent-color:#b89559}
+.td-animation-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:12px}
+.td-animation-controls .field{margin-bottom:7px}
+.td-animation-controls output{color:#d8bd83;margin-left:5px}
+.td-animation-preview{font:12px 'Crimson Pro',Georgia,serif;color:#ad9e84;margin-top:6px}
+#preview.td-card-animated{transform-origin:center;will-change:filter,transform}
+#preview.td-card-animated[data-animation-style="glow"]{animation:tdCardGlow var(--td-animation-duration,4s) ease-in-out infinite}
+#preview.td-card-animated[data-animation-style="pulse"]{animation:tdCardPulse var(--td-animation-duration,4s) ease-in-out infinite}
+#preview.td-card-animated[data-animation-style="float"]{animation:tdCardFloat var(--td-animation-duration,4s) ease-in-out infinite}
+#preview.td-card-animated[data-animation-style="embers"]{animation:tdCardEmbers var(--td-animation-duration,4s) ease-in-out infinite}
+@keyframes tdCardGlow{0%,100%{filter:brightness(1) drop-shadow(0 0 0 #c99a4a00)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) drop-shadow(0 0 12px #d9a84a88)}}
+@keyframes tdCardPulse{0%,100%{filter:brightness(1);transform:scale(1)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12)));transform:scale(1.008)}}
+@keyframes tdCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-5px * var(--td-animation-strength,.5)))}}
+@keyframes tdCardEmbers{0%,100%{filter:brightness(1) sepia(0)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) sepia(.12)}}
+@media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#preview.td-card-animated{animation:none!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -1526,6 +1549,17 @@ footer:before{
       <div class="hint">A formatação aparece na prévia e na imagem exportada.</div>
      </div>
      <div class="field span2"><label class="position-label" for="flavor"><span>Texto de ambientação</span><span class="text-position-controls" aria-label="Posição do texto de ambientação"><button type="button" data-position-adjust="flavorTextOffsetY" data-direction="-1" title="Mover texto de ambientação para cima" aria-label="Mover texto de ambientação para cima">▲</button><button type="button" data-position-adjust="flavorTextOffsetY" data-direction="1" title="Mover texto de ambientação para baixo" aria-label="Mover texto de ambientação para baixo">▼</button></span><span class="text-position-controls" aria-label="Posição da divisória"><button type="button" data-position-adjust="flavorDividerOffsetY" data-direction="-1" title="Mover divisória para cima" aria-label="Mover divisória para cima">▲</button><button type="button" data-position-adjust="flavorDividerOffsetY" data-direction="1" title="Mover divisória para baixo" aria-label="Mover divisória para baixo">▼</button></span><span class="text-size-controls" aria-label="Tamanho do texto de ambientação"><button type="button" data-font-adjust="flavorFontScale" data-direction="-1" title="Diminuir texto">−</button><output id="flavorFontScaleValue">100%</output><button type="button" data-font-adjust="flavorFontScale" data-direction="1" title="Aumentar texto">+</button></span></label><input id="flavorFontScale" type="hidden" value="100"><input id="flavorTextOffsetY" type="hidden" value="0"><input id="flavorDividerOffsetY" type="hidden" value="0"><textarea id="flavor" placeholder="Frase de ambientação"></textarea></div>
+     <section class="field span2 td-animation-panel" aria-labelledby="tdAnimationTitle">
+      <div class="td-animation-heading"><label id="tdAnimationTitle">ANIMAÇÃO DA CARTA</label><span class="td-free-tag">GRATUITO · LOCAL</span></div>
+      <label class="td-animation-toggle"><input id="cardAnimationEnabled" type="checkbox"><span>Ativar efeitos animados nesta carta</span></label>
+      <div class="hint">Efeitos leves executados no navegador. Não alteram a ilustração original e não usam serviços pagos.</div>
+      <div class="td-animation-controls" id="cardAnimationControls">
+       <div class="field"><label for="cardAnimationStyle">Estilo do efeito</label><select id="cardAnimationStyle"><option value="glow">Brilho mágico</option><option value="pulse">Pulso de energia</option><option value="float">Flutuação sutil</option><option value="embers">Brasas e partículas</option></select></div>
+       <div class="field"><label for="cardAnimationIntensity">Intensidade <output id="cardAnimationIntensityValue">50%</output></label><input id="cardAnimationIntensity" type="range" min="10" max="100" value="50"></div>
+       <div class="field"><label for="cardAnimationSpeed">Velocidade <output id="cardAnimationSpeedValue">50%</output></label><input id="cardAnimationSpeed" type="range" min="25" max="200" value="50"></div>
+      </div>
+      <div class="td-animation-preview" id="cardAnimationStatus" role="status">Animação desativada. Ative para visualizar o efeito na prévia.</div>
+     </section>
      <div class="field span2"><label id="imageLabel">Ilustração específica desta carta (PNG ou JPG)</label><input id="image" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><div class="hint" id="imageHint">Escolha um arquivo ou informe um link público direto para uma imagem PNG/JPG. Links precisam permitir acesso externo (CORS).</div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:9px"><input id="imageUrlInput" type="url" placeholder="https://exemplo.com/ilustracao.png" autocomplete="url"><button type="button" id="loadImageUrlBtn">Carregar link</button></div><div class="hint" id="imageUrlStatus" role="status" aria-live="polite"></div><button type="button" id="clearCardImageBtn">Usar imagem padrão nesta carta</button></div><div class="field span2" id="ocrPanel" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><label style="margin:0">Reconhecimento automático da carta</label><button type="button" id="ocrBtn">Ler imagem agora</button></div><div class="hint" id="ocrStatus">Envie uma imagem PNG ou JPG para identificar os dados da carta.</div><textarea id="ocrRaw" rows="5" readonly placeholder="O texto reconhecido aparecerá aqui para conferência."></textarea><div class="hint">Os campos identificados serão preenchidos para revisão. Confira especialmente habilidades, efeito e ambientação antes de salvar.</div></div>
      <div class="field span2"><label>Anotações internas (não aparecem na carta)</label><textarea id="description" placeholder="Anotações privadas sobre esta carta"></textarea></div>
     </div>
@@ -3302,11 +3336,26 @@ function updateTextFontScaleLabels(){['effect','flavor'].forEach(key=>{const inp
 function openEditor(c=null){
  editingId=c?.id||null;imageData=c?.image||'';imageOriginalData=imageData;imagePath=c?.imagePath||'';
  $('modalTitle').textContent=c?'Editar carta':'Nova carta';$('deleteBtn').style.display=c?'inline-block':'none';
- const vals={creationMode:'normal',name:'',nameOffsetY:0,effectOffsetY:0,effectFontScale:100,flavorFontScale:100,flavorTextOffsetY:0,flavorDividerOffsetY:0,magicTextGradient:180,faction:'',type:'Criatura',rarity:'Bronze',cost:0,alignment:'',trait:'',life:'',power:'',defense:'',description:'',effect:'',flavor:'',imageZoom:100,imageX:0,imageY:0,imageWidth:100,imageHeight:100,imageContrast:100,imageBrightness:100,imageSaturation:100,imageSharpness:0};
+ const vals={creationMode:'normal',name:'',nameOffsetY:0,effectOffsetY:0,effectFontScale:100,flavorFontScale:100,flavorTextOffsetY:0,flavorDividerOffsetY:0,cardAnimationEnabled:false,cardAnimationStyle:'glow',cardAnimationIntensity:50,cardAnimationSpeed:50,magicTextGradient:180,faction:'',type:'Criatura',rarity:'Bronze',cost:0,alignment:'',trait:'',life:'',power:'',defense:'',description:'',effect:'',flavor:'',imageZoom:100,imageX:0,imageY:0,imageWidth:100,imageHeight:100,imageContrast:100,imageBrightness:100,imageSaturation:100,imageSharpness:0};
  $('isNew').checked=!!c?.isNew;
- Object.keys(vals).forEach(k=>{const el=$(k);let value=c?.[k]??vals[k];if(k==='rarity')value=rarityKey(value);if((k==='faction'||k==='alignment')&&value&&el.options&&!Array.from(el.options).some(o=>o.value===value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.appendChild(opt)}el.value=value});renderTraitPicker(c?.trait||'');$('traitStatus').textContent='Marque todas as características aplicáveis à criatura.';$('newTraitInput').value='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';updateEffectLabel();updateCropLabels();$('modal').classList.add('open');updateCreationMode();drawCard($('preview'),{...vals,...(c||{}),image:imageData});
+ Object.keys(vals).forEach(k=>{const el=$(k);let value=c?.[k]??vals[k];if(k==='rarity')value=rarityKey(value);if((k==='faction'||k==='alignment')&&value&&el.options&&!Array.from(el.options).some(o=>o.value===value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.appendChild(opt)}el.value=value});renderTraitPicker(c?.trait||'');$('traitStatus').textContent='Marque todas as características aplicáveis à criatura.';$('newTraitInput').value='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';updateEffectLabel();updateCropLabels();$('modal').classList.add('open');updateCreationMode();updateCardAnimationPreview();drawCard($('preview'),{...vals,...(c||{}),image:imageData});
 }
-function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,flavorTextOffsetY:+$('flavorTextOffsetY').value||0,flavorDividerOffsetY:+$('flavorDividerOffsetY').value||0,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
+
+function updateCardAnimationPreview(){
+ const canvas=$('preview'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
+ canvas.classList.toggle('td-card-animated',enabled);
+ canvas.dataset.animationStyle=style;
+ canvas.style.setProperty('--td-animation-strength',String(intensity/100));
+ canvas.style.setProperty('--td-animation-duration',(8/(speed/50))+'s');
+ $('cardAnimationControls').style.opacity=enabled?'1':'.48';
+ $('cardAnimationControls').style.pointerEvents=enabled?'auto':'none';
+ $('cardAnimationIntensityValue').textContent=intensity+'%';
+ $('cardAnimationSpeedValue').textContent=speed+'%';
+ $('cardAnimationStatus').textContent=enabled?'Prévia animada ativa: '+({glow:'brilho mágico',pulse:'pulso de energia',float:'flutuação sutil',embers:'brilho de brasas'}[style]||style)+'. O efeito envolve a carta inteira nesta primeira versão.':'Animação desativada. Ative para visualizar o efeito na prévia.';
+}
+['cardAnimationEnabled','cardAnimationStyle','cardAnimationIntensity','cardAnimationSpeed'].forEach(id=>$(id).addEventListener('input',updateCardAnimationPreview));
+
+function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,flavorTextOffsetY:+$('flavorTextOffsetY').value||0,flavorDividerOffsetY:+$('flavorDividerOffsetY').value||0,cardAnimationEnabled:$('cardAnimationEnabled').checked,cardAnimationStyle:$('cardAnimationStyle').value,cardAnimationIntensity:+$('cardAnimationIntensity').value||50,cardAnimationSpeed:+$('cardAnimationSpeed').value||50,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
 async function save(){
  const c=collect();
  const previousCard=cards.find(x=>x.id===c.id);
@@ -4161,7 +4210,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-13">
+<meta name="td-app-version" content="20261130-14">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
