@@ -3321,22 +3321,35 @@ $('loadImageUrlBtn').onclick=async()=>{
  if(!raw){status.textContent='Cole primeiro o link direto da imagem.';field.focus();return}
  let url;try{url=new URL(raw)}catch(error){status.textContent='Link inválido. Informe um endereço HTTPS ou HTTP.';return}
  if(!['https:','http:'].includes(url.protocol)){status.textContent='Use um link HTTP ou HTTPS.';return}
- const btn=$('loadImageUrlBtn');btn.disabled=true;status.textContent='Carregando imagem pelo link…';
+ const btn=$('loadImageUrlBtn');btn.disabled=true;status.textContent='Carregando imagem…';
  try{
-  const response=await fetch(url.href,{mode:'cors',credentials:'omit'});
-  if(!response.ok)throw new Error('O servidor respondeu HTTP '+response.status+'.');
-  const blob=await response.blob();
-  if(!/^image\/(png|jpeg)$/.test(blob.type))throw new Error('O link precisa apontar diretamente para uma imagem PNG ou JPG.');
+  let blob,mime;
+  if(url.hostname==='i.pinimg.com'){
+   const {data:sessionData,error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;
+   const token=sessionData.session?.access_token;if(!token)throw new Error('Sua sessão expirou. Entre novamente.');
+   const response=await fetch(SUPABASE_URL+'/functions/v1/github-image-upload',{method:'POST',headers:{'Authorization':'Bearer '+token,'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'fetch_url',url:url.href})});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(result.error||'O servidor não conseguiu importar a imagem do Pinterest.');
+   mime=result.mimeType;const binary=atob(result.base64),bytes=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+   blob=new Blob([bytes],{type:mime});
+  }else{
+   const response=await fetch(url.href,{mode:'cors',credentials:'omit'});
+   if(!response.ok)throw new Error('O servidor respondeu HTTP '+response.status+'.');
+   blob=await response.blob();mime=(blob.type||response.headers.get('content-type')||'').split(';')[0].trim().toLowerCase();
+  }
+  if(!/^image\/(png|jpeg)$/.test(mime))throw new Error('O link precisa apontar diretamente para uma imagem PNG ou JPG.');
   if(blob.size>8*1024*1024)throw new Error('A imagem ultrapassa o limite de 8 MB.');
   const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Não foi possível ler a imagem recebida.'));reader.readAsDataURL(blob)});
   imageData=dataUrl;imageOriginalData=dataUrl;imagePath='';$('image').value='';
-  drawCard($('preview'),collect());$('imageQualityStatus').textContent='Imagem carregada pelo link. Verificando resolução…';
+  drawCard($('preview'),collect());$('imageQualityStatus').textContent='Imagem carregada. Verificando resolução…';
   await autoUpscaleIfLowResolution();drawCard($('preview'),collect());
   status.textContent='Imagem carregada com sucesso. Ela será salva junto com a carta.';
-  if($('creationMode').value==='ready')runCardOCR(new File([blob],'imagem-da-carta.'+(blob.type==='image/jpeg'?'jpg':'png'),{type:blob.type}));
+  if($('creationMode').value==='ready')runCardOCR(new File([blob],'imagem-da-carta.'+(mime==='image/jpeg'?'jpg':'png'),{type:mime}));
  }catch(error){
   console.error('Falha ao carregar ilustração por URL:',error);
-  status.textContent='Não foi possível carregar: '+(error.message||error)+' Verifique se o link é direto e permite CORS.';
+  const cors=/failed to fetch|networkerror|load failed/i.test(error.message);
+  status.textContent='Não foi possível carregar: '+(cors?'o site de origem bloqueou o acesso externo (CORS). Para esse endereço, baixe a imagem e selecione o arquivo.':(error.message||error));
  }finally{btn.disabled=false}
 };
 $('clearCardImageBtn').onclick=()=>{imageData='';imageOriginalData='';imagePath='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';drawCard($('preview'),collect())};
@@ -4122,7 +4135,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-05">
+<meta name="td-app-version" content="20261130-06">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
