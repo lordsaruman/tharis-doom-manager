@@ -1271,8 +1271,8 @@ footer:before{
 .td-animation-controls output{color:#d8bd83;margin-left:5px}
 .td-animation-preview{font:12px 'Crimson Pro',Georgia,serif;color:#ad9e84;margin-top:6px}
 .preview-wrap{position:relative}
-#tdCardArtAnimationOverlay{position:absolute;left:50%;top:0;width:min(100%,408px);height:auto;aspect-ratio:408/771;transform:translateX(-50%);pointer-events:none;opacity:0;z-index:2;will-change:filter,transform;clip-path:inset(6.6% 6.1% 31.2% 6.1%);display:none}
-#tdCardArtAnimationOverlay.td-card-animated{display:block;opacity:1;transform:translateX(-50%);transform-origin:center}
+#tdCardArtAnimationOverlay{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:408/771;transform:none;pointer-events:none;opacity:0;z-index:2;will-change:filter,transform;clip-path:inset(6.6% 6.1% 31.2% 6.1%);display:none}
+#tdCardArtAnimationOverlay.td-card-animated{display:block;opacity:1;transform-origin:center}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="glow"]{animation:tdCardGlow var(--td-animation-duration,4s) ease-in-out infinite}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="pulse"]{animation:tdCardPulse var(--td-animation-duration,4s) ease-in-out infinite}
 #tdCardArtAnimationOverlay.td-card-animated[data-animation-style="float"]{animation:tdCardFloat var(--td-animation-duration,4s) ease-in-out infinite}
@@ -1282,7 +1282,7 @@ footer:before{
 @keyframes tdCardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-5px * var(--td-animation-strength,.5)))}}
 @keyframes tdCardEmbers{0%,100%{filter:brightness(1) sepia(0)}50%{filter:brightness(calc(1 + var(--td-animation-strength,.12))) sepia(.12)}}
 @media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#tdCardArtAnimationOverlay.td-card-animated{animation:none!important;filter:none!important;transform:translateX(-50%)!important}}
+@media(prefers-reduced-motion:reduce){#tdCardArtAnimationOverlay.td-card-animated{animation:none!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -3359,7 +3359,7 @@ function syncCardArtAnimationOverlay(timestamp=0){
 }
 function updateCardAnimationPreview(){
  const overlay=$('tdCardArtAnimationOverlay'),enabled=$('cardAnimationEnabled').checked,style=$('cardAnimationStyle').value,intensity=+$('cardAnimationIntensity').value||50,speed=+$('cardAnimationSpeed').value||50;
- overlay.classList.toggle('td-card-animated',enabled);overlay.dataset.animationStyle=style;
+ overlay.classList.toggle('td-card-animated',enabled);overlay.dataset.animationStyle=style;overlay.style.clipPath=$('creationMode').value==='ready'?'inset(8% 8% 8% 8%)':$('type').value==='Criatura'?'inset(6.6% 6.1% 31.2% 6.1%)':$('type').value==='Magias'?'inset(5% 6% 31% 6%)':'inset(19% 10% 42% 10%)';
  overlay.style.setProperty('--td-animation-strength',String(intensity/100));
  overlay.style.setProperty('--td-animation-duration',(8/(speed/50))+'s');
  $('cardAnimationControls').style.opacity=enabled?'1':'.48';$('cardAnimationControls').style.pointerEvents=enabled?'auto':'none';
