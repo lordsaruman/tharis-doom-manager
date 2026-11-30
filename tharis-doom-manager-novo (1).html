@@ -364,6 +364,11 @@ footer:before{
 @media(max-width:520px){.faction-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #ocrPanel{padding:13px;border:1px solid #8d713f;border-radius:10px;background:linear-gradient(145deg,#29231a,#19191d);gap:9px}#ocrPanel textarea{width:100%;margin-top:8px;background:#111216;color:#e8dfce;border:1px solid #51452f;border-radius:7px;padding:9px;font:12px/1.45 ui-monospace,monospace}#ocrBtn{border:1px solid #a98a4d;color:#f0d9aa;background:#302719;border-radius:7px;padding:8px 12px;cursor:pointer}#ocrBtn:disabled{opacity:.55;cursor:wait}
 .effect-toolbar{display:flex;align-items:center;gap:6px;margin:0 0 7px}
+.text-size-controls{display:inline-flex;align-items:center;gap:5px;margin-left:9px;white-space:nowrap}
+.text-size-controls button{min-width:25px;height:24px;padding:1px 7px;border:1px solid rgba(201,164,92,.55);border-radius:4px;background:linear-gradient(180deg,#30271e,#191613);color:#ead5aa;font:600 15px Georgia;line-height:1;cursor:pointer}
+.text-size-controls button:hover{border-color:#d8b66e;background:#403222}
+.text-size-controls output{min-width:39px;text-align:center;color:#d9c39a;font:11px 'Cinzel',Georgia,serif}
+@media(max-width:520px){.text-size-controls{margin-left:4px;gap:3px}.text-size-controls button{min-width:23px}}
 .effect-toolbar button{min-width:34px;padding:5px 10px;border:1px solid rgba(201,164,92,.55);border-radius:6px;background:linear-gradient(180deg,#30271e,#191613);color:#ead5aa;cursor:pointer}
 .effect-toolbar button:hover{border-color:#d8b66e;background:#403222}
 .effect-toolbar span{font-size:11px;color:var(--muted,#a99b85);margin-left:4px}
@@ -1493,7 +1498,7 @@ footer:before{
       </div>
      </div>
     <div class="field span2" id="magicGradientField"><label for="magicTextGradient">Intensidade do degradê atrás dos textos <span id="magicTextGradientValue">180%</span></label><input id="magicTextGradient" type="range" min="0" max="200" step="5" value="180"><div class="hint">Ajusta a força do escurecimento na área de texto das cartas de magia. 0% remove o degradê; 180% é a intensidade padrão.</div></div>
-     <div class="field span2"><label class="position-label"><span id="effectLabel">Habilidades</span><span class="text-position-controls"><button type="button" data-position-adjust="effectOffsetY" data-direction="-1" aria-label="Mover habilidades/efeito para cima" title="Mover para cima">▲</button><button type="button" data-position-adjust="effectOffsetY" data-direction="1" aria-label="Mover habilidades/efeito para baixo" title="Mover para baixo">▼</button></span></label><input id="effectOffsetY" type="hidden" value="0">
+     <div class="field span2"><label class="position-label"><span id="effectLabel">Habilidades</span><span class="text-position-controls"><button type="button" data-position-adjust="effectOffsetY" data-direction="-1" aria-label="Mover habilidades/efeito para cima" title="Mover para cima">▲</button><button type="button" data-position-adjust="effectOffsetY" data-direction="1" aria-label="Mover habilidades/efeito para baixo" title="Mover para baixo">▼</button></span><span class="text-size-controls" aria-label="Tamanho do texto"><button type="button" data-font-adjust="effectFontScale" data-direction="-1" title="Diminuir texto">−</button><output id="effectFontScaleValue">100%</output><button type="button" data-font-adjust="effectFontScale" data-direction="1" title="Aumentar texto">+</button></span></label><input id="effectOffsetY" type="hidden" value="0"><input id="effectFontScale" type="hidden" value="100">
       <div class="effect-toolbar" role="toolbar" aria-label="Formatação das habilidades">
        <button type="button" data-effect-format="bold" title="Negrito"><b>B</b></button>
        <button type="button" data-effect-format="underline" title="Sublinhado"><u>U</u></button>
@@ -1502,7 +1507,7 @@ footer:before{
       <textarea id="effect" placeholder="Habilidades e efeitos da carta"></textarea>
       <div class="hint">A formatação aparece na prévia e na imagem exportada.</div>
      </div>
-     <div class="field span2"><label>Texto de ambientação</label><textarea id="flavor" placeholder="Frase de ambientação"></textarea></div>
+     <div class="field span2"><label class="position-label" for="flavor"><span>Texto de ambientação</span><span class="text-size-controls" aria-label="Tamanho do texto de ambientação"><button type="button" data-font-adjust="flavorFontScale" data-direction="-1" title="Diminuir texto">−</button><output id="flavorFontScaleValue">100%</output><button type="button" data-font-adjust="flavorFontScale" data-direction="1" title="Aumentar texto">+</button></span></label><input id="flavorFontScale" type="hidden" value="100"><textarea id="flavor" placeholder="Frase de ambientação"></textarea></div>
      <div class="field span2"><label id="imageLabel">Ilustração específica desta carta (PNG ou JPG)</label><input id="image" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><div class="hint" id="imageHint">Escolha um arquivo ou informe um link público direto para uma imagem PNG/JPG. Links precisam permitir acesso externo (CORS).</div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:9px"><input id="imageUrlInput" type="url" placeholder="https://exemplo.com/ilustracao.png" autocomplete="url"><button type="button" id="loadImageUrlBtn">Carregar link</button></div><div class="hint" id="imageUrlStatus" role="status" aria-live="polite"></div><button type="button" id="clearCardImageBtn">Usar imagem padrão nesta carta</button></div><div class="field span2" id="ocrPanel" style="display:none"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><label style="margin:0">Reconhecimento automático da carta</label><button type="button" id="ocrBtn">Ler imagem agora</button></div><div class="hint" id="ocrStatus">Envie uma imagem PNG ou JPG para identificar os dados da carta.</div><textarea id="ocrRaw" rows="5" readonly placeholder="O texto reconhecido aparecerá aqui para conferência."></textarea><div class="hint">Os campos identificados serão preenchidos para revisão. Confira especialmente habilidades, efeito e ambientação antes de salvar.</div></div>
      <div class="field span2"><label>Anotações internas (não aparecem na carta)</label><textarea id="description" placeholder="Anotações privadas sobre esta carta"></textarea></div>
     </div>
@@ -2817,13 +2822,13 @@ function drawCreatureCard(canvas,c){
   if(c.effect)drawEffectRichText(
    ctx,c.effect,w*.5,(abilityTop+abilityBottom)/2,
    w*.72,abilityBottom-abilityTop,
-   w*.037,w*.032,h*.027,creatureTextColor
+   w*.037*(+c.effectFontScale||100)/100,w*.032*(+c.effectFontScale||100)/100,h*.027*(+c.effectFontScale||100)/100,creatureTextColor
   );
   // Linha divisória dentro da área branca e afastada da moldura.
   ctx.strokeStyle='rgba(150,112,55,.85)';ctx.lineWidth=Math.max(1,w*.002);
   ctx.beginPath();ctx.moveTo(w*.25,h*.884);ctx.lineTo(w*.75,h*.884);ctx.stroke();
   // Flavor limitado à faixa inferior interna; mantém quebras de parágrafo.
-  if(c.flavor)drawRichText(c.flavor,w*.5,h*.926,w*.50,h*.070,w*.0288,w*.0192,h*.0216,'#b8893e',true);
+  if(c.flavor)drawRichText(c.flavor,w*.5,h*.926,w*.50,h*.070,w*.0288*(+c.flavorFontScale||100)/100,w*.0192*(+c.flavorFontScale||100)/100,h*.0216*(+c.flavorFontScale||100)/100,'#b8893e',true);
  };
  ctx.clearRect(0,0,w,h);
  if(c.image){
@@ -2985,12 +2990,12 @@ function drawMagicCard(canvas,c){
  };
  // Efeito e ambientação usam a mesma lógica de quebra, fonte e ajuste
  // empregada nas habilidades e no flavor das cartas de criatura.
- if(c.effect)drawEffectRichText(ctx,c.effect,w*.5,h*(.809+(+c.effectOffsetY||0)),w*.70,h*.087,w*.037,w*.028,h*.027,'#f1d18a');
+ if(c.effect)drawEffectRichText(ctx,c.effect,w*.5,h*(.809+(+c.effectOffsetY||0)),w*.70,h*.087,w*.037*(+c.effectFontScale||100)/100,w*.028*(+c.effectFontScale||100)/100,h*.027*(+c.effectFontScale||100)/100,'#f1d18a');
  // Divisória dourada entre o efeito e o texto de ambientação.
  ctx.save();ctx.strokeStyle='rgba(201,164,92,.95)';ctx.lineWidth=Math.max(1.5,w*.0025);
  ctx.shadowColor='rgba(201,164,92,.45)';ctx.shadowBlur=3;
  ctx.beginPath();ctx.moveTo(w*.25,h*.884);ctx.lineTo(w*.75,h*.884);ctx.stroke();ctx.restore();
- if(c.flavor)drawRichText(c.flavor,w*.5,h*.926,w*.82,h*.070,w*.0288,w*.0192,h*.0216,'#b8893e',true);
+ if(c.flavor)drawRichText(c.flavor,w*.5,h*.926,w*.82,h*.070,w*.0288*(+c.flavorFontScale||100)/100,w*.0192*(+c.flavorFontScale||100)/100,h*.0216*(+c.flavorFontScale||100)/100,'#b8893e',true);
   // Nome no estilo da referência MODELO-MAGIA: serifado, dourado e centralizado.
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=metallicGoldText(ctx,h*.744,w*.050);
   ctx.font='normal '+(w*.050)+'px Georgia';
@@ -3273,15 +3278,16 @@ async function addCreatureTrait(){
   else status.textContent='Não foi possível cadastrar: '+error.message;
  }finally{button.disabled=false}
 }
-function updateEffectLabel(){const magic=$('type').value==='Magias';$('effectLabel').textContent=magic?'Efeito':'Habilidades';$('effect').placeholder=magic?'Descreva o efeito da magia':'Habilidades e efeitos da carta';$('modal').classList.toggle('magic-type',magic)}
+function updateEffectLabel(){const magic=$('type').value==='Magias';$('effectLabel').textContent=magic?'Efeito':'Habilidades';$('effect').placeholder=magic?'Descreva o efeito da magia':'Habilidades e efeitos da carta';$('modal').classList.toggle('magic-type',magic);updateTextFontScaleLabels()}
+function updateTextFontScaleLabels(){['effect','flavor'].forEach(key=>{const input=$(key+'FontScale'),output=$(key+'FontScaleValue');if(input&&output)output.textContent=(+input.value||100)+'%'})}
 function openEditor(c=null){
  editingId=c?.id||null;imageData=c?.image||'';imageOriginalData=imageData;imagePath=c?.imagePath||'';
  $('modalTitle').textContent=c?'Editar carta':'Nova carta';$('deleteBtn').style.display=c?'inline-block':'none';
- const vals={creationMode:'normal',name:'',nameOffsetY:0,effectOffsetY:0,magicTextGradient:180,faction:'',type:'Criatura',rarity:'Bronze',cost:0,alignment:'',trait:'',life:'',power:'',defense:'',description:'',effect:'',flavor:'',imageZoom:100,imageX:0,imageY:0,imageWidth:100,imageHeight:100,imageContrast:100,imageBrightness:100,imageSaturation:100,imageSharpness:0};
+ const vals={creationMode:'normal',name:'',nameOffsetY:0,effectOffsetY:0,effectFontScale:100,flavorFontScale:100,magicTextGradient:180,faction:'',type:'Criatura',rarity:'Bronze',cost:0,alignment:'',trait:'',life:'',power:'',defense:'',description:'',effect:'',flavor:'',imageZoom:100,imageX:0,imageY:0,imageWidth:100,imageHeight:100,imageContrast:100,imageBrightness:100,imageSaturation:100,imageSharpness:0};
  $('isNew').checked=!!c?.isNew;
  Object.keys(vals).forEach(k=>{const el=$(k);let value=c?.[k]??vals[k];if(k==='rarity')value=rarityKey(value);if((k==='faction'||k==='alignment')&&value&&el.options&&!Array.from(el.options).some(o=>o.value===value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.appendChild(opt)}el.value=value});renderTraitPicker(c?.trait||'');$('traitStatus').textContent='Marque todas as características aplicáveis à criatura.';$('newTraitInput').value='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';updateEffectLabel();updateCropLabels();$('modal').classList.add('open');updateCreationMode();drawCard($('preview'),{...vals,...(c||{}),image:imageData});
 }
-function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
+function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
 async function save(){
  const c=collect();
  const previousCard=cards.find(x=>x.id===c.id);
@@ -3409,8 +3415,9 @@ function updateCropLabels(){
  ['imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation'].forEach(id=>$(id+'Value').textContent=$(id).value+'%');
  $('imageSharpnessValue').textContent=$('imageSharpness').value;
 }
-['name','faction','type','rarity','cost','alignment','trait','life','power','defense','description','effect','flavor','magicTextGradient','imageZoom','imageX','imageY','imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation','imageSharpness'].forEach(id=>$(id).addEventListener('input',()=>{updateCropLabels();drawCard($('preview'),collect())}));
+['name','faction','type','rarity','cost','alignment','trait','life','power','defense','description','effect','flavor','effectFontScale','flavorFontScale','magicTextGradient','imageZoom','imageX','imageY','imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation','imageSharpness'].forEach(id=>$(id).addEventListener('input',()=>{updateCropLabels();drawCard($('preview'),collect())}));
 document.querySelectorAll('[data-position-adjust]').forEach(btn=>btn.addEventListener('click',()=>{const field=$(btn.dataset.positionAdjust);if(!field)return;const next=Math.max(-.08,Math.min(.08,(+field.value||0)+(+btn.dataset.direction||0)*.005));field.value=next.toFixed(3);drawCard($('preview'),collect())}));
+document.querySelectorAll('[data-font-adjust]').forEach(btn=>btn.addEventListener('click',()=>{const field=$(btn.dataset.fontAdjust);if(!field)return;field.value=String(Math.max(60,Math.min(150,(+field.value||100)+(+btn.dataset.direction||0)*5)));updateTextFontScaleLabels();drawCard($('preview'),collect())}));
 document.querySelectorAll('[data-effect-format]').forEach(btn=>btn.addEventListener('click',()=>{
  const field=$('effect'),format=btn.dataset.effectFormat,marker=format==='bold'?'**':'__';
  const start=field.selectionStart,end=field.selectionEnd;
@@ -4135,7 +4142,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-06">
+<meta name="td-app-version" content="20261130-07">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
