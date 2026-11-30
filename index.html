@@ -1289,12 +1289,50 @@ footer:before{
 @media(max-width:520px){.td-animation-controls{grid-template-columns:1fr}.td-card-preview-stage{width:min(70vw,270px)}}
 @media(prefers-reduced-motion:reduce){#tdCardArtAnimationOverlay.td-card-animated{animation:none!important;filter:none!important;transform:none!important}}
 </style>
+
+<style id="td-collaborator-hub-styles">
+#tdNotificationsBtn{display:none;position:relative;border-color:#80663e;color:#e8d4aa;background:linear-gradient(180deg,#332719,#1b140d)}
+#tdNotificationsBtn .td-notif-count{display:none;position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#a43b2e;color:#fff;font:700 10px Arial;line-height:18px;text-align:center}
+#tdNotificationsBtn.has-unread .td-notif-count{display:block}
+#tdOnlinePanel{position:fixed;left:14px;bottom:14px;z-index:18000;display:none;max-width:min(390px,calc(100vw - 28px));padding:8px 12px;border:1px solid #705832;border-radius:8px;background:linear-gradient(145deg,#211a12ed,#100d0bed);box-shadow:0 5px 22px #0009;color:#e7d5b4;font:12px 'Crimson Pro',Georgia,serif;backdrop-filter:blur(8px)}
+#tdOnlinePanel .td-online-head{display:flex;align-items:center;gap:8px;font:11px 'Cinzel',Georgia,serif;letter-spacing:.07em}
+#tdOnlinePanel .td-online-dot{width:8px;height:8px;border-radius:50%;background:#7fc17a;box-shadow:0 0 8px #7fc17a}
+#tdOnlineUsers{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;color:#cbb995}
+.td-online-person{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid #59482f;border-radius:12px;background:#2a2117}
+.td-online-person i{width:6px;height:6px;border-radius:50%;background:#7fc17a}
+#tdHubModal .dialog{width:min(760px,100%);max-height:88vh;overflow:auto}
+.td-hub-list{display:grid;gap:8px;margin-top:12px}
+.td-notification{padding:11px;border:1px solid #57452f;border-radius:6px;background:linear-gradient(145deg,#292117,#19130e)}
+.td-notification.unread{border-color:#aa854a;box-shadow:inset 3px 0 #c69b55}
+.td-notification strong{color:#e6d4b2;font:600 13px 'Cinzel',Georgia,serif}
+.td-notification p{margin:5px 0;color:#c0b39d;font-size:14px}
+.td-notification small{color:#9d8a6b}
+.td-hub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.td-hub-tabs button.active{background:linear-gradient(180deg,#c5a66c,#987342);color:#1b140b}
+.td-mission-admin-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin:12px 0}
+.td-mission-admin-form .field{margin:0}
+.td-mission-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.td-mission-card{padding:12px;border:1px solid #5b472e;border-radius:6px;background:linear-gradient(145deg,#292117,#19130e)}
+.td-mission-card h4{margin:0;color:#e6d4b2;font:600 13px 'Cinzel',Georgia,serif}
+.td-mission-card p{margin:7px 0;color:#c0b39d;font-size:14px;white-space:pre-wrap}
+.td-mission-meta{display:flex;gap:6px;flex-wrap:wrap;color:#b69a6d;font-size:12px;margin:8px 0}
+.td-mission-card select{width:100%;margin-top:8px}
+.td-achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px}
+.td-achievement{padding:11px;border:1px solid #57452f;border-radius:6px;background:#17120e;opacity:.5}
+.td-achievement.earned{opacity:1;border-color:#9b7946;background:linear-gradient(145deg,#302518,#19130e)}
+.td-achievement .td-ach-icon{font-size:24px}
+.td-achievement strong{display:block;color:#e4d0a6;font:600 12px 'Cinzel',Georgia,serif;margin:4px 0}
+.td-progress-summary{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 14px}
+.td-progress-chip{padding:8px 12px;border:1px solid #685333;border-radius:6px;background:#21190f;color:#dfc797}
+.td-progress-chip b{font:600 18px 'Cinzel',Georgia,serif;margin-right:4px}
+@media(max-width:760px){.td-mission-admin-form{grid-template-columns:1fr 1fr}.td-mission-admin-form .field:first-child{grid-column:1/-1}#tdOnlinePanel{bottom:8px;left:8px} }
+</style>
 </head>
 <body>
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
  <div class="actions">
-<span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button>
+<span id="cloudStatus" style="font-size:12px;color:#aaa">Modo local · não conectado</span><button id="tdNotificationsBtn" type="button" aria-label="Notificações">♢ Notificações<span class="td-notif-count" id="tdNotifCount">0</span></button><button id="authBtn">Entrar</button><div id="headerPlayerProfile" class="header-player-profile" style="display:none"><button type="button" id="headerAvatarButton" class="header-avatar-button" title="Personalizar imagem do perfil"><img id="headerAvatarImage" alt="Foto do jogador"><span id="headerAvatarFallback">✦</span></button><div class="header-player-meta"><strong id="headerPlayerName">Jogador</strong><span><b id="headerPlayerGold">0</b> OURO</span></div></div><button id="cardVisualsBtn">Aparência das cartas</button><button id="codexBtn">Códice da coleção</button><button id="glossaryBtn">Glossário do jogo</button><button id="assetsBtn" style="display:none">Gerenciar imagens</button><button id="teamBtn" style="display:none">Gerenciar colaboradores</button><button id="importBtn">Importar JSON</button><button id="exportBtn">Backup JSON</button><button class="primary" id="newBtn">＋ Nova carta</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
@@ -1365,6 +1403,22 @@ footer:before{
     <button class="primary" type="submit" id="taskCreateBtn">＋ Criar tarefa</button>
    </form>
    <div class="task-board" id="taskBoard"><div class="activity-empty">Entre para carregar o pipeline.</div></div>
+  </div>
+  <div class="sector-panel" id="tdMissionCenter" style="margin-top:14px">
+   <h3>✦ MISSÕES DOS COLABORADORES</h3>
+   <p class="hint">Missões atribuídas pela administração. Atualize seu andamento e envie para aprovação quando concluir.</p>
+   <form id="tdMissionCreateForm" class="td-mission-admin-form" style="display:none">
+    <div class="field"><label for="tdMissionTitle">Nova missão</label><input id="tdMissionTitle" maxlength="140" required placeholder="Ex.: Revisar cartas da facção"></div>
+    <div class="field"><label for="tdMissionAssignee">Colaborador</label><select id="tdMissionAssignee" required><option value="">Selecione</option></select></div>
+    <div class="field"><label for="tdMissionDifficulty">Dificuldade</label><select id="tdMissionDifficulty"><option value="easy">Fácil</option><option value="medium" selected>Média</option><option value="hard">Difícil</option><option value="epic">Épica</option></select></div>
+    <div class="field"><label for="tdMissionPoints">Pontos</label><input id="tdMissionPoints" type="number" min="1" max="1000" value="20"></div>
+    <div class="field"><label for="tdMissionDue">Prazo</label><input id="tdMissionDue" type="date"></div>
+    <button type="submit" class="primary" id="tdMissionCreateBtn">＋ Criar</button>
+    <div class="field" style="grid-column:1/-1"><label for="tdMissionDescription">Descrição e critérios de conclusão</label><textarea id="tdMissionDescription" rows="2" maxlength="1000" placeholder="Explique o que precisa ser feito e como será avaliado."></textarea></div>
+   </form>
+   <div class="td-progress-summary" id="tdMyProgress"><div class="td-progress-chip"><b>0</b> pontos</div><div class="td-progress-chip"><b>0</b> missões concluídas</div></div>
+   <div class="td-mission-grid" id="tdMissionList"><div class="activity-empty">Carregando missões…</div></div>
+   <div style="margin-top:18px"><h3>🏅 CONQUISTAS</h3><p class="hint">Medalhas permanentes desbloqueadas por contribuições reais aprovadas pela administração.</p><div class="td-achievement-grid" id="tdAchievementList"><div class="activity-empty">Carregando conquistas…</div></div></div>
   </div>
   </div>
  </section>
@@ -1496,6 +1550,14 @@ footer:before{
 </div><div class="store-editor-footer"><button type="button" id="storeEditorCancel">Cancelar</button><button type="submit" class="primary">Aplicar ao rascunho</button></div></form></div></div>
 <div class="modal" id="codexModal"><div class="dialog codex-dialog"><div class="dialog-head"><div><h2>Códice da Coleção</h2><div class="hint">Indicadores da coleção para análise e balanceamento</div></div><button id="codexCloseBtn">✕ Fechar</button></div><div id="codexContent"><div class="empty">Carregando indicadores…</div></div></div></div>
 <div class="modal" id="assetsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Gerenciar imagens do projeto</h2><button id="assetsCloseBtn">✕ Fechar</button></div><div class="asset-note">Envio exclusivo do administrador. Os arquivos serão publicados na branch de testes do GitHub, dentro de <b>assets/</b>. Formatos aceitos: PNG, JPG e WEBP (até 8 MB).</div><div class="asset-grid"><div><div class="field"><label>Categoria / pasta de destino</label><select id="assetFolder"><option value="insignias">Insígnias</option><option value="referencias">Imagens de referência</option><option value="imagens-loja">Imagens da loja</option></select></div><div class="field"><label>Nome do arquivo (sem extensão)</label><input id="assetName" maxlength="80" placeholder="Ex.: insignia-nova-faccao"></div><div class="field"><label>Selecionar imagem</label><input id="assetFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label for="assetImageUrl">Ou carregar imagem por link direto</label><div class="actions" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="assetImageUrl" type="url" placeholder="https://site.com/imagem.png" autocomplete="url"><button type="button" id="assetLoadUrlBtn">Carregar link</button></div><small class="hint">Links diretos PNG, JPG ou WEBP. Pinterest (i.pinimg.com) é importado pelo servidor, sem depender de CORS; outros sites podem exigir permissão de acesso externo.</small></div><div class="hint">Se já existir um arquivo com o mesmo nome, o gerenciador pedirá confirmação antes de substituí-lo.</div><div class="field" style="margin-top:12px"><label>Melhorar qualidade da imagem</label><div class="actions"><button type="button" id="assetUpscaleLocalBtn">Melhorar resolução (local)</button><button type="button" id="assetUpscaleAiBtn">Aprimorar com IA</button><button type="button" id="assetResetImageBtn">Restaurar original</button></div><small class="hint" id="assetQualityStatus">Selecione uma imagem para habilitar as melhorias. A versão original é preservada até o envio.</small></div><div class="actions" style="margin-top:14px"><button class="primary" id="assetUploadBtn">Enviar para o GitHub</button></div><div class="asset-status" id="assetStatus" aria-live="polite"></div></div><div><label>Pré-visualização</label><div class="asset-preview" id="assetPreview"><span class="hint">Selecione uma imagem para visualizar.</span></div></div></div></div></div><div class="modal" id="profileAvatarModal"><div class="dialog" style="width:min(460px,100%)"><div class="dialog-head"><h2>Imagem do perfil</h2><button type="button" id="profileAvatarClose">✕ Fechar</button></div><p class="hint">Escolha uma imagem do seu dispositivo (JPG, PNG, WEBP ou GIF, até 5 MB) ou informe uma URL pública.</p><div class="field"><label for="profileAvatarFile">Carregar imagem do dispositivo</label><input id="profileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div><div class="field"><label for="profileAvatarUrl">Ou URL da imagem</label><input id="profileAvatarUrl" type="url" placeholder="https://..."></div><div class="profile-avatar-preview"><img id="profileAvatarPreview" alt="Prévia da imagem"><span id="profileAvatarPreviewFallback">✦</span></div><div class="actions" style="justify-content:flex-end"><button type="button" id="profileAvatarLogout">Sair da conta</button><button type="button" id="profileAvatarSave" class="primary">Salvar imagem</button></div><div class="hint" id="profileAvatarStatus" aria-live="polite"></div></div></div>
+
+<div class="modal" id="tdHubModal"><div class="dialog">
+ <div class="dialog-head"><h2>Central de notificações</h2><button type="button" id="tdHubClose">✕ Fechar</button></div>
+ <div class="hint">Avisos pessoais, novas missões, aprovações e conquistas.</div>
+ <div class="td-hub-tabs"><button type="button" class="active" data-hub-tab="all">Todas</button><button type="button" data-hub-tab="unread">Não lidas</button><button type="button" id="tdMarkAllRead">Marcar todas como lidas</button></div>
+ <div class="td-hub-list" id="tdNotificationList"><div class="activity-empty">Entre para consultar suas notificações.</div></div>
+</div></div>
+<div id="tdOnlinePanel" aria-live="polite"><div class="td-online-head"><span class="td-online-dot"></span><span id="tdOnlineCount">0 COLABORADORES ONLINE</span></div><div id="tdOnlineUsers"><span>Conecte-se para aparecer aqui.</span></div></div>
 <div class="modal" id="authModal">
  <div class="dialog" style="width:min(430px,100%)">
   <div class="dialog-head"><h2>Acesso ao Tharis Doom</h2><button id="authCloseBtn">✕ Fechar</button></div>
@@ -1676,7 +1738,7 @@ function setSector(name){
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
  $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
  $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
- if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));}}
+ if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));tdPrepareMissionForm();tdLoadMissions().catch(e=>console.warn('Missões:',e));}}
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
 
  
@@ -3941,9 +4003,112 @@ function startCardsRealtime(){
   .subscribe(status=>{if(status==='SUBSCRIBED')$('cloudStatus').textContent='Online · sincronização ativa'});
 }
 function stopCardsRealtime(){if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
+
+// ── Central de colaboradores: presença, notificações, missões e conquistas ──
+let tdStaffChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
+function tdFormatDate(value){return value?new Date(value).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):''}
+function tdStaffName(id){return collaboratorDirectory[id]?.display_name||(id===cloudUser?.id?(cloudUser.user_metadata?.display_name||cloudUser.email?.split('@')[0]||'Você'):'Colaborador')}
+function tdRenderPresence(state){
+ const unique=new Map();
+ Object.values(state||{}).flat().forEach(p=>{if(p?.user_id)unique.set(p.user_id,p)});
+ const people=[...unique.values()].sort((a,b)=>String(a.display_name||'').localeCompare(String(b.display_name||'')));
+ $('tdOnlineCount').textContent=people.length+' '+(people.length===1?'COLABORADOR ONLINE':'COLABORADORES ONLINE');
+ $('tdOnlineUsers').innerHTML=people.length?people.map(p=>'<span class="td-online-person"><i></i>'+escapeHtml(p.display_name||'Colaborador')+(p.user_id===cloudUser?.id?' · você':'')+'</span>').join(''):'<span>Ninguém conectado no momento.</span>';
+}
+function tdStopPresence(){if(tdStaffChannel&&sb)sb.removeChannel(tdStaffChannel);tdStaffChannel=null;$('tdOnlinePanel').style.display='none';$('tdOnlineUsers').innerHTML='<span>Conecte-se para aparecer aqui.</span>';$('tdOnlineCount').textContent='0 COLABORADORES ONLINE'}
+async function tdStartPresence(){
+ tdStopPresence();if(!cloudUser||!isStaff||!sb||staffPlayerPreviewMode)return;
+ $('tdOnlinePanel').style.display='block';
+ const displayName=tdStaffName(cloudUser.id);
+ tdStaffChannel=sb.channel('tharis-staff-presence',{config:{presence:{key:cloudUser.id}}});
+ tdStaffChannel.on('presence',{event:'sync'},()=>tdRenderPresence(tdStaffChannel.presenceState()));
+ tdStaffChannel.on('postgres_changes',{event:'INSERT',schema:'public',table:'staff_notifications',filter:'user_id=eq.'+cloudUser.id},payload=>{
+  tdNotifications.unshift(payload.new);tdRenderNotifications();tdUpdateNotificationBadge();
+ });
+ tdStaffChannel.subscribe(async status=>{
+  if(status==='SUBSCRIBED'){
+   await tdStaffChannel.track({user_id:cloudUser.id,display_name:displayName,role:profileRole,online_at:new Date().toISOString()});
+   tdRenderPresence(tdStaffChannel.presenceState());
+  }
+ });
+}
+function tdUpdateNotificationBadge(){
+ const count=tdNotifications.filter(n=>!n.read_at).length;
+ $('tdNotifCount').textContent=count>99?'99+':String(count);
+ $('tdNotificationsBtn').classList.toggle('has-unread',count>0);
+ $('tdNotificationsBtn').setAttribute('aria-label',count+' notificações não lidas');
+}
+function tdRenderNotifications(){
+ const rows=tdNotifications.filter(n=>tdNotificationTab==='all'||!n.read_at);
+ $('tdNotificationList').innerHTML=rows.length?rows.map(n=>'<article class="td-notification '+(!n.read_at?'unread':'')+'"><strong>'+escapeHtml(n.title)+'</strong><p>'+escapeHtml(n.body||'')+'</p><small>'+escapeHtml(tdFormatDate(n.created_at))+(n.read_at?' · Lida':' · Não lida')+'</small></article>').join(''):'<div class="activity-empty">Nenhuma notificação nesta aba.</div>';
+}
+async function tdLoadNotifications(){
+ if(!cloudUser||!isStaff)return;
+ const {data,error}=await sb.from('staff_notifications').select('id,user_id,title,body,kind,read_at,created_at').eq('user_id',cloudUser.id).order('created_at',{ascending:false}).limit(60);
+ if(error)throw error;tdNotifications=data||[];tdUpdateNotificationBadge();tdRenderNotifications();
+}
+async function tdMarkAllRead(){
+ if(!cloudUser||!tdNotifications.some(n=>!n.read_at))return;
+ const ids=tdNotifications.filter(n=>!n.read_at).map(n=>n.id);
+ const {error}=await sb.from('staff_notifications').update({read_at:new Date().toISOString()}).in('id',ids);
+ if(error){alert('Não foi possível marcar as notificações: '+error.message);return}
+ tdNotifications=tdNotifications.map(n=>ids.includes(n.id)?{...n,read_at:new Date().toISOString()}:n);tdUpdateNotificationBadge();tdRenderNotifications();
+}
+function tdRenderMissions(){
+ const statusLabel={todo:'A fazer',doing:'Em andamento',review:'Aguardando aprovação',done:'Aprovada'};
+ const diffLabel={easy:'Fácil',medium:'Média',hard:'Difícil',epic:'Épica'};
+ const mine=tdMissions.filter(m=>isAdmin||m.assigned_to===cloudUser?.id);
+ $('tdMissionList').innerHTML=mine.length?mine.map(m=>{
+  const canEdit=isAdmin||m.assigned_to===cloudUser?.id;
+  const options=isAdmin?['todo','doing','review','done']:['todo','doing','review'];
+  return '<article class="td-mission-card"><h4>'+escapeHtml(m.title)+'</h4><p>'+escapeHtml(m.description||'Sem descrição adicional.')+'</p><div class="td-mission-meta"><span>'+diffLabel[m.difficulty]+'</span><span>✦ '+m.points+' pontos</span><span>'+escapeHtml(tdStaffName(m.assigned_to))+'</span><span>'+statusLabel[m.status]+'</span>'+(m.due_at?'<span>Prazo: '+new Date(m.due_at+'T12:00:00').toLocaleDateString('pt-BR')+'</span>':'')+'</div>'+(canEdit?'<select data-td-mission-status="'+m.id+'" aria-label="Andamento da missão">'+options.map(v=>'<option value="'+v+'" '+(m.status===v?'selected':'')+'>'+statusLabel[v]+'</option>').join('')+'</select>':'')+(isAdmin?'<button type="button" class="danger" data-td-mission-delete="'+m.id+'" style="margin-top:8px">Excluir missão</button>':'')+'</article>';
+ }).join(''):'<div class="activity-empty">Nenhuma missão atribuída a você no momento.</div>';
+}
+async function tdLoadMissions(){
+ if(!cloudUser||!isStaff)return;
+ const [{data:missions,error},{data:progress,error:progressError},{data:catalog,error:catalogError},{data:earned,error:earnedError}]=await Promise.all([
+  sb.from('collaborator_missions').select('*').order('created_at',{ascending:false}),
+  sb.from('collaborator_progress').select('*'),
+  sb.from('collaborator_achievement_catalog').select('*').order('threshold'),
+  sb.from('collaborator_achievements').select('*').eq('user_id',cloudUser.id)
+ ]);
+ if(error)throw error;if(progressError)throw progressError;if(catalogError)throw catalogError;if(earnedError)throw earnedError;
+ tdMissions=missions||[];tdAchievementCatalog=catalog||[];tdEarnedAchievements=earned||[];
+ const mine=(progress||[]).find(p=>p.user_id===cloudUser.id)||{points:0,missions_completed:0};
+ $('tdMyProgress').innerHTML='<div class="td-progress-chip"><b>'+mine.points+'</b> pontos de contribuição</div><div class="td-progress-chip"><b>'+mine.missions_completed+'</b> missões aprovadas</div><div class="td-progress-chip"><b>'+tdEarnedAchievements.length+'</b> conquistas</div>';
+ tdRenderMissions();tdRenderAchievements();
+}
+function tdRenderAchievements(){
+ const earned=new Set(tdEarnedAchievements.map(a=>a.achievement_id));
+ $('tdAchievementList').innerHTML=tdAchievementCatalog.map(a=>'<article class="td-achievement '+(earned.has(a.id)?'earned':'')+'"><div class="td-ach-icon">'+escapeHtml(a.icon)+'</div><strong>'+escapeHtml(a.title)+'</strong><p>'+escapeHtml(a.description)+'</p><small>'+(earned.has(a.id)?'✦ Conquistada':'Ainda não desbloqueada')+'</small></article>').join('')||'<div class="activity-empty">As conquistas aparecerão aqui.</div>';
+}
+async function tdCreateMission(e){
+ e.preventDefault();if(!isAdmin||!cloudUser)return;
+ const title=$('tdMissionTitle').value.trim(),assigned_to=$('tdMissionAssignee').value;
+ if(!title||!assigned_to)return;
+ const btn=$('tdMissionCreateBtn');btn.disabled=true;
+ const {error}=await sb.from('collaborator_missions').insert({title,description:$('tdMissionDescription').value.trim(),assigned_to,difficulty:$('tdMissionDifficulty').value,points:Math.max(1,Math.min(1000,Number($('tdMissionPoints').value)||20)),due_at:$('tdMissionDue').value||null,created_by:cloudUser.id});
+ btn.disabled=false;if(error){alert('Não foi possível criar a missão: '+error.message);return}
+ $('tdMissionCreateForm').reset();$('tdMissionPoints').value=20;await tdLoadMissions();await tdLoadNotifications();
+}
+async function tdUpdateMission(id,status){
+ const {error}=await sb.from('collaborator_missions').update({status,updated_at:new Date().toISOString()}).eq('id',id);
+ if(error){alert('Não foi possível atualizar a missão: '+error.message);await tdLoadMissions();return}
+ await tdLoadMissions();
+}
+async function tdDeleteMission(id){
+ if(!isAdmin||!confirm('Excluir esta missão?'))return;
+ const {error}=await sb.from('collaborator_missions').delete().eq('id',id);
+ if(error){alert('Não foi possível excluir: '+error.message);return}await tdLoadMissions();
+}
+function tdPrepareMissionForm(){
+ const sel=$('tdMissionAssignee');if(!sel)return;
+ sel.innerHTML='<option value="">Selecione</option>'+Object.keys(collaboratorDirectory).map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(collaboratorDirectory[id].display_name||'Colaborador')+'</option>').join('');
+}
+
 async function handleSession(session){
  cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
- cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;profileRole=null;document.body.classList.remove('player-mode');
+ cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;profileRole=null;tdStopPresence();document.body.classList.remove('player-mode');
  if(cloudUser){
   $('authModal').classList.remove('open');$('cloudStatus').textContent='Online · verificando acesso…';
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
@@ -3980,8 +4145,9 @@ async function handleSession(session){
   for(const [label,loader] of optionalLoads){
    try{await loader()}catch(error){console.warn('Falha ao carregar '+label+':',error)}
   }
+  if(isStaff){try{tdPrepareMissionForm();$('tdMissionCreateForm').style.display=isAdmin?'grid':'none';await tdLoadNotifications();await tdLoadMissions();tdStartPresence()}catch(error){console.warn('Falha ao iniciar central de colaboradores:',error)}}
  }else{
-  stopCardsRealtime();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
+  stopCardsRealtime();tdStopPresence();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
  cloudLibraryReady=true;if(!isPlayer)render();
  if(isAdmin&&$('sector-admin').classList.contains('active'))loadPlayers().catch(e=>console.warn('Jogadores:',e));
@@ -3989,6 +4155,16 @@ async function handleSession(session){
 }
 
 
+
+
+$('tdNotificationsBtn').addEventListener('click',async()=>{if(!isStaff)return;$('tdHubModal').classList.add('open');try{await tdLoadNotifications()}catch(e){$('tdNotificationList').innerHTML='<div class="activity-empty">Falha ao carregar: '+escapeHtml(e.message)+'</div>'}});
+$('tdHubClose').addEventListener('click',()=>$('tdHubModal').classList.remove('open'));
+$('tdHubModal').addEventListener('click',e=>{if(e.target===$('tdHubModal'))$('tdHubModal').classList.remove('open')});
+document.querySelectorAll('[data-hub-tab]').forEach(btn=>btn.addEventListener('click',()=>{tdNotificationTab=btn.dataset.hubTab;document.querySelectorAll('[data-hub-tab]').forEach(b=>b.classList.toggle('active',b===btn));tdRenderNotifications()}));
+$('tdMarkAllRead').addEventListener('click',tdMarkAllRead);
+$('tdMissionCreateForm').addEventListener('submit',tdCreateMission);
+$('tdMissionList').addEventListener('change',e=>{const sel=e.target.closest('[data-td-mission-status]');if(sel)tdUpdateMission(sel.dataset.tdMissionStatus,sel.value)});
+$('tdMissionList').addEventListener('click',e=>{const btn=e.target.closest('[data-td-mission-delete]');if(btn)tdDeleteMission(btn.dataset.tdMissionDelete)});
 
 $('notesToggle').addEventListener('click',()=>setNotesDrawer(!$('notesDrawer').classList.contains('open')));
 $('notesClose').addEventListener('click',()=>setNotesDrawer(false));
@@ -4234,7 +4410,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-16">
+<meta name="td-app-version" content="20261130-17">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
