@@ -4083,7 +4083,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261129-05">
+<meta name="td-app-version" content="20261129-06">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -4118,7 +4118,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
    const response=await fetch(rawUrl,{cache:'no-store'});
    if(!response.ok)throw new Error('GitHub respondeu '+response.status);
    const html=await response.text();
-   const match=html.match(/<meta\\s+name=["']td-app-version["']\\s+content=["']([^"']+)["']/i);
+   const match=html.match(/<meta\s+name=["']td-app-version["']\s+content=["']([^"']+)["']/i);
    if(!match)throw new Error('Versão remota não encontrada');
    setSyncState(match[1]!==currentVersion);
   }catch(error){
