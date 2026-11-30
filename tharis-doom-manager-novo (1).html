@@ -4012,7 +4012,7 @@ function startCardsRealtime(){
 function stopCardsRealtime(){if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
 
 // ── Central de colaboradores: presença, notificações, missões e conquistas ──
-let tdStaffChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
+let tdStaffChannel=null,tdNotificationChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
 function tdFormatDate(value){return value?new Date(value).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):''}
 function tdStaffName(id){return collaboratorDirectory[id]?.display_name||(id===cloudUser?.id?(cloudUser.user_metadata?.display_name||cloudUser.email?.split('@')[0]||'Você'):'Colaborador')}
 function tdRenderPresence(state){
@@ -4022,23 +4022,26 @@ function tdRenderPresence(state){
  $('tdOnlineCount').textContent=people.length+' '+(people.length===1?'COLABORADOR ONLINE':'COLABORADORES ONLINE');
  $('tdOnlineUsers').innerHTML=people.length?people.map(p=>'<span class="td-online-person"><i></i>'+escapeHtml(p.display_name||'Colaborador')+(p.user_id===cloudUser?.id?' · você':'')+'</span>').join(''):'<span>Ninguém conectado no momento.</span>';
 }
-function tdStopPresence(){if(tdStaffChannel&&sb)sb.removeChannel(tdStaffChannel);tdStaffChannel=null;$('tdOnlinePanel').style.display='none';$('tdOnlineUsers').innerHTML='<span>Conecte-se para aparecer aqui.</span>';$('tdOnlineCount').textContent='0 COLABORADORES ONLINE'}
+function tdStopPresence(){if(tdStaffChannel&&sb)sb.removeChannel(tdStaffChannel);if(tdNotificationChannel&&sb)sb.removeChannel(tdNotificationChannel);tdStaffChannel=null;tdNotificationChannel=null;$('tdOnlinePanel').style.display='none';$('tdOnlineUsers').innerHTML='<span>Conecte-se para aparecer aqui.</span>';$('tdOnlineCount').textContent='0 COLABORADORES ONLINE'}
 async function tdStartPresence(){
  tdStopPresence();if(!cloudUser||!isStaff||!sb||staffPlayerPreviewMode)return;
  $('tdOnlinePanel').style.display='block';
  const displayName=tdStaffName(cloudUser.id);
  tdStaffChannel=sb.channel('tharis-staff-presence',{config:{private:true,presence:{key:cloudUser.id}}});
  tdStaffChannel.on('presence',{event:'sync'},()=>tdRenderPresence(tdStaffChannel.presenceState()));
- tdStaffChannel.on('postgres_changes',{event:'INSERT',schema:'public',table:'staff_notifications',filter:'user_id=eq.'+cloudUser.id},payload=>{
-  tdNotifications.unshift(payload.new);tdRenderNotifications();tdUpdateNotificationBadge();
- });
- tdStaffChannel.on('postgres_changes',{event:'*',schema:'public',table:'collaborator_missions'},()=>{if($('sector-development').classList.contains('active'))tdLoadMissions().catch(e=>console.warn('Sincronização de missões:',e))});
  tdStaffChannel.subscribe(async status=>{
   if(status==='SUBSCRIBED'){
    await tdStaffChannel.track({user_id:cloudUser.id,display_name:displayName,role:profileRole,online_at:new Date().toISOString()});
    tdRenderPresence(tdStaffChannel.presenceState());
   }
  });
+ // Postgres Changes usa seu próprio canal; as tabelas continuam protegidas por RLS.
+ tdNotificationChannel=sb.channel('user:'+cloudUser.id+':staff-updates');
+ tdNotificationChannel.on('postgres_changes',{event:'INSERT',schema:'public',table:'staff_notifications',filter:'user_id=eq.'+cloudUser.id},payload=>{
+  tdNotifications.unshift(payload.new);tdRenderNotifications();tdUpdateNotificationBadge();
+ });
+ tdNotificationChannel.on('postgres_changes',{event:'*',schema:'public',table:'collaborator_missions'},()=>{if($('sector-development').classList.contains('active'))tdLoadMissions().catch(e=>console.warn('Sincronização de missões:',e))});
+ tdNotificationChannel.subscribe();
 }
 function tdUpdateNotificationBadge(){
  const count=tdNotifications.filter(n=>!n.read_at).length;
@@ -4435,7 +4438,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-20">
+<meta name="td-app-version" content="20261130-21">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
