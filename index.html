@@ -677,8 +677,11 @@ footer:before{
 .player-mode #sector-store .store-balance,.player-mode #headerPlayerProfile{display:none!important}
 .player-mode #sector-library .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:stretch;gap:13px}.player-mode #sector-library .toolbar{display:flex}
 .player-mode #editSelectedBtn,.player-mode #newBtn,.player-mode #cardVisualsBtn,.player-mode #importBtn,.player-mode #exportBtn{display:none!important}
-.player-mode .cardtile.is-unowned{filter:grayscale(1);opacity:.55}
+.player-mode .cardtile.is-unowned{filter:none!important;opacity:1!important}
+.player-mode .cardtile.is-unowned .thumb{filter:grayscale(1) contrast(.92)!important;opacity:.58}
 .player-mode .cardtile.is-unowned:hover{transform:none}
+.cardtile.is-unowned{filter:none!important;opacity:1!important}
+.cardtile.is-unowned .thumb{filter:grayscale(1) contrast(.92)!important;opacity:.58}
 .player-mode .library-view-tabs{display:flex!important}
 .player-mode .library-view-tabs [data-library-view],.player-mode .collection-filter-toggle{display:flex!important}
 .player-mode #playerPortal{display:none!important}.player-mode #playerPortal.active{display:block!important}
@@ -1334,7 +1337,7 @@ footer:before{
 .td-medal-heading h3{margin:0;color:#e7d1a4;font:600 16px 'Cinzel',Georgia,serif;letter-spacing:.09em}
 .td-medal-heading p{margin:5px 0;color:#b8a585;font-size:13px}
 .td-medal-user-select{min-width:210px;max-width:100%}
-.td-medal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.td-medal-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:14px 0}
 .td-medal-stat{padding:10px;border:1px solid #5c472c;border-radius:6px;background:#100d0a;text-align:center}
 .td-medal-stat span{display:block;color:#ad9876;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
 .td-medal-stat strong{display:block;color:#ead6ac;font:600 24px 'Cinzel',Georgia,serif;margin-top:3px}
@@ -4148,22 +4151,49 @@ function tdMedalSvg(rank,metric){
 }
 function tdRenderMedalProfile(data){
  tdMedalProfile=data;const stats=data.stats||{},medals=data.medals||[];
- $('tdMedalStats').innerHTML=[['Cartas criadas',stats.cards_created||0],['Missões aprovadas',stats.missions_completed||0],['Pontos',stats.points||0]].map(([label,value])=>'<div class="td-medal-stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
- const groups=[{metric:'cards_created',title:'ARTÍFICE DE CARTAS',desc:'Produção de cartas originais para o jogo.',value:stats.cards_created||0},{metric:'missions_completed',title:'CAMPEÃO DE MISSÕES',desc:'Missões concluídas e aprovadas pela administração.',value:stats.missions_completed||0},{metric:'points',title:'DEDICAÇÃO À FORJA',desc:'Pontos recebidos por contribuições aprovadas.',value:stats.points||0}];
+ $('tdMedalStats').innerHTML=[['Cartas criadas',stats.cards_created||0],['Criaturas criadas',stats.creatures_created||0],['Magias criadas',stats.spells_created||0],['Facções representadas',stats.factions_represented||0],['Cartas raras',stats.rare_cards_created||0],['Missões aprovadas',stats.missions_completed||0],['Pontos',stats.points||0]].map(([label,value])=>'<div class="td-medal-stat"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+ const groups=[
+ {metric:'cards_created',title:'ARTÍFICE DE CARTAS',desc:'Produção total de cartas originais.',value:stats.cards_created||0,unit:'cartas'},
+ {metric:'creatures_created',title:'MESTRE DO BESTIÁRIO',desc:'Criaturas criadas para povoar Tharis.',value:stats.creatures_created||0,unit:'criaturas'},
+ {metric:'spells_created',title:'ARQUITETO ARCANO',desc:'Magias desenvolvidas para o mundo.',value:stats.spells_created||0,unit:'magias'},
+ {metric:'factions_represented',title:'EXPLORADOR DE FACÇÕES',desc:'Diversidade de facções contempladas em suas cartas.',value:stats.factions_represented||0,unit:'facções'},
+ {metric:'rare_cards_created',title:'LAPIDADOR DE RELÍQUIAS',desc:'Cartas de raridade Ouro ou Platina criadas.',value:stats.rare_cards_created||0,unit:'cartas raras'},
+ {metric:'missions_completed',title:'CAMPEÃO DE MISSÕES',desc:'Missões concluídas e aprovadas pela administração.',value:stats.missions_completed||0,unit:'missões'},
+ {metric:'points',title:'DEDICAÇÃO À FORJA',desc:'Pontos recebidos por contribuições aprovadas.',value:stats.points||0,unit:'pontos'}
+ ];
  $('tdMedalCategories').innerHTML=groups.map(g=>{
   const ranks=['bronze','silver','gold','platinum'].map(rank=>{
    const m=medals.find(x=>x.metric===g.metric&&x.rank===rank),earned=!!m?.awarded_at,threshold=m?.threshold||0,c=tdMedalRankColors[rank];
-   return '<div class="td-medal-rank '+(earned?'earned':'')+'" data-rank="'+rank+'" style="--medal-edge:'+c.edge+';--medal-bg:'+c.bg+';--medal-glow:'+c.glow+';--medal-text:'+c.text+'">'+tdMedalSvg(rank,g.metric)+'<strong>'+tdMedalRankNames[rank]+'</strong><small>'+threshold+' '+(g.metric==='cards_created'?'cartas':g.metric==='missions_completed'?'missões':'pontos')+'</small></div>';
+   return '<div class="td-medal-rank '+(earned?'earned':'')+'" data-rank="'+rank+'" style="--medal-edge:'+c.edge+';--medal-bg:'+c.bg+';--medal-glow:'+c.glow+';--medal-text:'+c.text+'">'+tdMedalSvg(rank,g.metric)+'<strong>'+tdMedalRankNames[rank]+'</strong><small>'+threshold+' '+g.unit+'</small></div>';
   }).join('');
   const next=medals.filter(x=>x.metric===g.metric&&!x.awarded_at).sort((a,b)=>a.threshold-b.threshold)[0],prev=medals.filter(x=>x.metric===g.metric&&x.awarded_at).sort((a,b)=>b.threshold-a.threshold)[0],base=prev?.threshold||0,goal=next?.threshold||base,percent=next?Math.max(0,Math.min(100,((g.value-base)/(goal-base||1))*100)):100;
   return '<article class="td-medal-category"><h4>'+g.title+'</h4><p>'+g.desc+'</p><div class="td-medal-ranks">'+ranks+'</div><div class="td-medal-progress"><span style="width:'+percent+'%"></span></div><div class="td-medal-next">'+(next?'Próxima: '+tdMedalRankNames[next.rank]+' · '+g.value+'/'+next.threshold:'Todas as medalhas desta categoria conquistadas!')+'</div></article>';
  }).join('');
+}
+function tdShowMedalCelebration(items){
+ if(!Array.isArray(items)||!items.length)return;
+ document.getElementById('tdMedalCelebration')?.remove();
+ const order={bronze:1,silver:2,gold:3,platinum:4};
+ const featured=[...items].sort((a,b)=>(order[b.rank]||0)-(order[a.rank]||0))[0];
+ const rankName=tdMedalRankNames[featured.rank]||'Nova';
+ const style=document.getElementById('tdMedalCelebrationStyles')||document.createElement('style');
+ style.id='tdMedalCelebrationStyles';
+ style.textContent='#tdMedalCelebration{position:fixed;inset:0;z-index:32000;display:grid;place-items:center;padding:18px;background:#050403d9;backdrop-filter:blur(7px);animation:tdMedalFade .3s ease}#tdMedalCelebration .td-medal-celebration-card{position:relative;overflow:hidden;width:min(480px,100%);padding:28px 24px 22px;text-align:center;border:1px solid #c5a45e;border-radius:15px;background:radial-gradient(ellipse at 50% 0%,#82602c66,transparent 58%),linear-gradient(145deg,#302315,#100c08 72%);box-shadow:0 22px 80px #000c,inset 0 1px #f8e2a355;animation:tdMedalRise .65s cubic-bezier(.16,1,.3,1)}#tdMedalCelebration .td-medal-celebration-card:before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent,#f7d77c22,transparent 35%);animation:tdMedalSweep 7s linear infinite;pointer-events:none}#tdMedalCelebration .td-medal-celebration-card>*{position:relative}#tdMedalCelebration .td-medal-celebration-kicker{color:#e9ce91;font:600 11px Cinzel,Georgia,serif;letter-spacing:.22em}#tdMedalCelebration .td-medal-celebration-title{margin:8px 0;color:#fff0c8;font:700 clamp(22px,5vw,30px) Cinzel,Georgia,serif;text-shadow:0 0 22px #e8bb5c66}#tdMedalCelebration .td-medal-celebration-art{width:164px;height:174px;margin:5px auto;filter:drop-shadow(0 0 22px var(--medal-glow));animation:tdMedalReveal 1.15s cubic-bezier(.2,1.4,.4,1) both}#tdMedalCelebration .td-medal-art{width:100%;height:100%;overflow:visible}#tdMedalCelebration .td-medal-spark{transform-origin:50% 65px;animation:tdMedalSweep 3s linear infinite}#tdMedalCelebration .td-medal-celebration-name{margin:6px 0 4px;color:var(--medal-text);font:700 19px Cinzel,Georgia,serif}#tdMedalCelebration .td-medal-celebration-desc{margin:0 auto 15px;max-width:360px;color:#d0c0a2;font-size:14px;line-height:1.5}#tdMedalCelebration .td-medal-celebration-extra{color:#d9c79e;font-size:12px;margin:0 0 18px}#tdMedalCelebration .td-medal-celebration-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#tdMedalCelebration button{min-width:145px;padding:11px 15px;border-radius:6px;border:1px solid #a88a53;background:#20170d;color:#e8d5ad;font-weight:700;cursor:pointer}#tdMedalCelebration button.primary{background:linear-gradient(180deg,#d8bd7c,#9d793d);color:#21170b;border-color:#f0d99f}#tdMedalCelebration button:hover{filter:brightness(1.13)}@keyframes tdMedalFade{from{opacity:0}to{opacity:1}}@keyframes tdMedalRise{from{opacity:0;transform:translateY(35px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes tdMedalReveal{0%{opacity:0;transform:scale(.15) rotate(-30deg)}65%{opacity:1;transform:scale(1.16) rotate(8deg)}100%{transform:scale(1) rotate(0)}}@keyframes tdMedalSweep{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#tdMedalCelebration *,#tdMedalCelebration:before{animation:none!important}}';
+ if(!style.isConnected)document.head.appendChild(style);
+ const c=tdMedalRankColors[featured.rank]||tdMedalRankColors.bronze;
+ const wrap=document.createElement('div');wrap.id='tdMedalCelebration';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-labelledby','tdMedalCelebrationTitle');
+ wrap.innerHTML='<div class="td-medal-celebration-card" style="--medal-glow:'+c.glow+';--medal-text:'+c.text+'"><div class="td-medal-celebration-kicker">'+(items.length>1?'CONQUISTAS DESBLOQUEADAS':'NOVA CONQUISTA')+'</div><h2 class="td-medal-celebration-title" id="tdMedalCelebrationTitle">'+(featured.rank==='bronze'?'Uma nova medalha surgiu!':'Sua medalha evoluiu!')+'</h2><div class="td-medal-celebration-art">'+tdMedalSvg(featured.rank,featured.metric)+'</div><div class="td-medal-celebration-name">'+escapeHtml(featured.title||'Medalha '+rankName)+' · '+rankName+'</div><p class="td-medal-celebration-desc">'+escapeHtml(featured.description||'Sua contribuição alcançou um novo marco.')+'</p>'+(items.length>1?'<p class="td-medal-celebration-extra">Você desbloqueou mais '+(items.length-1)+' medalha(s) nesta atualização.</p>':'')+'<div class="td-medal-celebration-actions"><button type="button" class="primary" data-medal-go>Ir para salão de medalhas</button><button type="button" data-medal-close>Fechar</button></div></div>';
+ document.body.appendChild(wrap);
+ const close=()=>wrap.remove();
+ wrap.querySelector('[data-medal-close]').addEventListener('click',close);
+ wrap.querySelector('[data-medal-go]').addEventListener('click',()=>{close();setSector('development');requestAnimationFrame(()=>document.getElementById('tdMedalHall')?.scrollIntoView({behavior:'smooth',block:'center'}));});
 }
 async function tdLoadMedalProfile(targetId){
  if(!cloudUser||!isStaff)return;
  const {data,error}=await sb.rpc('get_collaborator_medal_profile',{p_user_id:targetId||null});
  if(error){console.warn('Falha ao carregar salão de medalhas:',error);$('tdMedalCategories').innerHTML='<div class="td-medal-empty">Não foi possível carregar as medalhas: '+escapeHtml(error.message)+'</div>';return}
  tdMedalTarget=targetId||cloudUser.id;tdRenderMedalProfile(data);
+ if((!targetId||targetId===cloudUser.id)&&Array.isArray(data?.newly_awarded)&&data.newly_awarded.length)tdShowMedalCelebration(data.newly_awarded);
 }
 function tdPrepareMedalUserSelect(){
  const sel=$('tdMedalUserSelect');if(!sel)return;
@@ -4521,7 +4551,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-23">
+<meta name="td-app-version" content="20261130-24">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
