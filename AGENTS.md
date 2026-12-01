@@ -1,0 +1,28 @@
+# Tharis Doom TCG — instruções de desenvolvimento
+
+## Objetivo
+Desenvolver um TCG digital completo, competitivo, estável e divertido para um grupo privado de amigos. Priorizar regras, equilíbrio, segurança, integridade, backups e funcionalidade. Economia virtual sustentável desde a primeira versão jogável; compras com dinheiro real e monetização fora do escopo atual.
+
+## Git e segurança
+- Repositório: lordsaruman/tharis-doom-manager.
+- Base de trabalho: preview/ajustes-gerenciador. Nunca alterar, mesclar ou publicar main sem autorização explícita.
+- Inspecionar o estado atual antes de editar. Não sobrescrever trabalho existente.
+- Não solicitar nem expor segredos, tokens ou credenciais. Não alterar produção, dados ou políticas Supabase sem autorização específica.
+- Preservar autenticação, permissões, economia, coleção e regras existentes.
+- Manter index.html e tharis-doom-manager-novo (1).html idênticos enquanto ambos forem necessários; verificar igualdade antes e depois. Validar sintaxe dos scripts inline e executar testes disponíveis.
+- Informar arquivos alterados, testes executados, limitações e riscos. Não declarar sucesso de testes ou deploy sem evidência.
+
+## Identidade visual
+- Direção aprovada: dark fantasy fotorealista, mármore negro, ouro e prata envelhecidos, ornamentos metálicos, sem paisagens no fundo da Biblioteca.
+- Biblioteca Teste isolada; preservar Biblioteca original. Filtros estreitos, um controle por linha. Preservar cartas reais e funções existentes.
+- Usar assets gráficos reais, não apenas gradientes CSS. Separar textos dinâmicos das imagens. Estados normal, hover, ativo e desabilitado; camadas de fissuras luminosas independentes para animação, com opção de movimento reduzido.
+- A referência visual aprovada e os assets finais ainda precisam ser incorporados ao repositório. Não inventar que estão disponíveis.
+
+## Arquitetura
+- Motor de regras independente da interface; PvP e PvE compartilham regras.
+- Servidor valida ações importantes; proteger mãos e dados privados; versionar cartas e regras de partidas.
+- Economia auditável e operações protegidas contra duplicidade.
+- Modularizar gradualmente, sem migração destrutiva. Auditar dependências e contratos antes de mudanças estruturais.
+
+## Primeiro trabalho no Codex
+Auditoria somente leitura: identificar estrutura, dependências, scripts, testes, Biblioteca Teste, integração Supabase e fluxo de publicação. Propor plano de implementação e testes. Não editar arquivos nesta primeira tarefa.
