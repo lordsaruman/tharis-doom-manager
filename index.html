@@ -1588,7 +1588,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  </section>
  <div class="library-frame">
  <div class="panel library-panel" style="padding:14px">
-  <div class="td-library-heading"><div><span class="td-library-kicker">✦ ARQUIVO DAS CRÔNICAS · THARIS DOOM ✦</span><strong>Biblioteca de cartas</strong><span class="td-library-subtitle">O conhecimento ancestral reunido em um só lugar</span></div><div class="td-library-heading-actions"><span id="resultCount" class="hint"></span><button type="button" id="tdLibraryVisualToggle" class="td-library-visual-toggle" onclick="tdToggleLibraryVisualTest()">✧ EXPERIMENTAR NOVO VISUAL</button></div></div>
+  <div class="td-library-heading"><div><span class="td-library-kicker">✦ ARQUIVO DAS CRÔNICAS · THARIS DOOM ✦</span><strong>Biblioteca de cartas</strong><span class="td-library-subtitle">O conhecimento ancestral reunido em um só lugar</span></div><div class="td-library-heading-actions"><span id="resultCount" class="hint"></span><button type="button" id="tdLibraryVisualToggle" class="td-library-visual-toggle" >✧ EXPERIMENTAR NOVO VISUAL</button></div></div>
   <div class="toolbar">
    <input id="search" placeholder="Buscar por nome, efeito ou descrição…">
    <select id="filterFaction"><option value="">Todas as facções</option></select>
@@ -2059,6 +2059,11 @@ async function tdVisualChangeCard(id,delta){
 async function tdCreateVisualDeck(){const name=prompt('Nome do novo deck:','Novo deck');if(name===null||!name.trim())return;const {data,error}=await sb.from('player_decks').insert({owner_id:cloudUser.id,name:name.trim().slice(0,60),cards:[]}).select('id').single();if(error){alert('Não foi possível criar o deck: '+error.message);return}activePlayerDeckId=data.id;await loadPlayerDecks();tdRenderVisualDeckSelect();tdRenderVisualDeck()}
 
 function initSectorNavigation(){
+ document.addEventListener('click',event=>{
+  const visualToggle=event.target.closest('#tdLibraryVisualToggle');
+  if(!visualToggle)return;
+  event.preventDefault();event.stopPropagation();tdToggleLibraryVisualTest();
+ },true);
  // O modal do construtor precisa ficar fora de #playerPortal, pois o portal é ocultado ao abrir a seção TESTE.
  const deckBuilderModal=$('playerDeckBuilder');if(deckBuilderModal&&deckBuilderModal.parentElement!==document.body)document.body.appendChild(deckBuilderModal);
  // O botão experimental recebe um listener delegado antes das demais inicializações,
@@ -4853,7 +4858,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-01">
+<meta name="td-app-version" content="20261201-02">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
