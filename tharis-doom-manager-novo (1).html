@@ -1907,6 +1907,8 @@ function setSector(name){
  
 }
 function initSectorNavigation(){
+ // O modal do construtor precisa ficar fora de #playerPortal, pois o portal é ocultado ao abrir a seção TESTE.
+ const deckBuilderModal=$('playerDeckBuilder');if(deckBuilderModal&&deckBuilderModal.parentElement!==document.body)document.body.appendChild(deckBuilderModal);
  // O botão experimental recebe um listener delegado antes das demais inicializações,
  // para não depender de outros módulos da navegação.
  document.addEventListener('click',async event=>{
@@ -1952,7 +1954,7 @@ function initSectorNavigation(){
  $('playerDecksList').addEventListener('click',handlePlayerDeckListClick);
  $('playerDeckEditor').addEventListener('click',handlePlayerDeckEditorClick);
  $('deckBuilderClose').addEventListener('click',closeDeckBuilder);
- $('deckBuilderBack').addEventListener('click',()=>{closeDeckBuilder();$('playerPortal').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('deckBuilderBack').addEventListener('click',()=>{const returnToTest=document.querySelector('#sector-deck-test')?.classList.contains('active');closeDeckBuilder();if(!returnToTest){setSector('profile');$('playerPortal').scrollIntoView({behavior:'smooth',block:'start'})}});
  $('openMyDecksBtn').addEventListener('click',openMyDecks);
 
  $('headerAvatarButton').addEventListener('click',()=>{const url=cloudUser?.user_metadata?.avatar_url||'';$('profileAvatarUrl').value=url;$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').style.display=url?'block':'none';$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url);$('profileAvatarStatus').textContent='';$('profileAvatarModal').classList.add('open')});
@@ -4689,7 +4691,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-31">
+<meta name="td-app-version" content="20261130-32">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
