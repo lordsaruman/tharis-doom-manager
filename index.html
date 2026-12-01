@@ -1428,6 +1428,15 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 #sector-library .faction-filter-button.is-active{border-color:#e0bd78;background:linear-gradient(180deg,#574126,#2b1e12);color:#ffe4ad;box-shadow:inset 0 0 0 1px #c99d5555,0 0 12px #b8955922}
 #sector-library .faction-filter-button:focus-visible{outline:2px solid #e0bd78;outline-offset:2px}
 @media(max-width:520px){#sector-library .toolbar>*{flex-basis:145px!important}#sector-library .faction-options{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:7px}#sector-library .faction-filter-button{min-height:44px;padding:6px 7px;font-size:11px}}
+
+/* BIBLIOTECA · facções limitadas à coluna de cartas e inspeção elevada */
+#sector-library .library-workspace{grid-template-columns:minmax(0,1fr) minmax(280px,350px);align-items:start;gap:22px}
+#sector-library .library-results-column{min-width:0;display:flex;flex-direction:column;align-self:start}
+#sector-library .library-results-column #factionLegend{width:100%;margin:0 0 14px;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+#sector-library .library-results-column #library{width:100%;align-content:start}
+#sector-library .card-inspector{position:sticky;top:14px;align-self:start;margin-top:0}
+@media(max-width:900px){#sector-library .library-workspace{grid-template-columns:minmax(0,1fr) minmax(245px,32%);gap:14px}}
+@media(max-width:700px){#sector-library .library-workspace{grid-template-columns:minmax(0,1fr)}#sector-library .card-inspector{position:relative;top:auto;grid-row:1}#sector-library .library-results-column{grid-row:2}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -1621,9 +1630,11 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   </div>
   <div class="library-view-tabs"><button type="button" class="active" data-library-view="library">BIBLIOTECA</button><button type="button" data-library-view="collection">MINHA COLEÇÃO</button><label class="collection-filter-toggle"><input id="collectionFilter" type="checkbox"> Modo coleção: não possuídas em preto e branco</label></div>
   <div id="collectionSummary" class="collection-summary" style="display:none"></div>
-  <div class="faction-options" id="factionLegend"></div>
   <div class="library-workspace">
-   <div id="library" class="grid"></div>
+   <div class="library-results-column">
+    <div class="faction-options" id="factionLegend"></div>
+    <div id="library" class="grid"></div>
+   </div>
    <aside class="card-inspector" id="cardInspector">
     <div class="inspector-heading"><span>VISUALIZAÇÃO</span><span class="inspector-ornament">✦</span></div>
     <div class="inspector-empty" id="inspectorEmpty">Selecione uma carta na biblioteca para examiná-la em detalhes.</div>
@@ -4898,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-06">
+<meta name="td-app-version" content="20261201-07">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
