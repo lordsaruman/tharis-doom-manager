@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-10">
+<meta name="td-app-version" content="20261201-11">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5027,6 +5027,12 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 @media(min-width:901px){.sector-nav>#playerProfileNav{grid-column:1!important;grid-row:1!important}.sector-nav>[data-sector="library"]{grid-column:2!important;grid-row:1!important}.sector-nav>#deckLibraryBtn{grid-column:3!important;grid-row:1!important}.sector-nav>[data-sector="rules"]{grid-column:5!important;grid-row:1!important}.sector-nav>[data-sector="development"]{grid-column:6!important;grid-row:1!important}.sector-nav>[data-sector="admin"]{grid-column:7!important;grid-row:1!important}}
 @media(max-width:900px){.sector-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:7px!important}.sector-nav>#storeBtn{grid-column:3 / span 2!important;grid-row:2!important}.sector-nav>#playerProfileNav,.sector-nav>[data-sector="library"],.sector-nav>#deckLibraryBtn,.sector-nav>[data-sector="rules"],.sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{grid-column:auto!important;grid-row:auto!important}}
 @media(max-width:560px){.sector-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:9px!important}.sector-nav>#storeBtn{grid-column:1 / span 2!important;grid-row:auto!important;width:75%!important;justify-self:center!important}}
+@media(min-width:901px){
+.sector-nav>#storeBtn{transform:translateY(-4%)!important;background-size:120% auto!important}
+.sector-nav>#storeBtn:before{background-size:120% auto!important}
+.sector-nav>#deckLibraryBtn{transform:translateX(2%)!important}
+.sector-nav>[data-sector="rules"]{transform:translateX(-2%)!important}
+}
 </style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
