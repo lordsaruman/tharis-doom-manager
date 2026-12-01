@@ -1607,7 +1607,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" id="deckTestNavBtn" data-sector="deck-test" class="deck-test-nav-button">TESTE</button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
+<nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" id="storeBtn" class="header-store-button" aria-label="Loja">LOJA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckTestNavBtn" data-sector="deck-test" class="deck-test-nav-button">TESTE</button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-08">
+<meta name="td-app-version" content="20261201-09">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5019,6 +5019,14 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 .sector-nav>button[data-sector="development"]{--td-normal:url('assets/interface/botoes/desenvolvimento-normal.png');--td-hover:url('assets/interface/botoes/desenvolvimento-hover.png')}
 .sector-nav>button[data-sector="admin"]{--td-normal:url('assets/interface/botoes/administracao-normal.png');--td-hover:url('assets/interface/botoes/administracao-hover.png')}
 .sector-nav>button#storeBtn{--td-normal:url('assets/interface/botoes/loja-normal.png');--td-hover:url('assets/interface/botoes/loja-hover.png')}
+</style>
+<style id="td-nav-central-store">
+/* Nova loja central: reutiliza as artes aprovadas sem alterar rotas ou permissões. */
+.sector-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important;align-items:center!important;gap:2px!important}
+.sector-nav>#storeBtn{--td-normal:url('assets/interface/botoes/loja-central%20(1).png')!important;--td-hover:url('assets/interface/botoes/loja-central-hover.png')!important;grid-column:4!important;grid-row:1!important;aspect-ratio:1.55!important;overflow:visible!important;z-index:5!important;transform:scale(1.3)!important;transform-origin:center!important;cursor:pointer!important}
+.sector-nav>#storeBtn:hover,.sector-nav>#storeBtn:focus-visible{z-index:6!important}
+@media(max-width:900px){.sector-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:7px!important}.sector-nav>#storeBtn{grid-column:4!important;grid-row:1!important;transform:scale(1.15)!important}}
+@media(max-width:560px){.sector-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:9px!important}.sector-nav>#storeBtn{grid-column:2!important;grid-row:2!important;transform:scale(1.1)!important}}
 </style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
