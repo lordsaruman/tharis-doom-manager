@@ -1096,6 +1096,7 @@ footer:before{
 .player-mode .sector-nav>[data-sector="library"],
 .player-mode .sector-nav>[data-sector="rules"],
 .player-mode .sector-nav>#deckLibraryBtn,
+.player-mode .sector-nav>#deckTestNavBtn,
 .player-mode .sector-nav>[data-sector="development"],
 .player-mode .sector-nav>[data-sector="admin"],
 .player-mode .sector-nav>#storeBtn{display:inline-flex!important}
@@ -1247,6 +1248,40 @@ footer:before{
 .td-role-preview-controls button:hover{filter:brightness(1.2)}
 body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #assetsBtn,body.td-collaborator-preview-mode #sector-admin,body.td-collaborator-preview-mode [data-sector="admin"]{display:none!important}
 @media(max-width:650px){.td-role-preview-controls{gap:6px}.td-role-preview-controls button{font-size:9px;padding:8px 10px}}
+
+/* ÁREA TESTE · CONSTRUTOR VISUAL DE DECKS */
+.deck-test-nav-button{height:54px!important;border-color:#8c7048!important;color:#e9d3a5!important;background:linear-gradient(180deg,#30271d,#17130f)!important;letter-spacing:.12em!important}
+.sector-nav>.deck-test-nav-button{min-width:0!important}
+.td-deck-test-sector{max-width:1320px;margin:0 auto;padding:18px 12px 42px}
+.td-deck-test-hero{text-align:center;padding:30px 18px 26px;border:1px solid #806541;border-radius:9px;background:radial-gradient(ellipse at 50% 0,rgba(188,145,75,.2),transparent 62%),linear-gradient(145deg,#282017,#110e0b);box-shadow:inset 0 0 0 4px #100d0a,inset 0 0 0 5px #5b472e,0 12px 32px #0006}
+.td-deck-test-hero>span{font:11px 'Cinzel',Georgia,serif;letter-spacing:.2em;color:#c4a36b}
+.td-deck-test-hero h2{font:600 clamp(22px,3.2vw,34px) 'Cinzel',Georgia,serif;color:#ead7b2;margin:10px 0;text-shadow:0 3px 12px #000}
+.td-deck-test-hero p{max-width:760px;margin:0 auto 20px;color:#c2b49b;font-size:17px}
+.td-deck-test-hero button{font:600 14px 'Cinzel',Georgia,serif;letter-spacing:.08em;padding:13px 22px}
+.td-deck-test-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.td-deck-test-features article{padding:16px;border:1px solid #5b472e;border-radius:6px;background:linear-gradient(145deg,#211a13,#14100d);display:flex;flex-direction:column;gap:7px}
+.td-deck-test-features strong{font:600 12px 'Cinzel',Georgia,serif;color:#dfc38b;letter-spacing:.08em}
+.td-deck-test-features span,.td-deck-test-note{font-size:14px;color:#b8a88e}
+.td-deck-test-note{text-align:center;padding:10px;border-top:1px solid #57452f}
+#playerDeckBuilder.td-deck-test-skin{background:radial-gradient(ellipse at 50% -15%,#4a3823 0,transparent 50%),linear-gradient(135deg,#100d0a,#1d1711 52%,#0c0a08);padding:14px}
+#playerDeckBuilder.td-deck-test-skin .deck-builder-head{border:1px solid #806541;border-radius:7px;padding:12px 14px;background:linear-gradient(145deg,#2b2117,#15100c);box-shadow:inset 0 0 0 2px #100d0a}
+#playerDeckBuilder.td-deck-test-skin .deck-builder-head h2{font:600 21px 'Cinzel',Georgia,serif;letter-spacing:.06em;color:#ead7b2}
+#playerDeckBuilder.td-deck-test-skin .deck-builder-layout{grid-template-columns:minmax(0,1.8fr) minmax(310px,.78fr);gap:12px}
+#playerDeckBuilder.td-deck-test-skin .deck-catalog-panel,#playerDeckBuilder.td-deck-test-skin .deck-analysis-panel{border:1px solid #806541;border-radius:7px;background:linear-gradient(145deg,rgba(39,30,21,.98),rgba(15,12,9,.98));box-shadow:inset 0 0 0 3px #100d0a,0 8px 24px #0005}
+#playerDeckBuilder.td-deck-test-skin .deck-catalog-title strong{font:600 14px 'Cinzel',Georgia,serif;letter-spacing:.1em;color:#e5d1a8}
+#playerDeckBuilder.td-deck-test-skin .deck-catalog-filters{grid-template-columns:2fr repeat(4,minmax(75px,1fr))}
+#playerDeckBuilder.td-deck-test-skin .deck-catalog-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;padding:7px}
+#playerDeckBuilder.td-deck-test-skin .deck-card{border:1px solid #806541;border-radius:5px;background:linear-gradient(145deg,#211910,#0d0b09);padding:7px;box-shadow:0 5px 15px #0007;transition:transform .18s,border-color .18s,box-shadow .18s}
+#playerDeckBuilder.td-deck-test-skin .deck-card:hover{transform:translateY(-3px);border-color:#e2c17e;box-shadow:0 8px 20px #0009,0 0 12px #c69b4c33}
+#playerDeckBuilder.td-deck-test-skin .deck-card canvas{width:100%;max-width:190px;border:1px solid #9a7949;border-radius:3px;box-shadow:0 3px 12px #0008}
+#playerDeckBuilder.td-deck-test-skin .deck-card-name{font:600 11px 'Cinzel',Georgia,serif;color:#e8d6b5}
+#playerDeckBuilder.td-deck-test-skin .deck-card-meta{font-size:11px;color:#c4ae86}
+#playerDeckBuilder.td-deck-test-skin .deck-analysis-top h3{font:600 17px 'Cinzel',Georgia,serif;color:#f0d9aa}
+#playerDeckBuilder.td-deck-test-skin .deck-count{background:radial-gradient(circle,#49351e,#17110b);border-color:#c09a5a;box-shadow:0 0 14px #c09a5a22}
+#playerDeckBuilder.td-deck-test-skin .deck-current-row{background:linear-gradient(90deg,#292015,#17120d);border-color:#604a2e}
+#playerDeckBuilder.td-deck-test-skin .deck-drop-hint{border-color:#b18b50;background:#21190f;color:#e1c58f}
+@media(max-width:900px){.td-deck-test-features{grid-template-columns:1fr}#playerDeckBuilder.td-deck-test-skin .deck-builder-layout{grid-template-columns:minmax(0,1fr) minmax(270px,.85fr)}}
+@media(max-width:680px){#playerDeckBuilder.td-deck-test-skin{padding:8px}#playerDeckBuilder.td-deck-test-skin .deck-builder-layout{grid-template-columns:1fr}#playerDeckBuilder.td-deck-test-skin .deck-catalog-panel{min-height:58vh}#playerDeckBuilder.td-deck-test-skin .deck-analysis-panel{min-height:58vh}#playerDeckBuilder.td-deck-test-skin .deck-catalog-filters{grid-template-columns:1fr 1fr}#playerDeckBuilder.td-deck-test-skin .deck-catalog-filters input{grid-column:1/-1}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
@@ -1417,7 +1452,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   <input type="file" id="importFile" accept=".json,application/json" hidden>
  </div>
 </header>
-<nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
+<nav class="sector-nav" aria-label="Navegação principal"><button type="button" data-sector="profile" id="playerProfileNav">PERFIL</button><button type="button" data-sector="library" class="active">BIBLIOTECA</button><button type="button" data-sector="rules">GLOSSÁRIO</button><button type="button" id="deckLibraryBtn" class="deck-library-nav-button" aria-label="Abrir Meus Decks"><span>MEUS DECKS</span></button><button type="button" id="deckTestNavBtn" data-sector="deck-test" class="deck-test-nav-button">TESTE</button><button type="button" data-sector="development">DESENVOLVIMENTO</button><button type="button" data-sector="admin">ADMINISTRAÇÃO</button><button type="button" id="storeBtn" class="header-store-button">✦ LOJA</button></nav>
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats">
@@ -1577,6 +1612,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
    <p class="hint" style="margin-top:10px">Por enquanto, a montagem utiliza o catálogo de cartas do jogo. Quando a coleção individual estiver pronta, conectaremos o editor às cartas efetivamente adquiridas e às regras oficiais de construção.</p>
   </div>
  </section>
+  <section id="sector-deck-test" class="sector-view td-deck-test-sector"><div class="td-deck-test-hero"><span>THARIS DOOM · LABORATÓRIO DE CONSTRUÇÃO</span><h2>CONSTRUTOR DE DECKS · TESTE</h2><p>Uma nova experiência visual para montar seus baralhos com as ilustrações das cartas em destaque. A área atual de Meus Decks continua preservada.</p><button type="button" class="primary" id="tdOpenVisualDeckBuilder">⚔ ABRIR CONSTRUTOR VISUAL</button></div><div class="td-deck-test-features"><article><strong>CATÁLOGO ILUSTRADO</strong><span>Explore as cartas em uma grade visual, com busca e filtros.</span></article><article><strong>COMPOSIÇÃO DO DECK</strong><span>Adicione, remova e ajuste cópias com atualização imediata.</span></article><article><strong>ANÁLISE DO BARALHO</strong><span>Acompanhe curva de custo, tipos, facções e raridades.</span></article></div><div class="td-deck-test-note">Área experimental · seus decks continuam usando o salvamento da conta e as regras atualmente implementadas.</div></section>
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
 <div class="store-admin-toolbar" id="storeAdminToolbar" style="display:none"><div><strong>EDITOR DA LOJA</strong><small>Estas ferramentas aparecem somente para administradores e colaboradores.</small></div><div class="store-admin-actions"><button type="button" id="storeAddRowBtn">＋ Adicionar fileira</button><button type="button" id="storeSaveDraftBtn">Salvar rascunho</button><button type="button" class="primary" id="storePublishBtn">Publicar loja</button></div><span id="storeAdminStatus" role="status">Editando rascunho</span></div>
@@ -1852,7 +1888,7 @@ function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');
 
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
- if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin'].includes(name))return;
+ if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test'].includes(name))return;
  if(name==='admin'&&!isAdmin&&!isPlayer&&profileRole!=='collaborator')return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
@@ -1900,6 +1936,7 @@ function initSectorNavigation(){
  $('deckBuilderClose').addEventListener('click',closeDeckBuilder);
  $('deckBuilderBack').addEventListener('click',()=>{closeDeckBuilder();$('playerPortal').scrollIntoView({behavior:'smooth',block:'start'})});
  $('openMyDecksBtn').addEventListener('click',openMyDecks);
+ $('tdOpenVisualDeckBuilder').addEventListener('click',()=>openMyDecks(true));
  $('headerAvatarButton').addEventListener('click',()=>{const url=cloudUser?.user_metadata?.avatar_url||'';$('profileAvatarUrl').value=url;$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').style.display=url?'block':'none';$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url);$('profileAvatarStatus').textContent='';$('profileAvatarModal').classList.add('open')});
  $('profileAvatarClose').addEventListener('click',()=>$('profileAvatarModal').classList.remove('open'));
  $('profileAvatarUrl').addEventListener('input',()=>{const url=$('profileAvatarUrl').value.trim();$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url)});
@@ -2429,12 +2466,13 @@ function openDeckBuilder(){
  const deck=cachedPlayerDecks.find(item=>item.id===activePlayerDeckId)||cachedPlayerDecks[0];
  if(!deck){alert('Crie seu primeiro deck para começar.');return}
  activePlayerDeckId=deck.id;
- $('playerDeckBuilder').style.display='flex';
+ $('playerDeckBuilder').classList.toggle('td-deck-test-skin',deckBuilderTestMode);$('playerDeckBuilder').style.display='flex';
  syncDeckBuilderSelect();$('deckBuilderTitle').textContent=deck.name;
  populateDeckFilters();renderDeckBuilder();
 }
-async function openMyDecks(){
- if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');return}
+async function openMyDecks(testMode=false){
+ if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');$('authBtn').click();return}
+ deckBuilderTestMode=!!testMode;
  const button=$('openMyDecksBtn');if(button)button.disabled=true;
  try{
   await loadPlayerDecks();
@@ -2457,7 +2495,8 @@ async function createDeckFromBuilder(){
   activePlayerDeckId=data.id;await loadPlayerDecks();openDeckBuilder();
  }catch(error){alert('Não foi possível criar o deck: '+error.message)}
 }
-function closeDeckBuilder(){$('playerDeckBuilder').style.display='none';$('playerDeckBuilder').querySelector('.deck-analysis-panel').classList.remove('drag-over')}
+function closeDeckBuilder(){$('playerDeckBuilder').style.display='none';$('playerDeckBuilder').classList.remove('td-deck-test-skin');$('playerDeckBuilder').querySelector('.deck-analysis-panel').classList.remove('drag-over');deckBuilderTestMode=false}
+let deckBuilderTestMode=false;
 let deckFactionQuickFilter='';
 function normalizedDeckValue(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLocaleLowerCase('pt-BR')}
 function deckAlignment(card){
@@ -4632,7 +4671,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-29">
+<meta name="td-app-version" content="20261130-30">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
