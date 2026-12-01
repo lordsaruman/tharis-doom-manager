@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-15">
+<meta name="td-app-version" content="20261201-16">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5086,6 +5086,19 @@ main:has(#sector-library.active){padding-top:0!important}
 @media(min-width:901px){.sector-nav{margin-bottom:-18px!important}#sector-library .stats.td-chronicles{margin-top:-8px!important}}
 @media(max-width:800px){#sector-library .td-chronicles .td-solar-back,#sector-library .td-chronicles .total-orb-wrap{grid-column:1/-1;grid-row:2}#sector-library .td-chronicles .td-solar-back{width:min(48%,220px);justify-self:center}#sector-library .td-chronicle-title{width:95%!important}}
 @media(prefers-reduced-motion:reduce){#sector-library .td-chronicles img{animation:none!important}}
+</style>
+<style id="td-chronicles-layout-v4">
+#sector-library .stats.td-chronicles .td-chronicle-title{width:68%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important}
+#sector-library .stats.td-chronicles .td-chronicle-divider{height:auto!important;max-height:none!important;object-fit:contain!important;aspect-ratio:auto!important}
+#sector-library .stats.td-chronicles .total-orb #statCards,#sector-library .stats.td-chronicles .total-orb span{color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;filter:none!important;animation:none!important;mix-blend-mode:normal!important}
+@media(min-width:901px){
+body:has(#sector-library.active) .sector-nav{margin-bottom:-35px!important;z-index:5}
+#sector-library .stats.td-chronicles{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.22fr) repeat(2,minmax(0,1fr))!important;gap:0!important}
+#sector-library .stats.td-chronicles .td-chronicle-title{margin-bottom:-3.6%!important}
+#sector-library .stats.td-chronicles .td-counter{background-size:100% auto!important;transform:scale(1.065);transform-origin:center}
+#sector-library .stats.td-chronicles .total-orb-wrap{transform:scale(1.055);transform-origin:center;z-index:3}
+#sector-library .stats.td-chronicles .td-chronicle-divider{margin-top:-6%!important}
+}
 </style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
