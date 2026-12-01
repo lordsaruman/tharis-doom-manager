@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-07">
+<meta name="td-app-version" content="20261201-08">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5004,6 +5004,22 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 })();
 </script>
 
+<style id="td-nav-art-test">
+.sector-nav{gap:2px!important}
+.sector-nav>button:not(#deckTestNavBtn){position:relative!important;isolation:isolate!important;top:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1.85!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--td-normal) center/contain no-repeat!important;color:transparent!important;text-shadow:none!important;box-shadow:none!important;filter:none!important;transform:none!important;overflow:visible!important;text-indent:0!important;transition:none!important}
+.sector-nav>button:not(#deckTestNavBtn):before{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:var(--td-hover) center/contain no-repeat!important;opacity:0;transition:opacity .18s ease!important;transform:none!important;filter:none!important;pointer-events:none!important;z-index:3!important}
+.sector-nav>button:not(#deckTestNavBtn):hover:before,.sector-nav>button:not(#deckTestNavBtn):focus-visible:before{opacity:1}
+.sector-nav>button:not(#deckTestNavBtn):after{display:none!important;content:none!important}
+.sector-nav>button:not(#deckTestNavBtn) span{color:transparent!important;text-shadow:none!important}
+.sector-nav>button:not(#deckTestNavBtn):focus-visible{outline:2px solid #e4b66c!important;outline-offset:2px}
+.sector-nav>button#playerProfileNav{--td-normal:url('assets/interface/botoes/perfil-normal.png');--td-hover:url('assets/interface/botoes/perfil-hover.png')}
+.sector-nav>button[data-sector="library"]{--td-normal:url('assets/interface/botoes/biblioteca-normal.png');--td-hover:url('assets/interface/botoes/biblioteca-hover.png')}
+.sector-nav>button#deckLibraryBtn{--td-normal:url('assets/interface/botoes/meus-decks-normal.png');--td-hover:url('assets/interface/botoes/meus-decks-hover.png')}
+.sector-nav>button[data-sector="rules"]{--td-normal:url('assets/interface/botoes/glossario-normal.png');--td-hover:url('assets/interface/botoes/glossario-hover.png')}
+.sector-nav>button[data-sector="development"]{--td-normal:url('assets/interface/botoes/desenvolvimento-normal.png');--td-hover:url('assets/interface/botoes/desenvolvimento-hover.png')}
+.sector-nav>button[data-sector="admin"]{--td-normal:url('assets/interface/botoes/administracao-normal.png');--td-hover:url('assets/interface/botoes/administracao-hover.png')}
+.sector-nav>button#storeBtn{--td-normal:url('assets/interface/botoes/loja-normal.png');--td-hover:url('assets/interface/botoes/loja-hover.png')}
+</style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
 .sector-nav>#storeBtn{ text-indent:-10px!important; }
