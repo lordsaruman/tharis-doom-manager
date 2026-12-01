@@ -1613,7 +1613,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  <section class="stats td-chronicles" aria-label="O Arquivo das Crônicas"><img class="td-chronicle-title" src="assets/interface/arquivo-cronicas/arquivo-cronicas-titulo.png" alt="O Arquivo das Crônicas"><img class="td-chronicle-divider" src="assets/interface/arquivo-cronicas/divisoria-cronicas.png" alt="">
   <div class="stat td-counter" tabindex="0" aria-label="Cartas Novas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-cartas-novas.png')"><strong id="statNewCards">0</strong></div>
   <div class="stat td-counter" tabindex="0" aria-label="Tipos de cartas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-tipos-cartas.png')"><strong id="statTypes">0</strong></div>
-  <div class="total-orb-wrap"><div class="total-orb" tabindex="0" aria-label="O Companheiro, total de cartas"><img class="td-solar-r1" src="assets/interface/arquivo-cronicas/companheiro-radiacao-1.png" alt=""><img class="td-solar-r2" src="assets/interface/arquivo-cronicas/companheiro-radiacao-2.png" alt=""><img class="td-solar-orbe" src="assets/interface/arquivo-cronicas/companheiro-orbe.png" alt=""><img class="td-solar-moldura" src="assets/interface/arquivo-cronicas/companheiro-moldura.png" alt=""><img class="td-solar-front" src="assets/interface/arquivo-cronicas/companheiro-brilho-frontal.png" alt=""><strong id="statCards">0</strong><span>CARTAS</span></div></div>
+  <div class="td-solar-back" aria-hidden="true"><img class="td-solar-r1" src="assets/interface/arquivo-cronicas/companheiro-radiacao-1.png" alt=""></div><div class="total-orb-wrap"><div class="total-orb" tabindex="0" aria-label="O Companheiro, total de cartas"><img class="td-solar-r2" src="assets/interface/arquivo-cronicas/companheiro-radiacao-2.png" alt=""><img class="td-solar-orbe" src="assets/interface/arquivo-cronicas/companheiro-orbe.png" alt=""><img class="td-solar-moldura" src="assets/interface/arquivo-cronicas/companheiro-moldura.png" alt=""><img class="td-solar-front" src="assets/interface/arquivo-cronicas/companheiro-brilho-frontal.png" alt=""><strong id="statCards" style="color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;filter:none!important;">0</strong><span style="color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;">CARTAS</span></div></div>
   <div class="stat td-counter" tabindex="0" aria-label="Facções representadas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-faccoes.png')"><strong id="statFactions">0</strong></div>
   <div class="stat td-counter" tabindex="0" aria-label="Raridades utilizadas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-raridades.png')"><strong id="statRarities">0</strong></div>
  </section>
@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-14">
+<meta name="td-app-version" content="20261201-15">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5068,6 +5068,24 @@ main:has(#sector-library.active){padding-top:0!important}
 @media(min-width:901px){.sector-nav>#playerProfileNav,.sector-nav>[data-sector="library"],.sector-nav>#deckLibraryBtn{translate:12% 0!important}.sector-nav>[data-sector="rules"],.sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{translate:-12% 0!important}}
 @media(max-width:800px){#sector-library .stats.td-chronicles{grid-template-columns:repeat(2,minmax(0,1fr))!important}#sector-library .td-chronicles .total-orb-wrap{grid-column:1/-1;grid-row:2;width:min(48%,220px);justify-self:center}#sector-library .stats.td-chronicles .td-counter{grid-row:auto}.td-chronicle-divider{grid-row:5}.td-chronicle-title{width:95%}}
 @media(prefers-reduced-motion:reduce){.td-chronicles img{animation:none!important}}
+</style>
+<style id="td-chronicles-light-v3">
+#sector-library .stats.td-chronicles{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr) repeat(2,minmax(0,1fr))!important;column-gap:0!important;row-gap:0!important;overflow:visible!important}
+#sector-library .td-chronicle-title{width:68%!important;max-height:none!important;aspect-ratio:10/1;object-fit:fill;margin:0 0 -2.5%!important;z-index:2!important}
+#sector-library .td-chronicle-divider{margin-top:-5%!important;z-index:2!important}
+#sector-library .td-chronicles .td-counter{z-index:2;aspect-ratio:1.48;background-size:100% auto!important}
+#sector-library .td-chronicles .td-counter strong{top:54%!important;font-size:clamp(18px,2.7vw,43px)!important}
+#sector-library .td-chronicles .td-solar-back{grid-column:3;grid-row:2;position:relative;align-self:stretch;pointer-events:none;z-index:0;overflow:visible;min-width:0}
+#sector-library .td-solar-back .td-solar-r1{position:absolute;width:310%!important;height:auto!important;aspect-ratio:1;left:-105%!important;top:50%!important;translate:0 -50%;max-width:none!important;opacity:1!important;filter:brightness(2.8) saturate(1.25);mix-blend-mode:screen;animation:tdSolarRays 40s linear infinite}
+#sector-library .td-chronicles .total-orb-wrap{grid-column:3;z-index:3;position:relative}
+#sector-library .td-chronicles .total-orb{isolation:isolate!important;filter:none!important}
+#sector-library .td-chronicles .td-solar-r2{width:240%!important;height:240%!important;inset:-70%!important;opacity:1!important;filter:brightness(2.2) saturate(1.2);z-index:0!important}
+#sector-library .td-chronicles .td-solar-front{opacity:.65;filter:brightness(1.5);animation:tdSolarGlowV3 4s ease-in-out infinite}
+#sector-library .td-chronicles .total-orb #statCards,#sector-library .td-chronicles .total-orb span{color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;z-index:20!important;mix-blend-mode:normal!important}
+@keyframes tdSolarGlowV3{50%{opacity:.85}}
+@media(min-width:901px){.sector-nav{margin-bottom:-18px!important}#sector-library .stats.td-chronicles{margin-top:-8px!important}}
+@media(max-width:800px){#sector-library .td-chronicles .td-solar-back,#sector-library .td-chronicles .total-orb-wrap{grid-column:1/-1;grid-row:2}#sector-library .td-chronicles .td-solar-back{width:min(48%,220px);justify-self:center}#sector-library .td-chronicle-title{width:95%!important}}
+@media(prefers-reduced-motion:reduce){#sector-library .td-chronicles img{animation:none!important}}
 </style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
