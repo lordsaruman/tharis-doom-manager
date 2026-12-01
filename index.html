@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-11">
+<meta name="td-app-version" content="20261201-12">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5032,6 +5032,12 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 .sector-nav>#storeBtn:before{background-size:120% auto!important}
 .sector-nav>#deckLibraryBtn{transform:translateX(2%)!important}
 .sector-nav>[data-sector="rules"]{transform:translateX(-2%)!important}
+}
+@media(min-width:901px){
+.sector-nav>#storeBtn{transform:translateY(-9%)!important}
+.sector-nav>#playerProfileNav,.sector-nav>[data-sector="library"]{transform:translateX(13%)!important}
+.sector-nav>#deckLibraryBtn{transform:translateX(13%)!important}
+.sector-nav>[data-sector="rules"],.sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{transform:translateX(-13%)!important}
 }
 </style>
 </body></html>
