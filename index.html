@@ -384,6 +384,11 @@ footer:before{
 .card-fullscreen-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:5vh 4vw;background:rgba(4,3,2,.94);backdrop-filter:blur(12px)}
 .card-fullscreen-overlay.open{display:flex}
 .card-fullscreen-close{position:absolute;top:18px;right:20px;z-index:2;padding:10px 15px}
+.card-fullscreen-nav{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:58px;height:82px;display:grid;place-items:center;border:1px solid #b89559;border-radius:8px;background:linear-gradient(145deg,#302316f2,#100c09f5);color:#f0d39a;font:54px/1 Georgia,serif;box-shadow:0 8px 28px #0009,inset 0 0 0 2px #6f512b66,inset 0 0 18px #d3a95a18;cursor:pointer;transition:filter .18s,background .18s,border-color .18s}
+.card-fullscreen-nav:hover{filter:brightness(1.3);border-color:#f0d39a;background:linear-gradient(145deg,#594126,#1b120b)}
+.card-fullscreen-prev{left:clamp(12px,4vw,54px)}.card-fullscreen-next{right:clamp(12px,4vw,54px)}
+.card-fullscreen-nav:focus-visible{outline:2px solid #f0d39a;outline-offset:4px}
+@media(max-width:700px){.card-fullscreen-nav{width:42px;height:64px;font-size:40px}.card-fullscreen-prev{left:7px}.card-fullscreen-next{right:7px}}
 .card-fullscreen-hint{position:absolute;bottom:14px;left:12px;right:12px;text-align:center;color:#c7b28d;font:14px 'Crimson Pro',Georgia,serif;pointer-events:none}
 .card-fullscreen-overlay .inspector-card-frame{width:min(540px,78vw,45vh);max-width:100%;max-height:88vh;margin:0;padding:6px}
 .card-fullscreen-overlay .inspector-card-stage{width:100%;max-height:86vh}
@@ -3955,7 +3960,7 @@ const inspectorFrame=inspectorStage.closest('.inspector-card-frame');
 const fullscreenOverlay=document.createElement('div');
 fullscreenOverlay.className='card-fullscreen-overlay';
 fullscreenOverlay.id='cardFullscreenOverlay';
-fullscreenOverlay.innerHTML='<button type="button" class="card-fullscreen-close" aria-label="Fechar tela cheia">✕ Fechar</button><div class="card-fullscreen-hint">Duplo clique para ampliar · clique para virar a carta · mova o mouse para inclinar</div>';
+fullscreenOverlay.innerHTML='<button type="button" class="card-fullscreen-close" aria-label="Fechar tela cheia">✕ Fechar</button><button type="button" class="card-fullscreen-nav card-fullscreen-prev" aria-label="Carta anterior" title="Carta anterior">‹</button><button type="button" class="card-fullscreen-nav card-fullscreen-next" aria-label="Próxima carta" title="Próxima carta">›</button><div class="card-fullscreen-hint">Use as setas laterais para percorrer as cartas · clique para virar · mova o mouse para inclinar</div>';
 document.body.appendChild(fullscreenOverlay);
 let inspectorFramePlaceholder=null;
 function openInspectorFullscreen(){
@@ -3973,6 +3978,23 @@ function closeInspectorFullscreen(){
  fullscreenOverlay.classList.remove('open');
  document.body.style.overflow='';
 }
+function navigateInspectorFullscreen(delta){
+ const visibleIds=Array.from(document.querySelectorAll('#library .cardtile[data-id]')).map(tile=>tile.dataset.id);
+ if(!visibleIds.length)return;
+ let index=visibleIds.indexOf(String(selectedCardId));
+ if(index<0)index=0;
+ const nextIndex=(index+delta+visibleIds.length)%visibleIds.length;
+ selectedCardId=visibleIds[nextIndex];
+ document.querySelectorAll('.cardtile[data-id]').forEach(tile=>tile.classList.toggle('is-selected',tile.dataset.id===selectedCardId));
+ updateCardInspector();
+}
+fullscreenOverlay.querySelector('.card-fullscreen-prev').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();navigateInspectorFullscreen(-1)});
+fullscreenOverlay.querySelector('.card-fullscreen-next').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();navigateInspectorFullscreen(1)});
+document.addEventListener('keydown',e=>{
+ if(!fullscreenOverlay.classList.contains('open'))return;
+ if(e.key==='ArrowLeft'){e.preventDefault();navigateInspectorFullscreen(-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();navigateInspectorFullscreen(1)}
+});
 fullscreenOverlay.querySelector('.card-fullscreen-close').addEventListener('click',closeInspectorFullscreen);
 fullscreenOverlay.addEventListener('click',e=>{if(e.target===fullscreenOverlay)closeInspectorFullscreen()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInspectorFullscreen()});
@@ -4861,7 +4883,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-04">
+<meta name="td-app-version" content="20261201-05">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
