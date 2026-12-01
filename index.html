@@ -1907,6 +1907,24 @@ function setSector(name){
  
 }
 function initSectorNavigation(){
+ // O botão experimental recebe um listener delegado antes das demais inicializações,
+ // para não depender de outros módulos da navegação.
+ document.addEventListener('click',async event=>{
+  const trigger=event.target.closest('#tdOpenVisualDeckBuilder');
+  if(!trigger)return;
+  event.preventDefault();event.stopPropagation();
+  if(trigger.dataset.opening==='1')return;
+  trigger.dataset.opening='1';trigger.disabled=true;
+  try{
+   setSector('deck-test');
+   await openMyDecks(true);
+  }catch(error){
+   console.error('Falha ao abrir o construtor visual:',error);
+   alert('Não foi possível abrir o construtor visual: '+(error?.message||error));
+  }finally{
+   trigger.dataset.opening='0';trigger.disabled=false;
+  }
+ },true);
  $('playerProfileNav').addEventListener('click',event=>{
   if(!cloudUser||!sb){
    event.stopImmediatePropagation();
@@ -1936,7 +1954,7 @@ function initSectorNavigation(){
  $('deckBuilderClose').addEventListener('click',closeDeckBuilder);
  $('deckBuilderBack').addEventListener('click',()=>{closeDeckBuilder();$('playerPortal').scrollIntoView({behavior:'smooth',block:'start'})});
  $('openMyDecksBtn').addEventListener('click',openMyDecks);
- $('tdOpenVisualDeckBuilder').addEventListener('click',()=>openMyDecks(true));
+
  $('headerAvatarButton').addEventListener('click',()=>{const url=cloudUser?.user_metadata?.avatar_url||'';$('profileAvatarUrl').value=url;$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').style.display=url?'block':'none';$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url);$('profileAvatarStatus').textContent='';$('profileAvatarModal').classList.add('open')});
  $('profileAvatarClose').addEventListener('click',()=>$('profileAvatarModal').classList.remove('open'));
  $('profileAvatarUrl').addEventListener('input',()=>{const url=$('profileAvatarUrl').value.trim();$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url)});
@@ -4671,7 +4689,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261130-30">
+<meta name="td-app-version" content="20261130-31">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
