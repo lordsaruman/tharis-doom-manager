@@ -4918,12 +4918,19 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-01">
+<meta name="td-app-version" content="20261202-02">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
  const currentVersion=document.querySelector('meta[name="td-app-version"]')?.content;
  if(!currentVersion)return;
+ let baselineHash=null;
+ const fingerprint=async(html)=>{
+  const bytes=new TextEncoder().encode(html);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+ };
+ let publishedHash=null;
  let updateAvailable=false;
  let checking=false;
  let syncChecking=false;
@@ -4955,7 +4962,8 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
    const html=await response.text();
    const match=html.match(/<meta\s+name=["']td-app-version["']\s+content=["']([^"']+)["']/i);
    if(!match)throw new Error('Versão remota não encontrada');
-   setSyncState(match[1]!==currentVersion);
+   const remoteHash=await fingerprint(html);
+   setSyncState(publishedHash ? remoteHash!==publishedHash : match[1]!==currentVersion);
   }catch(error){
    syncDot.style.background='#b68b36';
    syncDot.style.boxShadow='0 0 10px #d6a84b99';
@@ -4966,7 +4974,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
   }finally{syncChecking=false}
  };
  checkGitHubSync();
- window.setInterval(checkGitHubSync,15000);
+ window.setInterval(checkGitHubSync,10000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkGitHubSync()});
  const checkForUpdate=async()=>{
   if(checking||updateAvailable||document.visibilityState==='hidden')return;
@@ -4978,7 +4986,10 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
    if(!response.ok)return;
    const html=await response.text();
    const match=html.match(/<meta\s+name=["']td-app-version["']\s+content=["']([^"']+)["']/i);
-   if(!match||match[1]===currentVersion)return;
+   if(!match)return;
+   publishedHash=await fingerprint(html);
+   if(baselineHash===null)baselineHash=publishedHash;
+   if(match[1]===currentVersion&&publishedHash===baselineHash)return;
    updateAvailable=true;
    showUpdateNotice();
   }catch(error){
@@ -5008,7 +5019,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
   document.body.appendChild(notice);
  };
  checkForUpdate();
- window.setInterval(checkForUpdate,45000);
+ window.setInterval(checkForUpdate,10000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
 })();
 </script>
