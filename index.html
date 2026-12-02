@@ -4920,7 +4920,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-08">
+<meta name="td-app-version" content="20261202-09">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5490,4 +5490,11 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 @keyframes tdFullRevised{0%,77.778%,97.778%,100%{opacity:0}83.333%,91.111%{opacity:1}}
 @keyframes tdRedRevised{0%,72.222%,97.778%,100%{opacity:0}77.778%{opacity:.2}83.333%,91.111%{opacity:.8}86%{opacity:.55}89%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){.td-v4-table .td-book-glow,.td-v4-table .td-curse-stage,.td-v4-table .td-curse-glow{animation:none!important}}
-</style></body></html>
+</style><style id="td-curse-visibility-fix">
+#sector-library .td-chronicles .td-v4-table .td-book-glow{opacity:var(--td-holy,.45)!important;animation:none!important}
+#sector-library .td-chronicles .td-v4-table .td-curse-initial{opacity:var(--td-initial,0)!important;animation:none!important}
+#sector-library .td-chronicles .td-v4-table .td-curse-full{opacity:var(--td-full,0)!important;animation:none!important}
+#sector-library .td-chronicles .td-v4-table .td-curse-glow{opacity:var(--td-red,0)!important;animation:none!important}
+</style><script>
+(()=>{const table=document.querySelector('.td-v4-table');if(!table)return;const images=[...table.querySelectorAll('.td-curse-stage,.td-curse-glow')];Promise.all(images.map(i=>i.decode())).then(()=>{let start=performance.now()-63000;const clamp=x=>Math.max(0,Math.min(1,x));function tick(now){const t=((now-start)/1000)%90;const initial=clamp((t-65)/5)*clamp((88-t)/6);const full=clamp((t-70)/5)*clamp((88-t)/6);const red=clamp((t-65)/10)*clamp((88-t)/6);table.style.setProperty('--td-initial',initial);table.style.setProperty('--td-full',full);table.style.setProperty('--td-red',red*.85);table.style.setProperty('--td-holy',.45*(1-red));requestAnimationFrame(tick)}requestAnimationFrame(tick)}).catch(e=>console.error('Tharis: falha ao carregar artes da maldição',e))})();
+</script></body></html>
