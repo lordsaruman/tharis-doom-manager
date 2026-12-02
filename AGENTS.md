@@ -24,5 +24,8 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 - Economia auditável e operações protegidas contra duplicidade.
 - Modularizar gradualmente, sem migração destrutiva. Auditar dependências e contratos antes de mudanças estruturais.
 
-## Primeiro trabalho no Codex
-Auditoria somente leitura: identificar estrutura, dependências, scripts, testes, Biblioteca Teste, integração Supabase e fluxo de publicação. Propor plano de implementação e testes. Não editar arquivos nesta primeira tarefa.
+## Fluxo de trabalho direto
+- Executar solicitações autorizadas diretamente pelo GitHub e Supabase, sem exigir Codex, cópia local, transferência de prompts ou relatórios manuais.
+- A auditoria inicial somente leitura está encerrada; não constitui restrição para novas tarefas autorizadas.
+- A autorização explícita do ajuste solicitado é suficiente para executar seu escopo, inclusive alterações necessárias de permissões especificamente solicitadas. Preservar demais controles de segurança.
+- Prosseguir até publicar e verificar, ou informar o impedimento concreto retornado pela ferramenta. Não encerrar apenas com plano quando a execução foi solicitada.
