@@ -2047,11 +2047,12 @@ function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');
 
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
- if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test'].includes(name))return;
+ if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test','decks'].includes(name))return;
  if(name==='admin'&&!isAdmin&&!isPlayer&&profileRole!=='collaborator')return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
+ $('deckLibraryBtn').classList.toggle('active',name==='decks');
  const portal=$('playerPortal');if(portal&&(isPlayer||staffPlayerPreviewMode))portal.style.display=name==='profile'?'block':'none';
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
@@ -2087,7 +2088,7 @@ async function tdCreateVisualDeck(){const name=prompt('Nome do novo deck:','Novo
 function initSectorNavigation(){
 
  // O modal do construtor precisa ficar fora de #playerPortal, pois o portal é ocultado ao abrir a seção TESTE.
- const deckBuilderModal=$('playerDeckBuilder');if(deckBuilderModal&&deckBuilderModal.parentElement!==document.body)document.body.appendChild(deckBuilderModal);
+ const deckBuilderModal=$('playerDeckBuilder');const deckSector=document.createElement('section');deckSector.id='sector-decks';deckSector.className='sector-view';document.querySelector('main').appendChild(deckSector);deckSector.appendChild(deckBuilderModal);deckBuilderModal.removeAttribute('aria-modal');deckBuilderModal.setAttribute('role','region');
  // O botão experimental recebe um listener delegado antes das demais inicializações,
  // para não depender de outros módulos da navegação.
  document.addEventListener('click',async event=>{
@@ -2132,9 +2133,9 @@ function initSectorNavigation(){
  $('playerDeckCreateForm').addEventListener('submit',createPlayerDeck);
  $('playerDecksList').addEventListener('click',handlePlayerDeckListClick);
  $('playerDeckEditor').addEventListener('click',handlePlayerDeckEditorClick);
- $('deckBuilderClose').addEventListener('click',closeDeckBuilder);
+ $('deckBuilderClose').addEventListener('click',()=>{closeDeckBuilder();setSector('library')});
  $('deckBuilderBack').addEventListener('click',()=>{const returnToTest=document.querySelector('#sector-deck-test')?.classList.contains('active');closeDeckBuilder();if(!returnToTest){setSector('profile');$('playerPortal').scrollIntoView({behavior:'smooth',block:'start'})}});
- $('openMyDecksBtn').addEventListener('click',openMyDecks);
+ $('openMyDecksBtn').addEventListener('click',()=>openMyDecks());
  $('tdVisualDeckClose').addEventListener('click',()=>{$('tdVisualDeckBuilder').classList.remove('open');$('tdVisualDeckBuilder').setAttribute('aria-hidden','true')});
  $('tdVisualDeckSelect').addEventListener('change',e=>{activePlayerDeckId=e.target.value;tdRenderVisualDeck()});
  $('tdVisualNewDeck').addEventListener('click',()=>tdCreateVisualDeck().catch(e=>alert(e.message)));
@@ -2179,7 +2180,7 @@ $('packOpeningClose').addEventListener('click',closePackOpeningModal);
  $('deckLibraryBtn').addEventListener('click',async()=>{
   if(!cloudUser||!sb){alert('Entre na sua conta para acessar seus decks.');$('authBtn').click();return}
   const button=$('deckLibraryBtn');button.disabled=true;
-  try{document.body.classList.add('player-mode');await loadPlayerPortal();await openMyDecks()}
+  try{setSector('decks');await loadPlayerCollection();await openMyDecks()}
   catch(error){console.error(error);alert('Não foi possível abrir seus decks: '+error.message)}
   finally{button.disabled=false}
  });
@@ -2676,6 +2677,7 @@ function openDeckBuilder(){
  const deck=cachedPlayerDecks.find(item=>item.id===activePlayerDeckId)||cachedPlayerDecks[0];
  if(!deck){alert('Crie seu primeiro deck para começar.');return}
  activePlayerDeckId=deck.id;
+ setSector('decks');
  $('playerDeckBuilder').classList.toggle('td-deck-test-skin',deckBuilderTestMode);$('playerDeckBuilder').style.display='flex';
  syncDeckBuilderSelect();$('deckBuilderTitle').textContent=deck.name;
  populateDeckFilters();renderDeckBuilder();
@@ -4918,7 +4920,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-03">
+<meta name="td-app-version" content="20261202-04">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5458,4 +5460,14 @@ body>header .header-player-meta>span{width:fit-content!important;min-width:0!imp
 @media(max-width:900px){
 #sector-library .stats.td-chronicles .td-chronicle-title{width:55%!important;translate:0 -15px!important}
 }
+</style><style id="td-v4-optical-fix-6">
+@media(min-width:901px){
+body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 -4px!important}
+}
+#sector-library .stats.td-chronicles .td-counter strong{top:73%!important;left:13%!important;width:22%!important}
+#sector-library .stats.td-chronicles .td-counter[aria-label]:after{top:73%!important;left:39%!important;right:12%!important;text-wrap:wrap!important}
+#sector-library .stats.td-chronicles .total-orb-wrap,#sector-library .stats.td-chronicles .td-solar-back{translate:0 calc(-12% + 30px)!important}
+.player-mode #sector-decks.active{display:block!important}
+#sector-decks #playerDeckBuilder{position:relative!important;inset:auto!important;z-index:auto!important;min-height:650px;height: max(650px,72vh);box-sizing:border-box;width:100%;border:1px solid #78552c;border-radius:8px;background:#15110e}
+@media(max-width:760px){#sector-decks #playerDeckBuilder{height:auto;min-height:80vh}#sector-decks .deck-builder-layout{overflow:visible}}
 </style></body></html>
