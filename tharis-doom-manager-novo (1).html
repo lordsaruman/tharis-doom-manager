@@ -5040,6 +5040,104 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 .sector-nav>[data-sector="rules"],.sector-nav>[data-sector="development"],.sector-nav>[data-sector="admin"]{transform:translateX(-13%)!important}
 }
 </style>
+
+<style id="td-library-test-navigation">
+body:has(#sector-library.active.td-library-visual-test) .sector-nav{
+ grid-template-columns:repeat(7,minmax(0,197px))!important;
+ justify-content:center;
+ align-items:center!important;
+ gap:4px!important;
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn){
+ grid-area:auto!important;
+ width:100%!important;
+ min-width:0!important;
+ aspect-ratio:1.9!important;
+ justify-self:center!important;
+ transform:none!important;
+ background:var(--td-test-normal) center/contain no-repeat!important;
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn)::before,
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn)::after{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ background:var(--td-test-hover) center/contain no-repeat!important;
+ transform:none!important;
+ filter:none!important;
+ opacity:0;
+ pointer-events:none!important;
+ transition:opacity .22s ease-in-out!important;
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn)::after{
+ background-image:var(--td-test-active)!important;
+ z-index:4!important;
+}
+@media(hover:hover){
+ body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):enabled:hover::before{opacity:1}
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):enabled:focus-visible::before{opacity:1}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):enabled:is(.active,:active)::after{opacity:1}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):disabled{
+ background-image:var(--td-test-disabled)!important;
+ cursor:not-allowed!important;
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):disabled::before,
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn):disabled::after{opacity:0;transition:none!important}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button#playerProfileNav{
+ --td-test-normal:url('assets/identidade-visual/botoes/perfil-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/perfil-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/perfil-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/perfil-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button[data-sector="library"]{
+ --td-test-normal:url('assets/identidade-visual/botoes/biblioteca-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/biblioteca-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/biblioteca-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/biblioteca-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button#deckLibraryBtn{
+ --td-test-normal:url('assets/identidade-visual/botoes/meus-decks-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/meus-decks-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/meus-decks-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/meus-decks-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button#storeBtn{
+ --td-test-normal:url('assets/identidade-visual/botoes/loja-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/loja-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/loja-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/loja-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button[data-sector="rules"]{
+ --td-test-normal:url('assets/identidade-visual/botoes/glossario-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/glossario-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/glossario-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/glossario-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button[data-sector="development"]{
+ --td-test-normal:url('assets/identidade-visual/botoes/desenvolvimento-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/desenvolvimento-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/desenvolvimento-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/desenvolvimento-disabled.webp');
+}
+body:has(#sector-library.active.td-library-visual-test) .sector-nav>button[data-sector="admin"]{
+ --td-test-normal:url('assets/identidade-visual/botoes/administracao-normal.webp');
+ --td-test-hover:url('assets/identidade-visual/botoes/administracao-hover.webp');
+ --td-test-active:url('assets/identidade-visual/botoes/administracao-active.webp');
+ --td-test-disabled:url('assets/identidade-visual/botoes/administracao-disabled.webp');
+}
+@media(max-width:900px){
+ body:has(#sector-library.active.td-library-visual-test) .sector-nav{grid-template-columns:repeat(4,minmax(0,197px))!important}
+}
+@media(max-width:560px){
+ body:has(#sector-library.active.td-library-visual-test) .sector-nav{grid-template-columns:repeat(2,minmax(0,197px))!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn)::before,
+ body:has(#sector-library.active.td-library-visual-test) .sector-nav>button:not(#deckTestNavBtn)::after{transition:none!important}
+}
+</style>
 </body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
 .sector-nav>#storeBtn{ text-indent:-10px!important; }
