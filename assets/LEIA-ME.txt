@@ -1,1 +1,3 @@
-Pacote preliminar: recortes das pranchas conceituais aprovadas, em resolução nativa, sem transparência garantida. Não são artes finais isoladas. Upload sugerido: assets/identidade-visual-2/. Cabeçalho e menu fixos; somente conteúdo central rola. Dados do perfil e moedas devem ser HTML dinâmico. Não usar valores ilustrativos.
+Tharis Doom — kit visual 3
+PNG RGBA extraídos da prancha gerada com fundo transparente. Alguns componentes próximos compartilham ornamentos nas bordas; revisar antes de publicar. Cabeçalho completo é alternativa aos recortes de cabeçalho, não sobrepor ambos. Mesa e livros são um conjunto único. Contadores sem números: renderizar valores e legendas em HTML. Não inclui colunas completas nem textura de mármore independente; preservar existentes até produzir substitutos.
+Destino: assets/identidade-visual-3/ na branch preview/ajustes-gerenciador.
