@@ -4920,7 +4920,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-15">
+<meta name="td-app-version" content="20261202-16">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5528,4 +5528,7 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 #sector-library .td-chronicles .td-v4-table .td-atmos-reflexo-mesa{width:50%;left:25%;bottom:48%;z-index:2;opacity:calc(var(--td-red,0) * .65)!important}
 @keyframes tdAuraBreath{0%,100%{transform:scale(1,.94)}50%{transform:scale(1.04,1.08)}}
 @keyframes tdAuraDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(1%,-9%)}}
-</style></body></html>
+</style><style id="td-library-six-columns">
+@media(min-width:1101px){#sector-library .library-workspace>.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:9px!important}}
+</style>
+</body></html>
