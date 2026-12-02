@@ -1,0 +1,1 @@
+Pacote preliminar: recortes das pranchas conceituais aprovadas, em resolução nativa, sem transparência garantida. Não são artes finais isoladas. Upload sugerido: assets/identidade-visual-2/. Cabeçalho e menu fixos; somente conteúdo central rola. Dados do perfil e moedas devem ser HTML dinâmico. Não usar valores ilustrativos.
