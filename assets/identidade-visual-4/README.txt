@@ -1,4 +1,3 @@
-Tharis Doom — Lote 25 — Livro Amaldicoado
-12 artes extraidas da prancha gerada, mais 2 originais de referencia.
-Ciclo: 90 segundos. 0–65 s sagrado; 65–70 enfraquecimento; 70–75 corrupcao; 75–82 maldicao; 82–88 restauracao; 88–90 sagrado.
-Os cinco estados incluem brilho integrado; testar alinhamento e escala antes da implantacao.
+Revisão do livro amaldiçoado — ciclo de 90 segundos.
+As duas variantes foram recortadas e redimensionadas para 920 x 244, com máscara alfa do original. O brilho vermelho deriva do brilho original. A correspondência interna das páginas ainda requer teste visual.
+Enviar os três PNGs para assets/identidade-visual-4/ na branch preview/ajustes-gerenciador.
