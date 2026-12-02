@@ -1599,7 +1599,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 @media(prefers-reduced-motion:reduce){.td-medal-rank.earned .td-medal-art,.td-medal-rank.earned .td-medal-spark{animation:none!important}}
 @media(max-width:560px){.td-medal-stats{grid-template-columns:1fr 1fr}.td-medal-ranks{gap:2px}.td-medal-rank{padding:4px 1px}.td-medal-rank strong{font-size:9px}}
 </style></head>
-<body>
+<body><div class="td-ambient" aria-hidden="true"><div class="td-banner td-banner-left"><img src="assets/interface/arquivo-cronicas/bandeira-tharis-base.png" alt=""></div><div class="td-banner td-banner-right"><img src="assets/interface/arquivo-cronicas/bandeira-tharis-base.png" alt=""></div></div>
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
  <div class="actions">
@@ -4909,7 +4909,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261201-16">
+<meta name="td-app-version" content="20261202-01">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5100,6 +5100,16 @@ body:has(#sector-library.active) .sector-nav{margin-bottom:-35px!important;z-ind
 #sector-library .stats.td-chronicles .td-chronicle-divider{margin-top:-6%!important}
 }
 </style>
-</body></html>
+<style id="td-ambient-v1">
+body{background:#100e0c url('assets/interface/arquivo-cronicas/background-marmore-pilares.png') center top/cover no-repeat fixed!important;isolation:isolate}
+.td-ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.td-banner{position:absolute;top:0;width:clamp(65px,8vw,150px);transform-origin:50% 0;perspective:600px}
+.td-banner-left{left:1.2%}.td-banner-right{right:1.2%}
+.td-banner img{display:block;width:100%;height:auto;transform-origin:50% 0;animation:tdBannerSway 7s ease-in-out infinite}
+.td-banner-right img{animation-duration:9s;animation-delay:-3s}
+@keyframes tdBannerSway{0%,100%{transform:rotateY(-5deg) skewX(-1deg)}50%{transform:rotateY(7deg) skewX(1.5deg)}}
+@media(max-width:800px){.td-banner{display:none}body{background-position:center top!important}}
+@media(prefers-reduced-motion:reduce){.td-banner img{animation:none}}
+</style></body></html>
 /* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
 .sector-nav>#storeBtn{ text-indent:-10px!important; }
