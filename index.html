@@ -4920,7 +4920,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-16">
+<meta name="td-app-version" content="20261202-17">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5530,5 +5530,11 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 @keyframes tdAuraDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(1%,-9%)}}
 </style><style id="td-library-six-columns">
 @media(min-width:1101px){#sector-library #library{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:9px!important}}
+</style>
+<style id="td-library-faction-single-row">
+#sector-library #factionLegend{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;overflow-x:auto;box-sizing:border-box;align-items:stretch!important}
+#sector-library #factionLegend .faction-filter-button{flex:1 0 auto;width:auto!important;min-width:max-content!important;padding:6px 7px!important;gap:4px!important;font-size:11px!important;letter-spacing:0!important;white-space:nowrap!important}
+#sector-library #factionLegend .faction-filter-button .sigil-img{width:21px!important;height:21px!important;flex-shrink:0}
+#sector-library #factionLegend .faction-filter-button>span:last-child{white-space:nowrap!important;overflow-wrap:normal!important}
 </style>
 </body></html>
