@@ -4920,7 +4920,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-04">
+<meta name="td-app-version" content="20261202-05">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5470,4 +5470,11 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 .player-mode #sector-decks.active{display:block!important}
 #sector-decks #playerDeckBuilder{position:relative!important;inset:auto!important;z-index:auto!important;min-height:650px;height: max(650px,72vh);box-sizing:border-box;width:100%;border:1px solid #78552c;border-radius:8px;background:#15110e}
 @media(max-width:760px){#sector-decks #playerDeckBuilder{height:auto;min-height:80vh}#sector-decks .deck-builder-layout{overflow:visible}}
+</style><style id="td-v4-ambient-edge-fix">
+@media(min-width:801px){
+.td-ambient{overflow:hidden!important}
+.td-ambient>.td-v4-left,.td-ambient>.td-banner-left{left:-12px!important}
+.td-ambient>.td-v4-right,.td-ambient>.td-banner-right{right:-12px!important}
+.td-ambient>.td-v4-capital{display:none!important}
+}
 </style></body></html>
