@@ -1,0 +1,2 @@
+LOTE L01 — Estrutura principal
+Oito componentes extraídos por recorte da composição gerada. Bordas e cantos com máscara de transparência por cor/luminosidade; podem exigir refinamento após teste. O divisor foi extraído da matriz aprovada. As duas referências completas não devem ser usadas como fundo da interface. Preservar cabeçalho, menu e pilares atuais. Usar bordas modulares e cantos sem distorção. Não inclui expositores nem banners como artes independentes (lotes posteriores).
