@@ -1,0 +1,1 @@
+Máscaras de reflexão das superfícies metálicas estáticas.
