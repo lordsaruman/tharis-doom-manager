@@ -1,0 +1,1 @@
+Reutilizar os capitéis e a coluna originais nos caminhos existentes do GitHub. Preservar assets/logo-tharis-doom.png. A composição de referência não é uma arte final de implantação. A escultura lateral ainda precisa ser produzida e validada.
