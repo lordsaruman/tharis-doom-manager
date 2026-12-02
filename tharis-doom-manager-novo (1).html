@@ -1611,11 +1611,11 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 <main>
  <section id="sector-library" class="sector-view active">
  <section class="stats td-chronicles" aria-label="O Arquivo das Crônicas"><img class="td-chronicle-title" src="assets/titulo-cronicas.png" alt="O Arquivo das Crônicas"><img class="td-chronicle-divider" src="assets/interface/arquivo-cronicas/divisoria-cronicas.png" alt="">
-  <div class="stat td-counter" tabindex="0" aria-label="Cartas Novas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-cartas-novas.png')"><strong id="statNewCards">0</strong></div>
-  <div class="stat td-counter" tabindex="0" aria-label="Tipos de cartas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-tipos-cartas.png')"><strong id="statTypes">0</strong></div>
+  <div class="stat td-counter" tabindex="0" aria-label="Cartas Novas" style="--td-counter-art:url('assets/contador-cartas-novas.png')"><strong id="statNewCards">0</strong></div>
+  <div class="stat td-counter" tabindex="0" aria-label="Tipos de cartas" style="--td-counter-art:url('assets/contador-tipos.png')"><strong id="statTypes">0</strong></div>
   <div class="td-solar-back" aria-hidden="true"><img class="td-solar-r1" src="assets/interface/arquivo-cronicas/companheiro-radiacao-1.png" alt=""></div><div class="total-orb-wrap"><div class="total-orb" tabindex="0" aria-label="O Companheiro, total de cartas"><img class="td-solar-r2" src="assets/interface/arquivo-cronicas/companheiro-radiacao-2.png" alt=""><img class="td-solar-orbe" src="assets/interface/arquivo-cronicas/companheiro-orbe.png" alt=""><img class="td-solar-moldura" src="assets/interface/arquivo-cronicas/companheiro-moldura.png" alt=""><img class="td-solar-front" src="assets/interface/arquivo-cronicas/companheiro-brilho-frontal.png" alt=""><strong id="statCards" style="color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;filter:none!important;">0</strong><span style="color:#160b03!important;-webkit-text-fill-color:#160b03!important;text-shadow:none!important;">CARTAS</span></div></div>
-  <div class="stat td-counter" tabindex="0" aria-label="Facções representadas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-faccoes.png')"><strong id="statFactions">0</strong></div>
-  <div class="stat td-counter" tabindex="0" aria-label="Raridades utilizadas" style="--td-counter-art:url('assets/interface/arquivo-cronicas/contador-raridades.png')"><strong id="statRarities">0</strong></div>
+  <div class="stat td-counter" tabindex="0" aria-label="Facções representadas" style="--td-counter-art:url('assets/contador-faccoes.png')"><strong id="statFactions">0</strong></div>
+  <div class="stat td-counter" tabindex="0" aria-label="Raridades utilizadas" style="--td-counter-art:url('assets/contador-raridades.png')"><strong id="statRarities">0</strong></div><img class="td-v3-table" src="assets/mesa-livros-conjunto.png" alt="">
  </section>
  <div class="library-frame">
  <div class="panel library-panel" style="padding:14px">
@@ -5131,6 +5131,41 @@ body>.sector-nav>button:not(#deckTestNavBtn){transform:none!important;aspect-rat
 body>main{flex:1 1 0;min-height:0;width:100%;overflow:auto;position:relative;overscroll-behavior:contain;scrollbar-color:#a58a52 #16130e}
 .td-ambient{top:var(--td-fixed-top,200px)!important;background:url('assets/coluna-esquerda.png') left top/auto 100% no-repeat,url('assets/coluna-direita.png') right top/auto 100% no-repeat}.td-banner{top:0!important}
 @media(max-width:800px){body>header{min-height:0;padding:6px 10px}body>header .brand h1{font-size:22px}body>header .actions{gap:4px}body>header .actions button{padding:4px 6px;font-size:10px}.header-player-profile{padding:4px 8px!important}.header-avatar-button{width:40px!important;height:40px!important;min-width:40px!important}.td-ambient{background:none}}
-</style><script id="td-identity-v2-layout">(()=>{const nav=document.querySelector('body > .sector-nav');const header=document.querySelector('body > header');const sync=()=>document.documentElement.style.setProperty('--td-fixed-top',Math.ceil(nav.getBoundingClientRect().bottom)+'px');const observer=new ResizeObserver(sync);observer.observe(nav);observer.observe(header);window.addEventListener('resize',sync);sync()})();</script></body></html>
-/* AJUSTE FINO · TEXTO DO BOTÃO LOJA */
-.sector-nav>#storeBtn{ text-indent:-10px!important; }
+</style><script id="td-identity-v2-layout">(()=>{const nav=document.querySelector('body > .sector-nav');const header=document.querySelector('body > header');const sync=()=>document.documentElement.style.setProperty('--td-fixed-top',Math.ceil(header.getBoundingClientRect().bottom)+'px');const observer=new ResizeObserver(sync);observer.observe(nav);observer.observe(header);window.addEventListener('resize',sync);sync()})();</script><style id="td-identity-v3">
+:root{--td-side:10%;--td-header-h:clamp(90px,10vw,180px)}
+body{background:#100e0c radial-gradient(ellipse at 50% 30%,#292219,#0b0d0c 75%)!important}
+body>header{height:var(--td-header-h);min-height:0!important;padding:0!important;background:#12100d url('assets/cabecalho-completo.png') center/100% 100% no-repeat!important;border:0!important;display:block!important}
+body>header .brand{position:absolute;left:0;top:0;width:30%;height:100%;opacity:0;pointer-events:none}
+body>header .actions{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-end;padding:0 1% 2px;gap:5px;pointer-events:none}
+body>header .actions>*{pointer-events:auto}
+body>header .actions>button:not(#tdNotificationsBtn){font-size:clamp(9px,.7vw,12px);padding:3px 7px;background:#18130e;border-color:#92713a}
+body>header #cloudStatus{position:absolute;left:31%;bottom:3px;font-size:10px!important;background:#17130ed9;padding:2px 5px}
+body>header #headerPlayerProfile{position:absolute;left:59%;top:5%;width:39%;height:77%;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;gap:0!important;align-items:center;pointer-events:none}
+body>header #headerAvatarButton{position:absolute;left:3%;top:9%;width:21%!important;height:auto!important;aspect-ratio:1;min-width:0!important;border:0!important;background:#20180e;pointer-events:auto}
+body>header .header-player-meta{position:absolute;left:28%;top:12%;width:44%;gap:3px}
+body>header .header-player-meta strong{font-size:clamp(12px,1.6vw,27px)!important;max-width:100%!important}
+body>header .header-player-meta>span{margin-top:clamp(4px,1.2vw,20px);font-size:clamp(9px,.85vw,14px)}
+body>header .header-player-meta>span:before{display:none}
+body>header #tdNotificationsBtn{position:absolute;right:8%;top:19%;width:4%;height:34%;padding:0;background:transparent;border:0;color:transparent;font-size:0}
+body>header #tdNotifCount{color:#fff;font-size:11px}
+body>.sector-nav{width:80%!important;max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr) repeat(3,minmax(0,1fr))!important;padding:8px 0!important;gap:2px!important;margin:0 auto!important;border:2px solid #a77935;border-radius:8px;background:linear-gradient(#0c0e0d,#211a10,#080a09);box-shadow:inset 0 0 0 3px #2e2113,0 3px 0 #9e6c27}
+body>.sector-nav>button:not(#deckTestNavBtn){aspect-ratio:1.85!important;background-size:100% auto!important}
+body>.sector-nav>#storeBtn{aspect-ratio:1.65!important;transform:none!important}
+body>main{width:80%!important;max-width:none!important;padding:14px 0 35px!important;scrollbar-width:thin}
+.td-ambient{top:var(--td-fixed-top,150px)!important;background:url('assets/coluna-esquerda.png') left top/10% 100% no-repeat,url('assets/coluna-direita.png') right top/10% 100% no-repeat}
+.td-banner{width:10%!important}.td-banner-left{left:0!important}.td-banner-right{right:0!important}
+.td-ambient:before,.td-ambient:after{content:"";position:absolute;bottom:0;width:10%;height:30%;background:center bottom/contain no-repeat;pointer-events:none}.td-ambient:before{left:0;background-image:url('assets/braseiro-esquerdo.png')}.td-ambient:after{right:0;background-image:url('assets/braseiro-direito.png')}
+body>footer{display:none}
+#sector-library .stats.td-chronicles{padding:0 0 0!important;margin:0!important;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.35fr) repeat(2,minmax(0,1fr))!important;gap:0!important}
+#sector-library .stats.td-chronicles .td-chronicle-title{width:76%!important;margin:0 auto 0!important}
+#sector-library .stats.td-chronicles .td-counter{transform:none!important;aspect-ratio:1.35!important;background-size:contain!important}
+#sector-library .stats.td-chronicles .td-counter strong{top:58%!important;font-size:clamp(18px,3vw,52px)!important}
+#sector-library .stats.td-chronicles .td-counter:after{display:block!important;content:attr(aria-label)!important;position:absolute;top:74%;left:5%;right:5%;text-align:center;font:700 clamp(8px,1.15vw,18px)/1.05 Georgia,serif;text-transform:uppercase;color:#ffe4ae}
+#sector-library .stats.td-chronicles .total-orb-wrap{transform:none!important;aspect-ratio:1!important}
+#sector-library .stats.td-chronicles .total-orb{background:url('assets/contador-total.png') center/contain no-repeat!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+#sector-library .stats.td-chronicles .total-orb img,#sector-library .stats.td-chronicles .td-solar-back{display:none!important}
+#sector-library .stats.td-chronicles .total-orb #statCards,#sector-library .stats.td-chronicles .total-orb span{color:#ffe5a3!important;-webkit-text-fill-color:#ffe5a3!important;text-shadow:0 2px 8px #4d2400!important}
+#sector-library .stats.td-chronicles .td-chronicle-divider{display:none!important}
+.td-v3-table{grid-column:1/-1;grid-row:3;width:100%;height:auto;display:block;margin-top:-2%;pointer-events:none}
+@media(max-width:800px){body>header{height:110px;background-image:url('assets/paisagem-cabecalho.png')!important}body>header .brand{opacity:1;left:2%;width:40%;background:url('assets/logotipo.png') center/contain no-repeat}body>header .brand>*{visibility:hidden}body>header #headerPlayerProfile{left:48%;width:50%;background:#15110e!important}body>header #tdNotificationsBtn{color:#fff;background:#22180d;width:auto;height:auto;font-size:10px;right:2%;top:3%}body>.sector-nav,body>main{width:98%!important}.td-ambient{display:none}#sector-library .stats.td-chronicles{grid-template-columns:repeat(2,minmax(0,1fr))!important}#sector-library .stats.td-chronicles .total-orb-wrap{grid-column:1/-1;grid-row:2;width:45%}#sector-library .stats.td-chronicles .td-counter{grid-row:auto}.td-v3-table{grid-row:5}}
+</style></body></html>
