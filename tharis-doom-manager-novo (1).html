@@ -1860,7 +1860,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  <div class="td-hub-tabs"><button type="button" class="active" data-hub-tab="all">Todas</button><button type="button" data-hub-tab="unread">Não lidas</button><button type="button" id="tdMarkAllRead">Marcar todas como lidas</button></div>
  <div class="td-hub-list" id="tdNotificationList"><div class="activity-empty">Entre para consultar suas notificações.</div></div>
 </div></div>
-<div id="tdOnlinePanel" aria-live="polite"><div class="td-online-head"><span class="td-online-dot"></span><span id="tdOnlineCount">0 COLABORADORES ONLINE</span></div><div id="tdOnlineUsers"><span>Conecte-se para aparecer aqui.</span></div></div>
+<div id="tdOnlinePanel" aria-live="polite"><div class="td-online-head"><span class="td-online-dot"></span><span id="tdOnlineCount">0 COLABORADORES ONLINE</span></div><div id="tdOnlineUsers"><span>Conecte-se para aparecer aqui.</span></div><button type="button" id="tdWindowsPresence" style="display:none;margin-top:8px">Ativar notificações do Windows</button><small id="tdWindowsPresenceStatus" class="hint" aria-live="polite"></small></div>
 <div class="modal" id="authModal">
  <div class="dialog" style="width:min(430px,100%)">
   <div class="dialog-head"><h2>Acesso ao Tharis Doom</h2><button id="authCloseBtn">✕ Fechar</button></div>
@@ -4402,21 +4402,40 @@ function stopCardsRealtime(){if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsR
 let tdStaffChannel=null,tdNotificationChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
 function tdFormatDate(value){return value?new Date(value).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):''}
 function tdStaffName(id){return collaboratorDirectory[id]?.display_name||(id===cloudUser?.id?(cloudUser.user_metadata?.display_name||cloudUser.email?.split('@')[0]||'Você'):'Colaborador')}
+let tdDesktopPrevious=null,tdDesktopEnabled=false;
+function tdDesktopNotice(person,online){
+ if(profileRole!=='admin'||!tdDesktopEnabled||typeof Notification==='undefined'||Notification.permission!=='granted'||person.user_id===cloudUser?.id)return;
+ try{new Notification('Tharis Doom · '+(online?'Usuário online':'Usuário offline'),{body:(person.display_name||'Usuário')+' · '+(person.role==='admin'?'Administrador':person.role==='collaborator'?'Colaborador':'Jogador')+'\n'+new Date().toLocaleTimeString('pt-BR'),tag:'td-presence-'+person.user_id+'-'+(online?'in':'out')})}catch(e){$('tdWindowsPresenceStatus').textContent='Notificação indisponível neste navegador.'}
+}
+function tdDesktopSync(unique){
+ if(profileRole==='admin'&&tdDesktopPrevious){for(const [id,p] of unique)if(!tdDesktopPrevious.has(id))tdDesktopNotice(p,true);for(const [id,p] of tdDesktopPrevious)if(!unique.has(id))tdDesktopNotice(p,false)}
+ tdDesktopPrevious=new Map(unique);
+}
 function tdRenderPresence(state){
  const unique=new Map();
  Object.values(state||{}).flat().forEach(p=>{if(p?.user_id)unique.set(p.user_id,p)});
+ tdDesktopSync(unique);
  const people=[...unique.values()].sort((a,b)=>String(a.display_name||'').localeCompare(String(b.display_name||'')));
  $('tdOnlineCount').textContent=people.length+' '+(people.length===1?'COLABORADOR ONLINE':'COLABORADORES ONLINE');
  $('tdOnlineUsers').innerHTML=people.length?people.map(p=>'<span class="td-online-person"><i></i>'+escapeHtml(p.display_name||'Colaborador')+(p.user_id===cloudUser?.id?' · você':'')+'</span>').join(''):'<span>Ninguém conectado no momento.</span>';
 }
-function tdStopPresence(){if(tdStaffChannel&&sb)sb.removeChannel(tdStaffChannel);if(tdNotificationChannel&&sb)sb.removeChannel(tdNotificationChannel);tdStaffChannel=null;tdNotificationChannel=null;$('tdOnlinePanel').style.display='none';$('tdOnlineUsers').innerHTML='<span>Conecte-se para aparecer aqui.</span>';$('tdOnlineCount').textContent='0 COLABORADORES ONLINE'}
+function tdStopPresence(){tdDesktopPrevious=null;tdDesktopEnabled=false;if(tdStaffChannel&&sb)sb.removeChannel(tdStaffChannel);if(tdNotificationChannel&&sb)sb.removeChannel(tdNotificationChannel);tdStaffChannel=null;tdNotificationChannel=null;$('tdOnlinePanel').style.display='none';$('tdOnlineUsers').innerHTML='<span>Conecte-se para aparecer aqui.</span>';$('tdOnlineCount').textContent='0 COLABORADORES ONLINE'}
 async function tdStartPresence(){
  tdStopPresence();if(!cloudUser||!isStaff||!sb||staffPlayerPreviewMode)return;
  $('tdOnlinePanel').style.display='block';
+ const desktopButton=$('tdWindowsPresence'),desktopStatus=$('tdWindowsPresenceStatus');
+ desktopButton.style.display=profileRole==='admin'?'inline-block':'none';desktopStatus.textContent='';
+ if(profileRole==='admin'){
+  tdDesktopEnabled=typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('td-desktop-presence-'+cloudUser.id)==='1';
+  desktopButton.textContent=tdDesktopEnabled?'Desativar notificações do Windows':'Ativar notificações do Windows';
+  desktopButton.onclick=async()=>{if(profileRole!=='admin'||!cloudUser)return;if(typeof Notification==='undefined'){desktopStatus.textContent='Navegador sem suporte a notificações.';return}if(tdDesktopEnabled){tdDesktopEnabled=false;localStorage.removeItem('td-desktop-presence-'+cloudUser.id)}else{const permission=await Notification.requestPermission();if(permission!=='granted'){desktopStatus.textContent='Permita notificações nas configurações do navegador.';return}tdDesktopEnabled=true;localStorage.setItem('td-desktop-presence-'+cloudUser.id,'1');try{new Notification('Tharis Doom',{body:'Notificações de presença ativadas.'})}catch(e){desktopStatus.textContent='Não foi possível exibir o aviso de teste.'}}desktopButton.textContent=tdDesktopEnabled?'Desativar notificações do Windows':'Ativar notificações do Windows'};
+ }
+
  const displayName=tdStaffName(cloudUser.id);
  tdStaffChannel=sb.channel('tharis-staff-presence',{config:{private:true,presence:{key:cloudUser.id}}});
- tdStaffChannel.on('presence',{event:'sync'},()=>tdRenderPresence(tdStaffChannel.presenceState()));
+ tdStaffChannel.on('presence',{event:'sync'},()=>{if(tdStaffChannel)tdRenderPresence(tdStaffChannel.presenceState())});
  tdStaffChannel.subscribe(async status=>{
+  if(status!=='SUBSCRIBED')tdDesktopPrevious=null;
   if(status==='SUBSCRIBED'){
    await tdStaffChannel.track({user_id:cloudUser.id,display_name:displayName,role:profileRole,online_at:new Date().toISOString()});
    tdRenderPresence(tdStaffChannel.presenceState());
