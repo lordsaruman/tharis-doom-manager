@@ -1776,6 +1776,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 #tdProfileMain>.player-hero{position:relative;min-height:156px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,#101510 10%,#101510ed 40%,#10151055 100%),url('assets/background-cabecalho.png') center right/cover no-repeat;border:2px solid #947442;box-shadow:inset 0 0 0 2px #342819,inset 0 0 20px #0008;padding:18px}
 .td-pv1-identity{display:flex;align-items:center;gap:18px;flex:1;min-width:0}.td-pv1-avatar{position:relative;flex:0 0 112px;width:112px;height:112px;border-radius:50%;border:2px solid #a58a50;background:#18241b;display:grid;place-items:center;padding:0;color:#e5c887;font-size:36px;isolation:isolate}.td-pv1-avatar img{position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%}.td-pv1-avatar:after{content:"";position:absolute;inset:-9%;background:url('assets/identidade-visual-4/lote-03-perfil/perfil-avatar-moldura.png') center/contain no-repeat;pointer-events:none}.td-pv1-name{min-width:0;flex:1}.td-pv1-name-row{display:flex;align-items:center;gap:8px}.td-pv1-name-row h2{font-size:clamp(19px,2.2vw,30px);overflow-wrap:anywhere;margin:0}.td-pv1-name-row button{flex:none;color:#e5c887;border:1px solid #947442;background:#201b12;padding:4px 9px}.td-pv1-xp{display:flex;align-items:center;gap:8px;color:#cbb98e;font-size:12px}.td-pv1-xp>span{border:1px solid #947442;padding:5px;white-space:nowrap}.td-pv1-xp>div{flex:1;min-width:0}.td-pv1-xp-track{height:8px;border:1px solid #80663e;background:#101510;border-radius:6px;margin-top:4px}@media(max-width:700px){.td-pv1-avatar{flex-basis:76px;width:76px;height:76px}.td-pv1-identity{gap:12px}.td-pv1-xp{flex-wrap:wrap}}
 .td-pv1-chart{display:grid;gap:8px;margin:10px 0;color:#e5c887;font-size:12px}.td-pv1-ring{width:110px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto;border:1px solid #947442}.td-pv1-ring>div{width:78%;aspect-ratio:1;border-radius:50%;background:#151d16;display:grid;place-content:center;text-align:center}.td-pv1-ring strong{font-size:22px}.td-pv1-bar-label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.td-pv1-bar{height:7px;background:#ffffff12;border:1px solid #80663e;border-radius:5px;overflow:hidden}.td-pv1-bar>span{display:block;height:100%;border-radius:4px}.td-pv1-chart small{color:#c4b89e}
+#tdPv1MedalHint{display:grid;gap:8px;margin:8px 0}.td-pv1-medal{display:flex;align-items:center;gap:8px;border-bottom:1px solid #80663e66;padding:4px 0}.td-pv1-medal svg{width:48px;height:54px;flex:none}.td-pv1-medal small,.td-pv1-event small{display:block;color:#c4b89e}.td-pv1-event{padding:8px 0;border-bottom:1px solid #80663e66;overflow-wrap:anywhere}.td-pv1-event strong{font-size:13px;color:#e5c887}#tdPv1MedalChoices label{display:flex;gap:6px;align-items:center;font-size:12px;margin:5px 0}#tdPv1MedalChoices[hidden],#tdPv1MedalEdit[hidden]{display:none}
 </style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Navegação do perfil"><button type="button" data-profile-go="overview">Visão geral</button><button type="button" data-profile-go="collection">Minha coleção</button><button type="button" data-profile-go="decks">Meus decks</button><button type="button" data-profile-go="wallet">Carteira e histórico</button><button type="button" data-profile-go="missions">Missões e conquistas</button><button type="button" data-profile-go="medals">Salão de Medalhas</button><button type="button" data-profile-go="planning">Planejamento</button><button type="button" data-profile-go="guide">Guia do jogador</button><button type="button" data-profile-go="settings">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
    <div class="td-pv1-identity"><button type="button" class="td-pv1-avatar" data-profile-go="settings" aria-label="Editar foto do perfil"><span aria-hidden="true">✦</span><img id="tdPv1Avatar" alt="" hidden></button><div class="td-pv1-name"><div class="td-pv1-name-row"><h2 id="playerWelcome">Meu perfil</h2><button type="button" data-profile-go="settings" aria-label="Editar nome e imagem" title="Editar perfil">✎</button></div><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><div class="td-pv1-xp"><span>Nível —</span><div><small>EXP · Progressão ainda não disponível</small><div class="td-pv1-xp-track" aria-hidden="true"></div></div></div></div></div>
@@ -1810,7 +1811,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
    </div>
    <p class="hint" style="margin-top:10px">Por enquanto, a montagem utiliza o catálogo de cartas do jogo. Quando a coleção individual estiver pronta, conectaremos o editor às cartas efetivamente adquiridas e às regras oficiais de construção.</p>
   </div>
- </div><aside id="tdProfileSide"><section><h3>MEUS RECURSOS</h3><div class="td-pv1-metrics"><div>Ouro<strong id="tdPv1ResourceGold">—</strong></div><div>Cristais<strong>—</strong></div></div><button data-profile-go="wallet">Consultar carteira</button></section><section><h3>CONQUISTAS EM DESTAQUE</h3><p id="tdPv1MedalHint">Medalhas em destaque serão integradas posteriormente.</p><button data-profile-go="medals">Ver Salão de Medalhas</button></section><section><h3>ATIVIDADES RECENTES</h3><p>Histórico individual consolidado ainda não disponível.</p><button data-profile-go="wallet">Ver movimentações da carteira</button></section></aside></div></section>
+ </div><aside id="tdProfileSide"><section><h3>MEUS RECURSOS</h3><div class="td-pv1-metrics"><div>Ouro<strong id="tdPv1ResourceGold">—</strong></div><div>Cristais<strong>—</strong></div></div><button data-profile-go="wallet">Consultar carteira</button></section><section><h3>CONQUISTAS EM DESTAQUE</h3><div id="tdPv1MedalHint">Aguardando conquistas.</div><button type="button" id="tdPv1MedalEdit" hidden>Selecionar destaques</button><div id="tdPv1MedalChoices" hidden></div><button data-profile-go="medals">Ver Salão de Medalhas</button></section><section><h3>ATIVIDADES RECENTES</h3><div id="tdPv1Activity">Aguardando atividades.</div><button data-profile-go="wallet">Ver movimentações da carteira</button></section></aside></div></section>
   <section id="sector-deck-test" class="sector-view td-deck-test-sector"><div class="td-deck-test-hero"><span>THARIS DOOM · LABORATÓRIO DE CONSTRUÇÃO</span><h2>CONSTRUTOR DE DECKS · TESTE</h2><p>Uma nova experiência visual para montar seus baralhos com as ilustrações das cartas em destaque. A área atual de Meus Decks continua preservada.</p><button type="button" class="primary" id="tdOpenVisualDeckBuilder">⚔ ABRIR CONSTRUTOR VISUAL</button></div><div class="td-deck-test-features"><article><strong>CATÁLOGO ILUSTRADO</strong><span>Explore as cartas em uma grade visual, com busca e filtros.</span></article><article><strong>COMPOSIÇÃO DO DECK</strong><span>Adicione, remova e ajuste cópias com atualização imediata.</span></article><article><strong>ANÁLISE DO BARALHO</strong><span>Acompanhe curva de custo, tipos, facções e raridades.</span></article></div><div class="td-deck-test-note">Área experimental · seus decks continuam usando o salvamento da conta e as regras atualmente implementadas.</div></section>
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
@@ -2157,7 +2158,7 @@ function setSector(name){
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
  $('deckLibraryBtn').classList.toggle('active',name==='decks');
- const portal=$('playerPortal');if(portal)portal.style.display=name==='profile'&&cloudUser?'block':'none';if(name==='profile'&&cloudUser){tdPv1RefreshNav();document.querySelector('#tdProfileNav [data-profile-go="overview"]').setAttribute('aria-current','page');$('tdProfileRole').textContent=staffPlayerPreviewMode?'Jogador (prévia)':staffCollaboratorPreviewMode?'Colaborador (prévia)':isAdmin?'Administrador':profileRole==='collaborator'?'Colaborador':'Jogador';tdPv1IdentitySync();tdPv1Metrics();tdPv1EnsurePortal();}
+ const portal=$('playerPortal');if(portal)portal.style.display=name==='profile'&&cloudUser?'block':'none';if(name==='profile'&&cloudUser){tdPv1RefreshNav();document.querySelector('#tdProfileNav [data-profile-go="overview"]').setAttribute('aria-current','page');$('tdProfileRole').textContent=staffPlayerPreviewMode?'Jogador (prévia)':staffCollaboratorPreviewMode?'Colaborador (prévia)':isAdmin?'Administrador':profileRole==='collaborator'?'Colaborador':'Jogador';tdPv1IdentitySync();tdPv1Metrics();tdPv1RenderMedals();tdPv1RenderActivity();tdPv1EnsurePortal();}
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
@@ -2714,7 +2715,7 @@ async function loadPlayerPortal(){
  $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?(staffPlayerPreviewMode?'Pré-visualização do perfil de jogador · ':'Área de jogo da equipe · '):'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  $('returnManagerBtn').style.display=isStaff&&staffPlayerPreviewMode?'inline-block':'none';$('returnManagerBtn').textContent='← VOLTAR AO MODO GERENCIADOR';
  $('playerBalance').textContent=coinFormat(wallet.data?.balance);$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent=wallet.data?coinFormat(wallet.data.balance):'—';$('playerEarned').textContent=coinFormat(wallet.data?.lifetime_earned);$('playerSpent').textContent=coinFormat(wallet.data?.lifetime_spent);updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
- const rows=transactions.data||[];
+ const rows=transactions.data||[];tdPv1Tx={uid,rows};tdPv1RenderActivity();
  $('playerTransactions').innerHTML=rows.length?rows.map(tx=>'<div class="player-transaction"><div><strong>'+escapeHtml(tx.reason)+'</strong><small>'+new Date(tx.created_at).toLocaleString('pt-BR')+'</small></div><div style="text-align:right"><span class="'+(tx.amount>0?'positive':'negative')+'">'+(tx.amount>0?'+':'')+coinFormat(tx.amount)+'</span><small>Saldo: '+coinFormat(tx.balance_after)+'</small></div></div>').join(''):'<div class="player-empty">Sua carteira ainda não possui movimentações.</div>';
  await loadPlayerDecks();if(cloudUser?.id===uid)tdPv1PortalUid=uid;
 }
@@ -2743,7 +2744,7 @@ function tdPv1Metrics(){const uid=cloudUser?.id;const fmt=n=>n.toLocaleString("p
 function tdPv1EnsurePortal(){const uid=cloudUser?.id;if(!uid||tdPv1PortalUid===uid||tdPv1PortalPending===uid)return;tdPv1PortalPending=uid;loadPlayerPortal().catch(e=>console.warn("Perfil:",e)).finally(()=>{if(tdPv1PortalPending===uid)tdPv1PortalPending=null})}
 function deckCardById(id){return cards.find(card=>String(card.id)===String(id))}
 function renderPlayerDecks(){
- tdPv1Metrics();
+ tdPv1Metrics();tdPv1RenderActivity();
  const list=$('playerDecksList'),editor=$('playerDeckEditor');
  if(!cachedPlayerDecks.length){list.innerHTML='<div class="player-empty">Você ainda não criou nenhum deck.</div>';editor.style.display='none';return}
  list.innerHTML=cachedPlayerDecks.map(deck=>'<div class="player-admin-row" style="grid-template-columns:1fr auto auto"><div><strong>'+escapeHtml(deck.name)+'</strong><small>'+((deck.cards||[]).reduce((sum,item)=>sum+(Number(item.quantity)||0),0))+' carta(s)</small></div><button type="button" data-deck-open="'+deck.id+'">Abrir</button><button type="button" class="danger" data-deck-delete="'+deck.id+'">Excluir</button></div>').join('');
@@ -4714,6 +4715,32 @@ function tdRenderMissions(){
 }
 
 let tdMedalProfile=null,tdMedalTarget=null;
+let tdPv1OwnMedals=null,tdPv1Tx=null;
+const tdPv1MedalTitles={cards_created:'Artífice de Cartas',creatures_created:'Mestre do Bestiário',spells_created:'Arquiteto Arcano',factions_represented:'Explorador de Facções',rare_cards_created:'Lapidador de Relíquias',missions_completed:'Campeão de Missões',points:'Dedicação à Forja'};
+function tdPv1Earned(){return tdPv1OwnMedals?.uid===cloudUser?.id&&isStaff&&!staffPlayerPreviewMode?(tdPv1OwnMedals.data.medals||[]).filter(m=>m.awarded_at&&Object.hasOwn(tdPv1MedalTitles,m.metric)&&Object.hasOwn(tdMedalRankNames,m.rank)):[]}
+function tdPv1MedalKey(m){return m.metric+':'+m.rank}
+function tdPv1Favorites(){try{return JSON.parse(localStorage.getItem('td-pv1-medals:'+cloudUser.id)||'null')}catch{return null}}
+function tdPv1RenderActivity(){
+ const el=$('tdPv1Activity');if(!el)return;const uid=cloudUser?.id;if(!uid){el.textContent='Aguardando atividades.';return}
+ const events=[];
+ if(tdPv1Tx?.uid===uid)for(const t of tdPv1Tx.rows)events.push({date:t.created_at,title:t.reason||'Movimentação da carteira',detail:(t.amount>0?'+':'')+coinFormat(t.amount)+' ouro'});
+ if(tdPv1DeckUid===uid)for(const d of cachedPlayerDecks.filter(d=>d.owner_id===uid))events.push({date:d.updated_at||d.created_at,title:'Deck: '+d.name,detail:d.updated_at&&d.updated_at!==d.created_at?'Última atualização':'Criação do deck'});
+ for(const m of tdPv1Earned())events.push({date:m.awarded_at,title:tdPv1MedalTitles[m.metric],detail:'Medalha '+tdMedalRankNames[m.rank]});
+ el.innerHTML=events.filter(e=>Number.isFinite(Date.parse(e.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6).map(e=>'<div class="td-pv1-event"><strong>'+escapeHtml(e.title)+'</strong><small>'+escapeHtml(e.detail)+'</small><small>'+new Date(e.date).toLocaleString('pt-BR')+'</small></div>').join('')||'<p>Nenhuma atividade disponível.</p>';
+}
+function tdPv1RenderMedals(){
+ const el=$('tdPv1MedalHint'),edit=$('tdPv1MedalEdit'),choices=$('tdPv1MedalChoices');if(!el)return;
+ const team=!!cloudUser&&isStaff&&!staffPlayerPreviewMode,earned=tdPv1Earned(),order={bronze:1,silver:2,gold:3,platinum:4};
+ edit.hidden=!team||!earned.length;choices.hidden=true;
+ if(!team){el.textContent='Conquistas de jogador reservadas para desenvolvimento futuro.';return}
+ if(tdPv1OwnMedals?.uid!==cloudUser.id){el.textContent='Aguardando dados das medalhas.';return}
+ const saved=tdPv1Favorites(),sorted=[...earned].sort((a,b)=>(order[b.rank]||0)-(order[a.rank]||0)||Date.parse(b.awarded_at)-Date.parse(a.awarded_at));
+ const defaults=sorted.filter((m,i)=>sorted.findIndex(x=>x.metric===m.metric)===i).slice(0,3);
+ const featured=Array.isArray(saved)?saved.map(k=>earned.find(m=>tdPv1MedalKey(m)===k)).filter(Boolean).slice(0,3):defaults;
+ el.innerHTML=featured.map(m=>'<div class="td-pv1-medal">'+tdMedalSvg(m.rank,m.metric,'pv1')+'<div><strong>'+escapeHtml(tdPv1MedalTitles[m.metric])+'</strong><small>'+escapeHtml(tdMedalRankNames[m.rank])+'</small></div></div>').join('')||'<p>Nenhuma medalha em destaque.</p>';
+ edit.onclick=()=>{choices.hidden=!choices.hidden;if(choices.hidden)return;choices.replaceChildren();for(const m of sorted){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=tdPv1MedalKey(m);input.checked=featured.some(x=>tdPv1MedalKey(x)===input.value);input.onchange=()=>{if(choices.querySelectorAll('input:checked').length>3)input.checked=false};label.append(input,document.createTextNode(tdPv1MedalTitles[m.metric]+' · '+tdMedalRankNames[m.rank]));choices.append(label)}const save=document.createElement('button');save.type='button';save.textContent='Salvar destaques';save.onclick=()=>{try{localStorage.setItem('td-pv1-medals:'+cloudUser.id,JSON.stringify([...choices.querySelectorAll('input:checked')].map(x=>x.value)));tdPv1RenderMedals()}catch{alert('Não foi possível salvar os destaques neste navegador.')}};choices.append(save)};
+}
+
 const tdMedalRankNames={bronze:'Bronze',silver:'Prata',gold:'Ouro',platinum:'Platina'};
 const tdMedalRankColors={
  bronze:{edge:'#a66a3d',bg:'#59351f',glow:'#9b5b31',text:'#d9a477',metal1:'#e5a66d',metal2:'#78401f',gem:'#f2c18b'},
@@ -4721,8 +4748,8 @@ const tdMedalRankColors={
  gold:{edge:'#d4a842',bg:'#60451b',glow:'#e6b84d',text:'#ffe3a0',metal1:'#fff0a5',metal2:'#a56b16',gem:'#fff7cf'},
  platinum:{edge:'#b8dcf4',bg:'#354d65',glow:'#9cdbff',text:'#e4f5ff',metal1:'#ffffff',metal2:'#7c9eb9',gem:'#e9fbff'}
 };
-function tdMedalSvg(rank,metric){
- const c=tdMedalRankColors[rank]||tdMedalRankColors.bronze,uid='medal'+metric+rank;
+function tdMedalSvg(rank,metric,prefix=''){
+ const c=tdMedalRankColors[rank]||tdMedalRankColors.bronze,uid=prefix+'medal'+metric+rank;
  return '<svg class="td-medal-art" viewBox="0 0 100 112" role="img" aria-label="Medalha '+tdMedalRankNames[rank]+'"><defs><linearGradient id="'+uid+'Metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.metal1+'"/><stop offset=".48" stop-color="'+c.edge+'"/><stop offset="1" stop-color="'+c.metal2+'"/></linearGradient><radialGradient id="'+uid+'Gem"><stop stop-color="#fff"/><stop offset=".4" stop-color="'+c.gem+'"/><stop offset="1" stop-color="'+c.metal2+'"/></radialGradient><linearGradient id="'+uid+'Ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c.metal1+'"/><stop offset="1" stop-color="'+c.metal2+'"/></linearGradient></defs><g opacity=".96"><path d="M31 5h15l4 28-14 10-13-12z" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M54 5h15l8 26-13 12-14-10z" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M31 5l10 6-9 20-9-1zM69 5l-10 6 9 20 9-1z" fill="#fff" opacity=".22"/></g><g class="td-medal-spark" fill="none" stroke="'+c.gem+'" stroke-width="1.2" opacity=".9"><path d="M50 1v12M44 7h12M83 28v10M78 33h10M17 29v9M13 33h9"/></g><circle cx="50" cy="65" r="36" fill="#100d0a" stroke="'+c.edge+'" stroke-width="3"/><circle cx="50" cy="65" r="32" fill="url(#'+uid+'Metal)" stroke="'+c.metal1+'" stroke-width="1.2"/><circle cx="50" cy="65" r="27" fill="#17120c" stroke="'+c.edge+'" stroke-width="1.5"/><path d="M50 41l5.5 12 13 1.5-9.5 9 2.5 13-11.5-6.5-11.5 6.5 2.5-13-9.5-9L45 53z" fill="url(#'+uid+'Gem)" stroke="'+c.metal1+'" stroke-width="1"/><circle cx="50" cy="65" r="5" fill="#fff" opacity=".75"/><path d="M25 61q3-17 18-21M75 61q-3-17-18-21" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/><path d="M18 88l-4 17 13-6 9 8 5-17M82 88l4 17-13-6-9 8-5-17" fill="url(#'+uid+'Ribbon)" stroke="'+c.edge+'" stroke-width="1.5"/><circle cx="50" cy="65" r="40" fill="none" stroke="'+c.gem+'" stroke-width=".8" stroke-dasharray="2 4" opacity=".75"/></svg>';
 }
 function tdRenderMedalProfile(data){
@@ -4765,10 +4792,11 @@ function tdShowMedalCelebration(items){
  wrap.querySelector('[data-medal-go]').addEventListener('click',()=>{close();setSector('development');requestAnimationFrame(()=>document.getElementById('tdMedalHall')?.scrollIntoView({behavior:'smooth',block:'center'}));});
 }
 async function tdLoadMedalProfile(targetId){
- if(!cloudUser||!isStaff)return;
+ if(!cloudUser||!isStaff)return;const uid=cloudUser.id;
  const {data,error}=await sb.rpc('get_collaborator_medal_profile',{p_user_id:targetId||null});
+ if(cloudUser?.id!==uid||!isStaff||staffPlayerPreviewMode)return;
  if(error){console.warn('Falha ao carregar salão de medalhas:',error);$('tdMedalCategories').innerHTML='<div class="td-medal-empty">Não foi possível carregar as medalhas: '+escapeHtml(error.message)+'</div>';return}
- tdMedalTarget=targetId||cloudUser.id;tdRenderMedalProfile(data);
+ tdMedalTarget=targetId||cloudUser.id;tdRenderMedalProfile(data);if(tdMedalTarget===uid&&data){tdPv1OwnMedals={uid,data};tdPv1RenderMedals();tdPv1RenderActivity();}
  if((!targetId||targetId===cloudUser.id)&&Array.isArray(data?.newly_awarded)&&data.newly_awarded.length)tdShowMedalCelebration(data.newly_awarded);
 }
 function tdPrepareMedalUserSelect(){
@@ -4876,7 +4904,7 @@ async function handleSession(session){
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
- libraryView='library';collectionHighlight=false;playerCollection=new Map();tdPv1CollectionUid=tdPv1DeckUid=tdPv1PortalUid=tdPv1PortalPending=null;cachedPlayerDecks=[];activePlayerDeckId=null;tdPv1Metrics();$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent='—';
+ libraryView='library';collectionHighlight=false;playerCollection=new Map();tdPv1CollectionUid=tdPv1DeckUid=tdPv1PortalUid=tdPv1PortalPending=null;cachedPlayerDecks=[];activePlayerDeckId=null;tdPv1OwnMedals=tdPv1Tx=null;tdPv1RenderMedals();tdPv1RenderActivity();tdPv1Metrics();$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent='—';
  if(cloudUser&&isPlayer){
   try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
   catch(error){$('playerTransactions').innerHTML='<div class="player-empty">Não foi possível carregar o perfil: '+escapeHtml(error.message)+'</div>';console.error(error)}
@@ -5336,7 +5364,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-04">
+<meta name="td-app-version" content="20261203-profile-v1-05">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
