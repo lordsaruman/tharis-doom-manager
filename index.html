@@ -5621,7 +5621,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-17">
+<meta name="td-app-version" content="20261203-profile-v1-18">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -6350,5 +6350,17 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 @keyframes tdSolarLivingFlare{0%,100%{opacity:.24;filter:brightness(1.05)}25%{opacity:.48;filter:brightness(1.35)}43%{opacity:.30;filter:brightness(1.12)}65%{opacity:.58;filter:brightness(1.55)}80%{opacity:.36;filter:brightness(1.2)}}
 @keyframes tdSolarCoronaPulse{0%,100%{opacity:.32}45%{opacity:.58}72%{opacity:.40}}
 @media(prefers-reduced-motion:reduce){#sector-library .stats.td-chronicles .total-orb .td-solar-orbe,#sector-library .stats.td-chronicles .total-orb .td-solar-front,#sector-library .stats.td-chronicles .total-orb .td-solar-r2{animation:none!important;will-change:auto}}
+</style>
+<style id="td-profile-scroll-gap-fix">
+/* Relative navigation offset leaves its original flex footprint behind.
+   Reclaim that space only in profile, without moving the menu itself. */
+body:has(#playerPortal.active)>main{
+ margin-top:-25px!important;
+ padding-top:0!important;
+ background:#10130f url('assets/perfil-background.webp') center top/cover no-repeat;
+}
+body:has(#playerPortal.active)>main::before,
+body:has(#playerPortal.active)>main::after{display:none!important;content:none!important}
+body:has(#playerPortal.active) #playerPortal{margin-top:0!important}
 </style>
 </body></html>
