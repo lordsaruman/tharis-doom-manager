@@ -15,7 +15,7 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 ## Identidade visual
 - Direção aprovada: dark fantasy fotorealista, mármore negro, ouro e prata envelhecidos, ornamentos metálicos, sem paisagens no fundo da Biblioteca.
 - Biblioteca Teste isolada; preservar Biblioteca original. Filtros estreitos, um controle por linha. Preservar cartas reais e funções existentes.
-- Usar assets gráficos reais, não apenas gradientes CSS. Separar textos dinâmicos das imagens. Estados normal, hover, ativo e desabilitado; camadas de fissuras luminosas independentes para animação, com opção de movimento reduzido.
+- Usar superfícies CSS provisórias nas etapas estruturais; usar assets gráficos reais somente nas etapas artísticas autorizadas pelo protocolo visual. Separar textos dinâmicos das imagens. Estados normal, hover, ativo e desabilitado; camadas de fissuras luminosas independentes para animação, com opção de movimento reduzido.
 - A referência visual aprovada e os assets finais ainda precisam ser incorporados ao repositório. Não inventar que estão disponíveis.
 
 ## Arquitetura
@@ -29,3 +29,9 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 - A auditoria inicial somente leitura está encerrada; não constitui restrição para novas tarefas autorizadas.
 - A autorização explícita do ajuste solicitado é suficiente para executar seu escopo, inclusive alterações necessárias de permissões especificamente solicitadas. Preservar demais controles de segurança.
 - Prosseguir até publicar e verificar, ou informar o impedimento concreto retornado pela ferramenta. Não encerrar apenas com plano quando a execução foi solicitada.
+
+## Protocolo visual obrigatório — v1.1
+- Antes de qualquer alteração visual, ler [docs/PROCESSO_VISUAL.md](docs/PROCESSO_VISUAL.md) e [docs/PROGRESSO_VISUAL.md](docs/PROGRESSO_VISUAL.md).
+- Seguir as etapas 00–10 em ordem. Os marcos de aprovação explícita 00 (Matriz Visual), 05 (estrutura funcional) e 10 (validação final) são obrigatórios.
+- A aprovação da matriz não autoriza produção artística definitiva. Não iniciar etapas 06–09 antes da aprovação estrutural.
+- Atualizar o registro por interface após cada intervenção e comunicar etapa atual, próxima ação e limitações.
