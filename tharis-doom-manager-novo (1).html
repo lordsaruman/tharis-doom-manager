@@ -2101,7 +2101,7 @@ function tdTeamRender(){
  const q=$('tdTeamSearch').value.trim().toLocaleLowerCase('pt-BR');
  const shown=all.filter(p=>String(p.display_name||'').toLocaleLowerCase('pt-BR').includes(q));
  $('tdTeamCount').textContent=shown.length+' de '+all.length+' integrantes';
- for(const p of shown){const row=document.createElement('div');row.className='td-adm-sub';row.style.marginTop='6px';row.textContent=(p.signature||'✦')+'  '+(p.display_name||'Integrante')+(p.id===cloudUser?.id?' · Você':'');host.append(row);}
+ for(const p of shown){const row=document.createElement('div');row.className='td-adm-sub';row.style.marginTop='6px';row.textContent=(p.signature||'✦')+'  '+(p.display_name||'Integrante')+(p.id===cloudUser?.id?' · Você':'');if(isAdmin||p.id===cloudUser?.id){const button=document.createElement('button');button.type='button';button.textContent='Ver conquistas e contribuições';button.style.marginLeft='12px';button.onclick=async()=>{if(!isStaff||staffPlayerPreviewMode||(!isAdmin&&p.id!==cloudUser?.id))return;await tdOpenMissionWindow('medals');if(!isStaff||staffPlayerPreviewMode||(!isAdmin&&p.id!==cloudUser?.id))return;const sel=$('tdMedalUserSelect');if(isAdmin)sel.value=p.id;await tdLoadMedalProfile(p.id);};row.append(button);}host.append(row);}
  if(!shown.length)host.textContent='Nenhum integrante encontrado.';
 }
 async function tdTeamLoad(){if(!isStaff||staffPlayerPreviewMode)return;const uid=cloudUser?.id;const {data,error}=await sb.from('collaborator_directory').select('id,display_name,signature');if(!isStaff||staffPlayerPreviewMode||cloudUser?.id!==uid)return;if(error){$('tdTeamList').textContent='Não foi possível consultar a equipe.';return;}collaboratorDirectory=Object.fromEntries((data||[]).map(p=>[p.id,p]));tdTeamRender();}
