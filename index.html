@@ -4490,6 +4490,23 @@ async function tdFlushCardChanges(){
  }catch(error){if(generation===tdCardSyncGeneration){console.warn('Falha ao atualizar biblioteca em tempo real:',error);$('cloudStatus').textContent='Online · falha ao atualizar';}}
  finally{tdCardSyncBusy=false;if(tdCardChanges.size||tdCardSyncFull)tdScheduleCardSync()}
 }
+const tdSharedSyncJobs=new Map();
+function tdQueueSharedSync(key,loader,eligible=()=>true){
+ if(!cloudUser||!eligible())return;
+ let job=tdSharedSyncJobs.get(key);
+ if(!job){job={timer:null,busy:false,pending:false};tdSharedSyncJobs.set(key,job)}
+ job.pending=true;
+ if(job.busy)return;
+ clearTimeout(job.timer);
+ const uid=cloudUser.id,generation=tdCardSyncGeneration;
+ job.timer=setTimeout(async()=>{
+  if(tdSharedSyncJobs.get(key)!==job||cloudUser?.id!==uid||generation!==tdCardSyncGeneration||!eligible())return;
+  job.pending=false;job.busy=true;
+  try{await loader()}catch(error){console.warn('Sincronização compartilhada '+key+':',error)}
+  finally{job.busy=false;if(job.pending&&tdSharedSyncJobs.get(key)===job&&cloudUser?.id===uid&&generation===tdCardSyncGeneration)tdQueueSharedSync(key,loader,eligible)}
+ },1000);
+}
+function tdClearSharedSync(){for(const job of tdSharedSyncJobs.values())clearTimeout(job.timer);tdSharedSyncJobs.clear()}
 function startCardsRealtime(){
  if(!cloudUser||!sb)return;
  if(cardsRealtimeChannel)return;
@@ -4502,26 +4519,26 @@ function startCardsRealtime(){
    tdScheduleCardSync();
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'manager_settings'},()=>{
-   if(cloudUser)loadVisualSettings().catch(error=>console.warn('Falha ao sincronizar configurações compartilhadas:',error));
+   tdQueueSharedSync('visual',loadVisualSettings);
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'creature_traits'},()=>{
-   if(cloudUser)loadCreatureTraits().catch(error=>console.warn('Falha ao sincronizar catálogo de características:',error));
+   tdQueueSharedSync('traits',loadCreatureTraits);
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'game_glossary'},()=>{
-   if(cloudUser&&$('sector-rules').classList.contains('active'))loadGlossary().catch(error=>console.warn('Falha ao sincronizar glossário:',error));
+   tdQueueSharedSync('glossary',loadGlossary,()=>$('sector-rules').classList.contains('active'));
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'shared_library_notes'},()=>{
-   if(cloudUser)loadSharedNotes().catch(error=>console.warn('Falha ao sincronizar anotações compartilhadas:',error));
+   tdQueueSharedSync('notes',loadSharedNotes);
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'development_tasks'},()=>{
-   if(cloudUser&&$('sector-development').classList.contains('active'))loadDevelopmentTasks().catch(error=>console.warn('Falha ao sincronizar tarefas:',error));
+   tdQueueSharedSync('tasks',loadDevelopmentTasks,()=>$('sector-development').classList.contains('active'));
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'activity_log'},()=>{
-   if(cloudUser&&$('sector-admin').classList.contains('active'))loadActivityLog().catch(error=>console.warn('Falha ao sincronizar atividades:',error));
+   tdQueueSharedSync('activity',loadActivityLog,()=>$('sector-admin').classList.contains('active')&&tdAdminPage==='activity');
   })
   .subscribe(status=>{if(status==='SUBSCRIBED')$('cloudStatus').textContent='Online · sincronização ativa'});
 }
-function stopCardsRealtime(){tdCardSyncGeneration++;clearTimeout(tdCardSyncTimer);tdCardChanges.clear();tdCardSyncFull=false;if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
+function stopCardsRealtime(){tdClearSharedSync();tdCardSyncGeneration++;clearTimeout(tdCardSyncTimer);tdCardChanges.clear();tdCardSyncFull=false;if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
 
 // ── Central de colaboradores: presença, notificações, missões e conquistas ──
 let tdStaffChannel=null,tdNotificationChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
@@ -5243,7 +5260,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-03">
+<meta name="td-app-version" content="20261203-stability-04">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
