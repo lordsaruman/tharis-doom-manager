@@ -2147,7 +2147,7 @@ document.addEventListener('click',event=>{
  else if(go==='decks')$('openMyDecksBtn').click();
  else if(go==='wallet')$('tdPv1Wallet').scrollIntoView({behavior:'smooth',block:'start'});
  else if(go==='missions'||go==='medals'){if(isStaff&&!staffPlayerPreviewMode)tdOpenMissionWindow(go).catch(console.warn)}
- else if(go==='planning')setSector('development');
+ else if(go==='planning')$('tdPv1Plans').scrollIntoView({behavior:'smooth',block:'center'});
  else if(go==='guide')setSector('rules');
  else if(go==='settings')$('headerAvatarButton').click();
 });
@@ -2416,7 +2416,7 @@ async function adjustPlayerWallet(id){
 function tdPv1IdentitySync(){
  const avatar=$('tdPv1Avatar');if(!avatar)return;
  const url=cloudUser?.user_metadata?.avatar_url||'';
- avatar.hidden=!url; if(url){if(avatar.getAttribute('src')!==url)avatar.src=url;avatar.onerror=()=>{avatar.hidden=true}}else avatar.removeAttribute('src');
+ if(url){avatar.onerror=()=>{avatar.hidden=true};avatar.onload=()=>{avatar.hidden=false};if(avatar.getAttribute('src')!==url){avatar.hidden=true;avatar.src=url}else avatar.hidden=!(avatar.complete&&avatar.naturalWidth>0)}else{avatar.hidden=true;avatar.removeAttribute('src')}
  $('playerWelcome').textContent=cloudUser?($('headerPlayerName').textContent||'Meu perfil'):'Meu perfil';
 }
 function updateHeaderPlayerProfile(displayName,balance){
@@ -2722,6 +2722,7 @@ async function loadPlayerPortal(){
 }
 let cachedPlayerDecks=[],activePlayerDeckId=null;
 let tdPv1CollectionUid=null,tdPv1DeckUid=null,tdPv1PortalUid=null,tdPv1PortalPending=null;
+function tdPv1RarityName(value){const v=String(value||'').trim(),n=normalizedDeckValue(v);return ['Cobre','Bronze','Prata','Ouro','Platina'].find(x=>normalizedDeckValue(x)===n)||({dark:'Platina',esmeralda:'Platina',rubi:'Cobre',topazio:'Bronze'})[n]||v||'Sem raridade'}
 function tdPv1Charts(ready){
  const rarity=$('tdPv1RarityChart'),faction=$('tdPv1FactionChart');if(!rarity||!faction)return;
  if(!ready){rarity.textContent=faction.textContent='Aguardando dados da coleção.';return}
@@ -2730,7 +2731,7 @@ function tdPv1Charts(ready){
  const norm=normalizedDeckValue;
  const canonical=v=>{const raw=deckFaction({faction:v});return FACTIONS.find(f=>norm(f)===norm(raw))||raw};
  const rarities=['Cobre','Bronze','Prata','Ouro','Platina'];
- const rarityName=c=>{const v=String(c.rarity||'');return rarities.find(x=>norm(x)===norm(v))||({Dark:'Platina',Esmeralda:'Platina',Rubi:'Cobre','Topázio':'Bronze'})[v]||v||'Sem raridade'};
+ const rarityName=c=>tdPv1RarityName(c.rarity);
  const factions=[...new Set([...FACTIONS,...catalog.map(c=>canonical(c.faction))])];
  const colors=['#c47b55','#ad8557','#bfc6ce','#d9b64c','#a5d8dd'];
  const count=items=>items.filter(c=>owned.has(String(c.id))).length;
@@ -2742,7 +2743,7 @@ function tdPv1Charts(ready){
  faction.innerHTML=factions.map(v=>row(v,catalog.filter(c=>canonical(c.faction)===v),'#419d56')).join('')+'<small>Facções do cadastro e categorias presentes na biblioteca.</small>';
 }
 let tdPv1WalletSnapshot=null;
-function tdPv1PlanRead(){try{const v=JSON.parse(localStorage.getItem('td-pv1-planning:'+cloudUser.id)||'[]');return Array.isArray(v)?v:[]}catch{return []}}
+function tdPv1PlanRead(){try{const v=JSON.parse(localStorage.getItem('td-pv1-planning:'+cloudUser.id)||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&['manual','plan','cards','percent','faction','rarity','gold','decks'].includes(x.kind)):[]}catch{return []}}
 function tdPv1PlanWrite(items){if(!cloudUser)return false;try{localStorage.setItem('td-pv1-planning:'+cloudUser.id,JSON.stringify(items));return true}catch{alert('Não foi possível salvar o planejamento neste navegador.');return false}}
 function tdPv1GoalValue(g){
  const uid=cloudUser?.id;if(g.kind==='manual'||g.kind==='plan')return g.done?1:0;
@@ -2751,7 +2752,7 @@ function tdPv1GoalValue(g){
  if(tdPv1CollectionUid!==uid||!cloudLibraryReady)return null;
  const owned=new Set([...playerCollection].filter(([id,q])=>q>0).map(([id])=>String(id)));
  const catalog=[...new Map(cards.map(c=>[String(c.id),c])).values()];
- const selected=catalog.filter(c=>g.kind==='faction'?normalizedDeckValue(deckFaction(c))===normalizedDeckValue(g.category):g.kind==='rarity'?rarityKey(c.rarity)===g.category:true);
+ const selected=catalog.filter(c=>g.kind==='faction'?normalizedDeckValue(deckFaction(c))===normalizedDeckValue(g.category):g.kind==='rarity'?tdPv1RarityName(c.rarity)===g.category:true);
  const count=selected.filter(c=>owned.has(String(c.id))).length;
  return g.kind==='percent'?(catalog.length?100*count/catalog.length:null):count;
 }
@@ -2762,7 +2763,7 @@ function tdPv1RenderPlans(){
  function render(el,isPlan){
  if(el.querySelector('form'))return;
  el.replaceChildren();
- const list=items.filter(g=>(g.kind==='plan')===isPlan).sort((a,b)=>Number(!!a.completedAt)-Number(!!b.completedAt)||Number(b.priority||0)-Number(a.priority||0));
+ const list=items.filter(g=>(g.kind==='plan')===isPlan).sort((a,b)=>Number(tdPv1GoalValue(a)!==null&&tdPv1GoalValue(a)>=(Number(a.target)||1))-Number(tdPv1GoalValue(b)!==null&&tdPv1GoalValue(b)>=(Number(b.target)||1))||Number(b.priority||0)-Number(a.priority||0));
  if(!list.length){const p=document.createElement('p');p.textContent=isPlan?'Nenhum deck planejado.':'Nenhum objetivo pessoal.';el.append(p)}
  for(const g of list){
  const v=tdPv1GoalValue(g),target=Number(g.target)||1,done=v!==null&&v>=target;
@@ -2788,13 +2789,13 @@ function tdPv1PlanForm(el,g,isPlan){
  for(const [k,v] of Object.entries(types))kind.add(new Option(v,k));kind.value=g?.kind||(isPlan?'plan':'manual');
  const category=field('Categoria','select'),target=field('Meta','input');target.type='number';target.min='1';target.step='1';target.value=g?.target||1;
  const priority=field('Prioridade','select');['Normal','Média','Alta'].forEach((v,i)=>priority.add(new Option(v,String(i))));priority.value=String(g?.priority||0);
- function refresh(){const k=kind.value;category.replaceChildren();for(const v of k==='faction'?FACTIONS:k==='rarity'?['Cobre','Bronze','Prata','Ouro','Platina']:[])category.add(new Option(v,v));if(g?.category)category.value=g.category;category.parentElement.hidden=!['faction','rarity'].includes(k);target.parentElement.hidden=['manual','plan'].includes(k);target.required=!target.parentElement.hidden;target.max=k==='percent'?'100':'1000000000'}
+ function refresh(){const k=kind.value;category.replaceChildren();for(const v of k==='faction'?FACTIONS:k==='rarity'?['Cobre','Bronze','Prata','Ouro','Platina']:[])category.add(new Option(v,v));if(g?.category&&[...category.options].some(o=>o.value===g.category))category.value=g.category;category.parentElement.hidden=!['faction','rarity'].includes(k);target.parentElement.hidden=['manual','plan'].includes(k);target.required=!target.parentElement.hidden;target.max=k==='percent'?'100':'1000000000'}
  kind.onchange=refresh;refresh();
  const save=document.createElement('button');save.type='submit';save.textContent='Salvar';form.append(save);const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancelar';cancel.onclick=()=>{form.remove();tdPv1RenderPlans()};form.append(cancel);
  form.onsubmit=e=>{e.preventDefault();if(cloudUser?.id!==uid||!title.value.trim())return;const all=tdPv1PlanRead(),item={id:g?.id||crypto.randomUUID(),title:title.value.trim(),kind:kind.value,category:category.parentElement.hidden?'':category.value,target:target.parentElement.hidden?1:Number(target.value),priority:Number(priority.value),done:g?.kind===kind.value&&!!g.done,completedAt:g?.kind===kind.value?g.completedAt:null};if(tdPv1PlanWrite([...all.filter(x=>x.id!==item.id),item])){form.remove();tdPv1RenderPlans()}};el.append(form);
 }
 function tdPv1Metrics(){const uid=cloudUser?.id;const fmt=n=>n.toLocaleString("pt-BR");const available=new Set(cards.map(c=>String(c.id)));const owned=[...playerCollection].filter(([id,q])=>q>0&&available.has(String(id))).length;const ready=!!uid&&tdPv1CollectionUid===uid&&cloudLibraryReady;tdPv1Charts(ready);tdPv1RenderPlans(); $("tdPv1Cards").textContent=ready?fmt(owned):"—";$("tdPv1Collection").textContent=ready&&available.size? (100*owned/available.size).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"—";$("tdPv1Decks").textContent=uid&&tdPv1DeckUid===uid?fmt(cachedPlayerDecks.filter(d=>d.owner_id===uid).length):"—";}
-function tdPv1EnsurePortal(){const uid=cloudUser?.id;if(!uid||tdPv1PortalUid===uid||tdPv1PortalPending===uid)return;tdPv1PortalPending=uid;loadPlayerPortal().catch(e=>console.warn("Perfil:",e)).finally(()=>{if(tdPv1PortalPending===uid)tdPv1PortalPending=null})}
+function tdPv1EnsurePortal(){const uid=cloudUser?.id;if(!uid||!cloudLibraryReady||tdPv1PortalUid===uid||tdPv1PortalPending===uid)return;tdPv1PortalPending=uid;loadPlayerPortal().catch(e=>console.warn("Perfil:",e)).finally(()=>{if(tdPv1PortalPending===uid)tdPv1PortalPending=null})}
 function deckCardById(id){return cards.find(card=>String(card.id)===String(id))}
 function renderPlayerDecks(){
  tdPv1Metrics();tdPv1RenderActivity();
@@ -4774,7 +4775,7 @@ function tdPv1Earned(){return tdPv1OwnMedals?.uid===cloudUser?.id&&isStaff&&!sta
 function tdPv1MedalKey(m){return m.metric+':'+m.rank}
 function tdPv1Favorites(){try{return JSON.parse(localStorage.getItem('td-pv1-medals:'+cloudUser.id)||'null')}catch{return null}}
 function tdPv1RenderActivity(){
- const el=$('tdPv1Activity');if(!el)return;const uid=cloudUser?.id;if(!uid){el.textContent='Aguardando atividades.';return}
+ const el=$('tdPv1Activity');if(!el)return;const uid=cloudUser?.id;if(!uid||(!tdPv1Tx&&tdPv1DeckUid!==uid&&!tdPv1OwnMedals)){el.textContent='Aguardando atividades.';return}
  const events=[];
  if(tdPv1Tx?.uid===uid)for(const t of tdPv1Tx.rows)events.push({date:t.created_at,title:t.reason||'Movimentação da carteira',detail:(t.amount>0?'+':'')+coinFormat(t.amount)+' ouro'});
  if(tdPv1DeckUid===uid)for(const d of cachedPlayerDecks.filter(d=>d.owner_id===uid))events.push({date:d.updated_at||d.created_at,title:'Deck: '+d.name,detail:d.updated_at&&d.updated_at!==d.created_at?'Última atualização':'Criação do deck'});
@@ -4988,7 +4989,7 @@ async function handleSession(session){
  }else{
   stopCardsRealtime();tdStopPresence();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
- cloudLibraryReady=true;tdPv1Metrics();if(!isPlayer)render();
+ cloudLibraryReady=true;tdPv1Metrics();if(!isPlayer)render();if($('playerPortal').classList.contains('active'))tdPv1EnsurePortal();
  if(isAdmin&&$('sector-admin').classList.contains('active'))loadPlayers().catch(e=>console.warn('Jogadores:',e));
  if(cloudUser&&$('cloudStatus').textContent==='Erro na sincronização')$('library').innerHTML='<div class="empty" style="grid-column:1/-1">Não foi possível sincronizar a biblioteca: '+escapeHtml($('authMessage').textContent.replace('Falha ao carregar biblioteca: ',''))+'</div>';
 }
@@ -5417,7 +5418,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-06">
+<meta name="td-app-version" content="20261203-profile-v1-08">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
