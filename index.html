@@ -1863,12 +1863,51 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 #tdPv1Goals .td-pv1-plan-form,#tdPv1Plans .td-pv1-plan-form{color:#e5d5b0}
 #tdPv1Goals .td-pv1-plan-form small,#tdPv1Plans .td-pv1-plan-form small{color:#e5d5b0}
 @media(max-width:700px){#playerPortal{padding-inline:6px;background-position:center top}}
+
+/* Perfil V1 — acabamento proporcional das artes */
+#tdProfileNav,#tdProfileSide>section,#tdProfileMain>.player-panel,#tdProfileSummary,
+#tdProfileMain .td-pv1-grid>section:not(:has(>#tdPv1Goals,>#tdPv1Plans)){
+ position:relative;isolation:isolate;background:transparent;border:0;border-radius:0;box-shadow:none;padding:22px;
+}
+#tdProfileNav::before,#tdProfileSide>section::before,#tdProfileMain>.player-panel::before,#tdProfileSummary::before,
+#tdProfileMain .td-pv1-grid>section:not(:has(>#tdPv1Goals,>#tdPv1Plans))::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ border:22px solid transparent;
+ border-image:url('assets/perfil-textura-painel.webp') 115 fill / 22px stretch;
+ filter:brightness(.78);
+}
+/* Top strip: fixed-scale central seal, independently extended side strips.
+   The original nine-slice top is covered, not stretched over the seal. */
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals,>#tdPv1Plans)::before{
+ border-image-slice:220 110 110 110 fill;
+ border-image-width:42px 28px 28px 28px;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals,>#tdPv1Plans)::after{
+ content:"";position:absolute;top:0;left:28px;right:28px;height:42px;z-index:-1;pointer-events:none;
+ background-image:url('assets/perfil-textura-pergaminho.webp'),url('assets/perfil-textura-pergaminho.webp'),url('assets/perfil-textura-pergaminho.webp');
+ background-size:196px 196px,196px 196px,196px 196px;
+ background-position:center top,left -44px top,right -44px top;
+ background-repeat:no-repeat,repeat-x,repeat-x;
+}
+/* Use three clipped top regions so only the middle contains the seal. */
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals,>#tdPv1Plans)::after{
+ background:none;
+ border:0;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals,>#tdPv1Plans)> .td-pv1-paper-top{
+ position:absolute;top:0;left:28px;right:28px;height:42px;display:flex;z-index:-1;pointer-events:none;overflow:hidden;
+}
+.td-pv1-paper-top>i{display:block;flex:1;min-width:0;background-image:url('assets/perfil-textura-pergaminho.webp');background-repeat:no-repeat;background-size:196px 196px}
+.td-pv1-paper-top>i:first-child{background-size:calc(100% * 2.8) 196px;background-position:left 10% top}
+.td-pv1-paper-top>i:last-child{background-size:calc(100% * 2.8) 196px;background-position:right 10% top}
+.td-pv1-paper-top>i:nth-child(2){flex:0 0 76px;background-position:center top}
+@media(max-width:700px){#tdProfileNav,#tdProfileSide>section,#tdProfileMain>.player-panel,#tdProfileSummary,#tdProfileMain .td-pv1-grid>section:not(:has(>#tdPv1Goals,>#tdPv1Plans)){padding:18px}}
 </style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Navegação do perfil"><button type="button" data-profile-go="overview">Visão geral</button><button type="button" data-profile-go="collection">Minha coleção</button><button type="button" id="openMyDecksBtn" data-profile-go="decks">Meus decks</button><button type="button" data-profile-go="wallet">Carteira e histórico</button><button type="button" data-profile-go="missions">Missões e conquistas</button><button type="button" data-profile-go="medals">Salão de Medalhas</button><button type="button" data-profile-go="planning">Planejamento</button><button type="button" data-profile-go="guide">Guia do jogador</button><button type="button" data-profile-go="settings">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
    <div class="td-pv1-identity"><button type="button" class="td-pv1-avatar" data-profile-go="settings" aria-label="Editar foto do perfil"><span aria-hidden="true">✦</span><img id="tdPv1Avatar" alt="" hidden></button><div class="td-pv1-name"><div class="td-pv1-name-row"><h2 id="playerWelcome">Meu perfil</h2><button type="button" data-profile-go="settings" aria-label="Editar nome e imagem" title="Editar perfil">✎</button></div><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><div class="td-pv1-xp"><span>Nível —</span><div><small>EXP · Progressão ainda não disponível</small><div class="td-pv1-xp-track" aria-hidden="true"></div></div></div></div></div>
    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="player-wallet"><strong id="playerBalance">0</strong><span>MOEDAS</span></div><button id="returnManagerBtn" type="button" style="display:none">Voltar ao gerenciador</button></div>
   </div>
-  <section id="tdProfileSummary"><h3>RESUMO DA JORNADA</h3><div class="td-pv1-metrics"><div>Cartas únicas<strong id="tdPv1Cards">—</strong></div><div>Decks<strong id="tdPv1Decks">—</strong></div><div>Ouro<strong id="tdPv1Gold">—</strong></div><div>Coleção<strong id="tdPv1Collection">—</strong></div><div>Nível<strong>—</strong></div></div></section><div class="td-pv1-grid"><section><h3>EVOLUÇÃO DA COLEÇÃO</h3><div id="tdPv1RarityChart" class="td-pv1-chart">Aguardando dados da coleção.</div><button data-profile-go="collection">Minha coleção</button></section><section><h3>PROGRESSO POR FACÇÃO</h3><div id="tdPv1FactionChart" class="td-pv1-chart">Aguardando dados da coleção.</div></section><section><h3>PRÓXIMOS OBJETIVOS</h3><div id="tdPv1Goals"></div><button type="button" id="tdPv1AddGoal">+ Novo objetivo</button></section><section><h3>MEUS PLANOS</h3><button data-profile-go="planning">Planejamento</button><div id="tdPv1Plans"></div><button type="button" id="tdPv1AddPlan">+ Planejar deck</button></section></div>
+  <section id="tdProfileSummary"><h3>RESUMO DA JORNADA</h3><div class="td-pv1-metrics"><div>Cartas únicas<strong id="tdPv1Cards">—</strong></div><div>Decks<strong id="tdPv1Decks">—</strong></div><div>Ouro<strong id="tdPv1Gold">—</strong></div><div>Coleção<strong id="tdPv1Collection">—</strong></div><div>Nível<strong>—</strong></div></div></section><div class="td-pv1-grid"><section><h3>EVOLUÇÃO DA COLEÇÃO</h3><div id="tdPv1RarityChart" class="td-pv1-chart">Aguardando dados da coleção.</div><button data-profile-go="collection">Minha coleção</button></section><section><h3>PROGRESSO POR FACÇÃO</h3><div id="tdPv1FactionChart" class="td-pv1-chart">Aguardando dados da coleção.</div></section><section><span class="td-pv1-paper-top" aria-hidden="true"><i></i><i></i><i></i></span><h3>PRÓXIMOS OBJETIVOS</h3><div id="tdPv1Goals"></div><button type="button" id="tdPv1AddGoal">+ Novo objetivo</button></section><section><span class="td-pv1-paper-top" aria-hidden="true"><i></i><i></i><i></i></span><h3>MEUS PLANOS</h3><button data-profile-go="planning">Planejamento</button><div id="tdPv1Plans"></div><button type="button" id="tdPv1AddPlan">+ Planejar deck</button></section></div>
   <div class="player-metrics">
    <div class="player-metric"><strong id="playerEarned">0</strong><span>Total recebido</span></div>
    <div class="player-metric"><strong id="playerSpent">0</strong><span>Total gasto</span></div>
@@ -5524,7 +5563,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-11">
+<meta name="td-app-version" content="20261203-profile-v1-12">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
