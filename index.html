@@ -5222,14 +5222,31 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
  let updateAvailable=false;
  let checking=false;
  let syncChecking=false;
- const syncDot=document.createElement('span');
+ const syncDot=document.createElement('button');
+ syncDot.type='button';
  syncDot.id='tdSyncIndicator';
- syncDot.setAttribute('role','status');
+ syncDot.setAttribute('aria-expanded','false');
+ syncDot.setAttribute('aria-controls','tdSyncPanel');
  syncDot.setAttribute('aria-live','polite');
  syncDot.setAttribute('aria-label','Verificando atualizações');
  syncDot.title='Verificando atualizações do Tharis Doom…';
- syncDot.style.cssText='position:fixed;right:18px;bottom:18px;width:15px;height:15px;border-radius:50%;background:#b68b36;border:2px solid #f0d79b;box-shadow:0 0 10px #d6a84b99;z-index:29999;pointer-events:none;transition:background .2s,box-shadow .2s';
+ syncDot.style.cssText='position:fixed;right:18px;bottom:18px;width:15px;height:15px;border-radius:50%;background:#b68b36;border:2px solid #f0d79b;box-shadow:0 0 10px #d6a84b99;z-index:29999;pointer-events:auto;cursor:pointer;padding:0;min-width:0;min-height:0;transition:background .2s,box-shadow .2s';
  document.body.appendChild(syncDot);
+ const panel=document.createElement('section');
+ panel.id='tdSyncPanel';panel.hidden=true;
+ panel.style.cssText='position:fixed;right:18px;bottom:46px;width:min(340px,calc(100vw - 36px));box-sizing:border-box;z-index:30001;background:#111810;color:#ead8ac;border:1px solid #b99550;padding:16px;box-shadow:0 5px 24px #000b;font:14px Georgia,serif';
+ panel.innerHTML='<h3 style="margin:0 0 12px;color:#e5c887">STATUS DA IMPLANTAÇÃO</h3><p id="tdSyncDetail" role="status">Verificando…</p><p id="tdWorkflowDetail">Consultando GitHub Actions…</p><p id="tdSyncChecked"></p><a style="color:#e5c887" href="https://github.com/lordsaruman/tharis-doom-manager/actions" target="_blank" rel="noopener noreferrer">Consultar GitHub Actions</a><p><button type="button" id="tdSyncReload" disabled>Atualizar gerenciador</button></p>';
+ document.body.appendChild(panel);
+ const detail=panel.querySelector('#tdSyncDetail'),workflow=panel.querySelector('#tdWorkflowDetail'),reload=panel.querySelector('#tdSyncReload');
+ syncDot.addEventListener('click',()=>{panel.hidden=!panel.hidden;syncDot.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden){checkGitHubSync();checkForUpdate();}});
+ reload.onclick=()=>{const u=new URL(location.href);u.searchParams.set('td-refresh',String(Date.now()));location.replace(u.toString());};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;syncDot.setAttribute('aria-expanded','false');syncDot.focus();}});
+ let workflowChecked=0;
+ async function checkWorkflow(){
+ if(Date.now()-workflowChecked<60000)return;workflowChecked=Date.now();
+ try{const u='https://api.github.com/repos/lordsaruman/tharis-doom-manager/actions/runs?branch=preview%2Fajustes-gerenciador&per_page=20';const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error(String(r.status));const j=await r.json();const run=(j.workflow_runs||[]).find(x=>/pages.build.and.deployment/i.test(x.name||'')||x.path?.includes('pages-build-deployment'));if(!run){workflow.textContent='Workflow Pages não encontrado.';return;}workflow.textContent='GitHub Actions #'+run.run_number+' · '+(run.status==='completed'?(run.conclusion==='success'?'Concluído com sucesso':run.conclusion==='failure'?'Falha na implantação':run.conclusion):run.status==='queued'?'Na fila':'Em andamento');}catch(e){workflow.textContent='Status do GitHub Actions indisponível.';}
+ }
+
  const setSyncState=(pending)=>{
   const color=pending?'#d83232':'#27a85b';
   const glow=pending?'#ef454599':'#38d87999';
@@ -5238,11 +5255,15 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
   syncDot.style.boxShadow='0 0 11px '+glow;
   syncDot.style.borderColor=pending?'#ffaaaa':'#a8f0c1';
   syncDot.title=label;
+  detail.textContent=updateAvailable?'Nova versão disponível para atualização.':label;
+  reload.disabled=!updateAvailable;
+  panel.querySelector('#tdSyncChecked').textContent='Última consulta: '+new Date().toLocaleTimeString('pt-BR');
   syncDot.setAttribute('aria-label',label);
  };
  const checkGitHubSync=async()=>{
   if(syncChecking||document.visibilityState==='hidden')return;
   syncChecking=true;
+  checkWorkflow();
   try{
    const rawUrl='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/index.html?td-sync='+Date.now();
    const response=await fetch(rawUrl,{cache:'no-store'});
@@ -5258,6 +5279,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
    syncDot.style.borderColor='#f0d79b';
    syncDot.title='Não foi possível verificar a sincronização. Tentarei novamente.';
    syncDot.setAttribute('aria-label',syncDot.title);
+   detail.textContent=syncDot.title;
    console.debug('Verificação GitHub indisponível:',error);
   }finally{syncChecking=false}
  };
@@ -5279,6 +5301,8 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
    if(baselineHash===null)baselineHash=publishedHash;
    if(match[1]===currentVersion&&publishedHash===baselineHash)return;
    updateAvailable=true;
+   reload.disabled=false;
+   detail.textContent='Nova versão disponível para atualização.';
    showUpdateNotice();
   }catch(error){
    console.debug('Verificação de atualização indisponível:',error);
