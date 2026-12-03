@@ -9,10 +9,12 @@ Protocolo vigente: [PROCESSO_VISUAL.md](PROCESSO_VISUAL.md) v1.1.
 - Arquivo da matriz no repositório: [administracao-v1.webp](matrizes/administracao-v1.webp), upload verificado (407808 bytes, blob c5bfde3adbff8c1ad0bf4a21cf21abd58c5eeaa0).
 - Etapa 00: concluída; aprovação explícita registrada e arquivo armazenado.
 - Etapa 01: planejamento definido: cabeçalho temático, menu lateral, quatro indicadores, últimos acessos e seis atalhos, preservando a navegação global.
-- Etapas 02–04: protótipo visual segundo a nova matriz ainda não publicado. A organização funcional anterior em seis áreas existe, mas não equivale à aprovação da nova estrutura.
+- Etapa 02: protótipo CSS implementado na Preview, com cabeçalho, menu lateral, indicadores e atalhos; sem novas artes.
+- Etapa 03: navegação e atalhos ligados a funções existentes; indicadores de acessos consultam dados reais. Cartas pendentes e missões ainda sem integração. Teste funcional no navegador pendente.
+- Etapa 04: regras responsivas CSS implementadas; validação visual em diferentes resoluções pendente.
 - Etapa 05: pendente.
 - Etapas 06–10: bloqueadas até aprovação estrutural.
-- Próxima ação: etapa 02, prototipagem em CSS, seguida de implementação funcional e validação de proporções.
+- Próxima ação: completar integrações e validar funcionamento e proporções no gerenciador antes do marco 05.
 
 ## Demais interfaces
 Inventariar individualmente antes da próxima intervenção visual. Não presumir aprovação retroativa.
