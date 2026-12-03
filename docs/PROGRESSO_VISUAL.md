@@ -33,3 +33,6 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Glossário etapa 03: pesquisa sem acentos, eventos diretos de edição/exclusão, proteção de gravação por perfil e descarte de respostas obsoletas no carregamento. Sem novas consultas ou mudanças de banco. Testes integrais e navegador pendentes; próxima etapa 04 após validação funcional.
 
 - Glossário etapa 04: proporções desktop 20/25/55, espaçamento fluido, alturas mínimas, rolagem interna e layout responsivo em duas/uma coluna. Ajustes CSS localizados nos dois HTMLs. Sem alterações de dados. Conferência visual em navegador e aprovação estrutural (05) pendentes; não iniciar artes.
+
+- Etapa 05: responsável aprovou explicitamente a estrutura funcional do Glossário V1 em 03/12/2026 (checklist 6/6). Aprovação registrada; testes técnicos independentes ainda pendentes.
+- Etapa 06: inventário artístico proposto de 9 arquivos em 7 lotes, dimensões de origem e formatos registrados em [GLOSSARIO_V1_ARTES.md](GLOSSARIO_V1_ARTES.md). Inspeção direta da matriz e medidas no navegador pendentes antes da produção. Próxima etapa 07, lote 01.
