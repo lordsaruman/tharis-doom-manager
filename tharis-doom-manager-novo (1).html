@@ -1713,7 +1713,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   <div class="sector-heading"><div><h2>Administração</h2><p>Canal de contato com a equipe de Tharis Doom.</p></div></div>
 <div id="adminPlayerView" class="admin-player-view"><div class="admin-contact-hero"><span>✦ MENSAGEIRO REAL</span><h3>Fale com a Administração</h3><p>Envie dúvidas, sugestões ou relate problemas diretamente à equipe. Suas mensagens ficam vinculadas ao seu perfil.</p></div><div class="sector-panel"><form id="adminMessageForm" class="admin-message-form"><div class="field"><label for="adminMessageSubject">Assunto</label><input id="adminMessageSubject" maxlength="120" required placeholder="Sobre o que deseja falar?"></div><div class="field"><label for="adminMessageBody">Mensagem</label><textarea id="adminMessageBody" rows="5" maxlength="3000" required placeholder="Escreva sua mensagem para a equipe…"></textarea></div><button class="primary" id="adminMessageSend" type="submit">✉ Enviar mensagem</button><div id="adminMessageStatus" class="asset-status"></div></form></div><div class="sector-panel" style="margin-top:14px"><h3>MINHAS MENSAGENS</h3><div id="myAdminMessages" class="admin-message-list"></div></div></div><div id="adminStaffView" style="display:none">
   <div class="sector-panel td-admin-shortcuts"><h3>✦ CENTRAL DA EQUIPE</h3><p class="hint">Acesse as ferramentas compartilhadas com colaboradores, acompanhe suas próprias conquistas e consulte as medalhas de toda a equipe.</p><div class="actions"><button type="button" id="tdAdminOpenMissions" class="primary">Missões e conquistas</button><button type="button" id="tdAdminOpenMedals">Meu salão de medalhas</button><button type="button" id="tdAdminOpenNotifications">Notificações</button></div><div class="hint">O painel de presença da equipe fica no rodapé da página.</div></div>
-  <div class="sector-panel"><h3>FERRAMENTAS ADMINISTRATIVAS</h3><div class="sector-tools" id="adminTools"></div></div>
+  <div id="tdAccessPanel" class="sector-panel" style="display:none;margin:14px 0"><h3>HISTÓRICO DE ACESSOS</h3><p class="hint">Sessões desde a implantação. Saídas por inatividade são estimadas.</p><div class="activity-toolbar"><input id="tdAccessSearch" placeholder="Buscar usuário"><select id="tdAccessRole"><option value="">Todos os perfis</option><option value="collaborator">Colaboradores</option><option value="player">Jogadores</option><option value="admin">Administradores</option></select><select id="tdAccessPeriod"><option value="1">Hoje</option><option value="7">7 dias</option><option value="30">30 dias</option></select><button id="tdAccessRefresh" type="button">Atualizar</button></div><div id="tdAccessSummary" class="hint"></div><div id="tdAccessRows" style="overflow:auto;max-height:480px"></div></div><div class="sector-panel"><h3>FERRAMENTAS ADMINISTRATIVAS</h3><div class="sector-tools" id="adminTools"></div></div>
   <div class="sector-panel" style="margin-top:14px">
    <h3>PERFIS DE JOGADORES</h3>
    <p class="hint">Cadastre jogadores, envie o convite para criarem a própria senha e defina o saldo inicial em moedas. Ajustes posteriores ficam registrados no histórico econômico.</p>
@@ -2059,6 +2059,7 @@ function setSector(name){
  $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
  $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
  if(name==='development'){loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));if(isStaff&&!staffPlayerPreviewMode){loadDevelopmentTasks().catch(e=>console.warn('Pipeline:',e));loadRoadmapManagement().catch(e=>console.warn('Editor roadmap:',e));}}
+ $('tdAccessPanel').style.display=name==='admin'&&isAdmin&&!playerFacing?'block':'none';if(name==='admin'&&isAdmin&&!playerFacing)tdAccessLoad();
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
 
  
@@ -2152,7 +2153,7 @@ function initSectorNavigation(){
  $('profileAvatarUrl').addEventListener('input',()=>{const url=$('profileAvatarUrl').value.trim();$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url)});
  $('profileAvatarFile').addEventListener('change',()=>{const file=$('profileAvatarFile').files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){$('profileAvatarFile').value='';$('profileAvatarStatus').textContent='Formato inválido ou arquivo maior que 5 MB. Use JPG, PNG, WEBP ou GIF.';return}const previewUrl=URL.createObjectURL(file);$('profileAvatarPreview').src=previewUrl;$('profileAvatarPreview').parentElement.classList.add('has-image');$('profileAvatarStatus').textContent='Imagem selecionada. Clique em Salvar imagem para enviar.'});
  $('profileAvatarSave').addEventListener('click',async()=>{if(!cloudUser)return;const file=$('profileAvatarFile').files?.[0];let url=$('profileAvatarUrl').value.trim();if(!file&&url&&!/^https?:\/\//i.test(url)){$('profileAvatarStatus').textContent='Use um endereço de imagem iniciado por https:// ou http://.';return}if(!file&&!url){$('profileAvatarStatus').textContent='Escolha uma imagem ou informe uma URL.';return}$('profileAvatarSave').disabled=true;$('profileAvatarStatus').textContent=file?'Enviando imagem…':'Salvando endereço…';try{if(file){const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type];const path=cloudUser.id+'/avatar.'+ext;const {error:uploadError}=await sb.storage.from('profile-avatars').upload(path,file,{cacheControl:'3600',upsert:true,contentType:file.type});if(uploadError)throw uploadError;const {data:publicData}=sb.storage.from('profile-avatars').getPublicUrl(path);url=publicData.publicUrl}const {data,error}=await sb.auth.updateUser({data:{avatar_url:url}});if(error)throw error;cloudUser=data.user;updateHeaderPlayerProfile($('headerPlayerName').textContent,$('headerPlayerGold').textContent);$('profileAvatarModal').classList.remove('open')}catch(error){$('profileAvatarStatus').textContent='Não foi possível salvar: '+error.message}finally{$('profileAvatarSave').disabled=false}});
- $('profileAvatarLogout').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
+ $('profileAvatarLogout').addEventListener('click',async()=>{await tdAccessEnd();const {error}=await sb.auth.signOut();if(error)$('profileAvatarStatus').textContent=error.message;else $('profileAvatarModal').classList.remove('open')});
  $('playerStoreSection').addEventListener('click',event=>{const adminButton=event.target.closest('[data-store-action]');if(adminButton){handleStoreAdminClick(event);return}const button=event.target.closest('[data-select-pack]');if(button)selectStorePackage(button.dataset.selectPack,button.dataset.category||'geral')});
  $('storeBuyButton').addEventListener('click',openSelectedStorePack);$('packOpeningAction').addEventListener('click',handlePackOpeningAction);
 $('packOpeningArt').addEventListener('click',()=>{if(!$('packOpeningAction').disabled)handlePackOpeningAction()});
@@ -4604,7 +4605,34 @@ function tdPrepareMissionForm(){
  sel.innerHTML='<option value="">Selecione</option>'+Object.keys(collaboratorDirectory).map(id=>'<option value="'+escapeHtml(id)+'">'+escapeHtml(collaboratorDirectory[id].display_name||'Colaborador')+'</option>').join('');
 }
 
+let tdAccessId=null,tdAccessUid=null,tdAccessTimer=null,tdAccessBusy=false,tdAccessAdminTimer=null,tdAccessLast=0;
+async function tdAccessBeat(){
+ if(tdAccessBusy||!cloudUser||!profileRole)return;
+ tdAccessBusy=true;const uid=cloudUser.id;
+ try{
+ if(tdAccessUid!==uid){tdAccessId=null;tdAccessUid=uid}
+ if(tdAccessId&&Date.now()-tdAccessLast>=120000)tdAccessId=null;
+ if(tdAccessId){const {data,error}=await sb.from('td_access_sessions').update({last_seen:new Date().toISOString()}).eq('id',tdAccessId).select('id').maybeSingle();if(error)throw error;if(!data)tdAccessId=null}
+ if(!tdAccessId&&cloudUser?.id===uid){const id=crypto.randomUUID();const {error}=await sb.from('td_access_sessions').insert({id,user_id:uid});if(error)throw error;tdAccessId=id}
+ tdAccessLast=Date.now();
+ }catch(e){console.warn('Histórico de acessos:',e)}finally{tdAccessBusy=false}
+}
+async function tdAccessEnd(){clearInterval(tdAccessTimer);tdAccessTimer=null;const id=tdAccessId;tdAccessId=null;if(id&&sb){try{await sb.from('td_access_sessions').update({ended_at:new Date().toISOString()}).eq('id',id)}catch(e){console.warn(e)}}}
+async function tdAccessLoad(){
+ if(!isAdmin||profileRole!=='admin'||staffPlayerPreviewMode)return;
+ $('tdAccessPanel').style.display='block';
+ const days=Number($('tdAccessPeriod').value),from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-days+1);
+ try{const [sessions,profiles,names]=await Promise.all([sb.from('td_access_sessions').select('*').gte('last_seen',from.toISOString()).order('started_at',{ascending:false}).limit(1000),sb.from('profiles').select('id,role'),sb.from('player_profiles').select('user_id,display_name')]);for(const x of [sessions,profiles,names])if(x.error)throw x.error;if(!isAdmin||profileRole!=='admin')return;
+ const roles=new Map(profiles.data.map(p=>[p.id,p.role])),labels=new Map(names.data.map(p=>[p.user_id,p.display_name])),now=Date.now(),role=$('tdAccessRole').value,q=$('tdAccessSearch').value.toLowerCase();
+ const rows=sessions.data.map(p=>{const name=labels.get(p.user_id)||collaboratorDirectory[p.user_id]?.display_name||p.user_id,role=roles.get(p.user_id)||'',online=!p.ended_at&&now-Date.parse(p.last_seen)<120000,end=p.ended_at||p.last_seen;return {...p,name,role,online,end}}).filter(p=>(!role||p.role===role)&&p.name.toLowerCase().includes(q));
+ const online=new Set(rows.filter(p=>p.online).map(p=>p.user_id));$('tdAccessSummary').textContent=online.size+' online · '+rows.length+' sessões no filtro (até 1000 registros)';
+ const fmt=v=>new Date(v).toLocaleString('pt-BR'),dur=ms=>Math.floor(Math.max(0,ms)/3600000)+'h '+Math.floor(Math.max(0,ms)/60000)%60+'min';
+ $('tdAccessRows').innerHTML='<table style="width:100%;text-align:left;border-spacing:8px"><thead><tr><th>Usuário</th><th>Perfil</th><th>Entrada</th><th>Saída</th><th>Duração</th></tr></thead><tbody>'+rows.map(p=>'<tr><td>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(({admin:'Administrador',collaborator:'Colaborador',player:'Jogador'})[p.role]||p.role)+'</td><td>'+fmt(p.started_at)+'</td><td>'+(p.online?'<span style="color:#79c995">Online</span>':fmt(p.end)+(p.ended_at?'':' (estimada)'))+'</td><td>'+dur((p.online?now:Date.parse(p.end))-Date.parse(p.started_at))+'</td></tr>').join('')+'</tbody></table>';
+ }catch(e){$('tdAccessSummary').textContent='Falha ao consultar histórico: '+e.message}
+}
+$('tdAccessRefresh').onclick=tdAccessLoad;$('tdAccessRole').onchange=tdAccessLoad;$('tdAccessPeriod').onchange=tdAccessLoad;$('tdAccessSearch').onchange=tdAccessLoad;
 async function handleSession(session){
+ clearInterval(tdAccessTimer);clearInterval(tdAccessAdminTimer);if(cloudUser?.id!==session?.user?.id){tdAccessId=null;tdAccessUid=null} $('tdAccessPanel').style.display='none';
  cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
  cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;staffCollaboratorPreviewMode=false;staffPreviewWasAdmin=false;profileRole=null;tdStopPresence();document.body.classList.remove('td-collaborator-preview-mode');$('tdAnnouncementForm').style.display='none';document.body.classList.remove('player-mode');
  if(cloudUser){
@@ -4612,6 +4640,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
+ if(cloudUser&&profileRole){tdAccessBeat();tdAccessTimer=setInterval(tdAccessBeat,30000);if(isAdmin)tdAccessAdminTimer=setInterval(()=>{if($('sector-admin').classList.contains('active'))tdAccessLoad()},15000)}
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=(isAdmin||isPlayer||profileRole==='collaborator')?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
@@ -4860,7 +4889,7 @@ $('setPasswordBtn').onclick=async()=>{
 };
 
 
-$('logoutBtn').onclick=async()=>{if(!sb)return;const {error}=await sb.auth.signOut();if(error){alert(error.message);return}$('authModal').classList.remove('open')};
+$('logoutBtn').onclick=async()=>{if(!sb)return;await tdAccessEnd();const {error}=await sb.auth.signOut();if(error){alert(error.message);return}$('authModal').classList.remove('open')};
 if(sb){
  // A biblioteca online é a única fonte exibida neste modo.
  cards=[];cloudLibraryReady=false;
