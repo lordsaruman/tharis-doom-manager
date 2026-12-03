@@ -4480,12 +4480,13 @@ function resetGlossaryForm(){
  $('glossaryId').value='';$('glossaryTerm').value='';$('glossaryCategory').value='Características';$('glossaryDefinition').value='';
  $('glossaryFormTitle').textContent='Adicionar novo termo';$('glossarySaveBtn').textContent='Salvar termo';
 }
-let gv1Selected=null;
+let gv1Selected=null,gv1LoadVersion=0;
+const gv1Normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 function renderGlossary(){
  const readOnly=isPlayer||staffPlayerPreviewMode,search=$('glossarySearch'),filter=$('glossaryFilter'),form=$('glossaryForm');
  if(search)search.closest('.glossary-toolbar').hidden=false;if(form)form.hidden=readOnly;
- const query=(search?.value||'').trim().toLocaleLowerCase('pt-BR'),category=filter?.value||'';
- const entries=glossaryEntries.filter(entry=>(!category||entry.category===category)&&(!query||(entry.term+' '+entry.definition+' '+entry.category).toLocaleLowerCase('pt-BR').includes(query))).sort((a,b)=>a.term.localeCompare(b.term,'pt-BR'));
+ const query=gv1Normalize((search?.value||'').trim()),category=filter?.value||'';
+ const entries=glossaryEntries.filter(entry=>(!category||entry.category===category)&&(!query||gv1Normalize(entry.term+' '+entry.definition+' '+entry.category).includes(query))).sort((a,b)=>a.term.localeCompare(b.term,'pt-BR'));
  $('glossaryCount').textContent=entries.length+' de '+glossaryEntries.length+' termos';
  const cats=$('gv1Cats');cats.replaceChildren();
  for(const opt of filter.options){const btn=document.createElement('button');btn.type='button';btn.textContent=opt.textContent+' ('+glossaryEntries.filter(e=>!opt.value||e.category===opt.value).length+')';btn.setAttribute('aria-pressed',String(category===opt.value));btn.onclick=()=>{filter.value=opt.value;renderGlossary()};cats.append(btn)}
@@ -4495,19 +4496,29 @@ function renderGlossary(){
  const detail=$('gv1Detail');
  if(!entry){list.textContent='Nenhum termo encontrado.';detail.textContent='Nenhum termo para consultar.';return}
  detail.innerHTML='<h3>'+escapeHtml(entry.term)+'</h3><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span><h4>Definição oficial</h4><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div><div class="gv1-placeholder">Área reservada para ilustração, exemplos e cartas relacionadas.</div>';
- if(!readOnly){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.onclick=()=>{const proxy=document.createElement('button');proxy.type='button';proxy.dataset[attr]=entry.id;list.append(proxy);proxy.click();proxy.remove()};actions.append(btn)}detail.append(actions)}
+ if(!readOnly){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
 }
 async function loadGlossary(){
- if(!cloudUser||!sb){glossaryEntries=[];renderGlossary();$('glossaryStatus').textContent='Entre na biblioteca compartilhada para consultar e editar o glossário.';return}
- $('glossaryList').innerHTML='<div class="glossary-empty">Carregando termos compartilhados…</div>';
+ const version=++gv1LoadVersion,userId=cloudUser?.id;
+ glossaryEntries=[];renderGlossary();
+ if(!userId||!sb){$('gv1Detail').textContent='Entre na biblioteca compartilhada para consultar o glossário.';return}
+ $('glossaryList').textContent='Carregando termos compartilhados…';$('gv1Detail').textContent='Carregando definições…';
+ try{
  const {data,error}=await sb.from('game_glossary').select('id,term,definition,category,created_by,created_at,updated_at').order('term');
+ if(version!==gv1LoadVersion||cloudUser?.id!==userId)return;
  if(error)throw error;
  glossaryEntries=data||[];renderGlossary();
+ }catch(error){
+ if(version!==gv1LoadVersion||cloudUser?.id!==userId)return;
+ glossaryEntries=[];renderGlossary();$('glossaryList').textContent='Não foi possível carregar os termos.';$('gv1Detail').textContent='Falha de sincronização: '+error.message;
+ throw error;
+ }
 }
-async function openGlossary(){ $('glossaryStatus').textContent='';try{await loadGlossary()}catch(error){$('glossaryList').innerHTML='<div class="glossary-empty">Não foi possível carregar o glossário: '+escapeHtml(error.message)+'</div>'} }
+async function openGlossary(){ $('glossaryStatus').textContent='';try{await loadGlossary()}catch(error){console.warn('Glossário:',error.message)} }
 
 async function saveGlossaryEntry(event){
  event.preventDefault();
+ if(isPlayer||staffPlayerPreviewMode)return;
  if(!cloudUser||!sb){$('glossaryStatus').textContent='Entre na biblioteca compartilhada antes de salvar.';return}
  const id=$('glossaryId').value,term=$('glossaryTerm').value.trim(),definition=$('glossaryDefinition').value.trim(),category=$('glossaryCategory').value;
  if(!term||!definition){$('glossaryStatus').textContent='Preencha o termo e a explicação.';return}
@@ -4522,6 +4533,7 @@ async function saveGlossaryEntry(event){
  finally{$('glossarySaveBtn').disabled=false}
 }
 async function deleteGlossaryEntry(id){
+ if(isPlayer||staffPlayerPreviewMode||!cloudUser||!sb)return;
  const entry=glossaryEntries.find(item=>item.id===id);if(!entry)return;
  if(!confirm('Excluir o termo "'+entry.term+'"? Esta ação afeta o glossário compartilhado.'))return;
  $('glossaryStatus').textContent='Excluindo termo…';
@@ -5055,7 +5067,7 @@ $('codexBtn').onclick=openCodex;$('codexCloseBtn').onclick=()=>$('codexModal').c
 $('glossaryBtn').onclick=openGlossary;
 $('glossarySearch').addEventListener('input',renderGlossary);$('glossaryFilter').addEventListener('change',renderGlossary);
 $('glossaryForm').addEventListener('submit',saveGlossaryEntry);$('glossaryCancelBtn').onclick=resetGlossaryForm;
-$('glossaryList').addEventListener('click',e=>{
+$('gv1Detail').addEventListener('click',e=>{
  if(isPlayer||staffPlayerPreviewMode)return;
  const edit=e.target.closest('[data-glossary-edit]'),remove=e.target.closest('[data-glossary-delete]');
  if(edit){const item=glossaryEntries.find(entry=>entry.id===edit.dataset.glossaryEdit);if(!item)return;

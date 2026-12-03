@@ -29,3 +29,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapas 00–01 concluídas. Etapa 02: protótipo CSS em três painéis, seleção e filtros locais, definições reais; edição existente preservada. Sem alteração de banco.
 - Exceção técnica: HTMLs já divergentes antes da intervenção; patch localizado equivalente aplicado a ambos para preservar alterações independentes. Sincronização integral pendente. Testes de navegador e sintaxe integral pendentes.
 - Próxima ação: validar protótipo, etapa 03. Artes definitivas aguardam marco 05.
+
+- Glossário etapa 03: pesquisa sem acentos, eventos diretos de edição/exclusão, proteção de gravação por perfil e descarte de respostas obsoletas no carregamento. Sem novas consultas ou mudanças de banco. Testes integrais e navegador pendentes; próxima etapa 04 após validação funcional.
