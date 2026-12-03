@@ -1930,6 +1930,21 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  mask-image:linear-gradient(to bottom,#000 0 10px,transparent 24px),linear-gradient(to top,#000 0 10px,transparent 24px),linear-gradient(to right,#000 0 10px,transparent 24px),linear-gradient(to left,#000 0 10px,transparent 24px);
  mask-composite:add;
 }
+
+/* Perfil V1 — Lote 02: approved institutional ornaments */
+#tdProfileTitle{
+ box-sizing:border-box;width:min(100%,720px);aspect-ratio:1920/444;
+ display:grid;place-items:center;margin:0 auto 12px;padding:5% 12% 0;
+ border:0;box-shadow:none;background: url('assets/perfil-moldura-titulo.webp') center / contain no-repeat;
+ font-size:clamp(16px,2.1vw,30px);line-height:1;text-shadow:0 2px 4px #000;
+}
+#tdProfileSummary>h3::after,#tdProfileMain .td-pv1-grid>section>h3::after,#tdProfileSide>section>h3::after{
+ content:"";display:block;width:min(100%,180px);aspect-ratio:1024/107;
+ margin:5px 0 8px;background:url('assets/perfil-separador-ornamental.webp') center / contain no-repeat;
+ pointer-events:none;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals,>#tdPv1Plans)>h3::after{filter:brightness(.72) saturate(.8)}
+@media(max-width:700px){#tdProfileTitle{padding:5% 10% 0;font-size:clamp(14px,4vw,24px)}}
 </style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Navegação do perfil"><button type="button" data-profile-go="overview">Visão geral</button><button type="button" data-profile-go="collection">Minha coleção</button><button type="button" id="openMyDecksBtn" data-profile-go="decks">Meus decks</button><button type="button" data-profile-go="wallet">Carteira e histórico</button><button type="button" data-profile-go="missions">Missões e conquistas</button><button type="button" data-profile-go="medals">Salão de Medalhas</button><button type="button" data-profile-go="planning">Planejamento</button><button type="button" data-profile-go="guide">Guia do jogador</button><button type="button" data-profile-go="settings">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
    <div class="td-pv1-identity"><button type="button" class="td-pv1-avatar" data-profile-go="settings" aria-label="Editar foto do perfil"><span aria-hidden="true">✦</span><img id="tdPv1Avatar" alt="" hidden></button><div class="td-pv1-name"><div class="td-pv1-name-row"><h2 id="playerWelcome">Meu perfil</h2><button type="button" data-profile-go="settings" aria-label="Editar nome e imagem" title="Editar perfil">✎</button></div><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><div class="td-pv1-xp"><span>Nível —</span><div><small>EXP · Progressão ainda não disponível</small><div class="td-pv1-xp-track" aria-hidden="true"></div></div></div></div></div>
@@ -5593,7 +5608,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-15">
+<meta name="td-app-version" content="20261203-profile-v1-16">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
