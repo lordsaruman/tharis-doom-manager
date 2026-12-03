@@ -5092,7 +5092,7 @@ function applyVisual(stage,v,previewMode=false){
  cards.forEach((card,i)=>{
  const center=[.233,.5,.767][i]??.5;
  const x=ox+iw*(.5+(center-.5)*v.productsWidth/76)+(i-1)*(v.productsGap-10)*scale+v.productsX*scale;
- const bottom=oy+ih*.64+v.productsY*scale;
+ const bottom=oy+ih*.72+v.productsY*scale;
  const height=ih*.40*v.artHeight/260;
  set(card,'left',x+'px');set(card,'width',Math.min(iw*.26*v.productsWidth/76,w*.32)+'px');set(card,'transform','translateX(-50%)');
  if(previewMode){set(card,'top',(bottom-height)+'px');set(card,'height',height+'px');}
@@ -5155,7 +5155,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-13">
+<meta name="td-app-version" content="20261203-14">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
