@@ -4980,6 +4980,39 @@ if(sb){
  });
 }else{load();cloudLibraryReady=true;render()}
 initSectorNavigation();
+
+
+(function(){
+let only=false;
+const key=()=> 'td-shop-favorites:'+ (typeof cloudUser!=='undefined'&&cloudUser?.id||'guest');
+function read(){try{return new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){return new Set()}}
+const id=p=>JSON.stringify([p.rowId,p.id]);
+function refresh(){const set=read(),p=typeof selectedStorePackage!=='undefined'?selectedStorePackage:null,b=document.getElementById('tdShopFavorite'),img=document.getElementById('tdShopPreview');if(b){b.disabled=!p;b.textContent=p&&set.has(id(p))?'REMOVER DOS FAVORITOS':'FAVORITAR PACOTE';b.setAttribute('aria-pressed',String(!!p&&set.has(id(p))))}if(img){img.hidden=!p?.image;if(p?.image&&img.getAttribute('src')!==p.image)img.src=p.image}document.querySelectorAll('#storeCategories .store-pack-card').forEach(el=>{el.hidden=only&&!set.has(JSON.stringify([el.dataset.category,el.dataset.pack]))});document.querySelectorAll('#storeCategories .store-category-row').forEach(el=>{el.hidden=only&&!el.querySelector('.store-pack-card:not([hidden])')});const empty=document.getElementById('tdShopEmpty');if(empty)empty.hidden=!only||!!document.querySelector('#storeCategories .store-pack-card:not([hidden])')}
+const originalSelect=selectStorePackage;selectStorePackage=function(...args){const result=originalSelect.apply(this,args);refresh();return result};
+const originalRender=renderStoreRows;renderStoreRows=function(...args){const result=originalRender.apply(this,args);refresh();return result};
+document.getElementById('tdShopFavorite').addEventListener('click',()=>{const p=selectedStorePackage;if(!p)return;const set=read(),k=id(p);if(set.has(k))set.delete(k);else set.add(k);try{localStorage.setItem(key(),JSON.stringify([...set]))}catch(e){alert('Não foi possível salvar os favoritos neste navegador.')}refresh()});
+document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;only=b.dataset.filter==='favorites';document.querySelectorAll('#tdShopNav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh()});refresh();
+})();
+
+
+(function(){
+const opts=["","kalasiria","monte-celestia","baator","caras-galadhon","yalugoth","thay","baldurs-gate"], sides=['left','right'], base='assets/identidade-visual-loja/lote-11-bandeiras/bandeira-';
+const defaults=(s,row)=>{const label=(row.title+' '+row.id).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return {faction:opts.find(x=>x&&label.includes(x.replace(/-/g,'')))||(label.includes('kalassiria')?'kalasiria':'kalasiria'),x:s==='left'?37:63,y:17,scale:100}};
+const config=(s,row)=>({...defaults(s,row),...(row.flags?.[s]||{})});
+const clamp=(v,min,max,f)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):f;
+function paint(el,s,v){if(!opts.includes(v.faction)||!v.faction)return;const img=document.createElement('img');img.className='td-shop-flag';img.alt='';img.src=base+v.faction+'.png';img.style.cssText='position:absolute;z-index:20;display:block;visibility:visible;opacity:1;pointer-events:none;left:'+clamp(v.x,0,100,50)+'%;right:auto;top:'+clamp(v.y,0,70,17)+'%;height:'+(35*clamp(v.scale,50,150,100)/100)+'%;width:auto;max-width:14%;transform:translateX(-50%);object-fit:contain';el.appendChild(img)}
+const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(el)sides.forEach(s=>paint(el,s,config(s,row)))}return out};
+function read(s){return {faction:$('tdFlag'+s).value,x:Number($('tdFlag'+s+'x').value),y:Number($('tdFlag'+s+'y').value),scale:Number($('tdFlag'+s+'scale').value)}}
+function fill(s,v){$('tdFlag'+s).value=v.faction;for(const k of ['x','y','scale'])$('tdFlag'+s+k).value=v[k]}
+function preview(){const el=$('tdFlagPreview');el.replaceChildren();const row=findStoreRow(storeEditorContext?.rowId);(row?.packages||[]).slice(0,3).forEach((p,i)=>{if(!p.image)return;const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.className='td-preview-pack';img.style.left=[23,50,77][i]+'%';el.appendChild(img)});sides.forEach(s=>paint(el,s,read(s)))} 
+function tab(t){document.querySelectorAll('[data-row-pane]').forEach(el=>el.hidden=el.dataset.rowPane!==t);document.querySelectorAll('[data-row-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.rowTab===t)))}
+document.querySelectorAll('[data-row-tab]').forEach(el=>el.addEventListener('click',()=>tab(el.dataset.rowTab)));
+const open=openStoreEditor;openStoreEditor=function(type,rowId,packId){const out=open.apply(this,arguments);document.getElementById('storeEditorModal').classList.toggle('td-row-mode',type==='row');if(type==='row'&&findStoreRow(rowId)){tab('flags');sides.forEach(s=>fill(s,config(s,findStoreRow(rowId))));preview()}return out};
+$('tdFlagEditor').addEventListener('input',preview);$('tdFlagEditor').addEventListener('change',preview);
+sides.forEach(s=>$('tdFlagReset'+s).addEventListener('click',()=>{const v=read(s);fill(s,{...defaults(s,{title:'',id:''}),faction:v.faction});preview()}));
+$('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(row)row.flags=Object.fromEntries(sides.map(s=>[s,read(s)]))},true);
+})();
+
 })();
 </script>
 <script>
@@ -5016,7 +5049,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-08">
+<meta name="td-app-version" content="20261203-09">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5654,19 +5687,7 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 #packOpeningStage .pack-opening-sparks{background:url('assets/identidade-visual-loja/lote-09-efeitos-visuais/explosao-energia.png') center/contain no-repeat}
 #sector-store [hidden]{display:none!important}
 @media(max-width:850px){#sector-store .player-store-layout{grid-template-columns:1fr}#sector-store .player-store-heading{padding:18px;min-height:110px}}
-</style><script id="td-shop-favorites-v1">
-(function(){
-let only=false;
-const key=()=> 'td-shop-favorites:'+ (typeof cloudUser!=='undefined'&&cloudUser?.id||'guest');
-function read(){try{return new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){return new Set()}}
-const id=p=>JSON.stringify([p.rowId,p.id]);
-function refresh(){const set=read(),p=typeof selectedStorePackage!=='undefined'?selectedStorePackage:null,b=document.getElementById('tdShopFavorite'),img=document.getElementById('tdShopPreview');if(b){b.disabled=!p;b.textContent=p&&set.has(id(p))?'REMOVER DOS FAVORITOS':'FAVORITAR PACOTE';b.setAttribute('aria-pressed',String(!!p&&set.has(id(p))))}if(img){img.hidden=!p?.image;if(p?.image&&img.getAttribute('src')!==p.image)img.src=p.image}document.querySelectorAll('#storeCategories .store-pack-card').forEach(el=>{el.hidden=only&&!set.has(JSON.stringify([el.dataset.category,el.dataset.pack]))});document.querySelectorAll('#storeCategories .store-category-row').forEach(el=>{el.hidden=only&&!el.querySelector('.store-pack-card:not([hidden])')});const empty=document.getElementById('tdShopEmpty');if(empty)empty.hidden=!only||!!document.querySelector('#storeCategories .store-pack-card:not([hidden])')}
-const originalSelect=selectStorePackage;selectStorePackage=function(...args){const result=originalSelect.apply(this,args);refresh();return result};
-const originalRender=renderStoreRows;renderStoreRows=function(...args){const result=originalRender.apply(this,args);refresh();return result};
-document.getElementById('tdShopFavorite').addEventListener('click',()=>{const p=selectedStorePackage;if(!p)return;const set=read(),k=id(p);if(set.has(k))set.delete(k);else set.add(k);try{localStorage.setItem(key(),JSON.stringify([...set]))}catch(e){alert('Não foi possível salvar os favoritos neste navegador.')}refresh()});
-document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;only=b.dataset.filter==='favorites';document.querySelectorAll('#tdShopNav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh()});refresh();
-})();
-</script><style id="td-shop-integrated-v2">
+</style><style id="td-shop-integrated-v2">
 #sector-store .store-category-row{background:none!important;min-height:0!important;padding:10px 0!important;border:0!important}
 #sector-store .store-category-heading,#sector-store .store-row-admin{position:static!important;width:auto!important;margin:0 0 8px!important}
 #sector-store .player-store-products{position:relative!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;width:100%!important;margin:0!important;padding:0 10.1%!important;transform:none!important;box-sizing:border-box;aspect-ratio:2/1;background:url('assets/identidade-visual-loja/lote-10-cenario-integrado/cenario-expositores.webp') center/100% 100% no-repeat;align-items:stretch!important;container-type:inline-size}
@@ -5682,26 +5703,7 @@ document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.targ
 #sector-store .store-pack-card.selected .store-pack-image{filter:drop-shadow(0 0 8px #fff0ad)}
 #sector-store .td-shop-flag{position:absolute;top:17%;width:7%;height:35%;object-fit:contain;pointer-events:none;z-index:2}
 #sector-store .td-shop-flag.left{left:32%}#sector-store .td-shop-flag.right{right:32%}
-</style><script id="td-shop-integrated-flags">
-(function(){
-const opts=["","kalasiria","monte-celestia","baator","caras-galadhon","yalugoth","thay","baldurs-gate"], sides=['left','right'], base='assets/identidade-visual-loja/lote-11-bandeiras/bandeira-';
-const defaults=(s,row)=>{const label=(row.title+' '+row.id).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return {faction:opts.find(x=>x&&label.includes(x.replace(/-/g,'')))||(label.includes('kalassiria')?'kalasiria':'kalasiria'),x:s==='left'?37:63,y:17,scale:100}};
-const config=(s,row)=>({...defaults(s,row),...(row.flags?.[s]||{})});
-const clamp=(v,min,max,f)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):f;
-function paint(el,s,v){if(!opts.includes(v.faction)||!v.faction)return;const img=document.createElement('img');img.className='td-shop-flag';img.alt='';img.src=base+v.faction+'.png';img.style.cssText='position:absolute;z-index:20;display:block;visibility:visible;opacity:1;pointer-events:none;left:'+clamp(v.x,0,100,50)+'%;right:auto;top:'+clamp(v.y,0,70,17)+'%;height:'+(35*clamp(v.scale,50,150,100)/100)+'%;width:auto;max-width:14%;transform:translateX(-50%);object-fit:contain';el.appendChild(img)}
-const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(el)sides.forEach(s=>paint(el,s,config(s,row)))}return out};
-function read(s){return {faction:$('tdFlag'+s).value,x:Number($('tdFlag'+s+'x').value),y:Number($('tdFlag'+s+'y').value),scale:Number($('tdFlag'+s+'scale').value)}}
-function fill(s,v){$('tdFlag'+s).value=v.faction;for(const k of ['x','y','scale'])$('tdFlag'+s+k).value=v[k]}
-function preview(){const el=$('tdFlagPreview');el.replaceChildren();const row=findStoreRow(storeEditorContext?.rowId);(row?.packages||[]).slice(0,3).forEach((p,i)=>{if(!p.image)return;const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.className='td-preview-pack';img.style.left=[23,50,77][i]+'%';el.appendChild(img)});sides.forEach(s=>paint(el,s,read(s)))} 
-function tab(t){document.querySelectorAll('[data-row-pane]').forEach(el=>el.hidden=el.dataset.rowPane!==t);document.querySelectorAll('[data-row-tab]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.rowTab===t)))}
-document.querySelectorAll('[data-row-tab]').forEach(el=>el.addEventListener('click',()=>tab(el.dataset.rowTab)));
-const open=openStoreEditor;openStoreEditor=function(type,rowId,packId){const out=open.apply(this,arguments);document.getElementById('storeEditorModal').classList.toggle('td-row-mode',type==='row');if(type==='row'&&findStoreRow(rowId)){tab('flags');sides.forEach(s=>fill(s,config(s,findStoreRow(rowId))));preview()}return out};
-$('tdFlagEditor').addEventListener('input',preview);$('tdFlagEditor').addEventListener('change',preview);
-sides.forEach(s=>$('tdFlagReset'+s).addEventListener('click',()=>{const v=read(s);fill(s,{...defaults(s,{title:'',id:''}),faction:v.faction});preview()}));
-$('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(row)row.flags=Object.fromEntries(sides.map(s=>[s,read(s)]))},true);
-renderStoreRows();
-})();
-</script><style id="td-shop-position-fix">
+</style><style id="td-shop-position-fix">
 #sector-store .player-store-products{display:block!important;position:relative!important;left:0!important;top:0!important;padding:0!important;height:auto!important;aspect-ratio:2/1;container-type:inline-size}
 #sector-store .player-store-products>.store-pack-card{position:absolute!important;top:0!important;bottom:0!important;height:100%!important;width:26%!important;transform:none!important;overflow:visible!important;display:block!important}
 #sector-store .player-store-products>.store-pack-card:nth-child(1){left:10.3%!important}
@@ -5739,4 +5741,4 @@ renderStoreRows();
 #sector-store .store-category-heading{padding:12px 16px;background:#18130e;border:1px solid #74572f;border-radius:5px}
 @media(max-width:950px){#sector-store .player-store-layout{grid-template-columns:minmax(0,1fr)!important}#sector-store .store-detail-panel{width:100%}}
 @media(max-width:560px){#sector-store .player-store-heading{flex-direction:column;align-items:stretch}#sector-store .store-balance{min-width:0}}
-</style><style id="td-shop-flag-editor-css">.td-flag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.td-flag-fields{min-width:0;border:1px solid #98703a;padding:12px}.td-flag-fields label{display:grid;gap:5px;margin:8px 0}.td-flag-fields select,.td-flag-fields input{width:100%}#tdFlagPreview{position:relative;aspect-ratio:2/1;background:url('assets/identidade-visual-loja/lote-10-cenario-integrado/cenario-expositores.webp') center/contain no-repeat;margin-top:12px}#tdFlagPreview .td-shop-flag{position:absolute;pointer-events:none} @media(max-width:550px){.td-flag-grid{grid-template-columns:1fr}}</style><style id="td-row-horizontal-v8">#storeEditorModal.td-row-mode .store-editor-dialog{width:min(1420px,96vw)!important;max-width:96vw!important}#tdRowWorkspace{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:20px;align-items:start}#storeEditorModal:not(.td-row-mode) #tdRowWorkspace{display:none!important}#tdFlagPreview{margin:0;align-self:start;width:100%;border:1px solid #98703a;overflow:hidden}#tdFlagPreview .td-preview-pack{position:absolute;top:24%;height:40%;width:20%;object-fit:contain;transform:translateX(-50%)}.td-row-tabs{display:flex;gap:6px;margin-bottom:14px}.td-row-tabs button{flex:1;padding:10px 5px}.td-row-tabs button[aria-pressed=true]{background:#29402c;border-color:#c7a05e}.td-row-controls [data-row-pane][hidden]{display:none!important}.td-row-controls .store-row-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.td-row-controls .td-flag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sector-store .player-store-products>.td-shop-flag{position:absolute!important;z-index:20!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important}@media(max-width:900px){#tdRowWorkspace{grid-template-columns:1fr}}</style></body></html>
+</style><style id="td-shop-flag-editor-css">.td-flag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.td-flag-fields{min-width:0;border:1px solid #98703a;padding:12px}.td-flag-fields label{display:grid;gap:5px;margin:8px 0}.td-flag-fields select,.td-flag-fields input{width:100%}#tdFlagPreview{position:relative;aspect-ratio:2/1;background:url('assets/identidade-visual-loja/lote-10-cenario-integrado/cenario-expositores.webp') center/contain no-repeat;margin-top:12px}#tdFlagPreview .td-shop-flag{position:absolute;pointer-events:none} @media(max-width:550px){.td-flag-grid{grid-template-columns:1fr}}</style><style id="td-row-horizontal-v8">#storeEditorModal.td-row-mode .store-editor-dialog{width:min(1420px,96vw)!important;max-width:96vw!important}#tdRowWorkspace{display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:20px;align-items:start}#storeEditorModal:not(.td-row-mode) #tdRowWorkspace{display:none!important}#tdFlagPreview{margin:0;align-self:start;width:100%;border:1px solid #98703a;overflow:hidden}#tdFlagPreview .td-preview-pack{position:absolute;top:24%;height:40%;width:20%;object-fit:contain;transform:translateX(-50%)}.td-row-tabs{display:flex;gap:6px;margin-bottom:14px}.td-row-tabs button{flex:1;padding:10px 5px}.td-row-tabs button[aria-pressed=true]{background:#29402c;border-color:#c7a05e}.td-row-controls [data-row-pane][hidden]{display:none!important}.td-row-controls .store-row-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}.td-row-controls .td-flag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sector-store .player-store-products>.td-shop-flag{position:absolute!important;z-index:20!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important}@media(max-width:900px){#tdRowWorkspace{grid-template-columns:1fr}}</style><style id="td-row-repair">#storeEditorModal .dialog-head{background:none!important}#storeEditorModal.td-row-mode #tdRowWorkspace{display:grid!important}#storeEditorModal.td-row-mode .store-editor-dialog{width:min(1420px,96vw)!important}#storeEditorModal.td-row-mode .store-editor-grid{grid-template-columns:minmax(0,1fr)!important}#tdRowWorkspace{grid-column:1/-1}#tdRowWorkspace [data-row-pane][hidden]{display:none!important}</style></body></html>
