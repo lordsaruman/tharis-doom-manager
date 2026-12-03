@@ -1810,6 +1810,39 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 .td-pv1-chart{display:grid;gap:8px;margin:10px 0;color:#e5c887;font-size:12px}.td-pv1-ring{width:110px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto;border:1px solid #947442}.td-pv1-ring>div{width:78%;aspect-ratio:1;border-radius:50%;background:#151d16;display:grid;place-content:center;text-align:center}.td-pv1-ring strong{font-size:22px}.td-pv1-bar-label{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.td-pv1-bar{height:7px;background:#ffffff12;border:1px solid #80663e;border-radius:5px;overflow:hidden}.td-pv1-bar>span{display:block;height:100%;border-radius:4px}.td-pv1-chart small{color:#c4b89e}
 #tdPv1MedalHint{display:grid;gap:8px;margin:8px 0}.td-pv1-medal{display:flex;align-items:center;gap:8px;border-bottom:1px solid #80663e66;padding:4px 0}.td-pv1-medal svg{width:48px;height:54px;flex:none}.td-pv1-medal small,.td-pv1-event small{display:block;color:#c4b89e}.td-pv1-event{padding:8px 0;border-bottom:1px solid #80663e66;overflow-wrap:anywhere}.td-pv1-event strong{font-size:13px;color:#e5c887}#tdPv1MedalChoices label{display:flex;gap:6px;align-items:center;font-size:12px;margin:5px 0}#tdPv1MedalChoices[hidden],#tdPv1MedalEdit[hidden]{display:none}
 .td-pv1-plan-item{border-bottom:1px solid #80663e66;padding:8px 0;overflow-wrap:anywhere}.td-pv1-plan-item small{display:block;color:#c4b89e}.td-pv1-plan-actions{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.td-pv1-plan-actions button{font-size:11px;padding:4px 6px}.td-pv1-plan-form{display:grid;gap:8px;padding:10px;border:1px solid #947442;background:#151d16}.td-pv1-plan-form label{display:grid;gap:4px}.td-pv1-plan-form input,.td-pv1-plan-form select{width:100%;min-width:0}
+
+/* Perfil V1 — Lote 01: ambientação modular */
+#playerPortal{
+ --td-pv1-ambient-opacity:.38;
+ --td-pv1-panel-shade:.52;
+ background-color:#10130f;
+ background-image:linear-gradient(rgba(0,0,0,calc(1 - var(--td-pv1-ambient-opacity))),rgba(0,0,0,calc(1 - var(--td-pv1-ambient-opacity)))),url('assets/perfil-ambientacao.webp'),url('assets/perfil-background.webp');
+ background-position:center top;
+ background-size:cover;
+ background-repeat:no-repeat;
+ background-blend-mode:normal,screen,normal;
+ padding-inline:12px;
+}
+#tdProfileNav,#tdProfileSide>section,#tdProfileMain>.player-panel,#tdProfileSummary,.td-pv1-grid>section{
+ background-color:#151c13;
+ background-image:linear-gradient(rgba(8,14,9,var(--td-pv1-panel-shade)),rgba(8,14,9,var(--td-pv1-panel-shade))),url('assets/perfil-textura-painel.webp');
+ background-position:center;
+ background-size:auto,cover;
+ background-repeat:no-repeat;
+ background-clip:padding-box;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals),#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans){
+ background-color:#a77d40;
+ background-image:linear-gradient(#e5c58a55,#c6a06b55),url('assets/perfil-textura-pergaminho.webp');
+ background-position:center;
+ background-size:auto,cover;
+ color:#30200f;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals) h3,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans) h3,
+#tdPv1Goals small,#tdPv1Plans small,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals) p,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans) p{color:#30200f}
+#tdPv1Goals .td-pv1-plan-form,#tdPv1Plans .td-pv1-plan-form{color:#e5d5b0}
+#tdPv1Goals .td-pv1-plan-form small,#tdPv1Plans .td-pv1-plan-form small{color:#e5d5b0}
+@media(max-width:700px){#playerPortal{padding-inline:6px;background-position:center top}}
 </style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Navegação do perfil"><button type="button" data-profile-go="overview">Visão geral</button><button type="button" data-profile-go="collection">Minha coleção</button><button type="button" id="openMyDecksBtn" data-profile-go="decks">Meus decks</button><button type="button" data-profile-go="wallet">Carteira e histórico</button><button type="button" data-profile-go="missions">Missões e conquistas</button><button type="button" data-profile-go="medals">Salão de Medalhas</button><button type="button" data-profile-go="planning">Planejamento</button><button type="button" data-profile-go="guide">Guia do jogador</button><button type="button" data-profile-go="settings">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
    <div class="td-pv1-identity"><button type="button" class="td-pv1-avatar" data-profile-go="settings" aria-label="Editar foto do perfil"><span aria-hidden="true">✦</span><img id="tdPv1Avatar" alt="" hidden></button><div class="td-pv1-name"><div class="td-pv1-name-row"><h2 id="playerWelcome">Meu perfil</h2><button type="button" data-profile-go="settings" aria-label="Editar nome e imagem" title="Editar perfil">✎</button></div><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><div class="td-pv1-xp"><span>Nível —</span><div><small>EXP · Progressão ainda não disponível</small><div class="td-pv1-xp-track" aria-hidden="true"></div></div></div></div></div>
@@ -5471,7 +5504,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-09">
+<meta name="td-app-version" content="20261203-profile-v1-10">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
