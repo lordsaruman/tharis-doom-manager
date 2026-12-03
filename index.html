@@ -4123,10 +4123,19 @@ async function uploadCardImage(c){
  const {error}=await sb.storage.from('tharis-cartas').upload(path,blob,{upsert:true,contentType:blob.type||'image/png'});
  if(error)throw error;return path;
 }
-async function signedImage(path){
+const tdSignedImageCache=new Map();
+async function signedImage(path,revision){
  if(!path)return '';
- const {data,error}=await sb.storage.from('tharis-cartas').createSignedUrl(path,3600);
- if(error)throw error;return data.signedUrl;
+ if(!revision||!cloudUser){const {data,error}=await sb.storage.from('tharis-cartas').createSignedUrl(path,3600);if(error)throw error;return data.signedUrl;}
+ const scope=cloudUser.id+':'+profileRole;
+ const key=scope+':'+path;
+ const old=tdSignedImageCache.get(key);
+ if(old&&old.revision===revision&&old.expires>Date.now())return old.promise;
+ const entry={revision,expires:Date.now()+45*60000,promise:null};
+ entry.promise=(async()=>{const {data,error}=await sb.storage.from('tharis-cartas').createSignedUrl(path,3600);if(error)throw error;return data.signedUrl;})().catch(error=>{if(tdSignedImageCache.get(key)===entry)tdSignedImageCache.delete(key);throw error;});
+ tdSignedImageCache.set(key,entry);
+ if(tdSignedImageCache.size>2000)tdSignedImageCache.delete(tdSignedImageCache.keys().next().value);
+ return entry.promise;
 }
 async function loadCloudCards(){
  $('cloudStatus').textContent='Online · carregando biblioteca…';
@@ -4152,7 +4161,7 @@ async function setCardsFromCloud(rows){
   const base=row.card_data||{};const path=row.image_path||base.imagePath||null;
   let image='';
   if(path){
-   try{image=await signedImage(path)}
+   try{image=await signedImage(path,row.updated_at)}
    catch(error){console.warn('Não foi possível recuperar a imagem da carta '+(row.name||row.id)+':',error)}
   }
   completed++;
