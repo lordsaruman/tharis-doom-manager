@@ -5063,6 +5063,31 @@ function tab(t){document.querySelectorAll('[data-row-pane]').forEach(el=>el.hidd
 document.querySelectorAll('[data-row-tab]').forEach(el=>el.addEventListener('click',()=>tab(el.dataset.rowTab)));
 const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);for(const row of storeVisibleRows()){const k=faction(row),el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(!el)continue;if(backgrounds.has(k)){el.classList.add('td-themed-row');const stage=el.querySelector('.player-store-products');if(stage){stage.style.setProperty('background-image','url("'+k+'.png")','important');stage.style.setProperty('background-size','100% 100%','important');stage.style.setProperty('background-position','center','important')}}el.querySelectorAll('.store-pack-image').forEach((img,i)=>{img.src=art(k,i)})}return out};
 const open=openStoreEditor;openStoreEditor=function(type,rowId,packId){const out=open.apply(this,arguments);$('storeEditorModal').classList.toggle('td-row-mode',type==='row');if(type==='row'&&findStoreRow(rowId)){sel.value=faction(findStoreRow(rowId));tab('flags');preview()}return out};
+function applyVisual(stage,v,previewMode=false){
+ if(!stage)return;
+ const set=(el,k,val)=>el?.style.setProperty(k,val,'important');
+ const scale=previewMode?Math.min(1,stage.clientWidth/900):1;
+ set(stage,'height',Math.max(100,v.rowHeight*scale)+'px');set(stage,'aspect-ratio','auto');
+ set(stage,'background-size',v.bannerZoom+'% '+v.bannerZoom+'%');set(stage,'background-position',v.bannerX+'% '+v.bannerY+'%');
+ const width=v.productsWidth/3,gap=v.productsGap*scale;
+ const cards=stage.querySelectorAll(previewMode?'.td-preview-pack':'.store-pack-card');
+ cards.forEach((card,i)=>{
+ const center=50+(i-1)*width;
+ set(card,'left','calc('+center+'% + '+((i-1)*gap+v.productsX*scale)+'px)');
+ set(card,'width',width+'%');set(card,'transform','translateX(-50%)');
+ if(previewMode){set(card,'top','calc(24% + '+v.productsY*scale+'px)');set(card,'height',v.artHeight*scale+'px');}
+ else{const art=card.querySelector('.store-pack-art');set(art,'top','calc(24% + '+v.productsY+'px)');set(art,'height',v.artHeight+'px');}
+ });
+ stage.style.boxShadow=v.gradient?'inset 0 0 45px #0008':'none';
+}
+const visualDefaults={bannerX:50,bannerY:50,bannerZoom:100,rowHeight:340,productsWidth:76,productsGap:10,artHeight:260,headingTop:17,productsX:0,productsY:0,gradient:true};
+function readVisual(){const v={};for(const k of Object.keys(visualDefaults)){const id='storeEdit'+k[0].toUpperCase()+k.slice(1);v[k]=k==='gradient'?$(id).checked:Number($(id).value)}return v}
+function liveVisual(){if(storeEditorContext?.type!=='row')return;applyVisual($('tdFlagPreview'),readVisual(),true)}
+const prev=preview;preview=function(){prev();liveVisual()};
+const prevUpdate=updateStoreRowPreview;updateStoreRowPreview=function(){prevUpdate();liveVisual()};
+const prevRender=renderStoreRows;renderStoreRows=function(...args){const out=prevRender.apply(this,args);for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(!el)continue;const v={...visualDefaults,...row.visual};applyVisual(el.querySelector('.player-store-products'),v);el.querySelector('.store-category-heading')?.style.setProperty('margin-top',v.headingTop+'px','important')}return out};
+document.querySelector('[data-row-pane="advanced"]').addEventListener('input',liveVisual);
+document.querySelector('[data-row-pane="advanced"]').addEventListener('change',liveVisual);
 sel.addEventListener('change',()=>{if(backgrounds.has(sel.value))$('storeEditBanner').value=sel.value+'.png';preview()});
 $('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(!row)return;row.faction=sel.value;delete row.flags;if(backgrounds.has(sel.value))$('storeEditBanner').value=sel.value+'.png';(row.packages||[]).slice(0,3).forEach((p,i)=>{p.image=art(sel.value,i)})},true);
 })();
@@ -5103,7 +5128,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-11">
+<meta name="td-app-version" content="20261203-12">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
