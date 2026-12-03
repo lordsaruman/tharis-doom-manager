@@ -66,11 +66,11 @@ button.primary:hover{background:linear-gradient(180deg,#d4b77f,#a9844d);border-c
 button.danger{border-color:#80423b;color:#e7aaa0;background:linear-gradient(180deg,#3a211d,#251512)}
 #cloudStatus{font-family:'Crimson Pro',Georgia,serif!important;color:#b8a88d!important;font-size:14px!important}
 main{max-width:1540px;padding-top:30px}
-main:before{
+body>main:has(#sector-library.active):not(:has(#playerPortal.active))::before{
  content:"O ARQUIVO DAS CRÔNICAS";display:block;margin:0 0 7px;
  color:#b89559;font:600 11px 'Cinzel',Georgia,serif;letter-spacing:.25em;text-align:center
 }
-main:after{
+body>main:has(#sector-library.active):not(:has(#playerPortal.active))::after{
  content:"✦  ·  ✦";display:block;text-align:center;color:#80643d;letter-spacing:.55em;
  font-size:13px;margin:-10px 0 22px;pointer-events:none
 }
@@ -6377,7 +6377,7 @@ body:has(#playerPortal.active)>main::before,
 body:has(#playerPortal.active)>main::after{display:none!important;content:none!important}
 body:has(#playerPortal.active) #playerPortal{margin-top:0!important}
 </style>
-<style id="td-devlog-gap-fix">body:has(#sector-development.active)>main::before{display:none!important;content:none!important}body:has(#sector-development.active)>main{padding-top:0!important;margin-top:-40px!important;position:relative!important;z-index:1!important}#sector-development.active{margin-top:0!important;padding-top:0!important}#tdDevlogV1{margin-top:0!important}#tdDevlogV1 .dv-head{position:relative!important;inset:auto!important;transform:none!important;height:auto!important;min-height:100px;overflow:visible!important;box-sizing:border-box}#tdDevlogV1 .dv-head>small,#tdDevlogV1 .dv-head>h2,#tdDevlogV1 .dv-head>p{position:static!important;transform:none!important;display:block!important}</style><style id="td-profile-banner-customization">
+<style id="td-devlog-gap-fix">body:has(#sector-development.active)>main::before{display:none!important;content:none!important}body:has(#sector-development.active)>main{padding-top:0!important;margin-top:0!important;position:relative!important;z-index:1!important}#sector-development.active{margin-top:0!important;padding-top:0!important}#tdDevlogV1{margin-top:0!important}#tdDevlogV1 .dv-head{position:relative!important;inset:auto!important;transform:none!important;height:auto!important;min-height:100px;overflow:visible!important;box-sizing:border-box}#tdDevlogV1 .dv-head>small,#tdDevlogV1 .dv-head>h2,#tdDevlogV1 .dv-head>p{position:static!important;transform:none!important;display:block!important}</style><style id="td-profile-banner-customization">
 #tdProfileMain>.player-hero{background-image:linear-gradient(90deg,#101510d9 0%,#101510aa 42%,#10151030 100%),var(--td-banner-image,url('assets/perfil-banner-tharis-doom.webp'));background-size:100% 100%,auto max(100%, 220px);background-position:center,var(--td-banner-x,50%) center;background-repeat:no-repeat;background-color:#101510;overflow:hidden}
 #tdBannerPreview{height:112px;border:1px solid #947442;background-color:#101510;background-image:var(--td-banner-image);background-size:auto max(100%,160px);background-position:var(--td-banner-x,50%) center;background-repeat:no-repeat;cursor:grab;touch-action:pan-y}
 #tdBannerPreview:active{cursor:grabbing}
@@ -6410,4 +6410,6 @@ body.td-header-collapsed>.td-ambient>.td-v4-reflection{z-index:2!important}
 body.td-header-collapsed>.td-ambient>.td-banner{top:calc(var(--td-cap-join) + 3vw)!important}
 }
 @media(prefers-reduced-motion:reduce){.td-ambient>.td-v4-sculptural{transition:none}}
+</style><style id="td-devlog-legacy-title-isolation">
+body>main:not(:has(#sector-library.active))::before,body>main:not(:has(#sector-library.active))::after,body:has(#sector-development.active)>main::before,body:has(#sector-development.active)>main::after{content:none!important;display:none!important}
 </style></body></html>
