@@ -1925,6 +1925,10 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  border:24px solid transparent;
  border-image:url('assets/perfil-textura-painel.webp') 115 / 24px round;
  filter:brightness(.85);
+ /* Fade only the inner edge of the artwork, retaining the outer gold detail. */
+ -webkit-mask-image:linear-gradient(to bottom,#000 0 10px,transparent 24px),linear-gradient(to top,#000 0 10px,transparent 24px),linear-gradient(to right,#000 0 10px,transparent 24px),linear-gradient(to left,#000 0 10px,transparent 24px);
+ mask-image:linear-gradient(to bottom,#000 0 10px,transparent 24px),linear-gradient(to top,#000 0 10px,transparent 24px),linear-gradient(to right,#000 0 10px,transparent 24px),linear-gradient(to left,#000 0 10px,transparent 24px);
+ mask-composite:add;
 }
 </style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Navegação do perfil"><button type="button" data-profile-go="overview">Visão geral</button><button type="button" data-profile-go="collection">Minha coleção</button><button type="button" id="openMyDecksBtn" data-profile-go="decks">Meus decks</button><button type="button" data-profile-go="wallet">Carteira e histórico</button><button type="button" data-profile-go="missions">Missões e conquistas</button><button type="button" data-profile-go="medals">Salão de Medalhas</button><button type="button" data-profile-go="planning">Planejamento</button><button type="button" data-profile-go="guide">Guia do jogador</button><button type="button" data-profile-go="settings">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
@@ -5587,7 +5591,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-14">
+<meta name="td-app-version" content="20261203-profile-v1-15">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
