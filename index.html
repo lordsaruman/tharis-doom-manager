@@ -1832,12 +1832,32 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
  background-clip:padding-box;
 }
 #tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals),#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans){
- background-color:#a77d40;
- background-image:linear-gradient(#e5c58a55,#c6a06b55),url('assets/perfil-textura-pergaminho.webp');
- background-position:center;
- background-size:auto,cover;
+ background:transparent;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ position:relative;
+ isolation:isolate;
+ padding:clamp(24px,3vw,38px) 28px 26px;
  color:#30200f;
 }
+/* Preserve all four parchment edges independently of panel aspect ratio. */
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals)::before,
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans)::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ border:28px solid transparent;
+ border-top-width:42px;
+ border-image-source:url('assets/perfil-textura-pergaminho.webp');
+ border-image-slice:220 110 110 110 fill;
+ border-image-width:42px 28px 28px 28px;
+ border-image-repeat:stretch;
+}
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals),
+#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans){padding-top:48px}
 #tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals) h3,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans) h3,
 #tdPv1Goals small,#tdPv1Plans small,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Goals) p,#tdProfileMain .td-pv1-grid>section:has(>#tdPv1Plans) p{color:#30200f}
 #tdPv1Goals .td-pv1-plan-form,#tdPv1Plans .td-pv1-plan-form{color:#e5d5b0}
@@ -5504,7 +5524,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-10">
+<meta name="td-app-version" content="20261203-profile-v1-11">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
