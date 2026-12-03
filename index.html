@@ -4461,17 +4461,44 @@ async function deleteSharedNote(id){
  await loadSharedNotes();
 }
 
+let tdCardChanges=new Set(),tdCardSyncTimer=null,tdCardSyncBusy=false,tdCardSyncFull=false,tdCardSyncGeneration=0;
+function tdScheduleCardSync(){
+ clearTimeout(tdCardSyncTimer);
+ tdCardSyncTimer=setTimeout(tdFlushCardChanges,800);
+}
+async function tdFlushCardChanges(){
+ if(tdCardSyncBusy||!cloudUser||!cardsRealtimeChannel)return;
+ const generation=tdCardSyncGeneration,uid=cloudUser.id;
+ const ids=[...tdCardChanges];tdCardChanges.clear();
+ const full=tdCardSyncFull;tdCardSyncFull=false;
+ if(!ids.length&&!full)return;
+ tdCardSyncBusy=true;
+ try{
+  const query=sb.from('cards').select('*');
+  const {data,error}=await (full?query.order('updated_at',{ascending:false}):query.in('id',ids));
+  if(error)throw error;
+  const converted=await Promise.all((data||[]).map(async row=>{
+   const base=row.card_data||{},path=row.image_path||base.imagePath||null;
+   let image='';if(path){try{image=await signedImage(path,row.updated_at)}catch(e){console.warn('Imagem da carta:',e)}}
+   return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
+  }));
+  if(generation!==tdCardSyncGeneration||cloudUser?.id!==uid)return;
+  const affected=new Set(ids);
+  cards=(full?converted:[...cards.filter(c=>!affected.has(c.id)),...converted]).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  render();$('cloudStatus').textContent='Online · '+cards.length+' carta(s) sincronizada(s)';
+ }catch(error){if(generation===tdCardSyncGeneration){console.warn('Falha ao atualizar biblioteca em tempo real:',error);$('cloudStatus').textContent='Online · falha ao atualizar';}}
+ finally{tdCardSyncBusy=false;if(tdCardChanges.size||tdCardSyncFull)tdScheduleCardSync()}
+}
 function startCardsRealtime(){
  if(!cloudUser||!sb)return;
- if(cardsRealtimeChannel)sb.removeChannel(cardsRealtimeChannel);
+ if(cardsRealtimeChannel)return;
  cardsRealtimeChannel=sb.channel('tharis-cards-live')
-  .on('postgres_changes',{event:'*',schema:'public',table:'cards'},()=>{
+  .on('postgres_changes',{event:'*',schema:'public',table:'cards'},payload=>{
    if(!cloudUser)return;
-   if(window.__tharisCardsReloadTimer)clearTimeout(window.__tharisCardsReloadTimer);
-   window.__tharisCardsReloadTimer=setTimeout(()=>loadCloudCards().catch(error=>{
-    console.warn('Falha ao atualizar biblioteca em tempo real:',error);
-    $('cloudStatus').textContent='Online · falha ao atualizar';
-   }),350);
+   const id=payload.new?.id||payload.old?.id;
+   if(id)tdCardChanges.add(id);else tdCardSyncFull=true;
+   if(tdCardChanges.size>100){tdCardChanges.clear();tdCardSyncFull=true}
+   tdScheduleCardSync();
   })
   .on('postgres_changes',{event:'*',schema:'public',table:'manager_settings'},()=>{
    if(cloudUser)loadVisualSettings().catch(error=>console.warn('Falha ao sincronizar configurações compartilhadas:',error));
@@ -4493,7 +4520,7 @@ function startCardsRealtime(){
   })
   .subscribe(status=>{if(status==='SUBSCRIBED')$('cloudStatus').textContent='Online · sincronização ativa'});
 }
-function stopCardsRealtime(){if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
+function stopCardsRealtime(){tdCardSyncGeneration++;clearTimeout(tdCardSyncTimer);tdCardChanges.clear();tdCardSyncFull=false;if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
 
 // ── Central de colaboradores: presença, notificações, missões e conquistas ──
 let tdStaffChannel=null,tdNotificationChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
@@ -5215,7 +5242,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-01">
+<meta name="td-app-version" content="20261203-stability-02">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
