@@ -1631,7 +1631,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 @media(max-width:560px){#sector-rules .gv1-grid,#sector-rules .glossary-toolbar{grid-template-columns:minmax(0,1fr)}#sector-rules .gv1-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#sector-rules .glossary-sector-list{max-height:35vh}}
 </style>
 </head>
-<body><div class="td-ambient" aria-hidden="true"><img class="td-v4-column td-v4-left" src="assets/identidade-visual-4/lote-06-colunas/coluna-esquerda.png" alt=""><img class="td-v4-capital td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-esquerdo.png" alt=""><img class="td-v4-sculptural td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-escultorico-esquerdo.png" alt=""><img class="td-v4-brazier td-v4-left" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-esquerdo.png" alt=""><img class="td-v4-flame td-v4-left" src="assets/identidade-visual-4/lote-10-chamas/chama-esquerda.png" alt=""><img class="td-v4-reflection td-v4-left" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-esquerda.png" alt=""><img class="td-v4-column td-v4-right" src="assets/identidade-visual-4/lote-06-colunas/coluna-direita.png" alt=""><img class="td-v4-capital td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-direito.png" alt=""><img class="td-v4-sculptural td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-escultorico-direito.png" alt=""><img class="td-v4-brazier td-v4-right" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-direito.png" alt=""><img class="td-v4-flame td-v4-right" src="assets/identidade-visual-4/lote-10-chamas/chama-direita.png" alt=""><img class="td-v4-reflection td-v4-right" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-direita.png" alt=""><div class="td-banner td-banner-left"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-esquerda.png" alt=""></div><div class="td-banner td-banner-right"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-direita.png" alt=""></div></div>
+<body><div class="td-ambient" aria-hidden="true"><img class="td-v4-column td-v4-left" src="assets/identidade-visual-4/lote-06-colunas/coluna-esquerda.png" alt=""><img class="td-v4-capital td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-esquerdo.png" alt=""><img class="td-v4-sculptural td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-integrado-esquerdo.png" alt=""><img class="td-v4-brazier td-v4-left" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-esquerdo.png" alt=""><img class="td-v4-flame td-v4-left" src="assets/identidade-visual-4/lote-10-chamas/chama-esquerda.png" alt=""><img class="td-v4-reflection td-v4-left" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-esquerda.png" alt=""><img class="td-v4-column td-v4-right" src="assets/identidade-visual-4/lote-06-colunas/coluna-direita.png" alt=""><img class="td-v4-capital td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-direito.png" alt=""><img class="td-v4-sculptural td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-integrado-direito.png" alt=""><img class="td-v4-brazier td-v4-right" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-direito.png" alt=""><img class="td-v4-flame td-v4-right" src="assets/identidade-visual-4/lote-10-chamas/chama-direita.png" alt=""><img class="td-v4-reflection td-v4-right" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-direita.png" alt=""><div class="td-banner td-banner-left"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-esquerda.png" alt=""></div><div class="td-banner td-banner-right"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-direita.png" alt=""></div></div>
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
  <div class="actions">
@@ -6398,12 +6398,16 @@ main.addEventListener('scroll',()=>{const y=main.scrollTop;if(y<=2)setCollapsed(
 nav.addEventListener('click',()=>{requestAnimationFrame(()=>{if(main.scrollTop<=2)setCollapsed(false)})});
 })();
 </script><style id="td-scroll-sculptural-capitals">
-.td-ambient>.td-v4-sculptural{opacity:0;visibility:hidden;top:0;z-index:4;width:7.5%;height:auto;object-fit:contain;transition:opacity .22s ease,visibility .22s}
+.td-ambient>.td-v4-sculptural{opacity:0;visibility:hidden;top:0;z-index:0;width:7.5%;height:auto;object-fit:contain;transition:opacity .22s ease,visibility .22s}
 @media(min-width:801px){
-body.td-header-collapsed>.td-ambient{top:0!important}
-body.td-header-collapsed>.td-ambient>.td-v4-sculptural{opacity:1;visibility:visible}
-body.td-header-collapsed>.td-ambient>.td-v4-column,body.td-header-collapsed>.td-ambient>.td-v4-reflection{top:clamp(45px,5.5vw,110px)!important;height:calc(100% - clamp(45px,5.5vw,110px))!important}
-body.td-header-collapsed>.td-ambient>.td-banner{top:clamp(45px,5.5vw,110px)!important}
+body.td-header-collapsed>.td-ambient{top:0!important;--td-cap-join:7.6vw}
+body.td-header-collapsed>.td-ambient>.td-v4-sculptural{opacity:1;visibility:visible;width:8.4%!important;z-index:0!important}
+body.td-header-collapsed>.td-ambient>.td-v4-sculptural.td-v4-left{left:calc(-12px - .65vw)!important}
+body.td-header-collapsed>.td-ambient>.td-v4-sculptural.td-v4-right{right:calc(-12px - .65vw)!important}
+body.td-header-collapsed>.td-ambient>.td-v4-column{z-index:1!important}
+body.td-header-collapsed>.td-ambient>.td-v4-column,body.td-header-collapsed>.td-ambient>.td-v4-reflection{top:var(--td-cap-join)!important;height:calc(100% - var(--td-cap-join))!important}
+body.td-header-collapsed>.td-ambient>.td-v4-reflection{z-index:2!important}
+body.td-header-collapsed>.td-ambient>.td-banner{top:calc(var(--td-cap-join) + 3vw)!important}
 }
 @media(prefers-reduced-motion:reduce){.td-ambient>.td-v4-sculptural{transition:none}}
 </style></body></html>
