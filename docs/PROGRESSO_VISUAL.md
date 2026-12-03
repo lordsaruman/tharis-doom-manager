@@ -18,3 +18,8 @@ Protocolo vigente: [PROCESSO_VISUAL.md](PROCESSO_VISUAL.md) v1.1.
 
 ## Demais interfaces
 Inventariar individualmente antes da próxima intervenção visual. Não presumir aprovação retroativa.
+
+## Perfil
+- Matriz v1 aprovada em 03/12/2026; [perfil-v1.webp](matrizes/perfil-v1.webp), verificada na árvore Git (511598 bytes).
+- Etapas 00 e 01 concluídas; etapa 02: protótipo CSS de três colunas e identificação do perfil. Integrações futuras sinalizadas.
+- Etapas 03–05 pendentes de integração e testes; 06–10 aguardam aprovação estrutural.

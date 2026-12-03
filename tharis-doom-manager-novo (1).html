@@ -1763,11 +1763,21 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   </div>
  </section>
  <section id="playerPortal" class="player-portal sector-view">
+<style>
+#playerPortal{max-width:none;margin:0 auto;padding:12px 0 30px;color:#e5d5b0}
+#tdProfileTitle{text-align:center;font:700 26px Georgia,serif;color:#e5c887;border:1px solid #a58a50;background:linear-gradient(110deg,#171812,#49351e,#171812);padding:12px;margin:0 0 12px}
+#tdProfileLayout{display:grid;grid-template-columns:minmax(145px,19%) minmax(0,1fr) minmax(155px,23%);gap:12px;align-items:start}
+#tdProfileNav,#tdProfileSide>section,#tdProfileMain>.player-panel,#tdProfileMain>.player-hero,#tdProfileMain>.player-decks-entry,#tdProfileSummary{border:1px solid #947442;border-radius:3px;background:linear-gradient(135deg,#24251d,#101510);padding:12px}
+#tdProfileNav{display:grid;gap:7px}#tdProfileNav button{white-space:normal;text-align:left;padding:10px;color:#e5d5b0;border:1px solid #80663e;background:#18251c}#tdProfileNav button:disabled{opacity:.55}
+#tdProfileMain,#tdProfileSide{min-width:0;display:grid;gap:12px}#tdProfileRole{display:inline-block;border:1px solid #a58a50;padding:4px 9px;color:#e5c887;margin:8px 0}
+#tdProfileMain h3,#tdProfileSide h3{font:700 15px Georgia,serif;color:#e5c887}
+@media(max-width:1050px){#tdProfileLayout{grid-template-columns:160px minmax(0,1fr)}#tdProfileSide{grid-column:2}}@media(max-width:700px){#tdProfileLayout{grid-template-columns:minmax(0,1fr)}#tdProfileSide{grid-column:auto}}
+</style><h2 id="tdProfileTitle">MEU PERFIL</h2><div id="tdProfileLayout"><nav id="tdProfileNav" aria-label="Central do jogador"><button type="button" onclick="document.getElementById('tdProfileTitle').scrollIntoView()">Visão geral</button><button type="button" onclick="setSector('library')">Biblioteca e coleção</button><button type="button" onclick="document.getElementById('openMyDecksBtn').click()">Meus decks</button><button type="button" onclick="document.getElementById('playerTransactions').scrollIntoView()">Carteira e histórico</button><button disabled>Missões e conquistas</button><button disabled>Salão de medalhas</button><button disabled>Planejamento</button><button type="button" onclick="setSector('rules')">Guia do jogador</button><button type="button" onclick="document.getElementById('headerAvatarButton').click()">Configurações</button></nav><div id="tdProfileMain">
   <div class="player-hero">
-   <div><h2 id="playerWelcome">Bem-vindo a Tharis Doom</h2><p id="playerEmailLabel">Seu perfil de jogador</p></div>
+   <div><h2 id="playerWelcome">Bem-vindo a Tharis Doom</h2><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><button type="button" onclick="document.getElementById('headerAvatarButton').click()">Editar perfil</button></div>
    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="player-wallet"><strong id="playerBalance">0</strong><span>MOEDAS</span></div><button id="returnManagerBtn" type="button" style="display:none">Voltar ao gerenciador</button></div>
   </div>
-  <div class="player-decks-entry"><div><strong>MEUS DECKS</strong><span>Monte, organize e acompanhe seus baralhos em um só lugar.</span></div><button type="button" class="primary" id="openMyDecksBtn">⚔ ABRIR MEUS DECKS</button></div>
+  <section id="tdProfileSummary"><h3>RESUMO DA JORNADA</h3><p>Progresso da coleção e objetivos pessoais — integração prevista.</p></section><div class="player-decks-entry"><div><strong>MEUS DECKS</strong><span>Monte, organize e acompanhe seus baralhos em um só lugar.</span></div><button type="button" class="primary" id="openMyDecksBtn">⚔ ABRIR MEUS DECKS</button></div>
   <div class="player-metrics">
    <div class="player-metric"><strong id="playerEarned">0</strong><span>Total recebido</span></div>
    <div class="player-metric"><strong id="playerSpent">0</strong><span>Total gasto</span></div>
@@ -1796,7 +1806,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
    </div>
    <p class="hint" style="margin-top:10px">Por enquanto, a montagem utiliza o catálogo de cartas do jogo. Quando a coleção individual estiver pronta, conectaremos o editor às cartas efetivamente adquiridas e às regras oficiais de construção.</p>
   </div>
- </section>
+ </div><aside id="tdProfileSide"><section><h3>MEUS RECURSOS</h3><p>Consulte sua carteira.</p></section><section><h3>CONQUISTAS EM DESTAQUE</h3><p>Integração prevista.</p></section><section><h3>ATIVIDADES RECENTES</h3><p>Consulte o histórico da carteira.</p></section></aside></div></section>
   <section id="sector-deck-test" class="sector-view td-deck-test-sector"><div class="td-deck-test-hero"><span>THARIS DOOM · LABORATÓRIO DE CONSTRUÇÃO</span><h2>CONSTRUTOR DE DECKS · TESTE</h2><p>Uma nova experiência visual para montar seus baralhos com as ilustrações das cartas em destaque. A área atual de Meus Decks continua preservada.</p><button type="button" class="primary" id="tdOpenVisualDeckBuilder">⚔ ABRIR CONSTRUTOR VISUAL</button></div><div class="td-deck-test-features"><article><strong>CATÁLOGO ILUSTRADO</strong><span>Explore as cartas em uma grade visual, com busca e filtros.</span></article><article><strong>COMPOSIÇÃO DO DECK</strong><span>Adicione, remova e ajuste cópias com atualização imediata.</span></article><article><strong>ANÁLISE DO BARALHO</strong><span>Acompanhe curva de custo, tipos, facções e raridades.</span></article></div><div class="td-deck-test-note">Área experimental · seus decks continuam usando o salvamento da conta e as regras atualmente implementadas.</div></section>
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
@@ -2126,7 +2136,7 @@ function setSector(name){
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
- const portal=$('playerPortal');if(portal&&(isPlayer||staffPlayerPreviewMode))portal.style.display=name==='profile'?'block':'none';
+ const portal=$('playerPortal');if(portal)portal.style.display=name==='profile'&&cloudUser?'block':'none';if(name==='profile'&&cloudUser){$('tdProfileRole').textContent=staffPlayerPreviewMode?'Jogador (prévia)':isAdmin?'Administrador':profileRole==='collaborator'?'Colaborador':'Jogador';$('playerWelcome').textContent=$('headerPlayerName').textContent||'Meu perfil';}
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
@@ -2191,7 +2201,7 @@ function initSectorNavigation(){
   }
   if(!isPlayer&&!staffPlayerPreviewMode){
    event.stopImmediatePropagation();
-   $('headerAvatarButton').click();
+   setSector('profile');
   }
  });
 
