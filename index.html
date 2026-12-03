@@ -4482,10 +4482,10 @@ async function deleteSharedNote(id){
  await loadSharedNotes();
 }
 
-let tdCardChanges=new Set(),tdCardSyncTimer=null,tdCardSyncBusy=false,tdCardSyncFull=false,tdCardSyncGeneration=0;
+let tdCardChanges=new Set(),tdCardSyncTimer=null,tdCardSyncBusy=false,tdCardSyncFull=false,tdCardSyncGeneration=0,tdCardSyncFailures=0;
 function tdScheduleCardSync(){
  clearTimeout(tdCardSyncTimer);
- tdCardSyncTimer=setTimeout(tdFlushCardChanges,800);
+ tdCardSyncTimer=setTimeout(tdFlushCardChanges,tdCardSyncFailures?Math.min(60000,2000*2**Math.min(tdCardSyncFailures,5)):800);
 }
 async function tdFlushCardChanges(){
  if(tdCardSyncBusy||!cloudUser||!cardsRealtimeChannel)return;
@@ -4504,10 +4504,11 @@ async function tdFlushCardChanges(){
    return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
   }));
   if(generation!==tdCardSyncGeneration||cloudUser?.id!==uid)return;
+  tdCardSyncFailures=0;
   const affected=new Set(ids);
   cards=(full?converted:[...cards.filter(c=>!affected.has(c.id)),...converted]).sort((a,b)=>(b.updated||0)-(a.updated||0));
   render();$('cloudStatus').textContent='Online · '+cards.length+' carta(s) sincronizada(s)';
- }catch(error){if(generation===tdCardSyncGeneration){console.warn('Falha ao atualizar biblioteca em tempo real:',error);$('cloudStatus').textContent='Online · falha ao atualizar';}}
+ }catch(error){if(generation===tdCardSyncGeneration){tdCardSyncFailures++;tdCardSyncFull=true;console.warn('Falha ao atualizar biblioteca em tempo real:',error);$('cloudStatus').textContent='Online · tentando recuperar sincronização';}}
  finally{tdCardSyncBusy=false;if(tdCardChanges.size||tdCardSyncFull)tdScheduleCardSync()}
 }
 const tdSharedSyncJobs=new Map();
@@ -4530,6 +4531,8 @@ function tdClearSharedSync(){for(const job of tdSharedSyncJobs.values())clearTim
 function startCardsRealtime(){
  if(!cloudUser||!sb)return;
  if(cardsRealtimeChannel)return;
+ let subscribedOnce=false;
+ const generation=tdCardSyncGeneration;
  cardsRealtimeChannel=sb.channel('tharis-cards-live')
   .on('postgres_changes',{event:'*',schema:'public',table:'cards'},payload=>{
    if(!cloudUser)return;
@@ -4556,9 +4559,9 @@ function startCardsRealtime(){
   .on('postgres_changes',{event:'*',schema:'public',table:'activity_log'},()=>{
    tdQueueSharedSync('activity',loadActivityLog,()=>$('sector-admin').classList.contains('active')&&tdAdminPage==='activity');
   })
-  .subscribe(status=>{if(status==='SUBSCRIBED')$('cloudStatus').textContent='Online · sincronização ativa'});
+  .subscribe(status=>{if(generation!==tdCardSyncGeneration)return;if(status==='SUBSCRIBED'){if(subscribedOnce){tdCardSyncFull=true;tdScheduleCardSync()}subscribedOnce=true;$('cloudStatus').textContent='Online · sincronização ativa'}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){$('cloudStatus').textContent='Online · reconectando sincronização'}});
 }
-function stopCardsRealtime(){tdClearSharedSync();tdCardSyncGeneration++;clearTimeout(tdCardSyncTimer);tdCardChanges.clear();tdCardSyncFull=false;if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
+function stopCardsRealtime(){tdClearSharedSync();tdCardSyncFailures=0;tdCardSyncGeneration++;clearTimeout(tdCardSyncTimer);tdCardChanges.clear();tdCardSyncFull=false;if(cardsRealtimeChannel&&sb)sb.removeChannel(cardsRealtimeChannel);cardsRealtimeChannel=null;}
 
 // ── Central de colaboradores: presença, notificações, missões e conquistas ──
 let tdStaffChannel=null,tdNotificationChannel=null,tdNotifications=[],tdNotificationTab='all',tdMissions=[],tdAchievementCatalog=[],tdEarnedAchievements=[];
@@ -5280,7 +5283,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-06">
+<meta name="td-app-version" content="20261203-stability-07">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
