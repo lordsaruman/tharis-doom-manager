@@ -1,0 +1,1 @@
+24 recortes da matriz visual aprovada. Resolução nativa reduzida; fundos não isolados integralmente. Textos de 5 cartas são ilustrativos. Revisar antes da integração definitiva.
