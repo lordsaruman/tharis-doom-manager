@@ -6423,4 +6423,10 @@ body.td-header-collapsed>.td-ambient>.td-banner{top:calc(var(--td-cap-join) + 3v
 @media(prefers-reduced-motion:reduce){.td-ambient>.td-v4-sculptural{transition:none}}
 </style><style id="td-devlog-legacy-title-isolation">
 body>main:not(:has(#sector-library.active))::before,body>main:not(:has(#sector-library.active))::after,body:has(#sector-development.active)>main::before,body:has(#sector-development.active)>main::after{content:none!important;display:none!important}
+</style><style id="td-development-nav-flow">
+@media(min-width:901px){
+body:has(#sector-development.active)>.sector-nav{margin-bottom:-23px!important}
+body:has(#sector-development.active)>main{padding-top:0!important;margin-top:0!important}
+body.td-header-collapsed:has(#sector-development.active)>.sector-nav{margin-bottom:-21px!important}
+}
 </style></body></html>
