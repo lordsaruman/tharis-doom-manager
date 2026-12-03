@@ -5006,7 +5006,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-05">
+<meta name="td-app-version" content="20261203-06">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5695,4 +5695,21 @@ document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.targ
 #sector-store .store-pack-card .store-pack-art{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important}
 #sector-store .store-pack-card .store-pack-art>strong,#sector-store .store-pack-card .store-pack-art>small,#sector-store .store-pack-card .store-pack-art>.pack-ribbon{display:none!important}
 #sector-store .store-pack-card .store-pack-image{margin:0 auto!important;left:auto!important;right:auto!important;transform:none!important;align-self:center!important}
+</style><style id="td-shop-css-prototype">
+#sector-store .player-store-heading{background:linear-gradient(110deg,#211a12,#100e0c)!important;min-height:112px!important;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#sector-store .store-balance{background:#18130e!important;border:1px solid #98703a;border-radius:6px;padding:14px 22px!important;min-width:140px}
+#tdShopNav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+#tdShopNav button{background:#181613!important;border:1px solid #98703a!important;border-radius:5px;min-width:0!important;min-height:48px;padding:10px 16px}
+#tdShopNav button[aria-pressed=true]{background:#26382a!important;border-color:#d2ae68!important}
+#sector-store .player-store-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,300px)!important;gap:18px!important;align-items:start}
+#sector-store .store-categories{min-width:0}
+#sector-store .store-detail-panel{min-width:0;box-sizing:border-box;padding:18px!important}
+#sector-store .store-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sector-store .store-detail-facts>div{min-width:0;overflow-wrap:anywhere}
+#sector-store #tdShopPreview{background:none!important;padding:8px!important;height:140px}
+#sector-store .store-admin-actions{display:flex;flex-wrap:wrap;gap:8px}
+#sector-store .store-admin-actions button{min-height:40px;padding:8px 14px}
+#sector-store .store-category-heading{padding:12px 16px;background:#18130e;border:1px solid #74572f;border-radius:5px}
+@media(max-width:950px){#sector-store .player-store-layout{grid-template-columns:minmax(0,1fr)!important}#sector-store .store-detail-panel{width:100%}}
+@media(max-width:560px){#sector-store .player-store-heading{flex-direction:column;align-items:stretch}#sector-store .store-balance{min-width:0}}
 </style></body></html>
