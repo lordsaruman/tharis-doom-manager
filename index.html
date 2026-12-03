@@ -2128,7 +2128,7 @@ function tdAdminSelect(page){
 document.querySelectorAll('#tdAdminNav [data-td-admin-tab]').forEach(b=>b.onclick=()=>tdAdminSelect(b.dataset.tdAdminTab));
 document.querySelectorAll('#tdAdmOverview [data-td-adm-go]').forEach(b=>b.onclick=()=>tdAdminSelect(b.dataset.tdAdmGo));
 document.querySelectorAll('#adminStaffView [data-td-adm-click]').forEach(b=>b.onclick=async()=>{if(!isStaff||staffPlayerPreviewMode||(b.hasAttribute('data-td-admin-only')&&!isAdmin))return;const t=$(b.dataset.tdAdmClick);if(t&&!t.disabled&&!t.hidden){if(b.dataset.tdAdmClick==='tdWindowsPresence'){if(typeof t.onclick==='function')await t.onclick();tdAdmSettingsRefresh()}else t.click()}});
-setInterval(()=>{if($('sector-admin').classList.contains('active')){tdAdmRefresh();tdAdmMissionRefresh()}},15000);
+setInterval(()=>{if(document.visibilityState==='visible'&&isStaff&&!staffPlayerPreviewMode&&tdAdminPage==='overview'&&$('sector-admin').classList.contains('active')){tdAdmRefresh();tdAdmMissionRefresh()}},60000);
 function setSector(name){
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test','decks'].includes(name))return;
@@ -4750,7 +4750,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
- if(cloudUser&&profileRole){tdAccessBeat();tdAccessTimer=setInterval(tdAccessBeat,30000);if(isAdmin)tdAccessAdminTimer=setInterval(()=>{tdAccessNotify();if($('sector-admin').classList.contains('active')&&tdAdminPage==='access')tdAccessLoad()},5000)}
+ if(cloudUser&&profileRole){tdAccessBeat();tdAccessTimer=setInterval(tdAccessBeat,60000);if(isAdmin)tdAccessAdminTimer=setInterval(()=>{tdAccessNotify();if(document.visibilityState==='visible'&&$('sector-admin').classList.contains('active')&&tdAdminPage==='access')tdAccessLoad()},30000)}
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=(isAdmin||isPlayer||profileRole==='collaborator')?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
@@ -5215,12 +5215,14 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-24">
+<meta name="td-app-version" content="20261203-stability-01">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
  const currentVersion=document.querySelector('meta[name="td-app-version"]')?.content;
  if(!currentVersion)return;
+ const tdDeploymentMonitorEnabled=false; // Temporarily paused for traffic reduction; reversible.
+ if(!tdDeploymentMonitorEnabled)return;
  let baselineHash=null;
  const fingerprint=async(html)=>{
   const bytes=new TextEncoder().encode(html);
