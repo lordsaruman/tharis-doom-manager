@@ -5116,6 +5116,46 @@ const prevUpdate=updateStoreRowPreview;updateStoreRowPreview=function(){prevUpda
 const prevRender=renderStoreRows;renderStoreRows=function(...args){const out=prevRender.apply(this,args);for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"]');if(!el)continue;const v={...visualDefaults,...row.visual};applyVisual(el.querySelector('.player-store-products'),v);el.querySelector('.store-category-heading')?.style.setProperty('margin-top',v.headingTop+'px','important')}return out};
 document.querySelector('[data-row-pane="advanced"]').addEventListener('input',liveVisual);
 document.querySelector('[data-row-pane="advanced"]').addEventListener('change',liveVisual);
+
+// Universal portal effects, anchored to the same image coordinates as the packs.
+const fxDefaults={enabled:true,intensity:65,speed:100,size:100,front:55,back:75,offsetX:0,offsetY:0};
+const fxPanel=document.createElement('div');fxPanel.dataset.rowPane='effects';fxPanel.hidden=true;
+fxPanel.innerHTML='<div class="field"><label><input type="checkbox" id="tdFxenabled" checked> Ativar animações</label></div>'+[['intensity','Intensidade',0,100],['speed','Velocidade',25,200],['size','Área de iluminação',50,150],['front','Partículas à frente',0,100],['back','Aura atrás',0,100],['offsetX','Deslocamento horizontal',-100,100],['offsetY','Deslocamento vertical',-100,100]].map(([k,label,min,max])=>'<div class="field"><label for="tdFx'+k+'">'+label+'</label><input type="range" id="tdFx'+k+'" min="'+min+'" max="'+max+'" value="'+fxDefaults[k]+'"><output id="tdFxOut'+k+'">'+fxDefaults[k]+'</output></div>').join('')+'<button type="button" id="tdFxReset">Restaurar animações padrão</button>';
+document.querySelector('.td-row-controls').append(fxPanel);
+const fxTab=document.createElement('button');fxTab.type='button';fxTab.dataset.rowTab='effects';fxTab.textContent='Animações';document.querySelector('.td-row-tabs').append(fxTab);fxTab.onclick=()=>tab('effects');
+const fxCSS=document.createElement('style');fxCSS.textContent=`
+.td-fx{position:absolute;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;overflow:visible}
+.td-fx-back{z-index:1;background:radial-gradient(ellipse at 50% 90%,rgb(var(--fx-rgb)/.85),rgb(var(--fx-rgb)/.2) 28%,transparent 65%);animation:tdFxBreath var(--fx-duration) ease-in-out infinite alternate}
+.td-fx-front{z-index:4;background:radial-gradient(ellipse 48% 12% at 50% 92%,rgb(var(--fx-rgb)/.7),transparent 100%)}
+.td-fx-front i,.td-fx-back i{position:absolute;left:var(--px);bottom:8%;width:var(--dot);height:var(--dot);border-radius:50%;background:rgb(var(--fx-rgb));box-shadow:0 0 7px 2px rgb(var(--fx-rgb)/.7);animation:tdFxRise var(--life) linear infinite;animation-delay:var(--delay)}
+@keyframes tdFxBreath{from{filter:brightness(.75)}to{filter:brightness(1.35)}}
+@keyframes tdFxRise{0%{transform:translate(0,0);opacity:0}20%{opacity:.85}85%{opacity:.4}100%{transform:translate(var(--drift),calc(-1 * var(--rise)));opacity:0}}
+#tdFlagPreview .td-preview-pack{z-index:2}
+#sector-store .store-pack-card:hover .td-fx-back,#sector-store .store-pack-card.selected .td-fx-back{filter:brightness(1.5)}
+@media(prefers-reduced-motion:reduce){.td-fx,.td-fx i{animation:none!important}.td-fx i{display:none}}
+`;document.head.append(fxCSS);
+function readFx(){return Object.fromEntries(Object.keys(fxDefaults).map(k=>[k,k==='enabled'?$ ('tdFx'+k).checked:Number($('tdFx'+k).value)]))}
+function fillFx(v){for(const [k,val] of Object.entries({...fxDefaults,...v})){const e=$('tdFx'+k);if(k==='enabled')e.checked=val;else{e.value=val;$('tdFxOut'+k).textContent=val}}}
+function paintFx(stage,config,previewMode){
+ if(!stage)return;const f={...fxDefaults,...config};stage.querySelectorAll('.td-fx').forEach(e=>e.remove());if(!f.enabled||!f.intensity)return;
+ const cards=stage.querySelectorAll(previewMode?'.td-preview-pack':'.store-pack-card');
+ cards.forEach((card,i)=>{const art=previewMode?card:card.querySelector('.store-pack-art');if(!art)return;
+ const a=art.getBoundingClientRect(),b=stage.getBoundingClientRect();if(!a.width||!a.height)return;
+ const host=previewMode?stage:card,hr=host.getBoundingClientRect(),scale=previewMode?Math.min(1,b.width/900):1;
+ const x=a.left+a.width/2-hr.left+f.offsetX*scale,y=a.bottom-hr.top-a.height*.34+f.offsetY*scale;
+ for(const front of [false,true]){const layer=document.createElement('div');layer.className='td-fx td-fx-'+(front?'front':'back');layer.setAttribute('aria-hidden','true');
+ const w=a.width*1.2*f.size/100,h=a.height*1.25*f.size/100;
+ Object.assign(layer.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',opacity:String(f.intensity/100*(front?f.front:f.back)/100)});
+ layer.style.setProperty('--fx-rgb',['65 170 255','255 68 40','255 204 88'][i]||'255 204 88');layer.style.setProperty('--fx-duration',4*100/f.speed+'s');
+ for(let j=0;j<(front?6:10)+i*2;j++){const dot=document.createElement('i');dot.style.setProperty('--px',(18+(j*37%65))+'%');dot.style.setProperty('--dot',(2+j%3)+'px');dot.style.setProperty('--life',(2+j%5)*100/f.speed+'s');dot.style.setProperty('--delay',-(j*.71)+'s');dot.style.setProperty('--drift',(j%2?1:-1)*(8+j%12)+'px');dot.style.setProperty('--rise',h*(.35+(j%5)*.12)+'px');layer.append(dot)}
+ host.append(layer);}
+ });
+}
+const fxVisual=applyVisual;applyVisual=function(stage,v,previewMode=false){fxVisual(stage,v,previewMode);if(!stage)return;const refresh=()=>{if(!stage.isConnected)return;const row=previewMode?findStoreRow(storeEditorContext?.rowId):storeVisibleRows().find(r=>r.id===stage.closest('[data-store-row]')?.dataset.storeRow);paintFx(stage,previewMode?readFx():row?.effects,previewMode)};requestAnimationFrame(refresh);const oldRefresh=stage._tdVisualRefresh;stage._tdVisualRefresh=()=>{oldRefresh?.();requestAnimationFrame(refresh)};if(!stage._tdFxObserver&&typeof ResizeObserver!=='undefined'){stage._tdFxObserver=new ResizeObserver(refresh);stage._tdFxObserver.observe(stage)}};
+const fxOpen=openStoreEditor;openStoreEditor=function(type,rowId,packId){if(type==='row')fillFx(findStoreRow(rowId)?.effects);return fxOpen.apply(this,arguments)};
+fxPanel.addEventListener('input',()=>{const f=readFx();for(const k of Object.keys(f))if(k!=='enabled')$('tdFxOut'+k).textContent=f[k];paintFx($('tdFlagPreview'),f,true)});
+$('tdFxReset').onclick=()=>{fillFx(fxDefaults);paintFx($('tdFlagPreview'),readFx(),true)};
+$('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(row)row.effects=readFx()},true);
 sel.addEventListener('change',()=>{if(backgrounds.has(sel.value))$('storeEditBanner').value=sel.value+'.png';preview()});
 $('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(!row)return;row.faction=sel.value;delete row.flags;if(backgrounds.has(sel.value))$('storeEditBanner').value=sel.value+'.png';(row.packages||[]).slice(0,3).forEach((p,i)=>{p.image=art(sel.value,i)})},true);
 })();
@@ -5156,7 +5196,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-14">
+<meta name="td-app-version" content="20261203-15">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
