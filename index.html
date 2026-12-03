@@ -6384,4 +6384,17 @@ body:has(#playerPortal.active) #playerPortal{margin-top:0!important}
 #tdBannerPosition{width:100%}
 #profileAvatarModal .dialog{max-height:90vh;overflow:auto}
 .td-banner-editor{border-top:1px solid #947442;padding-top:12px;margin-top:12px}
-</style></body></html>
+</style><style id="td-scroll-header-test">
+body>header{transition:margin-top .22s ease,opacity .18s ease}
+body.td-header-collapsed>header{margin-top:calc(-1 * var(--td-scroll-header-height,100px))!important;opacity:0;pointer-events:none}
+body.td-header-collapsed>.sector-nav{top:0!important;z-index:10!important}
+body.td-header-collapsed>main{margin-top:0!important}
+@media(prefers-reduced-motion:reduce){body>header{transition:none!important}}
+</style><script>
+(()=>{const main=document.querySelector('body>main'),header=document.querySelector('body>header'),nav=document.querySelector('body>.sector-nav');if(!main||!header||!nav)return;
+const measure=()=>document.body.style.setProperty('--td-scroll-header-height',header.getBoundingClientRect().height+'px');measure();if(window.ResizeObserver)new ResizeObserver(measure).observe(header);window.addEventListener('resize',measure,{passive:true});
+let collapsed=false;function setCollapsed(next){if(next===collapsed)return;collapsed=next;document.body.classList.toggle('td-header-collapsed',next);header.inert=next;}
+main.addEventListener('scroll',()=>{const y=main.scrollTop;if(y<=2)setCollapsed(false);else if(y>32&&!collapsed&&main.scrollHeight-main.clientHeight>header.offsetHeight+40)setCollapsed(true)},{passive:true});
+nav.addEventListener('click',()=>{requestAnimationFrame(()=>{if(main.scrollTop<=2)setCollapsed(false)})});
+})();
+</script></body></html>
