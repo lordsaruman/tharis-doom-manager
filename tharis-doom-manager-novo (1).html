@@ -4415,7 +4415,6 @@ function tdDesktopSync(unique){
 function tdRenderPresence(state){
  const unique=new Map();
  Object.values(state||{}).flat().forEach(p=>{if(p?.user_id)unique.set(p.user_id,p)});
- tdDesktopSync(unique);
  const people=[...unique.values()].sort((a,b)=>String(a.display_name||'').localeCompare(String(b.display_name||'')));
  $('tdOnlineCount').textContent=people.length+' '+(people.length===1?'COLABORADOR ONLINE':'COLABORADORES ONLINE');
  $('tdOnlineUsers').innerHTML=people.length?people.map(p=>'<span class="td-online-person"><i></i>'+escapeHtml(p.display_name||'Colaborador')+(p.user_id===cloudUser?.id?' · você':'')+'</span>').join(''):'<span>Ninguém conectado no momento.</span>';
@@ -4429,7 +4428,7 @@ async function tdStartPresence(){
  if(profileRole==='admin'){
   tdDesktopEnabled=typeof Notification!=='undefined'&&Notification.permission==='granted'&&localStorage.getItem('td-desktop-presence-'+cloudUser.id)==='1';
   desktopButton.textContent=tdDesktopEnabled?'Desativar notificações do Windows':'Ativar notificações do Windows';
-  desktopButton.onclick=async()=>{if(profileRole!=='admin'||!cloudUser)return;if(typeof Notification==='undefined'){desktopStatus.textContent='Navegador sem suporte a notificações.';return}if(tdDesktopEnabled){tdDesktopEnabled=false;localStorage.removeItem('td-desktop-presence-'+cloudUser.id)}else{const permission=await Notification.requestPermission();if(permission!=='granted'){desktopStatus.textContent='Permita notificações nas configurações do navegador.';return}tdDesktopEnabled=true;localStorage.setItem('td-desktop-presence-'+cloudUser.id,'1');try{new Notification('Tharis Doom',{body:'Notificações de presença ativadas.'})}catch(e){desktopStatus.textContent='Não foi possível exibir o aviso de teste.'}}desktopButton.textContent=tdDesktopEnabled?'Desativar notificações do Windows':'Ativar notificações do Windows'};
+  desktopButton.onclick=async()=>{if(profileRole!=='admin'||!cloudUser)return;if(typeof Notification==='undefined'){desktopStatus.textContent='Navegador sem suporte a notificações.';return}if(tdDesktopEnabled){tdDesktopEnabled=false;tdAccessNotifyPrevious=null;localStorage.removeItem('td-desktop-presence-'+cloudUser.id)}else{const permission=await Notification.requestPermission();if(permission!=='granted'){desktopStatus.textContent='Permita notificações nas configurações do navegador.';return}tdDesktopEnabled=true;tdAccessNotifyPrevious=null;tdAccessNotify();localStorage.setItem('td-desktop-presence-'+cloudUser.id,'1');try{new Notification('Tharis Doom',{body:'Notificações de presença ativadas.'})}catch(e){desktopStatus.textContent='Não foi possível exibir o aviso de teste.'}}desktopButton.textContent=tdDesktopEnabled?'Desativar notificações do Windows':'Ativar notificações do Windows'};
  }
 
  const displayName=tdStaffName(cloudUser.id);
@@ -4618,6 +4617,21 @@ async function tdAccessBeat(){
  }catch(e){console.warn('Histórico de acessos:',e)}finally{tdAccessBusy=false}
 }
 async function tdAccessEnd(){clearInterval(tdAccessTimer);tdAccessTimer=null;const id=tdAccessId;tdAccessId=null;if(id&&sb){try{await sb.from('td_access_sessions').update({ended_at:new Date().toISOString()}).eq('id',id)}catch(e){console.warn(e)}}}
+let tdAccessNotifyBusy=false,tdAccessNotifyPrevious=null;
+async function tdAccessNotify(){
+ if(tdAccessNotifyBusy||!cloudUser||profileRole!=='admin'||!tdDesktopEnabled){if(!tdDesktopEnabled)tdAccessNotifyPrevious=null;return}
+ tdAccessNotifyBusy=true;const uid=cloudUser.id;
+ try{
+ const cutoff=new Date(Date.now()-120000).toISOString();
+ const {data,error}=await sb.from('td_access_sessions').select('user_id,last_seen').is('ended_at',null).gte('last_seen',cutoff).limit(1000);if(error)throw error;
+ const ids=[...new Set(data.map(p=>p.user_id))];let profiles=[],names=[];
+ if(ids.length){const [p,n]=await Promise.all([sb.from('profiles').select('id,role').in('id',ids),sb.from('player_profiles').select('user_id,display_name').in('user_id',ids)]);if(p.error)throw p.error;if(n.error)throw n.error;profiles=p.data;names=n.data}
+ if(cloudUser?.id!==uid||profileRole!=='admin'||!tdDesktopEnabled)return;
+ const labels=new Map(names.map(p=>[p.user_id,p.display_name])),current=new Map(profiles.map(p=>[p.id,{user_id:p.id,role:p.role,display_name:labels.get(p.id)||collaboratorDirectory[p.id]?.display_name||'Usuário'}]));
+ if(tdAccessNotifyPrevious){for(const [id,p] of current)if(!tdAccessNotifyPrevious.has(id))tdDesktopNotice(p,true);for(const [id,p] of tdAccessNotifyPrevious)if(!current.has(id))tdDesktopNotice(p,false)}
+ tdAccessNotifyPrevious=current;
+ }catch(e){console.warn('Notificações de acesso:',e);tdAccessNotifyPrevious=null}finally{tdAccessNotifyBusy=false}
+}
 async function tdAccessLoad(){
  if(!isAdmin||profileRole!=='admin'||staffPlayerPreviewMode)return;
  $('tdAccessPanel').style.display='block';
@@ -4632,7 +4646,7 @@ async function tdAccessLoad(){
 }
 $('tdAccessRefresh').onclick=tdAccessLoad;$('tdAccessRole').onchange=tdAccessLoad;$('tdAccessPeriod').onchange=tdAccessLoad;$('tdAccessSearch').onchange=tdAccessLoad;
 async function handleSession(session){
- clearInterval(tdAccessTimer);clearInterval(tdAccessAdminTimer);if(cloudUser?.id!==session?.user?.id){tdAccessId=null;tdAccessUid=null} $('tdAccessPanel').style.display='none';
+ clearInterval(tdAccessTimer);clearInterval(tdAccessAdminTimer);tdAccessNotifyPrevious=null;if(cloudUser?.id!==session?.user?.id){tdAccessId=null;tdAccessUid=null} $('tdAccessPanel').style.display='none';
  cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
  cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;staffCollaboratorPreviewMode=false;staffPreviewWasAdmin=false;profileRole=null;tdStopPresence();document.body.classList.remove('td-collaborator-preview-mode');$('tdAnnouncementForm').style.display='none';document.body.classList.remove('player-mode');
  if(cloudUser){
@@ -4640,7 +4654,7 @@ async function handleSession(session){
   try{const {data:profile,error}=await sb.from('profiles').select('role').eq('id',cloudUser.id).maybeSingle();if(error)throw error;profileRole=profile?.role||null;isAdmin=profileRole==='admin';isPlayer=profileRole==='player';isStaff=isAdmin||profileRole==='collaborator'}
   catch(error){console.warn('Não foi possível validar o perfil:',error);$('cloudStatus').textContent='Falha ao validar perfil'}
  }
- if(cloudUser&&profileRole){tdAccessBeat();tdAccessTimer=setInterval(tdAccessBeat,30000);if(isAdmin)tdAccessAdminTimer=setInterval(()=>{if($('sector-admin').classList.contains('active'))tdAccessLoad()},15000)}
+ if(cloudUser&&profileRole){tdAccessBeat();tdAccessTimer=setInterval(tdAccessBeat,30000);if(isAdmin)tdAccessAdminTimer=setInterval(()=>{tdAccessNotify();if($('sector-admin').classList.contains('active'))tdAccessLoad()},5000)}
  $('assetsBtn').style.display=isAdmin?'inline-block':'none';$('teamBtn').style.display=isAdmin?'inline-block':'none';$('gameAreaBtn').style.display=isStaff?'inline-block':'none';document.querySelector('[data-sector="admin"]').style.display=(isAdmin||isPlayer||profileRole==='collaborator')?'':'none';$('tdRolePreviewControls').style.display=isAdmin?'flex':'none';$('tdCollaboratorPreviewBtn').style.display=isAdmin?'inline-block':'none';$('tdAdminReturnBtn').style.display='none';$('tdNotificationsBtn').style.display=isStaff?'inline-flex':'none';
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
