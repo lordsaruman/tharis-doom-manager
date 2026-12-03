@@ -4992,7 +4992,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-02">
+<meta name="td-app-version" content="20261203-03">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5660,4 +5660,17 @@ document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.targ
 #sector-store .td-shop-flag.left{left:32%}#sector-store .td-shop-flag.right{right:32%}
 </style><script id="td-shop-integrated-flags">
 (function(){const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);const names=[['kalasiria','kalassiria','kalasiria'],['monte-celestia','monte celestia'],['baator','baator'],['caras-galadhon','caras galadhon'],['yalugoth','yalugoth'],['thay','thay'],['baldurs-gate',"baldur's gate",'baldurs gate']];for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(!el)continue;const label=(row.title+' '+row.id).toLowerCase();const faction=names.find(n=>n.slice(1).some(s=>label.includes(s))||label.includes(n[0]));if(!faction)continue;for(const side of ['left','right']){const img=document.createElement('img');img.className='td-shop-flag '+side;img.alt='';img.src='assets/identidade-visual-loja/lote-04-expositores/bandeira-'+faction[0]+'.png';el.appendChild(img)}}return out};renderStoreRows()})();
-</script></body></html>
+</script><style id="td-shop-position-fix">
+#sector-store .player-store-products{display:block!important;position:relative!important;left:0!important;top:0!important;padding:0!important;height:auto!important;aspect-ratio:2/1;container-type:inline-size}
+#sector-store .player-store-products>.store-pack-card{position:absolute!important;top:0!important;bottom:0!important;height:100%!important;width:26%!important;transform:none!important;overflow:visible!important;display:block!important}
+#sector-store .player-store-products>.store-pack-card:nth-child(1){left:10.3%!important}
+#sector-store .player-store-products>.store-pack-card:nth-child(2){left:37%!important}
+#sector-store .player-store-products>.store-pack-card:nth-child(3){left:63.7%!important}
+#sector-store .store-pack-card .store-pack-art{position:absolute!important;left:5%!important;top:24%!important;width:90%!important;height:40%!important;min-height:0!important;overflow:visible!important;z-index:2}
+#sector-store .store-pack-card .store-pack-image{display:block!important;position:relative!important;inset:auto!important;height:100%!important;width:auto!important;max-width:100%!important;max-height:100%!important;opacity:1;visibility:visible;object-fit:contain}
+#sector-store .store-pack-card .store-price-button{display:block!important;position:absolute!important;left:5%!important;top:81%!important;width:90%!important;height:9%!important;z-index:3;visibility:visible;opacity:1}
+#sector-store .store-pack-card .store-pack-admin{position:absolute!important;left:2.5%!important;top:91%!important;width:95%!important;z-index:3;border:0;padding:0}
+#sector-store .store-price-button,#sector-store .store-buy-button,#tdShopFavorite{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;text-shadow:0 1px 3px #000,0 0 4px #000;letter-spacing:0!important}
+#sector-store .store-detail-panel .store-buy-button,#tdShopFavorite{height:auto!important;min-height:54px!important;padding:10px 24px!important;line-height:1.2;font-size:11px!important}
+#sector-store .store-pack-card[hidden]{display:none!important}
+</style></body></html>
