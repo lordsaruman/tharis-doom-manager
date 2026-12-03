@@ -4265,12 +4265,12 @@ async function tdRenderUsage(){
  if(!tdCanViewUsage()){codexActiveTab='overview';return renderCodex()}
  const uid=cloudUser.id;
  $('codexContent').innerHTML=codexTabs()+'<section class="codex-panel"><h3>MONITORAMENTO SUPABASE</h3><button id="tdUsageRefresh">Atualizar leitura</button> <a href="https://supabase.com/dashboard/project/zzwabaaeexidmzyzuvdd" target="_blank" rel="noopener noreferrer">Painel oficial Supabase</a><div id="tdUsageBody" class="codex-empty">Consultando histórico…</div></section>';
- $('tdUsageRefresh').onclick=()=>tdRenderUsage().catch(console.warn);
+ $('tdUsageRefresh').onclick=()=>tdRenderUsage().catch(error=>{const body=$('tdUsageBody');if(body)body.textContent='Falha na leitura: '+error.message});
  const target=$('tdUsageBody');
  const {data,error}=await sb.from('td_usage_snapshots').select('captured_at,db_bytes,storage_bytes,objects,connections').order('captured_at',{ascending:false}).limit(120);
  if(!tdCanViewUsage()||cloudUser.id!==uid||codexActiveTab!=='usage'||!target.isConnected)return;
  if(error){target.textContent='Não foi possível carregar: '+error.message;return}
- if(!data?.length){target.textContent='Aguardando primeira coleta.';return}
+ if(!data?.length){target.textContent='Nenhuma coleta visível para esta sessão. Confirme o acesso de administrador e tente atualizar.';return}
  const last=data[0],mb=n=>Number(n)/1000000,fmt=n=>mb(n).toLocaleString('pt-BR',{maximumFractionDigits:2})+' MB';
  const series=(key,scale=1)=>data.slice(0,28).reverse().map(x=>({label:new Date(x.captured_at).toLocaleString('pt-BR'),short:new Date(x.captured_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+new Date(x.captured_at).getHours()+'h',value:Math.round(Number(x[key])/scale*100)/100}));
  const comparison=data.length>1?'<div class="codex-metrics">'+[['Banco · variação','db_bytes',1000000],['Storage · variação','storage_bytes',1000000],['Arquivos · variação','objects',1]].map(([label,key,scale])=>{const delta=(Number(last[key])-Number(data[data.length-1][key]))/scale;return codexMetric(label,(delta>0?'+':'')+delta.toLocaleString('pt-BR',{maximumFractionDigits:2})+(scale===1000000?' MB':''))}).join('')+'</div><p>Comparação com a leitura mais antiga retornada: '+escapeHtml(new Date(data[data.length-1].captured_at).toLocaleString('pt-BR'))+'. Variação de ocupação não representa economia de tráfego.</p>':'<p>Aguardando segunda coleta para comparação histórica.</p>';
@@ -4278,7 +4278,9 @@ async function tdRenderUsage(){
  const comparisonPanel='<section class="codex-panel" style="margin-top:12px"><h3>COMPARATIVO TÉCNICO</h3>'+comparison+'<h3>ACIONAMENTOS POR HORA · ESTIMATIVA DO CÓDIGO</h3><div class="codex-table-wrap"><table class="codex-table"><thead><tr><th>Rotina</th><th>Antes</th><th>Depois</th><th>Redução</th></tr></thead><tbody>'+polling.map(([label,before,after])=>'<tr><td>'+label+'</td><td>'+before+'</td><td>'+after+'</td><td>'+((1-after/before)*100).toFixed(1)+'%</td></tr>').join('')+'</tbody></table></div><p>Estimativa por sessão elegível, não faturamento. Economia real depende da atividade e da versão publicada.</p></section>';
  target.innerHTML='<p>Última coleta: '+escapeHtml(new Date(last.captured_at).toLocaleString('pt-BR'))+' · coleta a cada 6 horas · histórico de até 180 dias</p><div class="codex-metrics">'+codexMetric('Banco de dados',fmt(last.db_bytes))+codexMetric('Storage registrado',fmt(last.storage_bytes))+codexMetric('Arquivos',last.objects)+codexMetric('Conexões PostgreSQL',last.connections)+'</div><div class="codex-grid">'+[['Banco de dados · MB','db_bytes',1000000],['Storage · MB','storage_bytes',1000000],['Conexões PostgreSQL','connections',1],['Arquivos','objects',1]].map(([label,key,scale])=>'<section class="codex-panel"><h3>'+label+'</h3>'+codexChart(series(key,scale))+'</section>').join('')+'</div><section class="codex-panel" style="margin-top:12px"><h3>FRANQUIAS E FATURAMENTO</h3><p>Tráfego, mensagens Realtime, usuários ativos mensais e custos oficiais: consulte o painel Supabase. Integração de faturamento ainda não configurada.</p><p>Storage calculado pelos metadados; conexões incluem serviços internos. Não equivalem às métricas de faturamento.</p></section><section class="codex-panel" style="margin-top:12px"><h3>OTIMIZAÇÕES REGISTRADAS</h3><p>Monitor de implantação suspenso · consultas periódicas reduzidas · sincronização incremental · cache de imagens · agrupamento de eventos.</p></section>'+comparisonPanel;
 }
+let tdCodexRenderGeneration=0;
 async function renderCodex(){
+ const generation=++tdCodexRenderGeneration;
  if(codexActiveTab==='usage')return tdRenderUsage();
  const all=cards.slice(),total=all.length,creatures=all.filter(c=>c.type==='Criatura'),magics=all.filter(c=>c.type==='Magias');
  const factions=Array.from(new Set(all.map(c=>c.faction||'Sem facção'))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
@@ -4333,11 +4335,13 @@ async function renderCodex(){
    '</div>'+
    (dateError?'<div class="codex-note">Não foi possível carregar as datas de criação: '+escapeHtml(dateError.message)+'</div>':'<div class="codex-note">As datas vêm de cards.created_at no Supabase. Para cartas importadas de uma biblioteca antiga, essa data pode representar o momento em que entraram no banco, não o dia em que foram originalmente desenhadas.</div>');
  }
+ if(generation!==tdCodexRenderGeneration)return;
  const content=codexTabs()+body+
   '<section class="codex-panel" style="margin-top:12px"><h3>ALTERAÇÕES RECENTES</h3><div id="codexHistory" class="codex-history"><div class="hint">Carregando histórico…</div></div></section>';
  $('codexContent').innerHTML=content;
  const {data,error}=await sb.from('card_history').select('card_name,action,changed_by,changed_at').order('changed_at',{ascending:false}).limit(12);
  const history=$('codexHistory');
+ if(generation!==tdCodexRenderGeneration||!history)return;
  if(error){history.innerHTML='<div class="hint">Não foi possível carregar o histórico: '+escapeHtml(error.message)+'</div>';return}
  if(!data?.length){history.innerHTML='<div class="hint">O histórico começará a aparecer conforme as cartas forem criadas, editadas ou excluídas.</div>';return}
  history.innerHTML=data.map(row=>{
@@ -4348,7 +4352,7 @@ async function renderCodex(){
 }
 async function openCodex(){
  $('codexModal').classList.add('open');
- $('codexContent').innerHTML='<div class="empty">Calculando indicadores da coleção…</div>';
+ $('codexContent').innerHTML=codexTabs()+'<div class="empty">Calculando indicadores da coleção…</div>';
  try{await renderCodex()}catch(error){$('codexContent').innerHTML='<div class="empty">Não foi possível montar o Códice: '+escapeHtml(error.message)+'</div>'}
 }
 
@@ -5283,7 +5287,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-07">
+<meta name="td-app-version" content="20261203-stability-08">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
