@@ -1630,7 +1630,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 @media(max-width:1000px){#sector-rules .gv1-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}#sector-rules .gv1-detail{grid-column:1/-1;min-height:300px}}
 @media(max-width:560px){#sector-rules .gv1-grid,#sector-rules .glossary-toolbar{grid-template-columns:minmax(0,1fr)}#sector-rules .gv1-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#sector-rules .glossary-sector-list{max-height:35vh}}
 </style>
-</head>
+<style>.td-review-badge,#tdCardReview{color:#f1c67c;background:#352717;border:1px solid #a17b42;padding:7px;margin:5px 0;border-radius:5px}#tdCardReview button{margin:5px 4px 0 0}#tdCardReview strong{display:block}#tdCardReview[hidden]{display:none!important}</style></head>
 <body><div class="td-ambient" aria-hidden="true"><img class="td-v4-column td-v4-left" src="assets/identidade-visual-4/lote-06-colunas/coluna-esquerda.png" alt=""><img class="td-v4-capital td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-esquerdo.png" alt=""><img class="td-v4-sculptural td-v4-left" src="assets/identidade-visual-4/lote-07-capiteis/capitel-integrado-esquerdo.png" alt=""><img class="td-v4-brazier td-v4-left" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-esquerdo.png" alt=""><img class="td-v4-flame td-v4-left" src="assets/identidade-visual-4/lote-10-chamas/chama-esquerda.png" alt=""><img class="td-v4-reflection td-v4-left" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-esquerda.png" alt=""><img class="td-v4-column td-v4-right" src="assets/identidade-visual-4/lote-06-colunas/coluna-direita.png" alt=""><img class="td-v4-capital td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-direito.png" alt=""><img class="td-v4-sculptural td-v4-right" src="assets/identidade-visual-4/lote-07-capiteis/capitel-integrado-direito.png" alt=""><img class="td-v4-brazier td-v4-right" src="assets/identidade-visual-4/lote-09-braseiros/braseiro-direito.png" alt=""><img class="td-v4-flame td-v4-right" src="assets/identidade-visual-4/lote-10-chamas/chama-direita.png" alt=""><img class="td-v4-reflection td-v4-right" src="assets/identidade-visual-4/lote-26-mascaras-reflexao/mascara-coluna-direita.png" alt=""><div class="td-banner td-banner-left"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-esquerda.png" alt=""></div><div class="td-banner td-banner-right"><img src="assets/identidade-visual-4/lote-08-bandeiras/bandeira-direita.png" alt=""></div></div>
 <header>
  <div class="brand tharis-brand"><div class="brand-mark">✦</div><div><h1>THARIS DOOM</h1><small>TRADING CARD GAME</small></div></div>
@@ -3456,7 +3456,7 @@ function render(){
  $('statFactions').textContent=new Set(cards.map(c=>c.faction).filter(Boolean)).size;
    $('statNewCards').textContent=cards.filter(c=>c.isNew).length;
  $('statRarities').textContent=new Set(cards.map(c=>c.rarity).filter(Boolean)).size;
-   let list=cards.slice(),q=$('search').value.toLowerCase(),f=$('filterFaction').value,r=$('filterRarity').value,t=$('filterType')?.value||'',n=$('filterNew').value;
+   let list=cards.filter(c=>!(isPlayer||staffPlayerPreviewMode)||c.approvalStatus==='approved'),q=$('search').value.toLowerCase(),f=$('filterFaction').value,r=$('filterRarity').value,t=$('filterType')?.value||'',n=$('filterNew').value;
   list=list.filter(c=>(!q||[c.name,c.description,c.trait,c.effect,c.flavor,c.faction].join(' ').toLowerCase().includes(q))&&(!f||c.faction===f)&&(!r||c.rarity===r)&&(!t||c.type===t)&&(!n||c.isNew));
   if(libraryView==='collection')list=list.filter(c=>(playerCollection.get(c.id)||0)>0);
   const ownedCount=playerCollection.size,ownedCopies=[...playerCollection.values()].reduce((sum,n)=>sum+n,0),progress=cards.length?Math.round(ownedCount/cards.length*100):0;
@@ -3467,7 +3467,7 @@ function render(){
   if($('collectionFilter'))$('collectionFilter').checked=collectionHighlight;
   const sort=$('sort').value;if(sort==='new-first')list.sort((a,b)=>(Number(!!b.isNew)-Number(!!a.isNew))||(a.name||'').localeCompare(b.name||''));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='newest')list.sort((a,b)=>(b.updated||0)-(a.updated||0));if(sort==='cost')list.sort((a,b)=>(+a.cost||0)-(+b.cost||0));
  $('resultCount').textContent=libraryView==='collection'?`${list.length} cartas na sua coleção`:`${list.length} de ${cards.length} cartas`;
- $('library').innerHTML=list.length?list.map(c=>{const qty=playerCollection.get(c.id)||0,unowned=collectionHighlight&&!qty;return `<article class="cardtile ${unowned?'is-unowned':''}" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${c.createdBy?'':'unknown'}" title="${escapeHtml(creatorLabel(c.createdBy))}">${escapeHtml(creatorMark(c.createdBy))}</span></div>${qty?`<div class="collection-owned-badge">✦ Na coleção · ${qty}x</div>`:''}${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${libraryView==='collection'?'Você ainda não possui cartas nesta coleção.':'Nenhuma carta encontrada.'}</div>`;
+ $('library').innerHTML=list.length?list.map(c=>{const qty=playerCollection.get(c.id)||0,unowned=collectionHighlight&&!qty;return `<article class="cardtile ${unowned?'is-unowned':''}" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${c.createdBy?'':'unknown'}" title="${escapeHtml(creatorLabel(c.createdBy))}">${escapeHtml(creatorMark(c.createdBy))}</span></div>${qty?`<div class="collection-owned-badge">✦ Na coleção · ${qty}x</div>`:''}${c.approvalStatus&&c.approvalStatus!=='approved'?`<div class="td-review-badge">${c.approvalStatus==='pending'?'Aguardando aprovação':'Rejeitada'}</div>`:''}${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${libraryView==='collection'?'Você ainda não possui cartas nesta coleção.':'Nenhuma carta encontrada.'}</div>`;
  document.querySelectorAll('canvas[data-card]').forEach(cv=>{const c=cards.find(x=>x.id===cv.dataset.card);if(c)drawCard(cv,c)});
  if(!list.some(x=>x.id===selectedCardId))selectedCardId=list[0]?.id||null;
  document.querySelectorAll('.cardtile[data-id]').forEach(tile=>tile.classList.toggle('is-selected',tile.dataset.id===selectedCardId));
@@ -3558,8 +3558,9 @@ function updateCardInspector(){
  const c=cards.find(x=>x.id===selectedCardId);
  $('inspectorEmpty').style.display=c?'none':'grid';
  $('inspectorContent').style.display=c?'block':'none';
- if(!c)return;
+ if(!c){if($('tdCardReview'))$('tdCardReview').hidden=true;return;}
  $('selectedCardName').textContent=c.name||'Sem nome';
+ tdRenderCardReview(c);
  $('selectedCardMeta').textContent=[c.type||'Carta',c.rarity||'Sem raridade',c.isNew?'CARTA NOVA':null].filter(Boolean).join(' · ');
  $('selectedCardFaction').innerHTML=sigil(c.faction,20,c.type)+'<span>'+escapeHtml(c.faction||c.type||'Sem facção')+'</span>';
  $('selectedCardStats').innerHTML=(c.type==='Magias'?[['CUSTO',c.cost??0]]:[['CUSTO',c.cost??0],['VIDA',c.life??'—'],['ATAQUE',c.power??'—'],['DEFESA',c.defense??'—']]).map(([label,value])=>'<span><small>'+label+'</small><b>'+escapeHtml(value)+'</b></span>').join('');$('selectedCardStats').classList.toggle('magic-stats',c.type==='Magias');
@@ -3569,6 +3570,16 @@ function updateCardInspector(){
  $('inspectorBackFace').classList.toggle('has-image',!!cardBackArt);
  const tilt=$('inspectorTilt');if(tilt)tilt.style.transform='rotateX(0deg) rotateY(0deg)';
  startInspectorGlint();
+}
+function tdRenderCardReview(c){
+ let box=$('tdCardReview');if(!box){box=document.createElement('div');box.id='tdCardReview';$('selectedCardMeta').after(box)}
+ box.replaceChildren();box.hidden=!isStaff||staffPlayerPreviewMode||!c.approvalStatus||c.approvalStatus==='approved';if(box.hidden)return;
+ const label=document.createElement('strong');label.textContent=c.approvalStatus==='pending'?'Aguardando aprovação':'Carta rejeitada';box.append(label);
+ if(!isAdmin||profileRole!=='admin'||staffCollaboratorPreviewMode)return;
+ for(const [status,title] of [['approved','Aprovar carta'],['rejected','Rejeitar carta']]){
+ if(c.approvalStatus===status)continue;
+ const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=async()=>{if(!isAdmin||profileRole!=='admin'||!confirm(title+'?'))return;box.querySelectorAll('button').forEach(x=>x.disabled=true);try{const {data,error}=await sb.from('cards').update({approval_status:status,updated_by:cloudUser.id,updated_at:new Date().toISOString()}).eq('id',c.id).eq('approval_status',c.approvalStatus).select('approval_status').single();if(error)throw error;if(data.approval_status!==status)throw Error('Alteração não autorizada');c.approvalStatus=status;render();}catch(e){alert('Não foi possível revisar: '+e.message);box.querySelectorAll('button').forEach(x=>x.disabled=false)}};box.append(b);
+ }
 }
 function metallicGoldText(ctx,y,size){return '#c5a36b'}
 function drawEffectRichText(ctx,text,x,y,maxWidth,maxHeight,baseSize,minSize,lineHeight,color){
@@ -4467,7 +4478,7 @@ async function setCardsFromCloud(rows){
   }
   completed++;
   $('cloudStatus').textContent='Online · preparando cartas '+completed+'/'+rows.length+'…';
-  return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
+  return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,approvalStatus:row.approval_status||'approved',image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
  }));
  cards=converted;render();$('cloudStatus').textContent='Online · '+cards.length+' carta(s) sincronizada(s)';
 }
@@ -4826,7 +4837,7 @@ async function tdFlushCardChanges(){
   const converted=await Promise.all((data||[]).map(async row=>{
    const base=row.card_data||{},path=row.image_path||base.imagePath||null;
    let image='';if(path){try{image=await signedImage(path,row.updated_at)}catch(e){console.warn('Imagem da carta:',e)}}
-   return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
+   return {...base,id:row.id,name:row.name,faction:row.faction||base.faction||'',type:row.card_type||base.type||'Criatura',rarity:row.rarity||base.rarity||'Bronze',createdBy:row.created_by||base.createdBy||null,approvalStatus:row.approval_status||'approved',image,imagePath:path,updated:row.updated_at?new Date(row.updated_at).getTime():Date.now()};
   }));
   if(generation!==tdCardSyncGeneration||cloudUser?.id!==uid)return;
   tdCardSyncFailures=0;
