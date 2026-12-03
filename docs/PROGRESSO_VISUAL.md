@@ -31,3 +31,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Próxima ação: validar protótipo, etapa 03. Artes definitivas aguardam marco 05.
 
 - Glossário etapa 03: pesquisa sem acentos, eventos diretos de edição/exclusão, proteção de gravação por perfil e descarte de respostas obsoletas no carregamento. Sem novas consultas ou mudanças de banco. Testes integrais e navegador pendentes; próxima etapa 04 após validação funcional.
+
+- Glossário etapa 04: proporções desktop 20/25/55, espaçamento fluido, alturas mínimas, rolagem interna e layout responsivo em duas/uma coluna. Ajustes CSS localizados nos dois HTMLs. Sem alterações de dados. Conferência visual em navegador e aprovação estrutural (05) pendentes; não iniciar artes.
