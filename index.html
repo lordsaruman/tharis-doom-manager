@@ -4210,6 +4210,7 @@ function codexTabs(){
   '<button class="codex-tab '+(codexActiveTab==='overview'?'active':'')+'" data-codex-tab="overview">VISÃO GERAL</button>'+
   '<button class="codex-tab '+(codexActiveTab==='factions'?'active':'')+'" data-codex-tab="factions">FACÇÕES E BALANCEAMENTO</button>'+
   '<button class="codex-tab '+(codexActiveTab==='production'?'active':'')+'" data-codex-tab="production">PRODUÇÃO</button>'+
+  (tdCanViewUsage()?'<button class="codex-tab '+(codexActiveTab==='usage'?'active':'')+'" data-codex-tab="usage">MONITORAMENTO SUPABASE</button>':'')+
  '</div>';
 }
 function codexCategoryTable(items,type,factions){
@@ -4259,7 +4260,23 @@ function codexFactionDetail(items,faction){
    '<section class="codex-panel"><h3>CARACTERÍSTICAS DAS CRIATURAS</h3>'+codexBars(traitRows)+'</section>'+
   '</div><h4 class="codex-subtitle">ATRIBUTOS SOMADOS · '+escapeHtml(faction.toUpperCase())+'</h4><div class="codex-grid">'+categoryTables+'</div>';
 }
+function tdCanViewUsage(){return !!cloudUser&&isAdmin&&profileRole==='admin'&&!staffPlayerPreviewMode&&!staffCollaboratorPreviewMode}
+async function tdRenderUsage(){
+ if(!tdCanViewUsage()){codexActiveTab='overview';return renderCodex()}
+ const uid=cloudUser.id;
+ $('codexContent').innerHTML=codexTabs()+'<section class="codex-panel"><h3>MONITORAMENTO SUPABASE</h3><button id="tdUsageRefresh">Atualizar leitura</button> <a href="https://supabase.com/dashboard/project/zzwabaaeexidmzyzuvdd" target="_blank" rel="noopener noreferrer">Painel oficial Supabase</a><div id="tdUsageBody" class="codex-empty">Consultando histórico…</div></section>';
+ $('tdUsageRefresh').onclick=()=>tdRenderUsage().catch(console.warn);
+ const target=$('tdUsageBody');
+ const {data,error}=await sb.from('td_usage_snapshots').select('captured_at,db_bytes,storage_bytes,objects,connections').order('captured_at',{ascending:false}).limit(120);
+ if(!tdCanViewUsage()||cloudUser.id!==uid||codexActiveTab!=='usage'||!target.isConnected)return;
+ if(error){target.textContent='Não foi possível carregar: '+error.message;return}
+ if(!data?.length){target.textContent='Aguardando primeira coleta.';return}
+ const last=data[0],mb=n=>Number(n)/1000000,fmt=n=>mb(n).toLocaleString('pt-BR',{maximumFractionDigits:2})+' MB';
+ const series=(key,scale=1)=>data.slice(0,28).reverse().map(x=>({label:new Date(x.captured_at).toLocaleString('pt-BR'),short:new Date(x.captured_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+new Date(x.captured_at).getHours()+'h',value:Math.round(Number(x[key])/scale*100)/100}));
+ target.innerHTML='<p>Última coleta: '+escapeHtml(new Date(last.captured_at).toLocaleString('pt-BR'))+' · coleta a cada 6 horas · histórico de até 180 dias</p><div class="codex-metrics">'+codexMetric('Banco de dados',fmt(last.db_bytes))+codexMetric('Storage registrado',fmt(last.storage_bytes))+codexMetric('Arquivos',last.objects)+codexMetric('Conexões PostgreSQL',last.connections)+'</div><div class="codex-grid">'+[['Banco de dados · MB','db_bytes',1000000],['Storage · MB','storage_bytes',1000000],['Conexões PostgreSQL','connections',1],['Arquivos','objects',1]].map(([label,key,scale])=>'<section class="codex-panel"><h3>'+label+'</h3>'+codexChart(series(key,scale))+'</section>').join('')+'</div><section class="codex-panel" style="margin-top:12px"><h3>FRANQUIAS E FATURAMENTO</h3><p>Tráfego, mensagens Realtime, usuários ativos mensais e custos oficiais: consulte o painel Supabase. Integração de faturamento ainda não configurada.</p><p>Storage calculado pelos metadados; conexões incluem serviços internos. Não equivalem às métricas de faturamento.</p></section><section class="codex-panel" style="margin-top:12px"><h3>OTIMIZAÇÕES REGISTRADAS</h3><p>Monitor de implantação suspenso · consultas periódicas reduzidas · sincronização incremental · cache de imagens · agrupamento de eventos.</p></section>';
+}
 async function renderCodex(){
+ if(codexActiveTab==='usage')return tdRenderUsage();
  const all=cards.slice(),total=all.length,creatures=all.filter(c=>c.type==='Criatura'),magics=all.filter(c=>c.type==='Magias');
  const factions=Array.from(new Set(all.map(c=>c.faction||'Sem facção'))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
  if(!codexActiveFaction||!factions.includes(codexActiveFaction))codexActiveFaction=factions[0]||'';
@@ -5260,7 +5277,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-04">
+<meta name="td-app-version" content="20261203-stability-05">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
