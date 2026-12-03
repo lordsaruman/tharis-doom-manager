@@ -1780,7 +1780,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
    <div class="td-pv1-identity"><button type="button" class="td-pv1-avatar" data-profile-go="settings" aria-label="Editar foto do perfil"><span aria-hidden="true">✦</span><img id="tdPv1Avatar" alt="" hidden></button><div class="td-pv1-name"><div class="td-pv1-name-row"><h2 id="playerWelcome">Meu perfil</h2><button type="button" data-profile-go="settings" aria-label="Editar nome e imagem" title="Editar perfil">✎</button></div><p id="playerEmailLabel">Central do jogador</p><span id="tdProfileRole">Perfil</span><div class="td-pv1-xp"><span>Nível —</span><div><small>EXP · Progressão ainda não disponível</small><div class="td-pv1-xp-track" aria-hidden="true"></div></div></div></div></div>
    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="player-wallet"><strong id="playerBalance">0</strong><span>MOEDAS</span></div><button id="returnManagerBtn" type="button" style="display:none">Voltar ao gerenciador</button></div>
   </div>
-  <section id="tdProfileSummary"><h3>RESUMO DA JORNADA</h3><div class="td-pv1-metrics"><div>Cartas<strong>—</strong></div><div>Decks<strong>—</strong></div><div>Ouro<strong id="tdPv1Gold">—</strong></div><div>Coleção<strong>—</strong></div><div>Nível<strong>—</strong></div></div></section><div class="td-pv1-grid"><section><h3>EVOLUÇÃO DA COLEÇÃO</h3><p>Indicadores previstos na etapa de gráficos.</p><button data-profile-go="collection">Minha coleção</button></section><section><h3>PROGRESSO POR FACÇÃO</h3><p>Gráficos por facção ainda não disponíveis.</p></section><section><h3>PRÓXIMOS OBJETIVOS</h3><p>Metas pessoais ainda não disponíveis.</p></section><section><h3>MEUS PLANOS</h3><button data-profile-go="decks">Meus decks</button> <button data-profile-go="planning">Planejamento</button><p>Metas e decks planejados serão integrados posteriormente.</p></section></div><div class="player-decks-entry"><div><strong>MEUS DECKS</strong><span>Monte, organize e acompanhe seus baralhos em um só lugar.</span></div><button type="button" class="primary" id="openMyDecksBtn">⚔ ABRIR MEUS DECKS</button></div>
+  <section id="tdProfileSummary"><h3>RESUMO DA JORNADA</h3><div class="td-pv1-metrics"><div>Cartas únicas<strong id="tdPv1Cards">—</strong></div><div>Decks<strong id="tdPv1Decks">—</strong></div><div>Ouro<strong id="tdPv1Gold">—</strong></div><div>Coleção<strong id="tdPv1Collection">—</strong></div><div>Nível<strong>—</strong></div></div></section><div class="td-pv1-grid"><section><h3>EVOLUÇÃO DA COLEÇÃO</h3><p>Indicadores previstos na etapa de gráficos.</p><button data-profile-go="collection">Minha coleção</button></section><section><h3>PROGRESSO POR FACÇÃO</h3><p>Gráficos por facção ainda não disponíveis.</p></section><section><h3>PRÓXIMOS OBJETIVOS</h3><p>Metas pessoais ainda não disponíveis.</p></section><section><h3>MEUS PLANOS</h3><button data-profile-go="decks">Meus decks</button> <button data-profile-go="planning">Planejamento</button><p>Metas e decks planejados serão integrados posteriormente.</p></section></div><div class="player-decks-entry"><div><strong>MEUS DECKS</strong><span>Monte, organize e acompanhe seus baralhos em um só lugar.</span></div><button type="button" class="primary" id="openMyDecksBtn">⚔ ABRIR MEUS DECKS</button></div>
   <div class="player-metrics">
    <div class="player-metric"><strong id="playerEarned">0</strong><span>Total recebido</span></div>
    <div class="player-metric"><strong id="playerSpent">0</strong><span>Total gasto</span></div>
@@ -2156,7 +2156,7 @@ function setSector(name){
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
  $('deckLibraryBtn').classList.toggle('active',name==='decks');
- const portal=$('playerPortal');if(portal)portal.style.display=name==='profile'&&cloudUser?'block':'none';if(name==='profile'&&cloudUser){tdPv1RefreshNav();document.querySelector('#tdProfileNav [data-profile-go="overview"]').setAttribute('aria-current','page');$('tdProfileRole').textContent=staffPlayerPreviewMode?'Jogador (prévia)':staffCollaboratorPreviewMode?'Colaborador (prévia)':isAdmin?'Administrador':profileRole==='collaborator'?'Colaborador':'Jogador';tdPv1IdentitySync();}
+ const portal=$('playerPortal');if(portal)portal.style.display=name==='profile'&&cloudUser?'block':'none';if(name==='profile'&&cloudUser){tdPv1RefreshNav();document.querySelector('#tdProfileNav [data-profile-go="overview"]').setAttribute('aria-current','page');$('tdProfileRole').textContent=staffPlayerPreviewMode?'Jogador (prévia)':staffCollaboratorPreviewMode?'Colaborador (prévia)':isAdmin?'Administrador':profileRole==='collaborator'?'Colaborador':'Jogador';tdPv1IdentitySync();tdPv1Metrics();tdPv1EnsurePortal();}
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
  $('roadmapStaffView').style.display=name==='development'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
@@ -2698,8 +2698,8 @@ async function handlePackOpeningAction(){
 }
 async function loadPlayerCollection(){
  if(!cloudUser||!sb){playerCollection=new Map();return}
- const {data,error}=await sb.from('player_card_collection').select('card_id,quantity').eq('user_id',cloudUser.id);
- if(error)throw error;playerCollection=new Map((data||[]).map(row=>[row.card_id,Number(row.quantity)||0]));render();
+ const uid=cloudUser.id;const {data,error}=await sb.from('player_card_collection').select('card_id,quantity').eq('user_id',uid);
+ if(error)throw error;if(cloudUser?.id!==uid)return;playerCollection=new Map((data||[]).map(row=>[row.card_id,Number(row.quantity)||0]));tdPv1CollectionUid=uid;tdPv1Metrics();render();
 }
 async function addCardsToPlayerCollection(cardId,quantity=1){
  if(!cloudUser||!sb)throw new Error('É necessário entrar na conta do jogador.');
@@ -2707,19 +2707,23 @@ async function addCardsToPlayerCollection(cardId,quantity=1){
 }
 window.addCardsToPlayerCollection=addCardsToPlayerCollection;
 async function loadPlayerPortal(){
- if(!cloudUser)return;
+ if(!cloudUser)return;const uid=cloudUser.id;
  const [profile,wallet,transactions]=await Promise.all([sb.from('player_profiles').select('display_name').eq('user_id',cloudUser.id).maybeSingle(),sb.from('player_wallets').select('balance,lifetime_earned,lifetime_spent').eq('user_id',cloudUser.id).maybeSingle(),sb.from('wallet_transactions').select('amount,balance_after,reason,transaction_type,created_at').eq('player_id',cloudUser.id).order('created_at',{ascending:false}).limit(30)]);
- if(profile.error)throw profile.error;if(wallet.error)throw wallet.error;if(transactions.error)throw transactions.error;
+ if(profile.error)throw profile.error;if(wallet.error)throw wallet.error;if(transactions.error)throw transactions.error;if(cloudUser?.id!==uid)return;
  $('playerWelcome').textContent='Olá, '+(profile.data?.display_name||'jogador')+'!';$('playerEmailLabel').textContent=(isStaff?(staffPlayerPreviewMode?'Pré-visualização do perfil de jogador · ':'Área de jogo da equipe · '):'')+(cloudUser.email||'Perfil de jogador');updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  $('returnManagerBtn').style.display=isStaff&&staffPlayerPreviewMode?'inline-block':'none';$('returnManagerBtn').textContent='← VOLTAR AO MODO GERENCIADOR';
  $('playerBalance').textContent=coinFormat(wallet.data?.balance);$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent=wallet.data?coinFormat(wallet.data.balance):'—';$('playerEarned').textContent=coinFormat(wallet.data?.lifetime_earned);$('playerSpent').textContent=coinFormat(wallet.data?.lifetime_spent);updateHeaderPlayerProfile(profile.data?.display_name,wallet.data?.balance);
  const rows=transactions.data||[];
  $('playerTransactions').innerHTML=rows.length?rows.map(tx=>'<div class="player-transaction"><div><strong>'+escapeHtml(tx.reason)+'</strong><small>'+new Date(tx.created_at).toLocaleString('pt-BR')+'</small></div><div style="text-align:right"><span class="'+(tx.amount>0?'positive':'negative')+'">'+(tx.amount>0?'+':'')+coinFormat(tx.amount)+'</span><small>Saldo: '+coinFormat(tx.balance_after)+'</small></div></div>').join(''):'<div class="player-empty">Sua carteira ainda não possui movimentações.</div>';
- await loadPlayerDecks();
+ await loadPlayerDecks();if(cloudUser?.id===uid)tdPv1PortalUid=uid;
 }
 let cachedPlayerDecks=[],activePlayerDeckId=null;
+let tdPv1CollectionUid=null,tdPv1DeckUid=null,tdPv1PortalUid=null,tdPv1PortalPending=null;
+function tdPv1Metrics(){const uid=cloudUser?.id;const fmt=n=>n.toLocaleString("pt-BR");const available=new Set(cards.map(c=>String(c.id)));const owned=[...playerCollection].filter(([id,q])=>q>0&&available.has(String(id))).length;const ready=!!uid&&tdPv1CollectionUid===uid&&cloudLibraryReady; $("tdPv1Cards").textContent=ready?fmt(owned):"—";$("tdPv1Collection").textContent=ready&&available.size? (100*owned/available.size).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"—";$("tdPv1Decks").textContent=uid&&tdPv1DeckUid===uid?fmt(cachedPlayerDecks.filter(d=>d.owner_id===uid).length):"—";}
+function tdPv1EnsurePortal(){const uid=cloudUser?.id;if(!uid||tdPv1PortalUid===uid||tdPv1PortalPending===uid)return;tdPv1PortalPending=uid;loadPlayerPortal().catch(e=>console.warn("Perfil:",e)).finally(()=>{if(tdPv1PortalPending===uid)tdPv1PortalPending=null})}
 function deckCardById(id){return cards.find(card=>String(card.id)===String(id))}
 function renderPlayerDecks(){
+ tdPv1Metrics();
  const list=$('playerDecksList'),editor=$('playerDeckEditor');
  if(!cachedPlayerDecks.length){list.innerHTML='<div class="player-empty">Você ainda não criou nenhum deck.</div>';editor.style.display='none';return}
  list.innerHTML=cachedPlayerDecks.map(deck=>'<div class="player-admin-row" style="grid-template-columns:1fr auto auto"><div><strong>'+escapeHtml(deck.name)+'</strong><small>'+((deck.cards||[]).reduce((sum,item)=>sum+(Number(item.quantity)||0),0))+' carta(s)</small></div><button type="button" data-deck-open="'+deck.id+'">Abrir</button><button type="button" class="danger" data-deck-delete="'+deck.id+'">Excluir</button></div>').join('');
@@ -2732,9 +2736,9 @@ function renderPlayerDecks(){
 }
 async function loadPlayerDecks(){
  if(!cloudUser||!sb)return;
- const {data,error}=await sb.from('player_decks').select('id,owner_id,name,format,cards,created_at,updated_at').order('updated_at',{ascending:false});
- if(error)throw error;
- cachedPlayerDecks=data||[];
+ const uid=cloudUser.id;const {data,error}=await sb.from('player_decks').select('id,owner_id,name,format,cards,created_at,updated_at').eq('owner_id',uid).order('updated_at',{ascending:false});
+ if(error)throw error;if(cloudUser?.id!==uid)return;
+ cachedPlayerDecks=data||[];tdPv1DeckUid=uid;
  if(!activePlayerDeckId||!cachedPlayerDecks.some(deck=>deck.id===activePlayerDeckId))activePlayerDeckId=cachedPlayerDecks[0]?.id||null;
  renderPlayerDecks();
 }
@@ -3174,7 +3178,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('#fa
 function render(){
  // Enquanto o Supabase verifica a sessão e carrega as cartas, callbacks de imagens não podem exibir o cache local.
  if(sb&&!cloudLibraryReady)return;
- expireNewCardFlags();
+ tdPv1Metrics();expireNewCardFlags();
  refreshSelects();
  $('statCards').textContent=cards.length;
  $('statTypes').textContent=new Set(cards.map(c=>c.type).filter(Boolean)).size;
@@ -4852,7 +4856,7 @@ async function handleSession(session){
  $('authBtn').textContent=cloudUser?(isPlayer?'Perfil do jogador':'Conta · '+(cloudUser.email||'conectada')):'Entrar';$('logoutBtn').style.display=cloudUser?'inline-block':'none';updateHeaderPlayerProfile(cloudUser?.user_metadata?.display_name,0);
  if(isPlayer){document.body.classList.add('player-mode');$('playerPortal').style.display='none';}
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
- libraryView='library';collectionHighlight=false;playerCollection=new Map();$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent='—';
+ libraryView='library';collectionHighlight=false;playerCollection=new Map();tdPv1CollectionUid=tdPv1DeckUid=tdPv1PortalUid=tdPv1PortalPending=null;cachedPlayerDecks=[];activePlayerDeckId=null;tdPv1Metrics();$('tdPv1Gold').textContent=$('tdPv1ResourceGold').textContent='—';
  if(cloudUser&&isPlayer){
   try{await loadCloudCards();await loadPlayerCollection();await loadStorefrontConfig();await loadPlayerPortal();$('cloudStatus').textContent='Área de jogo'}
   catch(error){$('playerTransactions').innerHTML='<div class="player-empty">Não foi possível carregar o perfil: '+escapeHtml(error.message)+'</div>';console.error(error)}
@@ -4883,7 +4887,7 @@ async function handleSession(session){
  }else{
   stopCardsRealtime();tdStopPresence();cards=[];collaboratorDirectory={};await loadPersonalNotes();defaultCardArt='';cardBackArt='';$('cloudStatus').textContent='Entre para acessar a biblioteca compartilhada';
  }
- cloudLibraryReady=true;if(!isPlayer)render();
+ cloudLibraryReady=true;tdPv1Metrics();if(!isPlayer)render();
  if(isAdmin&&$('sector-admin').classList.contains('active'))loadPlayers().catch(e=>console.warn('Jogadores:',e));
  if(cloudUser&&$('cloudStatus').textContent==='Erro na sincronização')$('library').innerHTML='<div class="empty" style="grid-column:1/-1">Não foi possível sincronizar a biblioteca: '+escapeHtml($('authMessage').textContent.replace('Falha ao carregar biblioteca: ',''))+'</div>';
 }
@@ -5312,7 +5316,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-02">
+<meta name="td-app-version" content="20261203-profile-v1-03">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
