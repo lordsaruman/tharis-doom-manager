@@ -4963,7 +4963,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-01">
+<meta name="td-app-version" content="20261203-02">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5613,4 +5613,22 @@ const originalRender=renderStoreRows;renderStoreRows=function(...args){const res
 document.getElementById('tdShopFavorite').addEventListener('click',()=>{const p=selectedStorePackage;if(!p)return;const set=read(),k=id(p);if(set.has(k))set.delete(k);else set.add(k);try{localStorage.setItem(key(),JSON.stringify([...set]))}catch(e){alert('Não foi possível salvar os favoritos neste navegador.')}refresh()});
 document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;only=b.dataset.filter==='favorites';document.querySelectorAll('#tdShopNav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh()});refresh();
 })();
+</script><style id="td-shop-integrated-v2">
+#sector-store .store-category-row{background:none!important;min-height:0!important;padding:10px 0!important;border:0!important}
+#sector-store .store-category-heading,#sector-store .store-row-admin{position:static!important;width:auto!important;margin:0 0 8px!important}
+#sector-store .player-store-products{position:relative!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;width:100%!important;margin:0!important;padding:0 10.1%!important;transform:none!important;box-sizing:border-box;aspect-ratio:2/1;background:url('assets/identidade-visual-loja/lote-10-cenario-integrado/cenario-expositores.webp') center/100% 100% no-repeat;align-items:stretch!important;container-type:inline-size}
+#sector-store .store-pack-card{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;min-width:0;grid-row:1}
+#sector-store .store-pack-card:nth-child(1){grid-column:1}#sector-store .store-pack-card:nth-child(2){grid-column:2}#sector-store .store-pack-card:nth-child(3){grid-column:3}
+#sector-store .store-pack-art{position:absolute!important;top:23%;height:41%!important;width:90%;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;display:flex!important;justify-content:center;align-items:flex-end}
+#sector-store .store-pack-art:before,#sector-store .store-pack-art:after{display:none!important}
+#sector-store .store-pack-image{height:100%!important;width:100%!important;max-height:100%!important;max-width:100%!important;object-fit:contain;object-position:center bottom}
+#sector-store .store-price-button{position:absolute;top:81%;width:90%;min-height:0!important;height:9%;padding:0 5px!important;margin:0!important;font-size:clamp(8px,1.7cqw,16px);background-size:100% 100%!important}
+#sector-store .store-pack-admin{position:absolute;top:91%;margin:0!important;width:95%;text-align:center}
+#sector-store .store-pack-admin button{font-size:clamp(8px,1.4cqw,12px);padding:2px 5px;min-height:0}
+#sector-store .store-pack-card[hidden]{display:none!important}
+#sector-store .store-pack-card.selected .store-pack-image{filter:drop-shadow(0 0 8px #fff0ad)}
+#sector-store .td-shop-flag{position:absolute;top:17%;width:7%;height:35%;object-fit:contain;pointer-events:none;z-index:2}
+#sector-store .td-shop-flag.left{left:32%}#sector-store .td-shop-flag.right{right:32%}
+</style><script id="td-shop-integrated-flags">
+(function(){const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);const names=[['kalasiria','kalassiria','kalasiria'],['monte-celestia','monte celestia'],['baator','baator'],['caras-galadhon','caras galadhon'],['yalugoth','yalugoth'],['thay','thay'],['baldurs-gate',"baldur's gate",'baldurs gate']];for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(!el)continue;const label=(row.title+' '+row.id).toLowerCase();const faction=names.find(n=>n.slice(1).some(s=>label.includes(s))||label.includes(n[0]));if(!faction)continue;for(const side of ['left','right']){const img=document.createElement('img');img.className='td-shop-flag '+side;img.alt='';img.src='assets/identidade-visual-loja/lote-04-expositores/bandeira-'+faction[0]+'.png';el.appendChild(img)}}return out};renderStoreRows()})();
 </script></body></html>
