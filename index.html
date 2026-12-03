@@ -1812,7 +1812,7 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
 <div class="field store-row-field"><label for="storeEditRowName">Nome da fileira</label><input id="storeEditRowName" maxlength="60"></div>
 <div class="field store-row-field"><label for="storeEditRowKicker">Texto auxiliar</label><input id="storeEditRowKicker" maxlength="100"></div>
 <div class="field store-row-field span2"><label for="storeEditBanner">Imagem de fundo (caminho ou URL)</label><input id="storeEditBanner" placeholder="assets/insignias/back-faccao.jpg"><small class="hint">Envie a arte pelo Gerenciador de Imagens, na pasta imagens-loja ou insignias, e cole o caminho aqui.</small></div>
-<div class="store-row-field span2 store-row-controls">
+<div class="store-row-field span2" id="tdFlagEditor"><h4>Bandeiras da fileira</h4><div class="td-flag-grid"><fieldset class="td-flag-fields"><legend>Bandeira esquerda</legend><label>Facção<select id="tdFlagleft"><option value="">Sem bandeira</option><option value="kalasiria">Kalasiria</option><option value="monte-celestia">Monte Celestia</option><option value="baator">Baator</option><option value="caras-galadhon">Caras Galadhon</option><option value="yalugoth">Yalugoth</option><option value="thay">Thay</option><option value="baldurs-gate">Baldur's Gate</option></select></label><label>Posição horizontal<input type="range" id="tdFlagleftx" min="0" max="100" value="37"></label><label>Posição vertical<input type="range" id="tdFlaglefty" min="0" max="70" value="17"></label><label>Escala<input type="range" id="tdFlagleftscale" min="50" max="150" value="100"></label><button type="button" id="tdFlagResetleft">Restaurar posição</button></fieldset><fieldset class="td-flag-fields"><legend>Bandeira direita</legend><label>Facção<select id="tdFlagright"><option value="">Sem bandeira</option><option value="kalasiria">Kalasiria</option><option value="monte-celestia">Monte Celestia</option><option value="baator">Baator</option><option value="caras-galadhon">Caras Galadhon</option><option value="yalugoth">Yalugoth</option><option value="thay">Thay</option><option value="baldurs-gate">Baldur's Gate</option></select></label><label>Posição horizontal<input type="range" id="tdFlagrightx" min="0" max="100" value="63"></label><label>Posição vertical<input type="range" id="tdFlagrighty" min="0" max="70" value="17"></label><label>Escala<input type="range" id="tdFlagrightscale" min="50" max="150" value="100"></label><button type="button" id="tdFlagResetright">Restaurar posição</button></fieldset></div><div id="tdFlagPreview"></div></div><div class="store-row-field span2 store-row-controls">
  <div class="field"><label for="storeEditBannerX">Posição horizontal do banner</label><div class="store-range-line"><input id="storeEditBannerX" type="range" min="0" max="100" value="50"><output id="storeEditBannerXValue">50%</output></div></div>
  <div class="field"><label for="storeEditBannerY">Posição vertical do banner</label><div class="store-range-line"><input id="storeEditBannerY" type="range" min="0" max="100" value="50"><output id="storeEditBannerYValue">50%</output></div></div>
  <div class="field"><label for="storeEditBannerZoom">Ampliação da imagem</label><div class="store-range-line"><input id="storeEditBannerZoom" type="range" min="100" max="180" value="100"><output id="storeEditBannerZoomValue">100%</output></div></div>
@@ -5016,7 +5016,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-06">
+<meta name="td-app-version" content="20261203-07">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5683,7 +5683,22 @@ document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.targ
 #sector-store .td-shop-flag{position:absolute;top:17%;width:7%;height:35%;object-fit:contain;pointer-events:none;z-index:2}
 #sector-store .td-shop-flag.left{left:32%}#sector-store .td-shop-flag.right{right:32%}
 </style><script id="td-shop-integrated-flags">
-(function(){const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);const names=[['kalasiria','kalassiria','kalasiria'],['monte-celestia','monte celestia'],['baator','baator'],['caras-galadhon','caras galadhon'],['yalugoth','yalugoth'],['thay','thay'],['baldurs-gate',"baldur's gate",'baldurs gate']];for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(!el)continue;const label=(row.title+' '+row.id).toLowerCase();const faction=names.find(n=>n.slice(1).some(s=>label.includes(s))||label.includes(n[0]));if(!faction)continue;for(const side of ['left','right']){const img=document.createElement('img');img.className='td-shop-flag '+side;img.alt='';img.src='assets/identidade-visual-loja/lote-04-expositores/bandeira-'+faction[0]+'.png';el.appendChild(img)}}return out};renderStoreRows()})();
+(function(){
+const opts=["","kalasiria","monte-celestia","baator","caras-galadhon","yalugoth","thay","baldurs-gate"], sides=['left','right'], base='assets/identidade-visual-loja/lote-11-bandeiras/bandeira-';
+const defaults=(s,row)=>{const label=(row.title+' '+row.id).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');return {faction:opts.find(x=>x&&label.includes(x.replace(/-/g,'')))||(label.includes('kalassiria')?'kalasiria':''),x:s==='left'?37:63,y:17,scale:100}};
+const config=(s,row)=>({...defaults(s,row),...(row.flags?.[s]||{})});
+const clamp=(v,min,max,f)=>Number.isFinite(Number(v))?Math.min(max,Math.max(min,Number(v))):f;
+function paint(el,s,v){if(!opts.includes(v.faction)||!v.faction)return;const img=document.createElement('img');img.className='td-shop-flag';img.alt='';img.src=base+v.faction+'.png';img.style.cssText='left:'+clamp(v.x,0,100,50)+'%;right:auto;top:'+clamp(v.y,0,70,17)+'%;height:'+(35*clamp(v.scale,50,150,100)/100)+'%;width:auto;max-width:14%;transform:translateX(-50%);object-fit:contain';el.appendChild(img)}
+const old=renderStoreRows;renderStoreRows=function(...args){const out=old.apply(this,args);for(const row of storeVisibleRows()){const el=document.querySelector('[data-store-row="'+CSS.escape(row.id)+'"] .player-store-products');if(el)sides.forEach(s=>paint(el,s,config(s,row)))}return out};
+function read(s){return {faction:$('tdFlag'+s).value,x:Number($('tdFlag'+s+'x').value),y:Number($('tdFlag'+s+'y').value),scale:Number($('tdFlag'+s+'scale').value)}}
+function fill(s,v){$('tdFlag'+s).value=v.faction;for(const k of ['x','y','scale'])$('tdFlag'+s+k).value=v[k]}
+function preview(){const el=$('tdFlagPreview');el.replaceChildren();sides.forEach(s=>paint(el,s,read(s)))}
+const open=openStoreEditor;openStoreEditor=function(type,rowId,packId){const out=open.apply(this,arguments);if(type==='row'&&findStoreRow(rowId)){sides.forEach(s=>fill(s,config(s,findStoreRow(rowId))));preview()}return out};
+$('tdFlagEditor').addEventListener('input',preview);$('tdFlagEditor').addEventListener('change',preview);
+sides.forEach(s=>$('tdFlagReset'+s).addEventListener('click',()=>{const v=read(s);fill(s,{...defaults(s,{title:'',id:''}),faction:v.faction});preview()}));
+$('storeEditorForm').addEventListener('submit',()=>{if(!isStaff||staffPlayerPreviewMode||storeEditorContext?.type!=='row')return;const row=findStoreRow(storeEditorContext.rowId);if(row)row.flags=Object.fromEntries(sides.map(s=>[s,read(s)]))},true);
+renderStoreRows();
+})();
 </script><style id="td-shop-position-fix">
 #sector-store .player-store-products{display:block!important;position:relative!important;left:0!important;top:0!important;padding:0!important;height:auto!important;aspect-ratio:2/1;container-type:inline-size}
 #sector-store .player-store-products>.store-pack-card{position:absolute!important;top:0!important;bottom:0!important;height:100%!important;width:26%!important;transform:none!important;overflow:visible!important;display:block!important}
@@ -5722,4 +5737,4 @@ document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.targ
 #sector-store .store-category-heading{padding:12px 16px;background:#18130e;border:1px solid #74572f;border-radius:5px}
 @media(max-width:950px){#sector-store .player-store-layout{grid-template-columns:minmax(0,1fr)!important}#sector-store .store-detail-panel{width:100%}}
 @media(max-width:560px){#sector-store .player-store-heading{flex-direction:column;align-items:stretch}#sector-store .store-balance{min-width:0}}
-</style></body></html>
+</style><style id="td-shop-flag-editor-css">.td-flag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.td-flag-fields{min-width:0;border:1px solid #98703a;padding:12px}.td-flag-fields label{display:grid;gap:5px;margin:8px 0}.td-flag-fields select,.td-flag-fields input{width:100%}#tdFlagPreview{position:relative;aspect-ratio:2/1;background:url('assets/identidade-visual-loja/lote-10-cenario-integrado/cenario-expositores.webp') center/contain no-repeat;margin-top:12px}#tdFlagPreview .td-shop-flag{position:absolute;pointer-events:none} @media(max-width:550px){.td-flag-grid{grid-template-columns:1fr}}</style></body></html>
