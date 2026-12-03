@@ -1773,13 +1773,13 @@ body.td-collaborator-preview-mode #teamBtn,body.td-collaborator-preview-mode #as
   <section id="sector-store" class="sector-view store-sector"><div class="store-sector-inner"><section class="player-store-section" id="playerStoreSection">
    <div class="player-store-heading"><div><span class="store-kicker">MERCADO DE THARIS</span><h3>LOJA DE PACOTES</h3><p>Escolha um selo e descubra os tesouros que podem despertar.</p></div><div class="store-balance"><span>SEU TESOURO</span><strong><span id="storeGoldBalance">0</span> ✦</strong></div></div>
 <div class="store-admin-toolbar" id="storeAdminToolbar" style="display:none"><div><strong>EDITOR DA LOJA</strong><small>Estas ferramentas aparecem somente para administradores e colaboradores.</small></div><div class="store-admin-actions"><button type="button" id="storeAddRowBtn">＋ Adicionar fileira</button><button type="button" id="storeSaveDraftBtn">Salvar rascunho</button><button type="button" class="primary" id="storePublishBtn">Publicar loja</button></div><span id="storeAdminStatus" role="status">Editando rascunho</span></div>
-      <div class="player-store-layout">
+      <nav id="tdShopNav" aria-label="Categorias da loja"><button type="button" data-filter="all" aria-pressed="true">PACOTES</button><button type="button" data-filter="favorites" aria-pressed="false">FAVORITOS</button></nav><p id="tdShopEmpty" hidden>Nenhum pacote favoritado.</p><div class="player-store-layout">
     <div class="store-categories" id="storeCategories"></div>
     <aside class="store-detail-panel" id="storeDetailPanel">
-     <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
+     <div class="store-detail-ornament">✦ ━━━━━ ✦</div><span class="store-kicker">DETALHES DO PACOTE</span><img id="tdShopPreview" alt="Pré-visualização do pacote" hidden><h4 id="storeDetailName">Relíquias Antigas</h4><p id="storeDetailDescription">Uma seleção de cartas para iniciar sua jornada pelas terras de Tharis.</p>
      <div class="store-detail-facts"><div><span>CONTEÚDO</span><strong>5 cartas</strong></div><div><span>PREÇO</span><strong id="storeDetailPrice">100 ouro</strong></div></div>
      <h5>CHANCES DE RARIDADE</h5><div id="storeRarityRates" class="store-rarity-rates"><div><span>Comum</span><b>65%</b></div><div><span>Incomum</span><b>25%</b></div><div><span>Rara</span><b>8%</b></div><div><span>Épica</span><b>1,8%</b></div><div><span>Lendária</span><b>0,2%</b></div></div>
-     <button type="button" class="store-buy-button" id="storeBuyButton">COMPRAR E ABRIR PACOTE</button><small class="store-disclaimer">Abertura oficial: o ouro será debitado e as cartas serão adicionadas à sua coleção.</small>
+     <button type="button" class="store-buy-button" id="storeBuyButton">COMPRAR E ABRIR PACOTE</button><button type="button" id="tdShopFavorite" aria-pressed="false">FAVORITAR PACOTE</button><small class="store-disclaimer">Abertura oficial: o ouro será debitado e as cartas serão adicionadas à sua coleção.</small>
     </aside>
    </div>
   </section></div></section>
@@ -4963,7 +4963,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261202-19">
+<meta name="td-app-version" content="20261203-01">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
@@ -5580,4 +5580,37 @@ body>.sector-nav>button[data-sector="library"]:not(#deckTestNavBtn){translate:0 
 #sector-library #factionLegend .faction-filter-button .sigil-img{width:21px!important;height:21px!important;flex-shrink:0}
 #sector-library #factionLegend .faction-filter-button>span:last-child{white-space:nowrap!important;overflow-wrap:normal!important}
 </style>
-</body></html>
+<style id="td-shop-art-v1">
+#sector-store .player-store-section{background:#100e0d url('assets/identidade-visual-loja/lote-01-estrutura/background-loja.webp') repeat;border:2px solid #a77b35;box-shadow:inset 0 0 25px #000;padding:18px}
+#sector-store .player-store-heading{min-height:145px;padding:24px 30px;background:linear-gradient(90deg,#080706dd,transparent),url('assets/identidade-visual-loja/lote-02-banners/banner-loja.webp') center/cover;border:1px solid #b78a42}
+#sector-store .store-balance{background:url('assets/identidade-visual-loja/lote-02-banners/painel-tesouro.png') center/100% 100%;padding:24px}
+#tdShopNav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#tdShopNav button{flex:1;min-width:120px;min-height:48px;background:url('assets/identidade-visual-loja/lote-03-menu/botao-normal.png') center/100% 100%;border:0;color:#f4dfae;font-weight:bold}#tdShopNav button[aria-pressed=true]{background-image:url('assets/identidade-visual-loja/lote-03-menu/botao-ativo.png')}
+#sector-store .store-category-row{border:1px solid #8e6835;padding:18px 12px;background-color:#100d0b;background-repeat:no-repeat}
+#sector-store .store-pack-card{position:relative;background: url('assets/identidade-visual-loja/lote-04-expositores/parede-nicho.webp') center/cover;border:1px solid #77572b;padding:8px}
+#sector-store .store-pack-art{background:url('assets/identidade-visual-loja/lote-04-expositores/arco-expositor.png') center/100% 100% no-repeat!important;padding:12px 12px 42px;isolation:isolate}
+#sector-store .store-pack-art:after{display:block!important;content:"";position:absolute;inset:auto 5% 0;height:27%;background:url('assets/identidade-visual-loja/lote-04-expositores/pedestal-base.png') center/contain no-repeat;z-index:-1;opacity:1}
+#sector-store .store-pack-image{max-width:85%;max-height:85%;object-fit:contain;filter:drop-shadow(0 0 10px #e4a84b66)}
+#sector-store .store-pack-card.selected{border-color:#f4d38b;box-shadow:0 0 12px #b8874166}
+#sector-store .store-price-button,#sector-store .store-buy-button,#tdShopFavorite{background:url('assets/identidade-visual-loja/lote-05-botoes/botao-comprar.png') center/100% 100%;color:#fff1c8;border:0;min-height:48px;padding:12px 20px}
+#tdShopFavorite{background-image:url('assets/identidade-visual-loja/lote-05-botoes/botao-favoritar.png');width:100%}
+#sector-store .store-detail-panel{background:#100e0d;border:2px solid #a77b35;padding:18px;align-self:start}
+#tdShopPreview{width:100%;height:160px;object-fit:contain;background:url('assets/identidade-visual-loja/lote-06-detalhes/portal-destaque.png') center/contain no-repeat;padding:20px 35px 30px;box-sizing:border-box}
+#sector-store .store-detail-facts{border-block:1px solid #a77b35;padding:10px 0}
+#storeEditorModal .store-editor-dialog{background:#100e0d url('assets/identidade-visual-loja/lote-01-estrutura/background-loja.webp') repeat;border:2px solid #b78a42}
+#storeEditorModal .dialog-head{background:url('assets/identidade-visual-loja/lote-08-editor/painel-administrativo.png') center top/100% auto no-repeat}
+#packOpeningStage .pack-opening-sparks{background:url('assets/identidade-visual-loja/lote-09-efeitos-visuais/explosao-energia.png') center/contain no-repeat}
+#sector-store [hidden]{display:none!important}
+@media(max-width:850px){#sector-store .player-store-layout{grid-template-columns:1fr}#sector-store .player-store-heading{padding:18px;min-height:110px}}
+</style><script id="td-shop-favorites-v1">
+(function(){
+let only=false;
+const key=()=> 'td-shop-favorites:'+ (typeof cloudUser!=='undefined'&&cloudUser?.id||'guest');
+function read(){try{return new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){return new Set()}}
+const id=p=>JSON.stringify([p.rowId,p.id]);
+function refresh(){const set=read(),p=typeof selectedStorePackage!=='undefined'?selectedStorePackage:null,b=document.getElementById('tdShopFavorite'),img=document.getElementById('tdShopPreview');if(b){b.disabled=!p;b.textContent=p&&set.has(id(p))?'REMOVER DOS FAVORITOS':'FAVORITAR PACOTE';b.setAttribute('aria-pressed',String(!!p&&set.has(id(p))))}if(img){img.hidden=!p?.image;if(p?.image&&img.getAttribute('src')!==p.image)img.src=p.image}document.querySelectorAll('#storeCategories .store-pack-card').forEach(el=>{el.hidden=only&&!set.has(JSON.stringify([el.dataset.category,el.dataset.pack]))});document.querySelectorAll('#storeCategories .store-category-row').forEach(el=>{el.hidden=only&&!el.querySelector('.store-pack-card:not([hidden])')});const empty=document.getElementById('tdShopEmpty');if(empty)empty.hidden=!only||!!document.querySelector('#storeCategories .store-pack-card:not([hidden])')}
+const originalSelect=selectStorePackage;selectStorePackage=function(...args){const result=originalSelect.apply(this,args);refresh();return result};
+const originalRender=renderStoreRows;renderStoreRows=function(...args){const result=originalRender.apply(this,args);refresh();return result};
+document.getElementById('tdShopFavorite').addEventListener('click',()=>{const p=selectedStorePackage;if(!p)return;const set=read(),k=id(p);if(set.has(k))set.delete(k);else set.add(k);try{localStorage.setItem(key(),JSON.stringify([...set]))}catch(e){alert('Não foi possível salvar os favoritos neste navegador.')}refresh()});
+document.getElementById('tdShopNav').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;only=b.dataset.filter==='favorites';document.querySelectorAll('#tdShopNav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh()});refresh();
+})();
+</script></body></html>
