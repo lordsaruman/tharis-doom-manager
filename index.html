@@ -3034,7 +3034,7 @@ async function uploadSharedVisual(dataUrl,path){
 async function loadVisualSettings(){
  defaultCardArt='';cardBackArt='';defaultCardArtPath=null;cardBackArtPath=null;
  if(!cloudUser||!sb)return;
- const {data,error}=await sb.from('manager_settings').select('settings').eq('id','global').maybeSingle();
+ const {data,error}=await sb.from('manager_settings').select('settings,updated_at').eq('id','global').maybeSingle();
  if(error)throw error;
  const cfg=data?.settings||{};
  defaultCardArtPath=cfg.defaultCardArtPath||null;cardBackArtPath=cfg.cardBackArtPath||null;
@@ -3047,8 +3047,8 @@ async function loadVisualSettings(){
    localStorage.removeItem(VISUAL_KEY);
   }catch(migrationError){console.warn('Não foi possível migrar as configurações visuais locais:',migrationError)}
  }
- if(defaultCardArtPath&&!defaultCardArt)defaultCardArt=await signedImage(defaultCardArtPath);
- if(cardBackArtPath&&!cardBackArt)cardBackArt=await signedImage(cardBackArtPath);
+ if(defaultCardArtPath&&!defaultCardArt)defaultCardArt=await signedImage(defaultCardArtPath,data?.updated_at);
+ if(cardBackArtPath&&!cardBackArt)cardBackArt=await signedImage(cardBackArtPath,data?.updated_at);
  if($('defaultCardArtPreview')){if(defaultCardArt)$('defaultCardArtPreview').src=defaultCardArt;else $('defaultCardArtPreview').removeAttribute('src')}
  if($('cardBackPreview')){if(cardBackArt)$('cardBackPreview').src=cardBackArt;else $('cardBackPreview').removeAttribute('src')}
 }
@@ -3058,10 +3058,11 @@ async function saveVisualSettings(){
   if(defaultCardArt.startsWith('data:'))defaultCardArtPath=await uploadSharedVisual(defaultCardArt,'shared/visuals/default-card-art.'+(defaultCardArt.startsWith('data:image/png')?'png':'jpg'));
   if(cardBackArt.startsWith('data:'))cardBackArtPath=await uploadSharedVisual(cardBackArt,'shared/visuals/card-back-art.'+(cardBackArt.startsWith('data:image/png')?'png':'jpg'));
   const settings={defaultCardArtPath:defaultCardArtPath||null,cardBackArtPath:cardBackArtPath||null};
-  const {error}=await sb.from('manager_settings').upsert({id:'global',settings,updated_by:cloudUser.id,updated_at:new Date().toISOString()});
+  const visualRevision=new Date().toISOString();
+  const {error}=await sb.from('manager_settings').upsert({id:'global',settings,updated_by:cloudUser.id,updated_at:visualRevision});
   if(error)throw error;
-  if(defaultCardArtPath)defaultCardArt=await signedImage(defaultCardArtPath);
-  if(cardBackArtPath)cardBackArt=await signedImage(cardBackArtPath);
+  if(defaultCardArtPath)defaultCardArt=await signedImage(defaultCardArtPath,visualRevision);
+  if(cardBackArtPath)cardBackArt=await signedImage(cardBackArtPath,visualRevision);
   return true;
  }catch(error){console.error('Não foi possível salvar configurações compartilhadas:',error);$('cardVisualsStatus').textContent='Falha ao salvar na nuvem: '+error.message;return false}
 }
@@ -3922,7 +3923,7 @@ async function save(){
    const payload={id:c.id,name:c.name,faction:c.faction||null,card_type:c.type||null,rarity:c.rarity||null,card_data:{...c,image:'',imagePath:path,createdBy:c.createdBy||null},image_path:path,...(isNewRecord?{created_by:cloudUser.id}:{}),updated_by:cloudUser.id,updated_at:new Date().toISOString()};
    const {error}=await sb.from('cards').upsert(payload);
    if(error)throw error;
-   c.imagePath=path;c.image=path?await signedImage(path):'';const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);
+   c.imagePath=path;c.image=path?await signedImage(path,payload.updated_at):'';const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=c;else cards.push(c);
    render();$('modal').classList.remove('open');$('cloudStatus').textContent='Online · sincronizado';
   }catch(error){console.error(error);alert('Não foi possível salvar online: '+(error.message||error));}
   finally{$('saveBtnBottom').disabled=false;$('saveBtnBottom').textContent='Salvar carta'}
@@ -4770,7 +4771,7 @@ async function tdAccessLoad(){
 $('tdAccessRefresh').onclick=tdAccessLoad;$('tdAccessRole').onchange=tdAccessLoad;$('tdAccessPeriod').onchange=tdAccessLoad;$('tdAccessSearch').onchange=tdAccessLoad;
 async function handleSession(session){
  clearInterval(tdAccessTimer);clearInterval(tdAccessAdminTimer);tdAccessNotifyPrevious=null;if(cloudUser?.id!==session?.user?.id){tdAccessId=null;tdAccessUid=null} $('tdAccessPanel').style.display='none';
- cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id)stopCardsRealtime();
+ cloudLibraryReady=false;if(cloudUser?.id!==session?.user?.id){stopCardsRealtime();tdSignedImageCache.clear();}
  cloudUser=session?.user||null;isAdmin=false;isPlayer=false;isStaff=false;staffPlayerPreviewMode=false;staffCollaboratorPreviewMode=false;staffPreviewWasAdmin=false;profileRole=null;tdStopPresence();document.body.classList.remove('td-collaborator-preview-mode');$('tdAnnouncementForm').style.display='none';document.body.classList.remove('player-mode');
  if(cloudUser){
   $('authModal').classList.remove('open');$('cloudStatus').textContent='Online · verificando acesso…';
@@ -5242,7 +5243,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-stability-02">
+<meta name="td-app-version" content="20261203-stability-03">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
