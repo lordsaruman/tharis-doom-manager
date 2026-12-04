@@ -2332,6 +2332,7 @@ async function dvEditorList(){if(!isAdmin||staffPlayerPreviewMode||staffCollabor
 function dvEditorFill(p){dvEditId=p?.id||null;for(const k of ['title','summary','body','cover_url','category','status'])$('dvField_'+k).value=p?.[k]??({category:'devlog',status:'draft'}[k]||'');$('dvField_featured').checked=!!p?.featured}
 function dvInitEditor(){const dialog=document.createElement('dialog');dialog.id='dvEditor';dialog.style.cssText='width:min(850px,94vw);max-height:90vh;overflow:auto;background:#201a13;color:#e7c47f;border:1px solid #98733e;padding:24px';dialog.innerHTML='<h2>Central Editorial</h2><button type="button" id="dvEditorClose">Fechar</button> <button type="button" id="dvEditorNew">Nova publicação</button><div id="dvEditorList" style="margin:12px 0"></div><form id="dvEditorForm" style="display:grid;gap:10px"><label>Título<input required maxlength="160" id="dvField_title"></label><label>Categoria<select id="dvField_category"><option value="devlog">Devlog</option><option value="bastidores">Bastidores</option></select></label><label>Capa (URL HTTPS)<input id="dvField_cover_url" type="url"></label><label>Resumo<textarea id="dvField_summary" rows="2"></textarea></label><label>Conteúdo<textarea id="dvField_body" rows="7"></textarea></label><label>Status<select id="dvField_status"><option value="draft">Rascunho</option><option value="published">Publicado</option><option value="archived">Arquivado</option></select></label><label><input type="checkbox" id="dvField_featured"> Destaque</label><button class="primary" type="submit">Salvar publicação</button><p id="dvEditorStatus" aria-live="polite"></p></form>';document.body.appendChild(dialog);$('dvEditorOpen').onclick=async()=>{if(!isAdmin||staffPlayerPreviewMode||staffCollaboratorPreviewMode)return;dialog.showModal();dvEditorFill(null);try{await dvEditorList()}catch(e){$('dvEditorStatus').textContent=e.message}};$('dvEditorClose').onclick=()=>dialog.close();$('dvEditorNew').onclick=()=>dvEditorFill(null);$('dvEditorList').onclick=e=>{const b=e.target.closest('[data-dv-edit]');if(b)dvEditorFill(dvAdminRows.find(p=>p.id===b.dataset.dvEdit))};$('dvEditorForm').onsubmit=async e=>{e.preventDefault();if(!isAdmin||staffPlayerPreviewMode||staffCollaboratorPreviewMode)return;const button=e.target.querySelector('[type=submit]');button.disabled=true;try{const p={};for(const k of ['title','summary','body','cover_url','category','status'])p[k]=$('dvField_'+k).value.trim();p.featured=$('dvField_featured').checked;p.updated_at=new Date().toISOString();p.published_at=p.status==='published'?(dvAdminRows.find(x=>x.id===dvEditId)?.published_at||p.updated_at):null;const q=dvEditId?sb.from('devlog_posts').update(p).eq('id',dvEditId):sb.from('devlog_posts').insert(p);const {data,error}=await q.select('id').single();if(error)throw error;dvEditId=data.id;$('dvEditorStatus').textContent='Publicação salva.';dvLoaded=0;await dvEditorList();await dvLoad(true)}catch(err){$('dvEditorStatus').textContent=err.message}finally{button.disabled=false}};$('dvPrev').onclick=()=>{dvIndex=(dvIndex+Math.max(1,dvCache.filter(p=>p.featured).length)-1)%Math.max(1,dvCache.filter(p=>p.featured).length);dvRenderFeatured()};$('dvNext').onclick=()=>{dvIndex++;dvRenderFeatured()}}
 function setSector(name){
+ if(tdHomeHost&&name!=='library')return;
  if(tdRecoveryActive&&name!=='library')return;
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test','decks'].includes(name))return;
@@ -3254,7 +3255,8 @@ let collaboratorDirectory={},cardsRealtimeChannel=null,traitCatalog=[];
 let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffCollaboratorPreviewMode=false,staffPreviewWasAdmin=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null,assetOriginalFile=null;
 const SUPABASE_URL='https://zzwabaaeexidmzyzuvdd.supabase.co';
 const SUPABASE_KEY='sb_publishable_hOAgiQUZtzOg0kolL606mQ_RGoootVu';
-const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const tdHomeHost=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8080';
+const sb=tdHomeHost?null:window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const creatureFrame=new Image();creatureFrame.crossOrigin='anonymous';creatureFrame.onload=()=>{render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())};creatureFrame.src='Modelo%20Carta%20Ouro.png';
 const magicFrame=new Image();magicFrame.onload=()=>{render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())};magicFrame.src='Molde%20Magias.png';
@@ -3453,7 +3455,7 @@ document.addEventListener('click',event=>{const button=event.target.closest('#fa
 function render(){
  // Enquanto o Supabase verifica a sessão e carrega as cartas, callbacks de imagens não podem exibir o cache local.
  if(tdRecoveryActive)cards=tdRecoveryLibrary.cards;else if(sb&&!cloudLibraryReady)return;
- tdPv1Metrics();if(!tdRecoveryActive)expireNewCardFlags();
+ tdPv1Metrics();if(!tdRecoveryActive&&!tdHomeHost)expireNewCardFlags();
  refreshSelects();
  $('statCards').textContent=cards.length;
  $('statTypes').textContent=new Set(cards.map(c=>c.type).filter(Boolean)).size;
@@ -4188,6 +4190,7 @@ async function addCreatureTrait(){
 function updateEffectLabel(){const magic=$('type').value==='Magias';$('effectLabel').textContent=magic?'Efeito':'Habilidades';$('effect').placeholder=magic?'Descreva o efeito da magia':'Habilidades e efeitos da carta';$('modal').classList.toggle('magic-type',magic);updateTextFontScaleLabels()}
 function updateTextFontScaleLabels(){['effect','flavor'].forEach(key=>{const input=$(key+'FontScale'),output=$(key+'FontScaleValue');if(input&&output)output.textContent=(+input.value||100)+'%'})}
 function openEditor(c=null){
+ if(tdHomeHost)return alert('Biblioteca doméstica em modo de leitura. A edição será habilitada na próxima etapa.');
  if(tdRecoveryActive){if(!c)return alert('Selecione uma carta recuperada.');tdRecoverySelected=c.id;tdOfflineMode=true;document.body.classList.add('td-recovery-editor');}
  editingId=c?.id||null;imageData=c?.image||'';imageOriginalData=imageData;imagePath=c?.imagePath||'';
  $('modalTitle').textContent=c?'Editar carta':'Nova carta';$('deleteBtn').style.display=c?'inline-block':'none';
@@ -5590,6 +5593,11 @@ if(sb){
    },0);
   }else if(event==='TOKEN_REFRESHED'&&session?.user){cloudUser=session.user}
  });
+}else if(tdHomeHost){
+ document.body.classList.add('td-home-readonly');
+ const style=document.createElement('style');style.textContent='body.td-home-readonly [data-sector]:not([data-sector="library"]),body.td-home-readonly #authBtn,body.td-home-readonly #logoutBtn,body.td-home-readonly #newBtn,body.td-home-readonly #editSelectedBtn,body.td-home-readonly #deleteBtn,body.td-home-readonly #importBtn,body.td-home-readonly #exportBtn,body.td-home-readonly #cardVisualsBtn,body.td-home-readonly #storeBtn,body.td-home-readonly #deckLibraryBtn,body.td-home-readonly #notesToggle,body.td-home-readonly #codexBtn,body.td-home-readonly #authModal{display:none!important}';document.head.append(style);
+ $('cloudStatus').textContent='Conectando ao SQLite local...';
+ fetch('/api/cards',{cache:'no-store'}).then(async response=>{if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.cards)||data.cards.some(c=>!c||typeof c.id!=='string'||typeof c.name!=='string'||!(/^[a-zA-Z0-9_-]+$/).test(c.id))||new Set(data.cards.map(c=>c.id)).size!==data.cards.length)throw Error('Resposta inválida da API');cards=data.cards;cloudLibraryReady=true;libraryView='library';setSector('library');render();$('cloudStatus').textContent='SQLite local · '+cards.length+' cartas · leitura'}).catch(error=>{$('cloudStatus').textContent='Falha na API local';$('library').textContent='Não foi possível carregar o SQLite: '+error.message;console.error(error)});
 }else{load();cloudLibraryReady=true;render()}
 initSectorNavigation();dvInitEditor();
 
