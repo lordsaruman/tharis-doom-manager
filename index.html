@@ -4281,11 +4281,15 @@ function tdRecoveryDownload(){
 function tdRecoveryMenu(){
  const p=document.getElementById('tdRecoveryPanel');p.replaceChildren();
  const title=document.createElement('h3');title.textContent='Biblioteca de recuperação local';p.append(title);
- const info=document.createElement('p');info.textContent=tdRecoveryLibrary.cards.length+' cartas · '+tdRecoveryLibrary.cards.filter(c=>!c.image).length+' sem arte. Baixe o JSON atualizado após cada sessão.';p.append(info);
+ const info=document.createElement('p');info.textContent=tdRecoveryLibrary.cards.length+' cartas importadas · '+tdRecoveryLibrary.cards.filter(c=>!c.image).length+' sem arte';p.append(info);
  const download=document.createElement('button');download.type='button';download.textContent='Baixar biblioteca atualizada';download.onclick=tdRecoveryDownload;p.append(download);
+ const exit=document.createElement('button');exit.type='button';exit.textContent='Voltar ao login';exit.onclick=()=>{p.classList.remove('td-recovery-gallery');p.replaceChildren()};p.append(exit);
  const search=document.createElement('input');search.placeholder='Buscar carta';p.append(search);
- const list=document.createElement('div');list.style.cssText='max-height:40vh;overflow:auto;display:grid;gap:5px';p.append(list);
- function fill(){list.replaceChildren();for(const c of tdRecoveryLibrary.cards.filter(c=>c.name.toLowerCase().includes(search.value.toLowerCase()))){const b=document.createElement('button');b.type='button';b.textContent=c.name+' · '+(c.image?'Arte presente':'Sem arte');b.onclick=()=>{tdRecoverySelected=c.id;tdOfflineMode=true;document.body.classList.add('td-offline-editor','td-recovery-editor');$('authModal').classList.remove('open');openEditor(c);$('modalTitle').textContent='Restaurar · '+c.name;$('closeBtn').onclick=()=>{if(!confirm('Voltar à biblioteca? Alterações não salvas serão descartadas.'))return;tdRecoveryReturn()};};list.append(b)}}search.oninput=fill;fill();
+ const list=document.createElement('div');list.className='td-recovery-grid';p.append(list);
+ p.classList.add('td-recovery-gallery');
+ function fill(){list.replaceChildren();for(const c of tdRecoveryLibrary.cards.filter(c=>c.name.toLowerCase().includes(search.value.toLowerCase()))){
+ const b=document.createElement('button');b.type='button';b.className='cardtile';const cv=document.createElement('canvas');cv.width=408;cv.height=771;cv.style.cssText='width:100%;height:auto';b.append(cv);const label=document.createElement('div');label.textContent=c.name+' · '+(c.image?'Arte presente':'Sem arte');b.append(label);b.onclick=()=>{tdRecoverySelected=c.id;tdOfflineMode=true;p.classList.remove('td-recovery-gallery');document.body.classList.add('td-offline-editor','td-recovery-editor');$('authModal').classList.remove('open');openEditor(c);$('modalTitle').textContent='Restaurar · '+c.name;$('closeBtn').onclick=()=>{if(!confirm('Voltar à biblioteca? Alterações não salvas serão descartadas.'))return;tdRecoveryReturn()};};list.append(b);try{drawCard(cv,c)}catch(e){console.warn('Prévia local',e)}
+ }}search.oninput=fill;fill();
 }
 function tdRecoveryReturn(){tdRecoverySelected=null;tdOfflineMode=false;document.body.classList.remove('td-offline-editor','td-recovery-editor');$('modal').classList.remove('open');$('authModal').classList.add('open');$('closeBtn').onclick=()=>$('modal').classList.remove('open');tdRecoveryMenu()}
 async function tdRecoverySave(){
@@ -4295,7 +4299,7 @@ async function tdRecoverySave(){
 }
 const tdRecoveryInput=document.createElement('input');tdRecoveryInput.type='file';tdRecoveryInput.accept='.json,application/json';tdRecoveryInput.hidden=true;
 const tdRecoveryButton=document.createElement('button');tdRecoveryButton.type='button';tdRecoveryButton.textContent='Carregar biblioteca de recuperação';tdRecoveryButton.onclick=()=>tdRecoveryInput.click();
-const tdRecoveryPanel=document.createElement('div');tdRecoveryPanel.id='tdRecoveryPanel';
+const tdRecoveryPanel=document.createElement('div');tdRecoveryPanel.id='tdRecoveryPanel';const tdGalleryStyle=document.createElement('style');tdGalleryStyle.textContent='#tdRecoveryPanel.td-recovery-gallery{position:fixed;inset:0;z-index:2147482000;background:#171510;color:#e6cc94;padding:24px;overflow:auto;display:block} .td-recovery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}.td-recovery-grid .cardtile{min-width:0;display:block}body.td-recovery-editor #saveBtnBottom{display:inline-block!important}';document.head.append(tdGalleryStyle);
 $('tdOfflineStart').after(tdRecoveryButton,tdRecoveryInput,tdRecoveryPanel);
 tdRecoveryInput.onchange=async()=>{try{const f=tdRecoveryInput.files[0];if(!f)return;const d=JSON.parse(await f.text());if(d.app!=='Tharis Doom Manager'||!Array.isArray(d.cards)||!d.cards.length||d.cards.some(c=>!c||typeof c.id!=='string'||typeof c.name!=='string'||(c.image&&!tdProjectImagePattern.test(c.image)))||new Set(d.cards.map(c=>c.id)).size!==d.cards.length)throw Error('Arquivo de biblioteca inválido.');tdRecoveryLibrary=d;tdRecoveryMenu()}catch(e){alert(e.message)}finally{tdRecoveryInput.value=''}};
 
