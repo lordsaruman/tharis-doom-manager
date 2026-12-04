@@ -4223,7 +4223,7 @@ function updateCardAnimationPreview(){
 
 function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,flavorTextOffsetY:+$('flavorTextOffsetY').value||0,flavorDividerOffsetY:+$('flavorDividerOffsetY').value||0,cardAnimationEnabled:$('cardAnimationEnabled').checked,cardAnimationStyle:$('cardAnimationStyle').value,cardAnimationIntensity:+$('cardAnimationIntensity').value||50,cardAnimationSpeed:+$('cardAnimationSpeed').value||50,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
 async function save(){
- if(tdOfflineMode){alert("No modo offline, use Exportar carta (.tdcard).");return}
+ if(tdRecoverySelected){await tdRecoverySave();return} if(tdOfflineMode){alert("No modo offline, use Exportar carta (.tdcard).");return}
  const c=collect();
  const previousCard=cards.find(x=>x.id===c.id);
  if(c.isNew)c.newSince=previousCard?.isNew&&previousCard.newSince?previousCard.newSince:Date.now();else delete c.newSince;
@@ -4274,9 +4274,34 @@ $('tdExportCardProject').onclick=async()=>{
 $('tdImportCardProject').onclick=()=>$('tdCardProjectFile').click();
 
 let tdOfflineMode=false;
+let tdRecoveryLibrary=null,tdRecoverySelected=null;
+function tdRecoveryDownload(){
+ const blob=new Blob([JSON.stringify(tdRecoveryLibrary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tharis-doom-biblioteca-restaurada.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function tdRecoveryMenu(){
+ const p=document.getElementById('tdRecoveryPanel');p.replaceChildren();
+ const title=document.createElement('h3');title.textContent='Biblioteca de recuperação local';p.append(title);
+ const info=document.createElement('p');info.textContent=tdRecoveryLibrary.cards.length+' cartas · '+tdRecoveryLibrary.cards.filter(c=>!c.image).length+' sem arte. Baixe o JSON atualizado após cada sessão.';p.append(info);
+ const download=document.createElement('button');download.type='button';download.textContent='Baixar biblioteca atualizada';download.onclick=tdRecoveryDownload;p.append(download);
+ const search=document.createElement('input');search.placeholder='Buscar carta';p.append(search);
+ const list=document.createElement('div');list.style.cssText='max-height:40vh;overflow:auto;display:grid;gap:5px';p.append(list);
+ function fill(){list.replaceChildren();for(const c of tdRecoveryLibrary.cards.filter(c=>c.name.toLowerCase().includes(search.value.toLowerCase()))){const b=document.createElement('button');b.type='button';b.textContent=c.name+' · '+(c.image?'Arte presente':'Sem arte');b.onclick=()=>{tdRecoverySelected=c.id;tdOfflineMode=true;document.body.classList.add('td-offline-editor','td-recovery-editor');$('authModal').classList.remove('open');openEditor(c);$('modalTitle').textContent='Restaurar · '+c.name;$('closeBtn').onclick=()=>{if(!confirm('Voltar à biblioteca? Alterações não salvas serão descartadas.'))return;tdRecoveryReturn()};};list.append(b)}}search.oninput=fill;fill();
+}
+function tdRecoveryReturn(){tdRecoverySelected=null;tdOfflineMode=false;document.body.classList.remove('td-offline-editor','td-recovery-editor');$('modal').classList.remove('open');$('authModal').classList.add('open');$('closeBtn').onclick=()=>$('modal').classList.remove('open');tdRecoveryMenu()}
+async function tdRecoverySave(){
+ const old=tdRecoveryLibrary.cards.find(c=>c.id===tdRecoverySelected);if(!old)return;
+ const b=$('saveBtnBottom');b.disabled=true;
+ try{const c=collect();if(!c.name)throw Error('Informe o nome.');c.image=await tdProjectEmbed(c.image);Object.assign(old,c,{id:old.id,imagePath:''});tdRecoveryReturn();tdRecoveryDownload()}catch(e){alert('Falha: '+e.message)}finally{b.disabled=false}
+}
+const tdRecoveryInput=document.createElement('input');tdRecoveryInput.type='file';tdRecoveryInput.accept='.json,application/json';tdRecoveryInput.hidden=true;
+const tdRecoveryButton=document.createElement('button');tdRecoveryButton.type='button';tdRecoveryButton.textContent='Carregar biblioteca de recuperação';tdRecoveryButton.onclick=()=>tdRecoveryInput.click();
+const tdRecoveryPanel=document.createElement('div');tdRecoveryPanel.id='tdRecoveryPanel';
+$('tdOfflineStart').after(tdRecoveryButton,tdRecoveryInput,tdRecoveryPanel);
+tdRecoveryInput.onchange=async()=>{try{const f=tdRecoveryInput.files[0];if(!f)return;const d=JSON.parse(await f.text());if(d.app!=='Tharis Doom Manager'||!Array.isArray(d.cards)||!d.cards.length||d.cards.some(c=>!c||typeof c.id!=='string'||typeof c.name!=='string'||(c.image&&!tdProjectImagePattern.test(c.image)))||new Set(d.cards.map(c=>c.id)).size!==d.cards.length)throw Error('Arquivo de biblioteca inválido.');tdRecoveryLibrary=d;tdRecoveryMenu()}catch(e){alert(e.message)}finally{tdRecoveryInput.value=''}};
+
 const tdOfflineStyle=document.createElement('style');
 tdOfflineStyle.textContent='body.td-offline-editor > :not(#modal):not(script):not(style){visibility:hidden!important;pointer-events:none!important}body.td-offline-editor #modal{visibility:visible!important;pointer-events:auto!important;z-index:2147483000!important}body.td-offline-editor #saveBtnBottom,body.td-offline-editor #deleteBtn{display:none!important}';
-document.head.append(tdOfflineStyle);
+document.head.append(tdOfflineStyle);const tdRecoveryStyle=document.createElement('style');tdRecoveryStyle.textContent='body.td-recovery-editor #saveBtnBottom{display:inline-block!important}';document.head.append(tdRecoveryStyle);
 function tdExitOffline(){
  if(!confirm('Sair do editor offline? Exporte a carta antes de sair para preservar o trabalho.'))return;
  tdOfflineMode=false;document.body.classList.remove('td-offline-editor');$('modal').classList.remove('open');$('authModal').classList.add('open');$('closeBtn').onclick=()=>$('modal').classList.remove('open');
