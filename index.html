@@ -2090,7 +2090,7 @@ main:has(#playerPortal.active){padding-top:12px}
    <div class="field"><label>Confirmar nova senha</label><input id="confirmAccountPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Repita a senha"></div>
    <button class="primary" id="setPasswordBtn">Salvar senha e acessar</button>
   </div>
-  <p class="hint" id="authMessage">Entre para acessar a biblioteca ou seu perfil de jogador.</p>
+  <button type="button" id="tdOfflineStart" style="width:100%;margin-top:12px">Modo de Criação Offline</button><p class="hint">Crie e exporte cartas sem entrar na conta. Nenhum acesso à biblioteca ou administração.</p><p class="hint" id="authMessage">Entre para acessar a biblioteca ou seu perfil de jogador.</p>
  </div>
 </div>
 <div class="modal" id="teamModal"><div class="dialog" style="width:min(480px,100%)">
@@ -4091,7 +4091,7 @@ function canonicalTraitName(value){
 function renderTraitPicker(raw=$('trait')?.value||''){
  const host=$('traitPicker');if(!host)return;
  const selected=new Set(parseTraitNames(raw).map(v=>v.toLocaleLowerCase('pt-BR')));
- const options=[...traitCatalog];
+ const options=tdOfflineMode?[]:[...traitCatalog];
  parseTraitNames(raw).forEach(name=>{if(!options.some(item=>item.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR')))options.push({name})});
  options.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  host.innerHTML=options.length?options.map(item=>'<div class="trait-option"><label><input type="checkbox" value="'+escapeHtml(item.name)+'" '+(selected.has(item.name.toLocaleLowerCase('pt-BR'))?'checked':'')+'><span>'+escapeHtml(item.name)+'</span></label>'+(item.id?'<button type="button" class="trait-edit-btn" data-edit-trait="'+escapeHtml(item.id)+'" title="Editar característica" aria-label="Editar '+escapeHtml(item.name)+'">✎</button><button type="button" class="trait-delete-btn" data-delete-trait="'+escapeHtml(item.id)+'" title="Excluir característica" aria-label="Excluir '+escapeHtml(item.name)+'">×</button>':'')+'</div>').join(''):'<div class="hint">Nenhuma característica cadastrada. Adicione a primeira abaixo.</div>';
@@ -4223,6 +4223,7 @@ function updateCardAnimationPreview(){
 
 function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,flavorTextOffsetY:+$('flavorTextOffsetY').value||0,flavorDividerOffsetY:+$('flavorDividerOffsetY').value||0,cardAnimationEnabled:$('cardAnimationEnabled').checked,cardAnimationStyle:$('cardAnimationStyle').value,cardAnimationIntensity:+$('cardAnimationIntensity').value||50,cardAnimationSpeed:+$('cardAnimationSpeed').value||50,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
 async function save(){
+ if(tdOfflineMode){alert("No modo offline, use Exportar carta (.tdcard).");return}
  const c=collect();
  const previousCard=cards.find(x=>x.id===c.id);
  if(c.isNew)c.newSince=previousCard?.isNew&&previousCard.newSince?previousCard.newSince:Date.now();else delete c.newSince;
@@ -4271,6 +4272,25 @@ $('tdExportCardProject').onclick=async()=>{
  }catch(e){alert('Falha ao exportar: '+(e.message||e))}finally{button.disabled=false}
 };
 $('tdImportCardProject').onclick=()=>$('tdCardProjectFile').click();
+
+let tdOfflineMode=false;
+const tdOfflineStyle=document.createElement('style');
+tdOfflineStyle.textContent='body.td-offline-editor > :not(#modal):not(script):not(style){visibility:hidden!important;pointer-events:none!important}body.td-offline-editor #modal{visibility:visible!important;pointer-events:auto!important;z-index:2147483000!important}body.td-offline-editor #saveBtnBottom,body.td-offline-editor #deleteBtn{display:none!important}';
+document.head.append(tdOfflineStyle);
+function tdExitOffline(){
+ if(!confirm('Sair do editor offline? Exporte a carta antes de sair para preservar o trabalho.'))return;
+ tdOfflineMode=false;document.body.classList.remove('td-offline-editor');$('modal').classList.remove('open');$('authModal').classList.add('open');$('closeBtn').onclick=()=>$('modal').classList.remove('open');
+}
+function tdStartOffline(){
+ if(tdOfflineMode)return;
+ tdOfflineMode=true;document.body.classList.add('td-offline-editor');$('authModal').classList.remove('open');
+ openEditor();$('modalTitle').textContent='Criador de Cartas · Offline';$('closeBtn').onclick=tdExitOffline;
+ $('imageHint').textContent='Use uma imagem local e exporte o projeto .tdcard.';
+}
+$('tdOfflineStart').onclick=tdStartOffline;
+$('addTraitBtn').addEventListener('click',e=>{if(!tdOfflineMode)return;e.preventDefault();e.stopImmediatePropagation();const name=$('newTraitInput').value.trim();if(!name)return;$('trait').value=[...new Set([...parseTraitNames($('trait').value),name])].join(', ');$('newTraitInput').value='';renderTraitPicker();drawCard($('preview'),collect())},true);
+$('newTraitInput').addEventListener('keydown',e=>{if(tdOfflineMode&&e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();$('addTraitBtn').click()}},true);
+
 $('tdCardProjectFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  try{
@@ -4300,6 +4320,7 @@ $('loadImageUrlBtn').onclick=async()=>{
  try{
   let blob,mime;
   if(url.hostname==='i.pinimg.com'){
+   if(tdOfflineMode)throw Error('No modo offline, baixe a imagem e selecione o arquivo local.');
    const {data:sessionData,error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;
    const token=sessionData.session?.access_token;if(!token)throw new Error('Sua sessão expirou. Entre novamente.');
    const response=await fetch(SUPABASE_URL+'/functions/v1/github-image-upload',{method:'POST',headers:{'Authorization':'Bearer '+token,'apikey':SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({action:'fetch_url',url:url.href})});
