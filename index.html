@@ -2153,7 +2153,7 @@ main:has(#playerPortal.active){padding-top:12px}
     </div>
    </div>
    <div class="preview-wrap">
-    <div class="preview-actions card-secondary-actions preview-actions-top"><button id="saveBtnBottom" class="primary">Salvar carta</button><button id="pngBtnBottom">Exportar PNG</button><button id="deleteBtn" class="danger" style="display:none">Excluir</button></div>
+    <div class="preview-actions card-secondary-actions preview-actions-top"><button id="saveBtnBottom" class="primary">Salvar carta</button><button id="pngBtnBottom">Exportar PNG</button><button id="tdExportCardProject" type="button">Exportar carta (.tdcard)</button><button id="tdImportCardProject" type="button">Importar carta (.tdcard)</button><input id="tdCardProjectFile" type="file" accept=".tdcard,application/json" hidden><button id="deleteBtn" class="danger" style="display:none">Excluir</button></div>
     <div class="td-card-preview-stage">
      <canvas id="preview" width="408" height="771"></canvas>
      <canvas id="tdCardArtAnimationOverlay" width="408" height="771" aria-hidden="true"></canvas>
@@ -4250,6 +4250,41 @@ $('creationMode').addEventListener('change',updateCreationMode);
 $('factionPicker').addEventListener('click',e=>{const pick=e.target.closest('[data-faction]');if(!pick)return;const current=$('faction').value;$('faction').value=current===pick.dataset.faction?'':pick.dataset.faction;updateFactionPicker();drawCard($('preview'),collect())});
 $('traitPicker').addEventListener('change',syncTraitSelection);$('traitPicker').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-trait]'),remove=e.target.closest('[data-delete-trait]');if(edit){e.preventDefault();e.stopPropagation();editCreatureTrait(edit.dataset.editTrait)}else if(remove){e.preventDefault();e.stopPropagation();deleteCreatureTrait(remove.dataset.deleteTrait)}});$('addTraitBtn').addEventListener('click',addCreatureTrait);$('newTraitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCreatureTrait()}});
 $('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>openEditor();$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
+
+const tdProjectImagePattern=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i;
+async function tdProjectEmbed(src){
+ if(!src)return '';
+ if(tdProjectImagePattern.test(src))return src;
+ const res=await fetch(src);if(!res.ok)throw Error('Não foi possível obter a arte original.');
+ const blob=await res.blob();if(!/^image\/(png|jpeg|webp)$/i.test(blob.type))throw Error('Formato de arte inválido.');
+ return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
+}
+$('tdExportCardProject').onclick=async()=>{
+ const button=$('tdExportCardProject');button.disabled=true;
+ try{
+ const c=collect();if(!c.name)throw Error('Informe o nome da carta.');
+ if(c.creationMode==='ready'&&!c.image)throw Error('Envie a imagem completa.');
+ c.image=await tdProjectEmbed(c.image);const original=await tdProjectEmbed(imageOriginalData||c.image);
+ delete c.id;delete c.imagePath;delete c.updated;
+ const blob=new Blob([JSON.stringify({format:'tharis-doom-card',version:1,card:c,originalImage:original})],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=c.name.replace(/[^\p{L}\p{N}_-]+/gu,'_')+'.tdcard';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch(e){alert('Falha ao exportar: '+(e.message||e))}finally{button.disabled=false}
+};
+$('tdImportCardProject').onclick=()=>$('tdCardProjectFile').click();
+$('tdCardProjectFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+ if(f.size>100*1024*1024)throw Error('Arquivo excede 100 MB.');
+ const p=JSON.parse(await f.text());if(p?.format!=='tharis-doom-card'||p.version!==1||!p.card||typeof p.card!=='object'||Array.isArray(p.card))throw Error('Arquivo .tdcard inválido.');
+ const c={};const schema=collect();for(const k of Object.keys(schema)){if(['id','imagePath','updated'].includes(k))continue;const v=p.card[k];if(v===undefined)continue;if(typeof v!==typeof schema[k]||(typeof v==='number'&&!Number.isFinite(v)))throw Error('Campo inválido: '+k);c[k]=v}
+ if(!c.name?.trim()||!['normal','ready'].includes(c.creationMode))throw Error('Nome ou modo inválido.');
+ for(const src of [c.image,p.originalImage])if(src!==undefined&&src!==''&&(typeof src!=='string'||!tdProjectImagePattern.test(src)))throw Error('Arte inválida.');
+ if(c.creationMode==='ready'&&!c.image)throw Error('Arte obrigatória ausente.');
+ if(!confirm('Importar como nova carta? As alterações não salvas do editor serão substituídas.'))return;
+ openEditor(c);editingId=null;imagePath='';imageOriginalData=p.originalImage||c.image||'';$('modalTitle').textContent='Nova carta importada';$('deleteBtn').style.display='none';
+ }catch(err){alert('Falha ao importar: '+(err.message||err))}
+};
+
 
 $('deleteBtn').onclick=async()=>{if(!editingId||!confirm('Excluir esta carta?'))return;
  if(cloudUser){const c=cards.find(x=>x.id===editingId);try{const {error}=await sb.from('cards').delete().eq('id',editingId);if(error)throw error;if(c?.imagePath)await sb.storage.from('tharis-cartas').remove([c.imagePath]);cards=cards.filter(x=>x.id!==editingId);render();$('modal').classList.remove('open')}catch(error){alert('Não foi possível excluir online: '+error.message)}}
