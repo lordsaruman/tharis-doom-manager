@@ -4234,7 +4234,7 @@ async function save(){
  if(c.creationMode==='ready'&&!c.image){alert('Envie a imagem completa da carta.');$('image').focus();return}
  if(tdHomeHost){
   if(!cloudLibraryReady)return alert('Biblioteca local indisponível.');
-  if(c.image||c.imagePath)return alert('O armazenamento de ilustrações será habilitado na próxima etapa. Nenhuma alteração foi salva.');
+  if(c.image&&c.image.startsWith('data:')&&c.image.length>22369664)return alert('A imagem excede o limite de 16 MB.');
   editingId=c.id;
   const btn=$('saveBtnBottom');btn.disabled=true;btn.textContent='Salvando no SSD…';
   try{
