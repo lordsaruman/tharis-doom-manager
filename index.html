@@ -4189,9 +4189,9 @@ async function addCreatureTrait(){
 function updateEffectLabel(){const magic=$('type').value==='Magias';$('effectLabel').textContent=magic?'Efeito':'Habilidades';$('effect').placeholder=magic?'Descreva o efeito da magia':'Habilidades e efeitos da carta';$('modal').classList.toggle('magic-type',magic);updateTextFontScaleLabels()}
 function updateTextFontScaleLabels(){['effect','flavor'].forEach(key=>{const input=$(key+'FontScale'),output=$(key+'FontScaleValue');if(input&&output)output.textContent=(+input.value||100)+'%'})}
 function openEditor(c=null){
- if(tdHomeHost){alert('Edição local ainda não habilitada.');return;}
+ if(tdHomeHost&&!cloudLibraryReady){alert('Aguarde o carregamento da biblioteca local.');return;}
  editingId=c?.id||null;imageData=c?.image||'';imageOriginalData=imageData;imagePath=c?.imagePath||'';
- $('modalTitle').textContent=c?'Editar carta':'Nova carta';$('deleteBtn').style.display=c?'inline-block':'none';
+ $('modalTitle').textContent=c?'Editar carta':'Nova carta';$('deleteBtn').style.display=c&&!tdHomeHost?'inline-block':'none';
  const vals={creationMode:'normal',name:'',nameOffsetY:0,effectOffsetY:0,effectFontScale:100,flavorFontScale:100,flavorTextOffsetY:0,flavorDividerOffsetY:0,cardAnimationEnabled:false,cardAnimationStyle:'glow',cardAnimationIntensity:50,cardAnimationSpeed:50,magicTextGradient:180,faction:'',type:'Criatura',rarity:'Bronze',cost:0,alignment:'',trait:'',life:'',power:'',defense:'',description:'',effect:'',flavor:'',imageZoom:100,imageX:0,imageY:0,imageWidth:100,imageHeight:100,imageContrast:100,imageBrightness:100,imageSaturation:100,imageSharpness:0};
  $('isNew').checked=!!c?.isNew;
  Object.keys(vals).forEach(k=>{const el=$(k);let value=c?.[k]??vals[k];if(k==='rarity')value=rarityKey(value);if((k==='faction'||k==='alignment')&&value&&el.options&&!Array.from(el.options).some(o=>o.value===value)){const opt=document.createElement('option');opt.value=value;opt.textContent=value;el.appendChild(opt)}if(el.type==='checkbox')el.checked=!!value;else el.value=value});renderTraitPicker(c?.trait||'');$('traitStatus').textContent='Marque todas as características aplicáveis à criatura.';$('newTraitInput').value='';$('image').value='';$('imageUrlInput').value='';$('imageUrlStatus').textContent='';updateEffectLabel();updateCropLabels();$('modal').classList.add('open');updateCreationMode();updateCardAnimationPreview();drawCard($('preview'),{...vals,...(c||{}),image:imageData});
@@ -4226,11 +4226,28 @@ function updateCardAnimationPreview(){
 
 function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('creationMode').value,isNew:$('isNew').checked,name:$('name').value.trim(),nameOffsetY:+$('nameOffsetY').value||0,effectOffsetY:+$('effectOffsetY').value||0,effectFontScale:+$('effectFontScale').value||100,flavorFontScale:+$('flavorFontScale').value||100,flavorTextOffsetY:+$('flavorTextOffsetY').value||0,flavorDividerOffsetY:+$('flavorDividerOffsetY').value||0,cardAnimationEnabled:$('cardAnimationEnabled').checked,cardAnimationStyle:$('cardAnimationStyle').value,cardAnimationIntensity:+$('cardAnimationIntensity').value||50,cardAnimationSpeed:+$('cardAnimationSpeed').value||50,magicTextGradient:+$('magicTextGradient').value||0,faction:$('faction').value.trim(),type:$('type').value,rarity:$('rarity').value,cost:$('cost').value,alignment:$('alignment').value,trait:$('trait').value,life:$('life').value,power:$('power').value,defense:$('defense').value,description:$('description').value,effect:$('effect').value,flavor:$('flavor').value,image:imageData,imagePath,imageZoom:+$('imageZoom').value,imageX:+$('imageX').value,imageY:+$('imageY').value,imageWidth:+$('imageWidth').value,imageHeight:+$('imageHeight').value,imageContrast:+$('imageContrast').value,imageBrightness:+$('imageBrightness').value,imageSaturation:+$('imageSaturation').value,imageSharpness:+$('imageSharpness').value,updated:Date.now()}}
 async function save(){
+ if(tdHomeHost&&$('saveBtnBottom').disabled)return;
  const c=collect();
  const previousCard=cards.find(x=>x.id===c.id);
  if(c.isNew)c.newSince=previousCard?.isNew&&previousCard.newSince?previousCard.newSince:Date.now();else delete c.newSince;
  if(!c.name){alert('Informe o nome da carta.');$('name').focus();return}
  if(c.creationMode==='ready'&&!c.image){alert('Envie a imagem completa da carta.');$('image').focus();return}
+ if(tdHomeHost){
+  if(!cloudLibraryReady)return alert('Biblioteca local indisponível.');
+  if(c.image||c.imagePath)return alert('O armazenamento de ilustrações será habilitado na próxima etapa. Nenhuma alteração foi salva.');
+  editingId=c.id;
+  const btn=$('saveBtnBottom');btn.disabled=true;btn.textContent='Salvando no SSD…';
+  try{
+   const response=await fetch('/api/cards',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});
+   const data=await response.json();
+   if(!response.ok||!data.card||data.card.id!==c.id)throw Error(data.error||'Resposta inválida do servidor');
+   const i=cards.findIndex(x=>x.id===c.id);if(i>=0)cards[i]=data.card;else cards.push(data.card);
+   selectedCardId=c.id;render();updateCardInspector();$('modal').classList.remove('open');
+   $('cloudStatus').textContent='SQLite local · '+cards.length+' cartas · gravação';
+  }catch(error){alert('Não foi possível confirmar o salvamento: '+error.message);}
+  finally{btn.disabled=false;btn.textContent='Salvar carta'}
+  return;
+ }
  if(cloudUser){
   $('saveBtnBottom').disabled=true;$('saveBtnBottom').textContent='Salvando online…';
   try{
@@ -4254,7 +4271,7 @@ $('factionPicker').addEventListener('click',e=>{const pick=e.target.closest('[da
 $('traitPicker').addEventListener('change',syncTraitSelection);$('traitPicker').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-trait]'),remove=e.target.closest('[data-delete-trait]');if(edit){e.preventDefault();e.stopPropagation();editCreatureTrait(edit.dataset.editTrait)}else if(remove){e.preventDefault();e.stopPropagation();deleteCreatureTrait(remove.dataset.deleteTrait)}});$('addTraitBtn').addEventListener('click',addCreatureTrait);$('newTraitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCreatureTrait()}});
 $('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>openEditor();$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
 
-$('deleteBtn').onclick=async()=>{if(!editingId||!confirm('Excluir esta carta?'))return;
+$('deleteBtn').onclick=async()=>{if(tdHomeHost)return alert('Exclusão local ainda não habilitada.');if(!editingId||!confirm('Excluir esta carta?'))return;
  if(cloudUser){const c=cards.find(x=>x.id===editingId);try{const {error}=await sb.from('cards').delete().eq('id',editingId);if(error)throw error;if(c?.imagePath)await sb.storage.from('tharis-cartas').remove([c.imagePath]);cards=cards.filter(x=>x.id!==editingId);render();$('modal').classList.remove('open')}catch(error){alert('Não foi possível excluir online: '+error.message)}}
  else{alert('Conecte-se à conta do Tharis Doom para excluir cartas.')}
 };
@@ -5507,7 +5524,7 @@ if(sb){
  const data=await response.json();
  if(!Array.isArray(data.cards)||data.cards.some(c=>!c||typeof c.id!=='string'||typeof c.name!=='string')||new Set(data.cards.map(c=>c.id)).size!==data.cards.length)throw Error('Resposta inválida');
  cards=data.cards;cloudLibraryReady=true;render();
- $('cloudStatus').textContent='SQLite local · '+cards.length+' cartas · leitura';
+ $('cloudStatus').textContent='SQLite local · '+cards.length+' cartas · gravação';
  }).catch(error=>{$('cloudStatus').textContent='Falha na API local';console.error(error)});
 }else{load();cloudLibraryReady=true;render()}
 initSectorNavigation();dvInitEditor();
