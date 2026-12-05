@@ -5,7 +5,7 @@ if not exist "%A%\diagnostics-v2-windows.js" exit /b 1
 call :get b72eb5fd22c774d791ec189222fd39848be2b0a7 agent-v2-single.js || goto fail
 node --check "%A%\agent-v2-single.js" || goto fail
 call :get 4a0b5bc41acab2d9804fc7c634532ab7db9eb828 start-local.bat || goto fail
-call :get b3760629b55bb263d8a1a8a01e9e2df2a41d79a6 setup-startup.bat || goto fail
+call :get b3760629b55bb263d8a1a8a01e9e2c92f41d79a6 setup-startup.bat || goto fail
 echo Atualizacao preparada. Processos atuais preservados.
 exit /b 0
 :get
