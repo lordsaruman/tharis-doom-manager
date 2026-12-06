@@ -3254,7 +3254,7 @@ let collaboratorDirectory={},cardsRealtimeChannel=null,traitCatalog=[];
 let isAdmin=false,isPlayer=false,isStaff=false,staffPlayerPreviewMode=false,staffCollaboratorPreviewMode=false,staffPreviewWasAdmin=false,staffPreviewReturnSector='library',profileRole=null,assetFileObject=null,assetOriginalFile=null;
 const SUPABASE_URL='https://zzwabaaeexidmzyzuvdd.supabase.co';
 const SUPABASE_KEY='sb_publishable_hOAgiQUZtzOg0kolL606mQ_RGoootVu';
-const tdHomeHost=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)&&location.port==='8080';
+const tdHomeHost=location.protocol==='http:'&&(['127.0.0.1','localhost'].includes(location.hostname)||/^10\.0\.0\.\d{1,3}$/.test(location.hostname))&&location.port==='8080';
 const sb=tdHomeHost?null:window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const creatureFrame=new Image();creatureFrame.crossOrigin='anonymous';creatureFrame.onload=()=>{render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())};creatureFrame.src='Modelo%20Carta%20Ouro.png';
