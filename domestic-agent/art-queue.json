@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "sha256": "ef00c765a01953a04792ccafe576ecc84a746feed6a7fdc0311de89d079ab007",
+      "destination": "docs/matrizes/logotipo-oficial-v1.png"
+    }
+  ]
+}
