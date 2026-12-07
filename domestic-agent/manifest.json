@@ -6,6 +6,66 @@
       "source": "domestic-agent/test-v2.json",
       "commit": "302f345c13356e6cb046ef91c3c257e18508cea2",
       "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "destination": "Gerenciador/plaqueta-universal.webp",
+      "source": "plaqueta-universal.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "906101a992b328e419e41157e4bcb70202d223a1d399e5d66f3e3894a3ed7301"
+    },
+    {
+      "destination": "Gerenciador/botao-ativo.webp",
+      "source": "botao-ativo.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "506406a572c866c7a482ad4396ff3773aa3fbabfd270d3ec033c6ee341c9bff6"
+    },
+    {
+      "destination": "Gerenciador/moldura-ilustracao.webp",
+      "source": "moldura-ilustracao.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "2c1566afa4f3cf683472c8bf749c40543b266acc3bfe0df016c164d117a3dbd6"
+    },
+    {
+      "destination": "Gerenciador/cabecalho-variante.webp",
+      "source": "cabecalho-variante.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "78df797333d2abf485e8201569a8255a793c601f10ab036a1a72aabe96623b43"
+    },
+    {
+      "destination": "Gerenciador/botao-hover.webp",
+      "source": "botao-hover.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "96755646fdf2288123d4f9281fb8f3302fd20ee8a969b68cf79a32ae7174b954"
+    },
+    {
+      "destination": "Gerenciador/prancha-icones.webp",
+      "source": "prancha-icones.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "374e31f9113057b9be9105faab719c39e7ba3493cb890495b948af220f990498"
+    },
+    {
+      "destination": "Gerenciador/botao-normal.webp",
+      "source": "botao-normal.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "2f74d73bd5cb255995729e1727b16da3ec46f3b0dccb4b3b79a9d7ac1d8c64a1"
+    },
+    {
+      "destination": "Gerenciador/cabecalho-biblioteca.webp",
+      "source": "cabecalho-biblioteca.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "f4289d455cd01f5fb42868ed2d8f3137962e6cf60eb6a4d22fa91da867228256"
+    },
+    {
+      "destination": "Gerenciador/moldura-painel.webp",
+      "source": "moldura-painel.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "1145501d066034595703a3b67cc1e2ae0cb6a52db09fe24b86c492ce20f6d6d7"
+    },
+    {
+      "destination": "Gerenciador/pergaminho-principal.webp",
+      "source": "pergaminho-principal.webp",
+      "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
+      "sha256": "42f1b609de40a239555e771caa8cb0b15169c184acddc88383fb6af340e77612"
     }
   ]
 }
