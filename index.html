@@ -4703,7 +4703,7 @@ function renderGlossary(){
  const readOnly=isPlayer||staffPlayerPreviewMode,search=$('glossarySearch'),filter=$('glossaryFilter'),form=$('glossaryForm');
  if(search)search.closest('.glossary-toolbar').hidden=false;if(form)form.hidden=readOnly;
  const query=gv1Normalize((search?.value||'').trim()),category=filter?.value||'';
- const allEntries=[...glossaryEntries,...tdFaqEntries];
+ const tdTraitDefs={"ATIRADOR":"Ataca sem receber o dano correspondente à Defesa do alvo.","BARREIRA":"Bloqueia integralmente uma instância de dano e é consumida. Apenas uma barreira é permitida; SILENCIAR pode removê-la.","BASTIÃO":"Precisa ser destruída antes que outras criaturas ou o castelo possam ser alvos de ataques. Magias podem ignorar essa proteção.","INVESTIDA":"Permite atacar na rodada em que a criatura é invocada.","REABASTECER":"Normalmente concede ao controlador um bônus de suprimentos no início do turno enquanto a carta permanece em campo.","REGENERAÇÃO":"Recupera toda a Vida no início do turno da criatura, até a Vida máxima, incluindo modificadores.","SACRIFICIO":"Identifica uma habilidade desencadeada quando a criatura é destruída."}; const tdTraitNames=[...new Set([...["ATIRADOR","ATORDOAR","AUXILIAR","BARREIRA","BARREIRA MAGICA","BASTIÃO","CONTROLAR","CONVOCAR","DEBILITAR","DRENAR","ESCUDO DIVINO","EVOLUIR","FORTALECER I","FORTALECER II","GENERAL I","GENERAL II","HERANÇA","INDOMAVEL","INVESTIDA","MULT-ALVOS","MULT-ATAQUE","REABASTECER","REGENERAÇÃO","SACAR","SACRIFICIO","SILENCIAR"],...traitCatalog.map(t=>t.name)])]; const tdTraitEntries=tdTraitNames.filter(name=>!glossaryEntries.some(e=>e.category==='Características'&&gv1Normalize(e.term)===gv1Normalize(name))).map(name=>({id:'builtin-trait-'+gv1Normalize(name),term:name,category:'Características',definition:Object.entries(tdTraitDefs).find(([key])=>gv1Normalize(key)===gv1Normalize(name))?.[1]||'Definição oficial ainda não disponível nesta versão do glossário.',builtin:true})); const allEntries=[...glossaryEntries,...tdFaqEntries,...tdTraitEntries];
  const entries=allEntries.filter(entry=>(!category||entry.category===category)&&(!query||gv1Normalize(entry.term+' '+entry.definition+' '+entry.category).includes(query))).sort((a,b)=>a.term.localeCompare(b.term,'pt-BR'));
  $('glossaryCount').textContent=entries.length+' de '+allEntries.length+' termos';
  const cats=$('gv1Cats');cats.replaceChildren();
@@ -4714,7 +4714,7 @@ function renderGlossary(){
  const detail=$('gv1Detail');
  if(!entry){list.textContent='Nenhum termo encontrado.';detail.textContent='Nenhum termo para consultar.';return}
  detail.innerHTML='<h3>'+escapeHtml(entry.term)+'</h3><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span><h4>'+(entry.faq?'Resposta':'Definição oficial')+'</h4><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div>'+(entry.faq?'':'<div class="gv1-placeholder">Área reservada para ilustração, exemplos e cartas relacionadas.</div>');
- if(!readOnly&&!entry.faq){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
+ if(!readOnly&&!entry.faq&&!entry.builtin){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
 }
 async function loadGlossary(){
  const version=++gv1LoadVersion,userId=cloudUser?.id;
@@ -6516,4 +6516,8 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail, #sector-rules #gv1Detail h3, #sector-rules #gv1Detail h4, #sector-rules #gv1Detail .glossary-entry-category, #sector-rules #gv1Detail .glossary-entry-definition, #sector-rules #gv1Detail .gv1-placeholder {color:#000 !important;-webkit-text-fill-color:#000 !important;text-shadow:none !important;} 
 #sector-rules #gv1Detail {color-scheme:only light;}
 #sector-rules #gv1Detail :is(h3,h4,.glossary-entry-category,.glossary-entry-definition,.gv1-placeholder) {opacity:1 !important;mix-blend-mode:normal !important;}
+
+#sector-rules .gv1-cats button,#sector-rules .gv1-term{height:auto!important;max-height:none!important;min-height:38px!important;flex:0 0 auto!important;white-space:normal!important;overflow:visible!important;display:block!important;line-height:1.35!important;overflow-wrap:anywhere!important;text-overflow:clip!important;}
+#sector-rules #gv1Detail{color-scheme:only light!important;}
+#sector-rules #gv1Detail :is(h3,h4,.glossary-entry-category,.glossary-entry-definition,.gv1-placeholder){color:#000!important;-webkit-text-fill-color:#000!important;forced-color-adjust:none;}
 </style></body></html>
