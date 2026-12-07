@@ -4737,7 +4737,7 @@ function renderGlossary(){
  $('glossaryCount').textContent=entries.length+' de '+allEntries.length+' termos';
  $('gv2TermsTitle').textContent='Termos ('+entries.length+')';
  const cats=$('gv1Cats');cats.replaceChildren();
- for(const opt of filter.options){const btn=document.createElement('button');btn.type='button';btn.textContent=opt.textContent+' ('+allEntries.filter(e=>!opt.value||e.category===opt.value).length+')';btn.setAttribute('aria-pressed',String(category===opt.value));btn.onclick=()=>{filter.value=opt.value;renderGlossary()};gv2Icon(btn,gv2CatIcons[opt.value]||'livro');cats.append(btn)}
+ for(const opt of filter.options){const btn=document.createElement('button');btn.type='button';const label=document.createElement('span');label.className='gv2-cat-label';const title=document.createElement('strong');title.textContent=opt.textContent+' ('+allEntries.filter(e=>!opt.value||e.category===opt.value).length+')';const desc=document.createElement('small');desc.textContent=({'':'Visão completa do glossário','Características':'Habilidades e propriedades das cartas','Condições':'Estados e restrições de jogo','Palavras-chave':'Expressões e termos do sistema','Combate':'Ataques, defesa e resolução','Regras':'Fundamentos e normas do jogo','Dúvidas':'Respostas às perguntas frequentes','Tipos de carta':'Classificação das cartas','Outros':'Conceitos complementares'})[opt.value]||'Termos desta categoria';label.append(title,desc);btn.append(label);btn.setAttribute('aria-pressed',String(category===opt.value));btn.onclick=()=>{filter.value=opt.value;renderGlossary()};gv2Icon(btn,gv2CatIcons[opt.value]||'livro');cats.append(btn)}
  const list=$('glossaryList');list.replaceChildren();
  const entry=entries.find(e=>e.id===gv1Selected)||entries[0];gv1Selected=entry?.id??null;
  for(const item of entries){const btn=document.createElement('button');btn.type='button';btn.className='gv1-term';btn.textContent=item.term;btn.setAttribute('aria-pressed',String(item.id===gv1Selected));btn.onclick=()=>{gv1Selected=item.id;renderGlossary()};gv2Icon(btn,gv2TermIcons[item.term.toUpperCase()]||gv2CatIcons[item.category]||'livro');list.append(btn)}
@@ -6611,4 +6611,15 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){background:transparent url('moldura-painel.webp') center/100% 100% no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:clamp(25px,2.5vw,40px) clamp(18px,2vw,30px)!important;border-radius:0!important}
 #sector-rules .gv1-cats,#sector-rules .glossary-sector-list{background:transparent!important;border:0!important;box-shadow:none!important}
 #sector-rules .gv1-pane>.gv2-pane-title{background:transparent!important;box-shadow:none!important;margin:0 0 10px!important}
+</style><style id="gv2-category-layout">
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){padding-inline:clamp(10px,1.05vw,18px)!important}
+#sector-rules .gv1-cats,#sector-rules .glossary-sector-list{width:100%;box-sizing:border-box;gap:0!important;padding-inline:0!important}
+#sector-rules .gv1-cats button,#sector-rules .gv1-term{width:100%!important;max-width:none!important;box-sizing:border-box}
+#sector-rules .gv1-cats button{min-height:62px!important;padding:10px 15px!important;text-align:left;align-items:center}
+#sector-rules .gv1-cats .gv2-icon{width:34px;height:34px;margin-right:10px;flex:none}
+#sector-rules .gv2-cat-label{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+#sector-rules .gv2-cat-label strong{font:600 clamp(15px,1.15vw,19px)/1.2 Georgia,serif;color:#f5dfae}
+#sector-rules .gv2-cat-label small{font:400 12px/1.25 Georgia,serif;color:#e3d6bd;white-space:normal;overflow-wrap:anywhere}
+#sector-rules .gv1-term{min-height:40px!important;padding:7px 14px!important}
+@media(max-width:560px){#sector-rules .gv1-cats{grid-template-columns:1fr!important}}
 </style></body></html>
