@@ -4748,7 +4748,7 @@ function renderGlossary(){
  const left=document.createElement('div'),right=document.createElement('div');left.className='gv3-left';right.className='gv3-right';layout.append(left,right);
  const title=document.createElement('h3');title.className='gv3-title';title.textContent=entry.term;gv2Icon(title,gv2TermIcons[entry.term.toUpperCase()]||gv2CatIcons[entry.category]||'livro');left.append(title);
  const cat=document.createElement('span');cat.className='glossary-entry-category';cat.textContent=entry.category;left.append(cat);
- const section=(parent,label)=>{const el=document.createElement('section');el.className='gv3-section';const h=document.createElement('h4');h.className='gv3-plaque';h.textContent=label;el.append(h);parent.append(el);return el};
+ const section=(parent,label)=>{const el=document.createElement('section');el.className='gv3-section';const h=document.createElement('h4');h.className='gv3-plaque';h.textContent=label;gv2Icon(h,({'Definição oficial':'livro','Resposta':'livro','Exemplo prático':'pergaminho','Regras principais':'engrenagem','Termos relacionados':'elo','Cartas relacionadas':'grimorio'})[label]||'livro');el.append(h);parent.append(el);return el};
  const paragraph=(parent,value,cls)=>{const p=document.createElement('div');p.className=cls||'gv3-copy';p.textContent=value;parent.append(p);return p};
  const definition=section(right,entry.faq?'Resposta':'Definição oficial');paragraph(definition,entry.definition,'glossary-entry-definition');
  if(!entry.faq){
@@ -4759,7 +4759,7 @@ function renderGlossary(){
  if(Array.isArray(entry.rules)&&entry.rules.length){const rules=section(right,'Regras principais');const ul=document.createElement('ul');for(const rule of entry.rules){const li=document.createElement('li');li.textContent=rule;ul.append(li)}rules.append(ul)}
  const matches=allEntries.filter(x=>x.id!==entry.id&&!x.faq&&(mentions(entry.definition,x.term)||mentions(x.definition,entry.term))).slice(0,12);
  if(matches.length){const related=section(right,'Termos relacionados');const group=document.createElement('div');group.className='gv3-related-terms';related.append(group);for(const item of matches){const b=document.createElement('button');b.type='button';b.className='gv2-related';b.textContent=item.term;b.onclick=()=>{search.value='';filter.value='';gv1Selected=item.id;renderGlossary()};group.append(b)}}
- const found=cards.filter(c=>mentions(c.effect,entry.term)||mentions(c.description,entry.term));if(found.length){const linked=section(right,'Cartas relacionadas');const group=document.createElement('div');group.className='gv3-related-cards';linked.append(group);for(const c of found.slice(0,20)){const item=document.createElement('span');item.className='gv2-card-reference';item.textContent=c.name||'Carta sem nome';group.append(item)}}
+ const found=cards.filter(c=>mentions(c.effect,entry.term)||mentions(c.description,entry.term));if(found.length){const linked=section(right,'Cartas relacionadas');const group=document.createElement('div');group.className='gv3-related-cards';linked.append(group);for(const c of found.slice(0,20)){const item=document.createElement('span');item.className='gv2-card-reference';if(c.image){const img=document.createElement('img');img.src=c.image;img.alt=c.name||'Carta';img.loading='lazy';img.onerror=()=>img.remove();item.append(img)}const name=document.createElement('span');name.textContent=c.name||'Carta sem nome';item.append(name);group.append(item)}}
  }
  if(!readOnly&&!entry.faq&&!entry.builtin){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
 }
@@ -6705,6 +6705,23 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail .gv3-layout:has(.gv3-right>.gv3-section:only-child) .gv3-title{font-size:clamp(19px,3cqw,29px)!important}
 #sector-rules #gv1Detail.gv1-detail.gv3-paper-unavailable{background-color:#dec49a!important}
 @container(max-width:520px){#sector-rules #gv1Detail .gv3-layout{grid-template-columns:1fr}}
-</style><script id="gv3-paper-delimited-sync">
-(()=>{const cats=document.getElementById('gv1Cats'),detail=document.getElementById('gv1Detail');if(!cats||!detail)return;const pane=cats.closest('.gv1-pane');const sync=()=>{const h=pane.getBoundingClientRect().height;if(h>0)detail.style.setProperty('height',Math.ceil(h)+'px','important')};new ResizeObserver(sync).observe(pane);sync();const urls=['assets/glossario/pergaminho-v3.png','https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/glossario/pergaminho-v3.png','assets/perfil-textura-pergaminho.webp','https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/perfil-textura-pergaminho.webp'];const load=i=>{if(i>=urls.length){detail.classList.add('gv3-paper-unavailable');return}const img=new Image();img.onload=()=>{detail.style.setProperty('--gv3-paper-image','url("'+img.src+'")');detail.classList.remove('gv3-paper-unavailable')};img.onerror=()=>load(i+1);img.src=urls[i]};load(0)})();
-</script></body></html>
+</style><style id="gv4-description-approved">
+#sector-rules #gv1Detail.gv1-detail{height:auto!important;min-height:380px!important;overflow:visible!important;position:relative!important;isolation:isolate!important;background:transparent!important;padding:clamp(16px,2.4vw,28px)!important;container-type:inline-size;box-shadow:none!important;border:0!important}
+#sector-rules #gv1Detail.gv1-detail::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none;background: url('assets/glossario/pergaminho-v3.png') center/100% 100% no-repeat!important;clip-path:none!important;mask:none!important}
+#sector-rules #gv1Detail.gv1-detail .gv3-layout{display:grid!important;grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;gap:18px!important;align-items:start!important}
+#sector-rules #gv1Detail .gv3-left,#sector-rules #gv1Detail .gv3-right{display:flex;flex-direction:column;min-width:0;gap:12px}
+#sector-rules #gv1Detail .gv3-title{font:700 clamp(22px,5cqw,38px)/1.15 Georgia,serif!important;display:flex;align-items:center;gap:8px;overflow-wrap:anywhere!important;margin:0!important}
+#sector-rules #gv1Detail .gv3-title .gv2-icon{width:36px;height:36px;flex-shrink:0}
+#sector-rules #gv1Detail .gv3-section{min-width:0;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#sector-rules #gv1Detail.gv1-detail .gv3-plaque{display:flex!important;align-items:center;gap:6px;width:max-content;max-width:100%;padding:6px 18px!important;margin:0 0 7px!important;font:700 clamp(12px,2.5cqw,18px)/1.2 Georgia,serif!important;background: url('plaqueta-universal.webp') center/100% 100% no-repeat,linear-gradient(#51391c,#211508)!important;color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important}
+#sector-rules #gv1Detail .gv3-plaque .gv2-icon{width:20px;height:20px;flex-shrink:0}
+#sector-rules #gv1Detail .gv3-copy,#sector-rules #gv1Detail .glossary-entry-definition,#sector-rules #gv1Detail .gv3-section li{font:400 clamp(13px,2.2cqw,16px)/1.45 Georgia,serif!important;color:#34200f!important;-webkit-text-fill-color:#34200f!important;text-shadow:none!important;overflow-wrap:anywhere}
+#sector-rules #gv1Detail .gv3-section ul{padding-left:18px;margin:0;list-style-type:diamond}
+#sector-rules #gv1Detail .gv3-illustration{aspect-ratio:16/9;border:3px double #a67b39;border-radius:5px;overflow:hidden}
+#sector-rules #gv1Detail .gv3-related-terms{display:flex;flex-wrap:wrap;gap:5px}
+#sector-rules #gv1Detail .gv3-related-terms button{background:linear-gradient(#ffe8b5,#d7a254)!important;color:#4a2b0d!important;-webkit-text-fill-color:#4a2b0d!important;border:1px solid #996328!important;border-radius:5px;padding:4px 8px!important;text-shadow:none!important}
+#sector-rules #gv1Detail .gv3-related-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sector-rules #gv1Detail .gv2-card-reference{display:flex;flex-direction:column;gap:4px;min-width:0;color:#34200f!important;-webkit-text-fill-color:#34200f!important;background:transparent!important;font:600 12px Georgia,serif;text-align:center}
+#sector-rules #gv1Detail .gv2-card-reference img{width:100%;aspect-ratio:1;object-fit:cover;border:3px double #a67b39;border-radius:5px}
+@container(max-width:420px){#sector-rules #gv1Detail.gv1-detail .gv3-layout{grid-template-columns:1fr!important}}
+</style></body></html>
