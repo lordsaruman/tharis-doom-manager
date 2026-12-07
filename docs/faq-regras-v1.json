@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "groups": [
+    [
+      "Suprimentos e economia",
+      [
+        [
+          "É possível criar cartas de custo zero?",
+          "Sim. O custo original de uma carta pode variar de 0 a 10."
+        ],
+        [
+          "Como os suprimentos são recuperados?",
+          "No início de cada turno, os suprimentos são restaurados integralmente. A geração e a capacidade natural correspondem ao número da rodada, respeitando o máximo de 10."
+        ],
+        [
+          "É possível aumentar a capacidade de suprimentos antecipadamente?",
+          "Sim, por meio da característica REABASTECER."
+        ],
+        [
+          "É possível reduzir o custo de outras cartas?",
+          "Sim. A característica responsável por esse efeito ainda será definida."
+        ],
+        [
+          "É possível utilizar magias durante o turno adversário?",
+          "Sim. MAGIA RÁPIDA permite ativar uma magia durante o turno adversário mediante um gatilho específico."
+        ]
+      ]
+    ],
+    [
+      "Combate",
+      [
+        [
+          "Como funciona o dano de combate?",
+          "O Ataque da criatura atacante é subtraído da Vida do alvo. Em seguida, o valor de Defesa do alvo é aplicado como dano à Vida do atacante."
+        ],
+        [
+          "A Defesa reduz o dano recebido?",
+          "Não. A Defesa representa dano de retaliação, e não redução de dano."
+        ],
+        [
+          "O atacante recebe dano ao atacar?",
+          "Sim, normalmente recebe dano equivalente à Defesa do alvo. Características como ATIRADOR podem impedir essa retaliação."
+        ],
+        [
+          "Uma criatura pode atacar na rodada em que é invocada?",
+          "Sim, se possuir INVESTIDA."
+        ],
+        [
+          "Quantas vezes uma criatura pode atacar por rodada?",
+          "Normalmente, uma vez."
+        ],
+        [
+          "A Vida perdida é recuperada automaticamente?",
+          "Não. O dano permanece entre rodadas. REGENERAÇÃO permite recuperar toda a Vida no início do turno da criatura."
+        ],
+        [
+          "A Defesa é consumida durante o combate?",
+          "Não. A Defesa é um atributo permanente."
+        ]
+      ]
+    ],
+    [
+      "Tabuleiro",
+      [
+        [
+          "Quantas criaturas podem permanecer em campo?",
+          "Cada jogador pode possuir até 10 criaturas simultaneamente."
+        ],
+        [
+          "Como funcionam a vanguarda e a retaguarda?",
+          "Criaturas da vanguarda podem ser atacadas. Uma criatura da retaguarda fica protegida quando existe uma unidade diretamente à sua frente."
+        ],
+        [
+          "Existem restrições de alcance?",
+          "Não existem restrições de alcance, sem prejuízo das regras de proteção da retaguarda."
+        ],
+        [
+          "É possível movimentar criaturas?",
+          "Sim. A movimentação consome a ação da criatura."
+        ],
+        [
+          "É possível atacar o castelo quando há criaturas inimigas em campo?",
+          "Sim, desde que não exista uma característica que impeça o ataque, como BASTIÃO."
+        ]
+      ]
+    ],
+    [
+      "Castelos e vitória",
+      [
+        [
+          "Qual é a condição de vitória?",
+          "Na versão 1.0, a vitória é obtida pela destruição do castelo adversário."
+        ]
+      ]
+    ],
+    [
+      "Decks e cartas",
+      [
+        [
+          "Quantas cartas deve possuir um deck?",
+          "Entre 40 e 100 cartas."
+        ],
+        [
+          "Quantas cartas compõem a mão inicial?",
+          "Cinco cartas."
+        ],
+        [
+          "Quantas cartas são compradas por rodada?",
+          "Normalmente, uma carta."
+        ],
+        [
+          "Qual é o limite de cartas na mão?",
+          "Dez cartas."
+        ],
+        [
+          "Quantas cópias de uma carta podem integrar um deck?",
+          "Até três cópias."
+        ],
+        [
+          "Existe limite de cartas utilizadas por turno?",
+          "Não existe limite específico além dos recursos disponíveis e das demais regras aplicáveis."
+        ]
+      ]
+    ],
+    [
+      "Características e habilidades",
+      [
+        [
+          "Como funciona ATIRADOR?",
+          "A criatura pode atacar sem receber o dano correspondente à Defesa do alvo."
+        ],
+        [
+          "Como funciona SACRIFÍCIO?",
+          "Identifica uma habilidade cujo efeito é desencadeado quando a criatura é destruída."
+        ],
+        [
+          "Uma criatura pode possuir várias características e habilidades?",
+          "Sim. Uma característica pode identificar uma habilidade específica ou possuir efeito próprio. Vorrus, por exemplo, possui SACRIFÍCIO associado à habilidade MÁRTIR DA GUERRA DOS PORTAIS, que impede o adversário de colocar cartas em campo durante seu próximo turno após a destruição de Vorrus. Também possui BARREIRA, que bloqueia uma instância de dano e é consumida."
+        ],
+        [
+          "Habilidades podem exigir suprimentos adicionais?",
+          "Sim, em casos específicos."
+        ],
+        [
+          "É possível responder a uma habilidade adversária antes de sua resolução?",
+          "Sim, mediante cartas com MAGIA RÁPIDA, conforme seus gatilhos."
+        ],
+        [
+          "Os atributos podem ultrapassar 10 durante a partida?",
+          "Sim. Efeitos de jogo podem modificar os atributos para além do limite original de 10."
+        ]
+      ]
+    ],
+    [
+      "Tipos de cartas",
+      [
+        [
+          "Quais são os tipos de cartas?",
+          "Criatura, Magia, Construção e Item."
+        ],
+        [
+          "Magias podem possuir efeitos permanentes?",
+          "Sim. Magias podem produzir efeitos imediatos ou permanentes."
+        ],
+        [
+          "Como funcionam os itens?",
+          "Itens podem conceder bônus a criaturas, ao fluxo do jogo ou ao castelo. Não existe limite específico de itens afetando uma mesma criatura."
+        ]
+      ]
+    ],
+    [
+      "Facções e raridades",
+      [
+        [
+          "É possível misturar facções em um deck?",
+          "Não. Cada deck pertence a uma facção, podendo incluir cartas neutras."
+        ],
+        [
+          "A raridade influencia o poder da carta?",
+          "Não. A raridade determina apenas a probabilidade de obtenção da carta em pacotes."
+        ]
+      ]
+    ]
+  ],
+  "pending": [
+    [
+      "Vida inicial e máxima dos castelos",
+      "A calcular."
+    ],
+    [
+      "Defesa e habilidades dos castelos",
+      "A calcular."
+    ],
+    [
+      "Limite de rodadas e morte súbita",
+      "A definir por modo de jogo."
+    ],
+    [
+      "Duração ideal",
+      "Meta de 13 rodadas; não constitui limite obrigatório."
+    ],
+    [
+      "Eficiência relativa de cartas caras",
+      "Não precisam ser necessariamente mais eficientes que várias cartas baratas. Diretriz de balanceamento."
+    ]
+  ]
+}
