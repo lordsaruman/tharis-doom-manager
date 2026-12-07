@@ -36,3 +36,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 
 - Etapa 05: responsável aprovou explicitamente a estrutura funcional do Glossário V1 em 03/12/2026 (checklist 6/6). Aprovação registrada; testes técnicos independentes ainda pendentes.
 - Etapa 06: inventário artístico proposto de 9 arquivos em 7 lotes, dimensões de origem e formatos registrados em [GLOSSARIO_V1_ARTES.md](GLOSSARIO_V1_ARTES.md). Inspeção direta da matriz e medidas no navegador pendentes antes da produção. Próxima etapa 07, lote 01.
+
+- Glossário V3 — 07/12/2026: layout e pergaminho aprovados nas conversas anteriores; acabamento CSS publicado em index.html (commit c60ab7d0412eaa1cd071081bf74a15339fff5477). Remoção de rolagem interna, preenchimento dos termos, contraste das plaquetas, títulos em linha única e preservação da textura V3. Releitura do arquivo publicado confirmou igualdade integral com o conteúdo enviado. HTML legado divergente e sem layout V3; preservado para evitar sobrescrever trabalho independente. Sem alteração de scripts ou banco. Etapa 10: validação visual no navegador e aprovação final pendentes.
