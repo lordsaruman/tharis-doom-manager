@@ -2127,7 +2127,7 @@ main:has(#playerPortal.active){padding-top:12px}
      </div>
      <div class="field span2"><label>Facção</label><input id="faction" type="hidden" value=""><div class="faction-picker" id="factionPicker" aria-label="Selecionar facção"></div></div>
      <div class="field"><label>Alinhamento</label><select id="alignment"><option value="">Selecione um alinhamento</option><option>Luz</option><option>Neutro</option><option>Sombra</option></select></div>
-     <div class="field span2" id="traitField"><label>Características</label><input id="trait" type="hidden" value=""><div id="traitPicker" class="trait-picker" aria-label="Selecionar características"></div><div class="trait-add-row"><input id="newTraitInput" type="text" maxlength="48" placeholder="Nova característica…"><button type="button" id="addTraitBtn">Adicionar</button></div><div id="traitStatus" class="hint">Marque todas as características aplicáveis à criatura.</div></div>
+     <div class="field span2" id="traitField"><label>Características</label><input id="trait" type="hidden" value=""><div id="traitPicker" class="trait-picker" aria-label="Selecionar características"></div><div class="trait-add-row"><input id="newTraitInput" type="text" maxlength="48" placeholder="Nova característica…"><button type="button" id="addTraitBtn">Adicionar</button></div><div id="traitV45Note" class="hint"></div><div id="traitStatus" class="hint">Marque todas as características aplicáveis à criatura.</div></div>
      <div class="field span2 attributes-panel" id="attributesPanel">
       <div class="attributes-heading">ATRIBUTOS</div>
       <div class="attributes-grid">
@@ -4105,9 +4105,14 @@ function canonicalTraitName(value){
 function renderTraitPicker(raw=$('trait')?.value||''){
  const host=$('traitPicker');if(!host)return;
  const selected=new Set(parseTraitNames(raw).map(v=>v.toLocaleLowerCase('pt-BR')));
- const options=[...traitCatalog];
- if(!options.some(item=>item.name.toLocaleUpperCase('pt-BR')==='INFILTRAR'))options.push({name:'INFILTRAR'});
- parseTraitNames(raw).forEach(name=>{if(!options.some(item=>item.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR')))options.push({name})});
+ const official=["ARMAR","ATIRADOR","ATORDOAR","AUXILIAR","BARREIRA","BARREIRA MÁGICA","BASTIÃO","CONTROLAR","CONVOCAR","DEBILITAR","DRENAR","ESCUDO DIVINO","EVOLUIR","FORTALECER I","FORTALECER II","GENERAL I","GENERAL II","GUARDIÃO","HERANÇA","INDOMÁVEL","INFILTRAR","INVESTIDA","MULT-ALVOS","MULT-ATAQUE I","MULT-ATAQUE II","REABASTECER","REGENERAÇÃO","SACRIFÍCIO","SILENCIAR"];
+ const key=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const existing=parseTraitNames(raw);
+ const legacy=['sacar','mult-ataque'];
+ const options=official.map(name=>({name:existing.find(v=>key(v)===key(name))||name}));
+ for(const item of traitCatalog){if(!official.some(n=>key(n)===key(item.name))&&!legacy.includes(key(item.name)))options.push(item);}
+ for(const name of existing){if(!options.some(item=>key(item.name)===key(name)))options.push({name});}
+ const note=$('traitV45Note');if(note)note.textContent=existing.some(v=>legacy.includes(key(v)))?'Carta legada: SACAR deve ser revisado para ARMAR; MULT-ATAQUE exige avaliação individual antes de escolher I ou II.':'V4.5: informe N de REABASTECER e gatilhos/benefícios de GUARDIÃO na descrição da habilidade. MULT-ATAQUE com ATIRADOR exige limite explícito.';
  options.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
  host.innerHTML=options.length?options.map(item=>'<div class="trait-option"><label><input type="checkbox" value="'+escapeHtml(item.name)+'" '+(selected.has(item.name.toLocaleLowerCase('pt-BR'))?'checked':'')+'><span>'+escapeHtml(item.name)+'</span></label>'+(item.id?'<button type="button" class="trait-edit-btn" data-edit-trait="'+escapeHtml(item.id)+'" title="Editar característica" aria-label="Editar '+escapeHtml(item.name)+'">✎</button><button type="button" class="trait-delete-btn" data-delete-trait="'+escapeHtml(item.id)+'" title="Excluir característica" aria-label="Excluir '+escapeHtml(item.name)+'">×</button>':'')+'</div>').join(''):'<div class="hint">Nenhuma característica cadastrada. Adicione a primeira abaixo.</div>';
 }
@@ -4241,6 +4246,8 @@ function collect(){return {id:editingId||crypto.randomUUID(),creationMode:$('cre
 async function save(){
  if(tdHomeHost&&$('saveBtnBottom').disabled)return;
  const c=collect();
+ const traitKeys=parseTraitNames(c.trait||'').map(v=>v.toLocaleUpperCase('pt-BR'));
+ for(const family of ['MULT-ATAQUE','FORTALECER','GENERAL']){if(traitKeys.includes(family+' I')&&traitKeys.includes(family+' II')){alert('Selecione apenas um nível de '+family+'.');return;}}
  const previousCard=cards.find(x=>x.id===c.id);
  if(c.isNew)c.newSince=previousCard?.isNew&&previousCard.newSince?previousCard.newSince:Date.now();else delete c.newSince;
  if(!c.name){alert('Informe o nome da carta.');$('name').focus();return}
