@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "groups": [
     [
       "Suprimentos e economia",
@@ -10,19 +10,19 @@
         ],
         [
           "Como os suprimentos são recuperados?",
-          "No início de cada turno, os suprimentos são restaurados integralmente. A geração e a capacidade natural correspondem ao número da rodada, respeitando o máximo de 10."
+          "No início do próprio turno, restauração integral. Capacidade e geração naturais iguais à rodada, até dez; saldo não gasto permanece durante o turno adversário."
         ],
         [
           "É possível aumentar a capacidade de suprimentos antecipadamente?",
-          "Sim, por meio da característica REABASTECER."
+          "Sim. REABASTECER N aumenta capacidade e geração em N, inclusive acima de dez."
         ],
         [
           "É possível reduzir o custo de outras cartas?",
-          "Sim. A característica responsável por esse efeito ainda será definida."
+          "Sim, por efeitos específicos. Cartas originalmente pagas normalmente não ficam gratuitas."
         ],
         [
           "É possível utilizar magias durante o turno adversário?",
-          "Sim. MAGIA RÁPIDA permite ativar uma magia durante o turno adversário mediante um gatilho específico."
+          "Sim. Magias rápidas preparadas podem ser ativadas voluntariamente, inclusive no turno adversário, conforme suas regras."
         ]
       ]
     ],
@@ -35,7 +35,7 @@
         ],
         [
           "A Defesa reduz o dano recebido?",
-          "Não. A Defesa representa dano de retaliação, e não redução de dano."
+          "No combate convencional, não: Defesa é retaliação. Na instância PROTETOR, a Defesa do guardião reduz dano ao castelo."
         ],
         [
           "O atacante recebe dano ao atacar?",
@@ -43,11 +43,11 @@
         ],
         [
           "Uma criatura pode atacar na rodada em que é invocada?",
-          "Sim, se possuir INVESTIDA."
+          "Normalmente não. INVESTIDA permite agir no turno da invocação, respeitando uma ação natural."
         ],
         [
           "Quantas vezes uma criatura pode atacar por rodada?",
-          "Normalmente, uma vez."
+          "Normalmente uma vez por turno. MULT-ATAQUE I permite dois ataques e II permite três; apenas um ao castelo, salvo efeito específico."
         ],
         [
           "A Vida perdida é recuperada automaticamente?",
@@ -64,11 +64,11 @@
       [
         [
           "Quantas criaturas podem permanecer em campo?",
-          "Cada jogador pode possuir até 10 criaturas simultaneamente."
+          "Onze no campo padrão: cinco na vanguarda, cinco na retaguarda e uma na guarnição."
         ],
         [
           "Como funcionam a vanguarda e a retaguarda?",
-          "Criaturas da vanguarda podem ser atacadas. Uma criatura da retaguarda fica protegida quando existe uma unidade diretamente à sua frente."
+          "Uma criatura na retaguarda encontra-se PROTEGIDA enquanto houver uma criatura aliada na posição imediatamente à sua frente, na vanguarda. Não pode ser alvo de ataques, exceto de criaturas com INFILTRAR, respeitadas as demais restrições aplicáveis."
         ],
         [
           "Existem restrições de alcance?",
@@ -80,7 +80,7 @@
         ],
         [
           "É possível atacar o castelo quando há criaturas inimigas em campo?",
-          "Sim, desde que não exista uma característica que impeça o ataque, como BASTIÃO."
+          "Sim, salvo proteção específica, como BASTIÃO ativo na vanguarda ou guardião na instância SENTINELA."
         ]
       ]
     ],
@@ -89,7 +89,7 @@
       [
         [
           "Qual é a condição de vitória?",
-          "Na versão 1.0, a vitória é obtida pela destruição do castelo adversário."
+          "Destruir o castelo adversário. Destruição simultânea dos castelos resulta em empate."
         ]
       ]
     ],
@@ -127,11 +127,11 @@
       [
         [
           "Como funciona ATIRADOR?",
-          "A criatura pode atacar sem receber o dano correspondente à Defesa do alvo."
+          "Ignora retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO."
         ],
         [
           "Como funciona SACRIFÍCIO?",
-          "Identifica uma habilidade cujo efeito é desencadeado quando a criatura é destruída."
+          "Dispara obrigatoriamente na destruição, após retaliação, salvo exceção. BANIMENTO não dispara; SILENCIAR impede."
         ],
         [
           "Uma criatura pode possuir várias características e habilidades?",
@@ -194,7 +194,7 @@
         ],
         [
           "Uma criatura recém-invocada pode retaliar?",
-          "Sim, normalmente. Uma criatura invocada na retaguarda com uma unidade à frente fica nas sombras e não pode ser alvo até o início do próximo turno próprio."
+          "Sim. Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. SOMBRAS impede seleção como alvo."
         ],
         [
           "Uma criatura com Ataque zero pode atacar?",
@@ -215,7 +215,7 @@
       [
         [
           "Como funciona REABASTECER?",
-          "Normalmente, enquanto a carta permanece em campo, seu controlador recebe o bônus de suprimentos no início do turno."
+          "REABASTECER N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam; normalmente no início do turno enquanto ativas."
         ],
         [
           "Suprimentos restantes podem ser usados no turno adversário?",
@@ -236,11 +236,11 @@
       [
         [
           "Como são organizadas as posições de criaturas?",
-          "O tabuleiro padrão possui cinco posições de vanguarda e cinco de retaguarda, organizadas em colunas."
+          "Cinco posições de vanguarda e cinco de retaguarda alinhadas, mais uma guarnição exclusiva."
         ],
         [
           "Onde uma criatura pode ser invocada?",
-          "Normalmente, em qualquer posição livre da vanguarda ou retaguarda."
+          "Normalmente em qualquer posição livre, inclusive guarnição."
         ],
         [
           "Uma criatura protegida na retaguarda pode atacar?",
@@ -248,7 +248,7 @@
         ],
         [
           "ATIRADOR pode atacar criaturas protegidas?",
-          "Sim, como regra geral. As interações específicas com o estado de sombras ainda precisam ser esclarecidas."
+          "Não. ATIRADOR evita a retaliação, mas não ignora PROTEGIDO. Para atacar uma criatura PROTEGIDA, é necessário INFILTRAR, respeitando BASTIÃO e outras restrições."
         ],
         [
           "É possível trocar duas criaturas de posição?",
@@ -256,7 +256,7 @@
         ],
         [
           "Quando uma criatura pode agir?",
-          "Normalmente, a partir do próximo turno de seu controlador. INVESTIDA permite agir no turno da invocação, inclusive ativar habilidades."
+          "Normalmente a partir do próximo turno próprio. INVESTIDA permite agir no turno da invocação, inclusive movimento, troca ou habilidade, sem ação extra."
         ]
       ]
     ],
@@ -265,11 +265,11 @@
       [
         [
           "Como funciona BASTIÃO?",
-          "A criatura com BASTIÃO precisa ser destruída antes que outras criaturas ou o castelo possam ser alvos de ataques. Magias podem ignorar essa proteção."
+          "Ativo somente na vanguarda; deve ser atacado antes de outros alvos, inclusive secundários. Atordoamento não desativa; magias podem ignorar."
         ],
         [
           "Como funciona BARREIRA?",
-          "Bloqueia integralmente uma instância de dano e é consumida. Apenas uma barreira é permitida. Efeitos como SILENCIAR podem removê-la."
+          "Bloqueia uma instância inteira de dano positivo, sem acumular. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos."
         ],
         [
           "Até qual valor REGENERAÇÃO recupera a Vida?",
@@ -281,11 +281,15 @@
         ],
         [
           "Como se prepara e paga uma MAGIA RÁPIDA?",
-          "Normalmente, é preparada em uma área própria e seu custo é pago no momento da ativação."
+          "Três espaços padrão; identidade normalmente oculta. Custo pago na ativação. Insuficiência mantém preparada; alvo invalidado não restitui custo."
         ],
         [
           "Uma MAGIA RÁPIDA pode responder a outra?",
           "Sim. A resolução segue a ordem de ativação."
+        ],
+        [
+          "INFILTRAR ignora BASTIÃO?",
+          "Não. INFILTRAR ignora apenas a condição PROTEGIDO."
         ]
       ]
     ],
@@ -294,7 +298,7 @@
       [
         [
           "Como funcionam as construções?",
-          "Normalmente não possuem atributos e apresentam efeitos próprios. Ocupam uma área exclusiva do castelo. O Altar de Sacrifícios, por exemplo, recebe um acúmulo sempre que uma criatura morre e permite utilizar acúmulos para invocar criaturas."
+          "Dois espaços padrão; normalmente sem atributos. Efeitos a partir da próxima rodada. Duplicatas permitidas salvo únicas. Remoção por efeitos específicos."
         ],
         [
           "O que acontece com itens vinculados a uma criatura destruída?",
@@ -311,7 +315,7 @@
       [
         [
           "O castelo retalia contra ataques?",
-          "Não como regra geral."
+          "Normalmente não. Na instância VINGADOR, o guardião retalia com sua Defesa; ATIRADOR ignora essa retaliação."
         ],
         [
           "Todos os castelos são iguais?",
@@ -324,6 +328,88 @@
         [
           "O que acontece quando a mão está cheia ou o deck vazio?",
           "O jogador não compra cartas quando possui dez cartas na mão ou quando o deck está vazio. Se estiver sem cartas e sem ações disponíveis, seu turno é encerrado automaticamente."
+        ]
+      ]
+    ],
+    [
+      "Guarnição",
+      [
+        [
+          "O que é a guarnição?",
+          "Espaço adicional exclusivo para uma criatura, com invocação direta permitida. Transferências consomem ação. Sem ataques ofensivos, SOMBRAS ou GENERAL; mantém passivos, vínculos e retaliação."
+        ],
+        [
+          "Quais são as instâncias defensivas?",
+          "SENTINELA, PROTETOR e VINGADOR. Uma ativa por vez; escolha inicial gratuita. Troca consome ação natural e ocorre somente no próprio turno."
+        ],
+        [
+          "Como funciona SENTINELA?",
+          "Impede ataque direto ao castelo enquanto ocupado. Dano excedente contra o guardião não passa ao castelo."
+        ],
+        [
+          "Como funciona PROTETOR?",
+          "Reduz dano de ataque ao castelo pela Defesa do guardião, mínimo zero. Dano mitigado não é transferido ao guardião."
+        ],
+        [
+          "Como funciona VINGADOR?",
+          "Castelo recebe dano normalmente; guardião retalia com Defesa. ATIRADOR ignora a retaliação."
+        ],
+        [
+          "O guardião pode ser atacado diretamente?",
+          "Sim, em qualquer instância, respeitando BASTIÃO e demais restrições."
+        ],
+        [
+          "A guarnição protege contra magias?",
+          "Somente quando previsto nas capacidades específicas do guardião."
+        ],
+        [
+          "O que é GUARDIÃO?",
+          "Característica classificadora de habilidades exclusivas de guarnição. Qualquer criatura pode ocupar a posição."
+        ],
+        [
+          "Como funciona a progressão de GUARDIÃO?",
+          "Nível I inicial, II com 3 XP e III com 6 XP. Gatilhos e benefícios definidos na carta. Saída preserva XP e suspende benefícios; retorno reativa. Destruição e recuperação reiniciam XP."
+        ],
+        [
+          "Como SILENCIAR e ATORDOAR afetam a guarnição?",
+          "SILENCIAR remove especialização, preservando instâncias básicas. ATORDOAR mantém instância e impede troca."
+        ]
+      ]
+    ],
+    [
+      "Mecânicas V4.5",
+      [
+        [
+          "Qual a diferença entre SOMBRAS e PROTEGIDO?",
+          "SOMBRAS impede seleção por ataques, magias e habilidades; PROTEGIDO impede ataques convencionais quando há aliado à frente. INFILTRAR ignora apenas PROTEGIDO."
+        ],
+        [
+          "O que é BANIMENTO?",
+          "Retira criatura da partida sem cemitério, efeitos de destruição ou acúmulos no altar."
+        ],
+        [
+          "Como funciona o Altar de Sacrifícios?",
+          "Cada criatura destruída gera um acúmulo, máximo dez. Dois equivalem a um suprimento para invocar criatura. Sem pagamento misto. Banimento não gera; destruição do altar perde todos."
+        ],
+        [
+          "Como funcionam vínculos permanentes ao castelo?",
+          "Área independente de construções e magias rápidas. Não são alvos de ataque convencional; remoção específica. SILENCIAR convencional não remove. Duração e acumulação conforme carta."
+        ],
+        [
+          "Quem tem prioridade em efeitos simultâneos?",
+          "Jogador ativo; cada jogador escolhe a ordem dos próprios efeitos simultâneos, salvo regra específica."
+        ],
+        [
+          "O que ocorre se magia rápida destruir o alvo de um ataque?",
+          "Ataque cancelado e ação consumida."
+        ],
+        [
+          "Como funciona ARMAR?",
+          "Antigo SACAR. Na entrada em campo obtém item do baralho para a mão, conforme quantidade da carta. Mão cheia: item vai ao cemitério."
+        ],
+        [
+          "Qual a diferença entre MULT-ATAQUE I e II?",
+          "I permite dois ataques totais; II, três. Exclusivos entre si. Cada ataque resolve integralmente; dano zero não impede continuar. Um ataque ao castelo por turno salvo exceção."
         ]
       ]
     ]
@@ -353,5 +439,6 @@
       "Compensação do primeiro jogador",
       "A desenvolver em conjunto."
     ]
-  ]
+  ],
+  "rulesVersion": "4.5"
 }
