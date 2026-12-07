@@ -4750,17 +4750,38 @@ function renderGlossary(){
  const cat=document.createElement('span');cat.className='glossary-entry-category';cat.textContent=entry.category;left.append(cat);
  const section=(parent,label)=>{const el=document.createElement('section');el.className='gv3-section';const h=document.createElement('h4');h.className='gv3-plaque';h.textContent=label;gv2Icon(h,({'Definição oficial':'livro','Resposta':'livro','Exemplo prático':'pergaminho','Regras principais':'engrenagem','Termos relacionados':'elo','Cartas relacionadas':'grimorio'})[label]||'livro');el.append(h);parent.append(el);return el};
  const paragraph=(parent,value,cls)=>{const p=document.createElement('div');p.className=cls||'gv3-copy';p.textContent=value;parent.append(p);return p};
- const definition=section(right,entry.faq?'Resposta':'Definição oficial');paragraph(definition,entry.definition,'glossary-entry-definition');
- if(!entry.faq){
+ const definition=section(right,entry.faq?'Resposta':'Definição');paragraph(definition,entry.definition,'glossary-entry-definition');
  const normalize=gv1Normalize;
- const mentions=(value,term)=>(' '+normalize(String(value||'')).replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+normalize(term).replace(/[^a-z0-9]+/g,' ').trim()+' ');
+ const mentions=(value,term)=>{const key=normalize(term).replace(/[^a-z0-9]+/g,' ').trim();return !!key&&(' '+normalize(String(value||'')).replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+key+' ')};
+ const key=normalize(entry.term).trim();
+ const curated={
+ 'ataque':{rules:['O Ataque é aplicado diretamente à Vida do alvo.','A Defesa do alvo causa dano de retaliação ao atacante.','Uma criatura normalmente ataca uma vez por rodada.','Uma criatura com Ataque zero pode atacar.'],example:'Uma criatura com 4 de Ataque e 5 de Vida ataca uma criatura com 6 de Vida e 2 de Defesa. O alvo fica com 2 de Vida e o atacante com 3 de Vida, na ausência de outros efeitos.',related:['Dano','Defesa','Vida','ATIRADOR','INVESTIDA','BASTIÃO','PROTEGIDO']},
+ 'defesa':{rules:['A Defesa representa dano de retaliação, não redução de dano.','Não é consumida ao retaliar.','Não há limite de retaliações por rodada.'],example:'Uma criatura com 2 de Defesa recebe um ataque de 4. Sem outros efeitos, perde 4 de Vida e causa 2 de dano ao atacante.',related:['Ataque','Vida','ATIRADOR']},
+ 'atirador':{rules:['Evita o dano correspondente à Defesa do alvo.','Não ignora PROTEGIDO.'],example:'Uma criatura com ATIRADOR ataca um alvo com 3 de Defesa. Não recebe os 3 pontos de dano de retaliação.',related:['Ataque','Defesa','PROTEGIDO','INFILTRAR']},
+ 'barreira':{rules:['Bloqueia integralmente uma instância de dano.','É consumida ao bloquear o dano.','Apenas uma barreira é permitida.'],example:'Uma criatura com BARREIRA recebe 4 de dano. A barreira bloqueia esse dano e é consumida.',related:['Dano','SILENCIAR']},
+ 'regeneracao':{rules:['Ocorre no início do turno da criatura.','Recupera a Vida até o máximo, incluindo modificadores.'],example:'Uma criatura com Vida máxima 6 e Vida atual 2 recupera sua Vida para 6 no início de seu turno.',related:['Vida','Dano']},
+ 'investida':{rules:['Permite agir no turno da invocação, inclusive ativar habilidades.'],example:'Uma criatura com INVESTIDA é invocada e pode atacar nesse mesmo turno, respeitando as restrições de alvo.',related:['Ataque','Invocação']},
+ 'protegido':{rules:['A proteção exige uma criatura aliada imediatamente à frente.','INFILTRAR permite ignorar essa proteção, respeitando outras restrições.'],example:'Uma criatura na retaguarda com uma aliada imediatamente à frente não pode ser alvo de um ataque normal.',related:['INFILTRAR','ATIRADOR','BASTIÃO']},
+ 'infiltrar':{rules:['Ignora a proteção concedida pela vanguarda.','Não ignora BASTIÃO nem outras restrições.'],example:'Uma criatura com INFILTRAR pode atacar uma criatura PROTEGIDA, se nenhuma outra restrição impedir o ataque.',related:['PROTEGIDO','BASTIÃO']},
+ 'bastiao':{rules:['Precisa ser destruída antes que outras criaturas ou o castelo sejam alvos de ataques.','Magias podem ignorar essa proteção.'],example:'Enquanto uma criatura inimiga com BASTIÃO estiver em campo, um ataque normal não pode escolher o castelo como alvo.',related:['Ataque','Castelo','INFILTRAR']},
+ 'sacrificio':{rules:['A destruição da criatura desencadeia a habilidade associada.','O gatilho independe de quem causou a destruição.'],example:'Uma criatura com SACRIFÍCIO é destruída pelo próprio controlador. Sua habilidade associada é desencadeada.',related:['Destruição','Vida']},
+ 'reabastecer':{rules:['Normalmente concede bônus de suprimentos no início do turno enquanto a carta permanece em campo.'],example:'Uma carta com REABASTECER permanece em campo até o início do turno de seu controlador, quando concede o bônus previsto.',related:['Suprimentos','Turno']}
+ };
+ const meta=curated[key]||{};
+ if(!entry.faq){
  if(entry.illustration_url){const frame=document.createElement('div');frame.className='gv3-illustration';const img=document.createElement('img');img.src=entry.illustration_url;img.alt=entry.term;frame.append(img);left.append(frame)}
- if(entry.example)paragraph(section(left,'Exemplo prático'),entry.example);
- if(Array.isArray(entry.rules)&&entry.rules.length){const rules=section(right,'Regras principais');const ul=document.createElement('ul');for(const rule of entry.rules){const li=document.createElement('li');li.textContent=rule;ul.append(li)}rules.append(ul)}
- const matches=allEntries.filter(x=>x.id!==entry.id&&!x.faq&&(mentions(entry.definition,x.term)||mentions(x.definition,entry.term))).slice(0,12);
- if(matches.length){const related=section(right,'Termos relacionados');const group=document.createElement('div');group.className='gv3-related-terms';related.append(group);for(const item of matches){const b=document.createElement('button');b.type='button';b.className='gv2-related';b.textContent=item.term;b.onclick=()=>{search.value='';filter.value='';gv1Selected=item.id;renderGlossary()};group.append(b)}}
- const found=cards.filter(c=>mentions(c.effect,entry.term)||mentions(c.description,entry.term));if(found.length){const linked=section(right,'Cartas relacionadas');const group=document.createElement('div');group.className='gv3-related-cards';linked.append(group);for(const c of found.slice(0,20)){const item=document.createElement('span');item.className='gv2-card-reference';if(c.image){const img=document.createElement('img');img.src=c.image;img.alt=c.name||'Carta';img.loading='lazy';img.onerror=()=>img.remove();item.append(img)}const name=document.createElement('span');name.textContent=c.name||'Carta sem nome';item.append(name);group.append(item)}}
+ const example=entry.example||meta.example;paragraph(section(left,'Exemplo prático'),example||'Exemplo ainda não validado.');
+ const rules=Array.isArray(entry.rules)&&entry.rules.length?entry.rules:meta.rules||[];
+ const ruleSection=section(right,'Regras principais');if(rules.length){const ul=document.createElement('ul');for(const rule of rules){const li=document.createElement('li');li.textContent=rule;ul.append(li)}ruleSection.append(ul)}else paragraph(ruleSection,'Regras complementares ainda não validadas.');
  }
+ const explicit=new Set([...(meta.related||[]).map(normalize),...(Array.isArray(entry.related_term_ids)?entry.related_term_ids.map(String):[])]);
+ const matches=allEntries.filter(x=>x.id!==entry.id&&!x.faq&&(explicit.has(String(x.id))||explicit.has(normalize(x.term))||mentions(entry.definition,x.term)||mentions(x.definition,entry.term))).sort((a,b)=>Number(explicit.has(normalize(b.term))||explicit.has(String(b.id)))-Number(explicit.has(normalize(a.term))||explicit.has(String(a.id)))).slice(0,12);
+ const related=section(right,'Termos relacionados');const group=document.createElement('div');group.className='gv3-related-terms';related.append(group);for(const item of matches){const b=document.createElement('button');b.type='button';b.className='gv2-related';b.textContent=item.term;b.onclick=()=>{search.value='';filter.value='';gv1Selected=item.id;renderGlossary()};group.append(b)}if(!matches.length)paragraph(related,'Nenhum vínculo identificado.');
+ const cardIds=new Set(Array.isArray(entry.related_card_ids)?entry.related_card_ids.map(String):[]);
+ const found=cards.filter(c=>(!readOnly||c.approvalStatus==='approved')&&(cardIds.has(String(c.id))||mentions(c.trait,entry.term)||mentions(c.effect,entry.term)||mentions(c.description,entry.term))).sort((a,b)=>Number(cardIds.has(String(b.id)))-Number(cardIds.has(String(a.id))));
+ const linked=section(right,'Cartas relacionadas');const cardGroup=document.createElement('div');cardGroup.className='gv3-related-cards';linked.append(cardGroup);
+ for(const c of found.slice(0,20)){const item=document.createElement('button');item.type='button';item.className='gv2-card-reference';item.title='Abrir na biblioteca: '+(c.name||'Carta');if(c.image){const img=document.createElement('img');img.src=c.image;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();item.append(img)}const name=document.createElement('span');name.textContent=c.name||'Carta sem nome';item.append(name);item.onclick=()=>{libraryView='library';for(const id of ['search','filterFaction','filterRarity','filterType','filterNew']){const el=$(id);if(el)el.value=''}setSector('library');selectedCardId=c.id;render();const tile=Array.from(document.querySelectorAll('#library .cardtile')).find(t=>t.dataset.id===String(c.id));if(tile)tile.scrollIntoView({block:'nearest',behavior:'smooth'})};cardGroup.append(item)}
+ if(!found.length)paragraph(linked,'Nenhuma carta relacionada identificada.');
  if(!readOnly&&!entry.faq&&!entry.builtin){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
 }
 async function loadGlossary(){
@@ -6738,4 +6759,13 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail .gv3-section .gv3-plaque{margin-bottom:10px!important}
 #sector-rules #gv1Detail .gv3-left,#sector-rules #gv1Detail .gv3-right{gap:16px}
 #sector-rules #gv1Detail .glossary-entry-category{color:#785020!important;-webkit-text-fill-color:#785020!important}
+</style><style id="gv7-functional-description">
+#sector-rules #gv1Detail .gv3-section{border-bottom:0!important}
+#sector-rules #gv1Detail .gv3-section .gv3-plaque{position:relative}
+#sector-rules #gv1Detail .gv3-section ul{list-style:none;padding:0 4px!important}
+#sector-rules #gv1Detail .gv3-section li{position:relative;padding-left:14px}
+#sector-rules #gv1Detail .gv3-section li::before{content:"◆";position:absolute;left:0;font-size:10px;top:3px}
+#sector-rules #gv1Detail .gv2-card-reference{cursor:pointer;border:1px solid #a67b39!important;padding:4px!important;border-radius:5px}
+#sector-rules #gv1Detail .gv2-card-reference:hover{outline:2px solid #b68b42}
+#sector-rules #gv1Detail .gv3-related-terms button:focus-visible,#sector-rules #gv1Detail .gv2-card-reference:focus-visible{outline:2px solid #5b3815}
 </style></body></html>
