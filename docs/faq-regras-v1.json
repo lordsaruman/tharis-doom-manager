@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "groups": [
     [
       "Suprimentos e economia",
@@ -180,6 +180,152 @@
           "Não. A raridade determina apenas a probabilidade de obtenção da carta em pacotes."
         ]
       ]
+    ],
+    [
+      "Combate e destruição",
+      [
+        [
+          "Uma criatura destruída pelo ataque ainda retalia?",
+          "Sim, como regra geral, salvo efeitos específicos."
+        ],
+        [
+          "Quantas vezes uma criatura pode retaliar?",
+          "Não há limite de retaliações por rodada."
+        ],
+        [
+          "Uma criatura recém-invocada pode retaliar?",
+          "Sim, normalmente. Uma criatura invocada na retaguarda com uma unidade à frente fica nas sombras e não pode ser alvo até o início do próximo turno próprio."
+        ],
+        [
+          "Uma criatura com Ataque zero pode atacar?",
+          "Sim."
+        ],
+        [
+          "Uma criatura pode permanecer em campo com Vida zero?",
+          "Não. Ao atingir zero de Vida, é destruída."
+        ],
+        [
+          "É possível atacar voluntariamente criaturas aliadas?",
+          "Não como ação normal. A destruição de aliados depende de dano ou efeitos específicos."
+        ]
+      ]
+    ],
+    [
+      "Suprimentos e turnos",
+      [
+        [
+          "Como funciona REABASTECER?",
+          "Normalmente, enquanto a carta permanece em campo, seu controlador recebe o bônus de suprimentos no início do turno."
+        ],
+        [
+          "Suprimentos restantes podem ser usados no turno adversário?",
+          "Sim, conforme as regras de ativação aplicáveis."
+        ],
+        [
+          "O que constitui uma rodada?",
+          "Um turno completo de cada jogador."
+        ],
+        [
+          "Toda carta pode ter seu custo reduzido a zero?",
+          "Não como regra geral; efeitos específicos podem estabelecer exceções."
+        ]
+      ]
+    ],
+    [
+      "Tabuleiro e ações",
+      [
+        [
+          "Como são organizadas as posições de criaturas?",
+          "O tabuleiro padrão possui cinco posições de vanguarda e cinco de retaguarda, organizadas em colunas."
+        ],
+        [
+          "Onde uma criatura pode ser invocada?",
+          "Normalmente, em qualquer posição livre da vanguarda ou retaguarda."
+        ],
+        [
+          "Uma criatura protegida na retaguarda pode atacar?",
+          "Sim, como regra geral."
+        ],
+        [
+          "ATIRADOR pode atacar criaturas protegidas?",
+          "Sim, como regra geral. As interações específicas com o estado de sombras ainda precisam ser esclarecidas."
+        ],
+        [
+          "É possível trocar duas criaturas de posição?",
+          "Sim. A troca consome a ação de ambas e não exige posição vazia."
+        ],
+        [
+          "Quando uma criatura pode agir?",
+          "Normalmente, a partir do próximo turno de seu controlador. INVESTIDA permite agir no turno da invocação, inclusive ativar habilidades."
+        ]
+      ]
+    ],
+    [
+      "Características e resolução",
+      [
+        [
+          "Como funciona BASTIÃO?",
+          "A criatura com BASTIÃO precisa ser destruída antes que outras criaturas ou o castelo possam ser alvos de ataques. Magias podem ignorar essa proteção."
+        ],
+        [
+          "Como funciona BARREIRA?",
+          "Bloqueia integralmente uma instância de dano e é consumida. Apenas uma barreira é permitida. Efeitos como SILENCIAR podem removê-la."
+        ],
+        [
+          "Até qual valor REGENERAÇÃO recupera a Vida?",
+          "Até a Vida máxima, incluindo modificadores de itens e habilidades."
+        ],
+        [
+          "SACRIFÍCIO é ativado pela destruição causada pelo próprio controlador?",
+          "Sim. O gatilho é a destruição da criatura, independentemente de quem a causou."
+        ],
+        [
+          "Como se prepara e paga uma MAGIA RÁPIDA?",
+          "Normalmente, é preparada em uma área própria e seu custo é pago no momento da ativação."
+        ],
+        [
+          "Uma MAGIA RÁPIDA pode responder a outra?",
+          "Sim. A resolução segue a ordem de ativação."
+        ]
+      ]
+    ],
+    [
+      "Construções, itens e magias",
+      [
+        [
+          "Como funcionam as construções?",
+          "Normalmente não possuem atributos e apresentam efeitos próprios. Ocupam uma área exclusiva do castelo. O Altar de Sacrifícios, por exemplo, recebe um acúmulo sempre que uma criatura morre e permite utilizar acúmulos para invocar criaturas."
+        ],
+        [
+          "O que acontece com itens vinculados a uma criatura destruída?",
+          "Normalmente, são enviados ao cemitério."
+        ],
+        [
+          "Itens e magias vinculados podem ser atacados?",
+          "Não. Efeitos como SILENCIAR podem remover efeitos da criatura e enviar itens e magias vinculados ao cemitério."
+        ]
+      ]
+    ],
+    [
+      "Castelos e condições especiais",
+      [
+        [
+          "O castelo retalia contra ataques?",
+          "Não como regra geral."
+        ],
+        [
+          "Todos os castelos são iguais?",
+          "Não. Poderão possuir diferentes atributos, características e capacidades de espaços para construções e criaturas. O sistema ainda está em desenvolvimento."
+        ],
+        [
+          "Os atributos dos castelos seguem a escala das criaturas?",
+          "Não. Terão escala própria."
+        ],
+        [
+          "O que acontece quando a mão está cheia ou o deck vazio?",
+          "O jogador não compra cartas quando possui dez cartas na mão ou quando o deck está vazio. Se estiver sem cartas e sem ações disponíveis, seu turno é encerrado automaticamente."
+        ]
+      ]
     ]
   ],
   "pending": [
@@ -202,6 +348,10 @@
     [
       "Eficiência relativa de cartas caras",
       "Não precisam ser necessariamente mais eficientes que várias cartas baratas. Diretriz de balanceamento."
+    ],
+    [
+      "Compensação do primeiro jogador",
+      "A desenvolver em conjunto."
     ]
   ]
 }
