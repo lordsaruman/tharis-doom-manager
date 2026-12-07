@@ -6623,6 +6623,6 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules .gv1-term{min-height:40px!important;padding:7px 14px!important}
 @media(max-width:560px){#sector-rules .gv1-cats{grid-template-columns:1fr!important}}
 </style><style id="gv2-panel-corners">
-#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){position:relative;isolation:isolate;background:transparent!important;overflow:visible!important;clip-path:polygon(0 24px,24px 0,calc(100% - 24px) 0,100% 24px,100% calc(100% - 24px),calc(100% - 24px) 100%,24px 100%,0 calc(100% - 24px));padding-top:34px!important;padding-bottom:34px!important}
-#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail)::before{content:"";position:absolute;inset:-5px;z-index:-1;pointer-events:none;border:44px solid transparent;border-image:url('moldura-painel.webp') 240 fill / 44px / 0 stretch;box-sizing:border-box}
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){position:relative;isolation:isolate;background:transparent!important;overflow:visible!important;clip-path:none!important;padding-top:34px!important;padding-bottom:34px!important}
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:clamp(48px,4vw,64px) solid transparent;border-image:url('moldura-painel.webp') 240 fill / clamp(48px,4vw,64px) / 0 stretch;box-sizing:border-box;clip-path:polygon(0 8%,8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%);clip-path:none}
 </style></body></html>
