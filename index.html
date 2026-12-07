@@ -6568,7 +6568,7 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules .gv2-hero span{font:700 clamp(24px,4vw,48px) Cinzel,Georgia,serif;letter-spacing:.12em;color:#f4d89a;text-shadow:0 2px 5px #000,0 0 18px #000;z-index:1}
 #sector-rules .gv2-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 65%,#ffc96b33,transparent 55%);animation:gv2-ambient 5s ease-in-out infinite}
 @keyframes gv2-ambient{50%{opacity:.35}}
-#sector-rules .gv1-pane:not(.gv1-detail){background:#171510;border:20px solid #806541;border-image:url('moldura-painel.webp') 120 120 / 20px / 0 stretch;padding:6px}
+#sector-rules .gv1-pane:not(.gv1-detail){background:#171510;border:0;border-image:none;padding:26px 20px;background:transparent url('moldura-painel.webp') center/100% 100% no-repeat}
 #sector-rules .gv1-cats button,#sector-rules .gv1-term{background:#191713 url('botao-normal.webp') center/100% 100% no-repeat!important;padding:12px 16px!important;color:#f5dfae!important;border:1px solid transparent!important;min-height:44px!important;text-shadow:0 1px 3px #000}
 #sector-rules .gv1-cats button:hover,#sector-rules .gv1-term:hover{background-image:url('botao-hover.webp')!important}
 #sector-rules .gv1-cats button[aria-pressed=true],#sector-rules .gv1-term[aria-pressed=true]{background-image:url('botao-ativo.webp')!important}
@@ -6607,4 +6607,8 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules .gv1-pane>.gv2-pane-title::before,#sector-rules .gv1-pane>.gv2-pane-title::after{content:"❧";color:#c49a50;font:normal 18px Georgia,serif;flex:none}
 #sector-rules .gv1-pane>.gv2-pane-title::after{transform:scaleX(-1)}
 @media(max-width:600px){#sector-rules .gv1-pane>.gv2-pane-title{font-size:18px!important}}
+</style><style id="gv2-panel-art-full">
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){background:transparent url('moldura-painel.webp') center/100% 100% no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important;padding:clamp(25px,2.5vw,40px) clamp(18px,2vw,30px)!important;border-radius:0!important}
+#sector-rules .gv1-cats,#sector-rules .glossary-sector-list{background:transparent!important;border:0!important;box-shadow:none!important}
+#sector-rules .gv1-pane>.gv2-pane-title{background:transparent!important;box-shadow:none!important;margin:0 0 10px!important}
 </style></body></html>
