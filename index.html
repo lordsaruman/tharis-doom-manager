@@ -6672,4 +6672,17 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail .gv3-illustration{aspect-ratio:16/10;overflow:hidden;border:3px double #a67b39}
 #sector-rules #gv1Detail .gv3-illustration img{width:100%;height:100%;object-fit:cover}
 @container(max-width:440px){#sector-rules #gv1Detail .gv3-layout{grid-template-columns:1fr}}
+</style><style id="gv3-final-layout-fix">
+#sector-rules .gv1-grid{gap:4px!important;align-items:stretch}
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail){display:flex;flex-direction:column;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#sector-rules .gv1-grid>.gv1-pane:not(.gv1-detail)::before{clip-path:none!important;mask:none!important}
+#sector-rules #glossaryList.glossary-sector-list{max-height:none!important;height:auto!important;overflow:visible!important;flex:1 0 auto;display:flex!important;flex-direction:column;gap:0!important}
+#sector-rules #glossaryList>.gv1-term{flex:1 0 auto!important;min-height:40px!important;white-space:nowrap!important;overflow-wrap:normal!important;font-size:clamp(11px,1vw,15px)!important;color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important}
+#sector-rules .gv1-cats button{color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important}
+#sector-rules .gv2-cat-label strong{font-size:clamp(13px,1.15vw,19px)!important;white-space:nowrap!important;color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important}
+#sector-rules .gv2-cat-label small{color:#eee1c9!important;-webkit-text-fill-color:#eee1c9!important}
+#sector-rules #gv1Detail.gv1-detail{background:transparent!important;box-shadow:none!important;border:0!important}
+#sector-rules #gv1Detail.gv1-detail::before{background:transparent url('assets/glossario/pergaminho-v3.png') center/100% 100% no-repeat!important;clip-path:none!important;mask:none!important}
+#sector-rules #gv1Detail.gv1-detail h4,#sector-rules #gv1Detail.gv1-detail h4 *,#sector-rules #gv1Detail.gv1-detail .gv3-plaque,#sector-rules #gv1Detail.gv1-detail .gv3-plaque *{color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important;text-shadow:0 1px 2px #000!important}
+@media(max-width:560px){#sector-rules .gv1-grid{gap:8px!important}#sector-rules .gv2-cat-label strong{font-size:16px!important}#sector-rules #glossaryList>.gv1-term{font-size:14px!important}}
 </style></body></html>
