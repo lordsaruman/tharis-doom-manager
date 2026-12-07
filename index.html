@@ -4729,7 +4729,20 @@ function renderGlossary(){
  for(const item of entries){const btn=document.createElement('button');btn.type='button';btn.className='gv1-term';btn.textContent=item.term;btn.setAttribute('aria-pressed',String(item.id===gv1Selected));btn.onclick=()=>{gv1Selected=item.id;renderGlossary()};gv2Icon(btn,gv2TermIcons[item.term.toUpperCase()]||gv2CatIcons[item.category]||'livro');list.append(btn)}
  const detail=$('gv1Detail');
  if(!entry){list.textContent='Nenhum termo encontrado.';detail.textContent='Nenhum termo para consultar.';return}
- detail.innerHTML='<h3>'+escapeHtml(entry.term)+'</h3><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span><h4>'+(entry.faq?'Resposta':'Definição oficial')+'</h4><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div>'+(entry.faq?'':'<div class="gv1-placeholder">Área reservada para ilustração, exemplos e cartas relacionadas.</div>');
+ detail.innerHTML='<h3>'+escapeHtml(entry.term)+'</h3><span class="glossary-entry-category">'+escapeHtml(entry.category)+'</span><h4>'+(entry.faq?'Resposta':'Definição oficial')+'</h4><div class="glossary-entry-definition">'+escapeHtml(entry.definition)+'</div>';
+ if(!entry.faq){
+ const section=(title)=>{const el=document.createElement('section');el.className='gv2-extra';const h=document.createElement('h4');h.textContent=title;el.append(h);detail.append(el);return el};
+ const note=(el,value)=>{const p=document.createElement('p');p.className='gv2-note';p.textContent=value;el.append(p)};
+ const related=section('Termos relacionados');
+ const normalize=gv1Normalize;
+ const mentions=(value,term)=>(' '+normalize(String(value||'')).replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+normalize(term).replace(/[^a-z0-9]+/g,' ').trim()+' ');
+ const matches=allEntries.filter(x=>x.id!==entry.id&&!x.faq&&(mentions(entry.definition,x.term)||mentions(x.definition,entry.term))).slice(0,12);
+ if(!matches.length)note(related,'Nenhuma referência textual encontrada.');
+ for(const item of matches){const b=document.createElement('button');b.type='button';b.className='gv2-related';b.textContent=item.term;b.onclick=()=>{search.value='';filter.value='';gv1Selected=item.id;renderGlossary()};related.append(b)}
+ const illustration=section('Ilustração');const frame=document.createElement('div');frame.className='gv2-illustration';note(frame,'Ilustração ainda não cadastrada.');illustration.append(frame);
+ const examples=section('Exemplo prático');note(examples,'Nenhum exemplo oficial cadastrado.');
+ const linked=section('Cartas relacionadas');const found=cards.filter(c=>mentions(c.effect,entry.term)||mentions(c.description,entry.term));if(!found.length)note(linked,'Nenhuma referência encontrada nas cartas carregadas.');else{note(linked,'Referências textuais nas cartas carregadas ('+found.length+').');for(const c of found.slice(0,20)){const item=document.createElement('span');item.className='gv2-card-reference';item.textContent=c.name||'Carta sem nome';linked.append(item)}if(found.length>20)note(linked,'Exibindo as primeiras 20 referências.')}
+ }
  if(!readOnly&&!entry.faq&&!entry.builtin){const actions=document.createElement('div');actions.className='glossary-entry-actions';for(const [label,attr] of [['Editar termo','glossaryEdit'],['Excluir termo','glossaryDelete']]){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset[attr]=entry.id;actions.append(btn)}detail.append(actions)}
 }
 async function loadGlossary(){
@@ -6564,4 +6577,10 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules .gv2-icon{display:inline-block;width:24px;height:24px;vertical-align:middle;margin-right:8px;flex:none;background-image:url('prancha-icones.webp');background-repeat:no-repeat;background-size:307.2px 204.8px;background-position:calc(12px - var(--ix)*.2px) calc(12px - var(--iy)*.2px)!important;border-radius:3px}
 #sector-rules .gv1-cats button,#sector-rules .gv1-term{display:flex!important;align-items:center;gap:0;min-height:38px!important}
 #sector-rules button:hover .gv2-icon{filter:brightness(1.18)}
+</style><style id="gv2-extra-css">
+#sector-rules #gv1Detail .gv2-extra{margin-top:20px;border-top:1px solid #96734466;padding-top:4px}
+#sector-rules #gv1Detail .gv2-note{font:italic 14px/1.5 Georgia,serif;color:#654b30;-webkit-text-fill-color:#654b30;margin:8px 0}
+#sector-rules #gv1Detail .gv2-illustration{aspect-ratio:16/9;max-width:440px;background: url('moldura-ilustracao.webp') center/100% 100% no-repeat;display:grid;place-items:center;padding:12%;box-sizing:border-box;text-align:center}
+#sector-rules #gv1Detail .gv2-related,#sector-rules #gv1Detail .gv2-card-reference{display:inline-block;margin:3px;padding:6px 10px;border:1px solid #967344;border-radius:3px;background:#f0d9ae;color:#503016;-webkit-text-fill-color:#503016;font:14px Georgia,serif}
+#sector-rules #gv1Detail .gv2-related:hover{background:#503016;color:#f5dba0;-webkit-text-fill-color:#f5dba0}
 </style></body></html>
