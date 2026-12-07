@@ -6745,20 +6745,6 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail .gv2-card-reference{display:flex;flex-direction:column;gap:4px;min-width:0;color:#34200f!important;-webkit-text-fill-color:#34200f!important;background:transparent!important;font:600 12px Georgia,serif;text-align:center}
 #sector-rules #gv1Detail .gv2-card-reference img{width:100%;aspect-ratio:1;object-fit:cover;border:3px double #a67b39;border-radius:5px}
 @container(max-width:420px){#sector-rules #gv1Detail.gv1-detail .gv3-layout{grid-template-columns:1fr!important}}
-</style><style id="gv5-paper-direct">
-#sector-rules #gv1Detail.gv1-detail{background-color:#e8c994!important;background-image:url('assets/glossario/pergaminho-v3.png'),url('https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/glossario/pergaminho-v3.png')!important;background-size:100% 100%,100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;min-height:380px!important}
-#sector-rules #gv1Detail.gv1-detail::before{display:none!important;content:none!important}
-</style><style id="gv6-paper-layout">
-#sector-rules #gv1Detail.gv1-detail{background-color:transparent!important;background-image:none!important;padding:0!important;min-height:0!important;display:block!important;overflow:visible!important}
-#sector-rules #gv1Detail.gv1-detail .gv3-layout{box-sizing:border-box;position:relative;isolation:isolate;padding:clamp(30px,6cqw,60px) clamp(28px,6cqw,60px);min-height:clamp(360px,65cqw,680px);gap:clamp(16px,3cqw,30px)!important;background:none!important}
-#sector-rules #gv1Detail .gv3-layout::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:clamp(24px,5cqw,48px) solid transparent;border-image-source:url('assets/glossario/pergaminho-v3.png');border-image-slice:18% fill;border-image-repeat:stretch}
-#sector-rules #gv1Detail .gv3-layout.gv3-faq{grid-template-columns:minmax(0,1fr)!important;align-content:start}
-#sector-rules #gv1Detail .gv3-faq .gv3-title{font-size:clamp(22px,4cqw,34px)!important}
-#sector-rules #gv1Detail .gv3-section{position:relative;padding-bottom:10px!important;border-bottom:1px solid #9c713a66!important}
-#sector-rules #gv1Detail .gv3-section:last-child{border-bottom:0!important}
-#sector-rules #gv1Detail .gv3-section .gv3-plaque{margin-bottom:10px!important}
-#sector-rules #gv1Detail .gv3-left,#sector-rules #gv1Detail .gv3-right{gap:16px}
-#sector-rules #gv1Detail .glossary-entry-category{color:#785020!important;-webkit-text-fill-color:#785020!important}
 </style><style id="gv7-functional-description">
 #sector-rules #gv1Detail .gv3-section{border-bottom:0!important}
 #sector-rules #gv1Detail .gv3-section .gv3-plaque{position:relative}
@@ -6768,4 +6754,20 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail .gv2-card-reference{cursor:pointer;border:1px solid #a67b39!important;padding:4px!important;border-radius:5px}
 #sector-rules #gv1Detail .gv2-card-reference:hover{outline:2px solid #b68b42}
 #sector-rules #gv1Detail .gv3-related-terms button:focus-visible,#sector-rules #gv1Detail .gv2-card-reference:focus-visible{outline:2px solid #5b3815}
-</style></body></html>
+</style><style id="gv8-paper-flow">
+body:has(#sector-rules.active)>.sector-nav{margin-bottom:-25px!important}
+body.td-header-collapsed:has(#sector-rules.active)>.sector-nav{margin-bottom:-23px!important}
+body:has(#sector-rules.active)>main{margin-top:0!important;padding-top:0!important}
+body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main::after{display:none!important;content:none!important}
+#sector-rules.active{margin-top:0!important;padding-top:0!important}
+#sector-rules #gv1Detail.gv1-detail{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;height:auto!important;min-height:0!important;overflow:visible!important;align-self:start!important}
+#sector-rules #gv1Detail.gv1-detail::before{display:none!important;content:none!important}
+#sector-rules #gv1Detail.gv1-detail .gv3-layout{box-sizing:border-box;position:relative;isolation:auto!important;display:grid!important;grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;gap:clamp(12px,2cqw,24px)!important;padding:clamp(36px,6cqw,65px)!important;min-height:0!important;background:transparent url('assets/glossario/pergaminho-v3.png') center top/100% 100% no-repeat!important;align-items:start!important}
+#sector-rules #gv1Detail .gv3-layout::before{display:none!important;content:none!important}
+#sector-rules #gv1Detail .gv3-layout.gv3-faq{grid-template-columns:minmax(0,1fr)!important}
+#sector-rules #gv1Detail .gv3-left,#sector-rules #gv1Detail .gv3-right{gap:14px!important}
+#sector-rules #gv1Detail .gv3-section{padding:0 0 8px!important;min-width:0}
+#sector-rules #gv1Detail .gv3-plaque{max-width:100%;box-sizing:border-box}
+#sector-rules #gv1Detail .gv3-title{font-size:clamp(20px,3.3cqw,32px)!important}
+@container(max-width:520px){#sector-rules #gv1Detail.gv1-detail .gv3-layout{grid-template-columns:minmax(0,1fr)!important}}
+</style><script id="gv8-paper-check">(()=>{const img=new Image();img.onload=()=>{const st=document.createElement('style');st.textContent='#sector-rules #gv1Detail.gv1-detail .gv3-layout{background-size:100% 100%!important;min-height:'+Math.round(img.naturalHeight/img.naturalWidth*100)+'cqw!important}';document.head.append(st)};img.onerror=()=>{const st=document.createElement('style');st.textContent='#sector-rules #gv1Detail.gv1-detail .gv3-layout{background-color:#e8c994!important;background-image:url("https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/glossario/pergaminho-v3.png")!important}';document.head.append(st)};img.src='assets/glossario/pergaminho-v3.png'})();</script></body></html>
