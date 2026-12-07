@@ -1,0 +1,72 @@
+{
+  "plaqueta-universal.webp": {
+    "dimensoes": [
+      1939,
+      434
+    ],
+    "bytes": 151660
+  },
+  "botao-ativo.webp": {
+    "dimensoes": [
+      1351,
+      232
+    ],
+    "bytes": 104186
+  },
+  "moldura-ilustracao.webp": {
+    "dimensoes": [
+      1665,
+      930
+    ],
+    "bytes": 143292
+  },
+  "cabecalho-variante.webp": {
+    "dimensoes": [
+      2172,
+      385
+    ],
+    "bytes": 318394
+  },
+  "botao-hover.webp": {
+    "dimensoes": [
+      1340,
+      240
+    ],
+    "bytes": 114700
+  },
+  "prancha-icones.webp": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "bytes": 690276
+  },
+  "botao-normal.webp": {
+    "dimensoes": [
+      1320,
+      233
+    ],
+    "bytes": 102852
+  },
+  "cabecalho-biblioteca.webp": {
+    "dimensoes": [
+      2172,
+      724
+    ],
+    "bytes": 160964
+  },
+  "moldura-painel.webp": {
+    "dimensoes": [
+      1024,
+      1536
+    ],
+    "bytes": 110282
+  },
+  "pergaminho-principal.webp": {
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "bytes": 664818
+  }
+}
