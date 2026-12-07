@@ -4754,7 +4754,7 @@ function renderGlossary(){
  const layout=document.createElement('div');layout.className='gv3-layout'+(entry.faq?' gv3-faq':'');detail.append(layout);
  const paper=document.createElement('img');paper.className='gv10-paper';paper.alt='';paper.setAttribute('aria-hidden','true');paper.decoding='async';paper.dataset.state='loading';
  const paperSources=['assets/glossario/pergaminho-glossario-v4.png','https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/glossario/pergaminho-glossario-v4.png'];let paperAttempt=0;
- paper.onload=()=>{paper.dataset.state='loaded';detail.dataset.paperStatus='loaded';};
+ paper.onload=()=>{paper.dataset.state='loaded';detail.dataset.paperStatus='loaded';const frame=document.createElement('div');frame.className='gv11-paper-frame';frame.setAttribute('aria-hidden','true');const slice=Math.round(Math.min(paper.naturalWidth,paper.naturalHeight)*0.12);frame.style.borderImageSource='url('+JSON.stringify(paper.currentSrc||paper.src)+')';frame.style.borderImageSlice=slice+' fill';paper.after(frame);paper.hidden=true;};
  paper.onerror=()=>{if(++paperAttempt<paperSources.length){paper.src=paperSources[paperAttempt];return}paper.dataset.state='failed';detail.dataset.paperStatus='failed';console.error('Glossario: pergaminho V4 indisponivel',paperSources);};
  detail.prepend(paper);detail.dataset.paperStatus='loading';paper.src=paperSources[0];
  const left=document.createElement('div'),right=document.createElement('div');left.className='gv3-left';right.className='gv3-right';layout.append(left,right);
@@ -6794,4 +6794,10 @@ body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main:
 #sector-rules #gv1Detail.gv1-detail > img.gv10-paper:not([data-state="loaded"]){visibility:hidden!important}
 #sector-rules #gv1Detail.gv1-detail > .gv3-layout{position:relative!important;z-index:1!important;background:none!important;padding:clamp(20px,4cqw,40px)!important;min-height:380px!important}
 #sector-rules #gv1Detail.gv1-detail .gv3-plaque{background:transparent url('plaqueta-universal.webp') center/100% 100% no-repeat!important;box-shadow:none!important;border:0!important}
-</style></body></html>
+</style><style id="gv11-paper-height">
+#sector-rules #gv1Detail.gv1-detail{box-sizing:border-box!important;min-height:0!important;max-height:none!important;align-self:start!important}
+#sector-rules #gv1Detail.gv1-detail > .gv3-layout{box-sizing:border-box!important;height:100%!important;min-height:0!important;overflow:auto!important;scrollbar-width:none;padding:clamp(32px,4vw,52px)!important}
+#sector-rules #gv1Detail .gv3-layout::-webkit-scrollbar{display:none}
+#sector-rules #gv1Detail .gv11-paper-frame{position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;border:clamp(40px,5vw,70px) solid transparent;border-image-repeat:stretch;border-image-width:1}
+#sector-rules #gv1Detail > img.gv10-paper[hidden]{display:none!important}
+</style><script id="gv11-height-sync">(()=>{const d=document.getElementById('gv1Detail'),a=document.getElementById('gv1Cats')?.closest('.gv1-pane');if(!d||!a)return;const sync=()=>{const h=a.getBoundingClientRect().height;if(innerWidth>1000&&h>0)d.style.setProperty('height',h+'px','important');else d.style.removeProperty('height')};new ResizeObserver(sync).observe(a);window.addEventListener('resize',sync);sync()})();</script></body></html>
