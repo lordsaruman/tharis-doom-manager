@@ -6685,4 +6685,15 @@ body.dv-editorial-paused #tdDevlogV1 .dv-fire *{animation-play-state:paused!impo
 #sector-rules #gv1Detail.gv1-detail::before{background:transparent url('assets/glossario/pergaminho-v3.png') center/100% 100% no-repeat!important;clip-path:none!important;mask:none!important}
 #sector-rules #gv1Detail.gv1-detail h4,#sector-rules #gv1Detail.gv1-detail h4 *,#sector-rules #gv1Detail.gv1-detail .gv3-plaque,#sector-rules #gv1Detail.gv1-detail .gv3-plaque *{color:#ffe5a6!important;-webkit-text-fill-color:#ffe5a6!important;text-shadow:0 1px 2px #000!important}
 @media(max-width:560px){#sector-rules .gv1-grid{gap:8px!important}#sector-rules .gv2-cat-label strong{font-size:16px!important}#sector-rules #glossaryList>.gv1-term{font-size:14px!important}}
-</style></body></html>
+</style><style id="gv3-bounded-terms-paper">
+#sector-rules .gv1-grid{align-items:start!important}
+#sector-rules .gv1-grid>.gv1-pane:has(>#glossaryList){box-sizing:border-box;min-height:0!important;overflow:hidden!important}
+#sector-rules #glossaryList.glossary-sector-list{flex:1 1 0!important;min-height:0!important;max-height:none!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none}
+#sector-rules #glossaryList::-webkit-scrollbar{display:none!important}
+#sector-rules #glossaryList>.gv1-term{flex:0 0 auto!important;min-height:44px!important;padding:8px 22px!important;white-space:normal!important;overflow:hidden!important;overflow-wrap:anywhere!important;line-height:1.2!important;box-sizing:border-box}
+#sector-rules #glossaryList .gv3-term-label{min-width:0;flex:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+#sector-rules #gv1Detail.gv1-detail{background: #dec49a url('assets/glossario/pergaminho-v3.png') center/100% 100% no-repeat!important;isolation:isolate;min-height:380px}
+#sector-rules #gv1Detail.gv1-detail::before{content:none!important;display:none!important}
+</style><script id="gv3-bounded-terms-sync">
+(()=>{const cats=document.getElementById('gv1Cats'),list=document.getElementById('glossaryList');if(!cats||!list)return;const a=cats.closest('.gv1-pane'),b=list.closest('.gv1-pane');if(!a||!b)return;const sync=()=>{const h=a.getBoundingClientRect().height;if(h>0)b.style.setProperty('height',Math.ceil(h)+'px','important');for(const btn of list.querySelectorAll('.gv1-term')){if(btn.querySelector('.gv3-term-label'))continue;const nodes=Array.from(btn.childNodes).filter(n=>n.nodeType===3&&n.textContent.trim());if(!nodes.length)continue;const label=document.createElement('span');label.className='gv3-term-label';label.textContent=nodes.map(n=>n.textContent).join(' ').trim();btn.title=label.textContent;nodes.forEach(n=>n.remove());btn.append(label)}};new ResizeObserver(sync).observe(a);new MutationObserver(sync).observe(list,{childList:true,subtree:true});window.addEventListener('resize',sync);sync()})();
+</script></body></html>
