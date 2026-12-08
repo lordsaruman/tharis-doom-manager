@@ -6910,4 +6910,10 @@ body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main:
 #tdForge>header.td-art-ready>.td-forge-banner-title img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 #tdForge>header.td-art-ready>button:is(.active,[aria-pressed=true]){box-shadow:inset 0 0 0 1px #b68b48!important}
 #tdForge>.layout{min-height:0!important;max-height:100%!important}
+</style><style id="td-forge-art-v9">
+#tdForge:target{--td-forge-head:clamp(90px,14dvh,160px)}
+#tdForge>header.td-forge-banner.td-art-ready{grid-template-columns:minmax(0,39fr) minmax(0,22fr) minmax(0,39fr)!important}
+#tdForge>header.td-art-ready>.td-forge-banner-title{width:26%!important}
+#tdForge>header.td-art-ready>button img,#tdForge>header.td-art-ready>.td-forge-banner-title img{object-fit:contain!important}
+@media(max-width:900px){#tdForge:target{--td-forge-head:clamp(72px,12dvh,110px)}}
 </style></body></html>
