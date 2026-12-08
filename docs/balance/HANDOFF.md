@@ -46,3 +46,6 @@ Resultado: index.html publicado 27837d94e5f2e6c6b6b8f5bf4725f69a99502bac, blob f
 Captura do responsável: A6/D5/V8, PB experimental Indisponível. Import dinâmico rejeitado; causa específica (MIME, 404 ou outra) não comprovada. Intenção: gerar bundle inline a partir dos três módulos publicados, mantendo fontes modulares e evitando dependência de MIME no servidor local; usar linha PB existente no painel. Sem alteração de dados.
 
 Resultado: correção publicada db6b4c6afd3a5c33f679d2006dd35811628d62c3, blob a9c7d7cc20b47b1d38aca83c070a16f7e04d4ffc; releitura integral idêntica. Bundle gerado diretamente dos três módulos, sem import dinâmico, resultado na linha PB do painel. Não foram executados novos testes de sintaxe ou navegador nesta unidade; atualização e teste real pendentes. Script de patch anterior não reverte esta revisão; próximo criar gerador/reversão atualizados. Homologação 5/13. Main, legado e Supabase preservados.
+
+## Segunda captura
+PB — com atributos 6/5/8. Código confirma revisão e prévia usam fallback Criatura quando tipo vazio, mas adaptador exige tipo explícito. Hipótese principal: divergência de tipo padrão. Corrigir na interface, usando mesmo tipo efetivo da prévia sem gravar rascunho; sinalizar tipo presumido. Manter adaptador estrito.
