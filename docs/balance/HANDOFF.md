@@ -117,3 +117,5 @@ HEAD 1dcd36a7ef65a4fae6f49f98dcc386d629de3a49 conferido. Validar referências e 
 
 ## Fechamento 01.5 — intenção
 HEAD f1c259d8ce38858fd0093eb00727c88beabe3161 conferido. Separar estado de auditoria de autoridade normativa; indexar integralmente auditoria focal sem promover regras parcialmente confirmadas ou a rastrear. Publicar política de consumo e verificar referências ao manual.
+
+Índice rule-audit-index.json publicado a5577ace5e7281e4463369e2bbfd69158cb39c13; quatro verificações estruturais aprovadas, 64 referências ao manual. Estado de auditoria separado da classificação normativa. Próximo: política de consumo e roadmap.
