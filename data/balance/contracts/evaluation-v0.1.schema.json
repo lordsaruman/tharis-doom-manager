@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Balance evaluation envelope v0.1",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "rulesVersion",
+    "matrixVersion",
+    "card",
+    "scenario",
+    "balanceReport"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "0.1"
+    },
+    "rulesVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matrixVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "attack": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "defense": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "life": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "scenario": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "balanceReport": {
+      "type": "object",
+      "required": [
+        "matrixVersion",
+        "status",
+        "PB",
+        "PC",
+        "PH",
+        "PS",
+        "PE",
+        "PL",
+        "PT",
+        "suggestedCost",
+        "efficiency"
+      ],
+      "properties": {
+        "matrixVersion": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "experimental",
+            "not_evaluated"
+          ]
+        },
+        "PB": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PC": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PH": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PS": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PE": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PL": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "PT": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "suggestedCost": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "efficiency": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
