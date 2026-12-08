@@ -1,0 +1,73 @@
+{
+  "decisoes": [
+    {
+      "id": "D01",
+      "estado": "aprovado",
+      "mudanca": "MULT-ATAQUE I/II limitado",
+      "fonte": "V4.1–4; V41.2–3"
+    },
+    {
+      "id": "D02",
+      "estado": "aprovado",
+      "mudanca": "SACAR → ARMAR",
+      "fonte": "V4.7; V41.8"
+    },
+    {
+      "id": "D03",
+      "estado": "aprovado",
+      "mudanca": "Guarnição e progressão 0/3/6 XP",
+      "fonte": "V44; V45.1–19"
+    },
+    {
+      "id": "D04",
+      "estado": "divergente",
+      "mudanca": "MULT-ALVOS aliados",
+      "fonte": "Q4.132 vs R04.23"
+    },
+    {
+      "id": "D05",
+      "estado": "experimental_suspenso",
+      "mudanca": "Matriz de poder e curva",
+      "fonte": "PDF pp.13–32,112"
+    }
+  ],
+  "pendencias_manual": [
+    {
+      "id": "P01",
+      "status": "pendente",
+      "texto": "Compensação do primeiro/segundo jogador: testar primeira compra omitida ou suprimento adicional ao segundo; nenhuma opção aprovada."
+    },
+    {
+      "id": "P02",
+      "status": "pendente",
+      "texto": "Vida inicial e função da Defesa dos castelos; expansão de posições além do padrão; custo de habilidades de castelo."
+    },
+    {
+      "id": "P03",
+      "status": "pendente",
+      "texto": "Ordem detalhada de destruições simultâneas e conflitos entre gatilhos de ambos os jogadores além da prioridade geral."
+    },
+    {
+      "id": "P04",
+      "status": "pendente",
+      "texto": "Limites globais de vínculos permanentes, custo do altar, parâmetros e coeficientes de poder; modos de jogo futuros."
+    },
+    {
+      "id": "P05",
+      "status": "pendente",
+      "texto": "Interações ainda não especificadas: XP após silêncio/controle/evolução, ordem de múltiplas proteções do castelo, detalhes de BANIMENTO de cartas vinculadas. Não presumir resolução."
+    },
+    {
+      "id": "P06",
+      "status": "pendente",
+      "texto": "Auditar cartas com MULT-ATAQUE individualmente para nível I ou II; migrar SACAR para ARMAR; criar cartas que concedam ou removam INDOMÁVEL. Nenhuma migração realizada neste documento."
+    }
+  ],
+  "pendencias_adicionais": [
+    "Revisar extração dos questionários contra PDF",
+    "Auditar regras ainda sem referência individual",
+    "Calibrar PC/PH/PS/PE/PL e custo zero",
+    "Recuperar catálogo narrativo das facções",
+    "Validar modelos por tipo de carta"
+  ]
+}

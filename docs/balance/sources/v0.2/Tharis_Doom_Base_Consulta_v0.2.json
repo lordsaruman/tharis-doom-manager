@@ -1,0 +1,3609 @@
+{
+  "projeto": "Tharis Doom TCG",
+  "versao": "0.2",
+  "status": "consolidacao_inicial",
+  "fontes": [
+    {
+      "arquivo": "Relatório de mecânicas.pdf",
+      "sha256": "5c6c10479eb1efd79ed3c133f6fd7ab5b81c741118dd7238fde6a6fdcc4a8f42"
+    },
+    {
+      "arquivo": "Tharis_Doom_Manual_de_Regras_V4.5.json",
+      "sha256": "72d82d6fa3c849e22a590fc421fc912be715c32958db1b996d544ec0bce41f7e"
+    },
+    {
+      "arquivo": "Roadmap.txt",
+      "sha256": "c54c9bc7a4d33a84c7e5f0d49dc7777e5da2d2bb7f587f624248d2031f01e6df"
+    }
+  ],
+  "documentos": {
+    "00_Indice_Governanca.md": "# Tharis Doom — índice mestre e protocolo de consulta v0.2\nData: 08/12/2026. Estado: consolidação inicial auditável, não aprovação global.\n## Hierarquia\nDecisão explícita mais recente do idealizador prevalece sobre proposta anterior. Manual V4.5 permanece referência operacional até revisão aprovada. Conflitos devem ser registrados, não resolvidos silenciosamente. Matriz experimental não altera regras. Código implementa decisões, não as cria. Playtests fundamentam propostas, não aprovam mudanças automaticamente.\n## Consulta obrigatória proposta\nAntes de criar carta, regra, estratégia, interface ou cálculo: abrir índice, manual e documento temático; verificar versão, pendências e decisão original; citar IDs/páginas; distinguir aprovado, experimental, inferido, divergente e pendente. Se fonte indisponível, declarar bloqueio. Ao mudar regra, registrar decisão, atualizar manual e matriz afetada, testes, glossário e especificação, gerar nova versão e preservar anterior. Não modificar retrospectivamente partidas.\n## Arquivos\n01 questionários extraídos; 02 manual V4.5 integral; 03 matriz histórica; 04 auditoria focal por regra; 05 balanceamento; 06 criação; 07 estratégias; 08 sinergias; 09 economia; 10 playtest; 11 especificação; 12 roadmap original; 13 registro de decisões; 90 transcrição paginada do PDF. A fonte PDF original deve permanecer arquivada. JSON consolidado é a cópia para consulta por assistentes.\n## Controle de atualização\nCada alteração: ID, data, autor/aprovador, fonte, estado anterior, novo estado, justificativa, documentos impactados, teste, versão. Revisão a cada mudança mecânica ou rodada de playtest. Aprovação humana antes de promover hipótese. Manter cópia em fontes do projeto, repositório e backup local. Não há garantia técnica de consulta automática em todas as conversas; inserir instrução permanente no projeto e verificar fontes a cada tarefa.\n",
+    "01_Questionarios.json": [
+      {
+        "id": "Q1.1",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "É possível criar cartas de custo 0?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.2",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Os suprimentos são restaurados integralmente no início de cada turno?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.3",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Existem cartas capazes de aumentar a capacidade máxima de suprimentos antes da rodada correspondente?",
+        "resposta": "sim. Caracteristica REABASTECER",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.4",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Existem cartas capazes de reduzir o custo de outras cartas?",
+        "resposta": "Sim (caracteristica a criar)",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.5",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "É possível utilizar suprimentos durante o turno do adversário?",
+        "resposta": "a cacteristica MAGIA RAPIDA permite ativar uma magia mediante um gatilho durante o turno do inimigo (semelhante a carta armadilha de yugiyo)",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.6",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Qual é a fórmula exata de cálculo de dano envolvendo Ataque, Defesa e Vida?",
+        "resposta": "o atacante ataca uma criatura. a criatura subtrai o valor de ataque do atacante da sua vida e causa seu valor de defesa na vida do atacante. Nesta ordem.*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.7",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Se o Ataque for igual ou inferior à Defesa, existe dano mínimo?",
+        "resposta": "a defesa nao funciona como redutor de dano. vide 6.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.8",
+        "pagina_inicial_aproximada": 215,
+        "pergunta": "Ao atacar outra criatura, o atacante também recebe dano?",
+        "resposta": "sim. recebe o valor da defesa como dano*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.9",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Uma criatura pode atacar na mesma rodada em que foi invocada?",
+        "resposta": "se tiver a caracteristica INVESTIDA",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.10",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Quantas vezes uma criatura pode atacar por rodada?",
+        "resposta": "1*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.11",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "A Vida perdida permanece entre rodadas ou é restaurada?",
+        "resposta": "permanece (porem criaturas com caracteristicas como REGENERAÇAO recuperam a vida plena no inicio de seu turno)",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.12",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "A Defesa funciona como atributo permanente ou pode ser consumida pelo dano?",
+        "resposta": "pemanente*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.13",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Qual é a quantidade máxima de criaturas que cada jogador pode possuir simultaneamente no tabuleiro?",
+        "resposta": "10",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.14",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Existem linhas de frente e retaguarda? Como elas influenciam o combate?",
+        "resposta": "existe vanguarda e retaguarda. a linha da frente esta sempre disponivel para ser atacada. a linha de traz esta protegida se houver uma unidade na sua frente.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.15",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Existem restrições de alcance para atacar outras criaturas?",
+        "resposta": "nao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.16",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "As criaturas podem se movimentar após serem posicionadas? Existe custo de movimentação?",
+        "resposta": "sim mas isso consome sua açao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.17",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "É possível atacar diretamente o castelo adversário mesmo quando existem criaturas inimigas em campo?",
+        "resposta": "se nao gouverem criaturas com caracteristicas que impedem isso (ex: bastiao), sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.18",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Qual é a quantidade inicial e máxima de Vida dos castelos?",
+        "resposta": "precisamos calcular",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.19",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Os castelos possuem Defesa, habilidades ou outros atributos?",
+        "resposta": "sim. precisamos calcular",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.20",
+        "pagina_inicial_aproximada": 216,
+        "pergunta": "Destruir o castelo adversário é a única condição de vitória?",
+        "resposta": "para a V1.0 sim. outras formas virão",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.21",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Existe limite de rodadas ou alguma mecânica de morte súbita?",
+        "resposta": "devemos criar modos de jogo",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.22",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Qual é a quantidade de cartas de um deck?",
+        "resposta": "minimo 40, maximo 100",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.23",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Quantas cartas cada jogador recebe no início da partida?",
+        "resposta": "5 cartas a mão",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.24",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Quantas cartas são compradas por rodada?",
+        "resposta": "1*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.25",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Existe limite de cartas na mão?",
+        "resposta": "10",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.26",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Quantas cópias da mesma carta podem existir em um deck?",
+        "resposta": "3",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.27",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Existe restrição de quantidade de cartas utilizadas por turno, além dos suprimentos disponíveis?",
+        "resposta": "nã",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.28",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Qual é o funcionamento oficial da característica ATIRADOR?",
+        "resposta": "Pode atacar sem receber o do da defesa do alvo.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.29",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Qual é o funcionamento oficial de SACRIFÍCIO? É uma habilidade exclusiva ou uma mecânica reutilizável?",
+        "resposta": "sacrificio significa que a criatura causa um efeito ao ser destruida",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.30",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Uma criatura pode possuir várias características e habilidades simultaneamente?",
+        "resposta": "Na maioria das vezes a caracteristica e uma palavra chave que define a uma habilidade. Ex: Vorrus, ao ser destruido impede que o oponente coloque cartas em campo no proximo turno dele. Essa habilidade se chama MARTIR DA GUERRA DOS PORTAIS. Ele tem SACRIFICIO como uma das suas caracteristicas, que é referente a esta habilidade. Alem disso ele tem BARREIRA como caracteristica, que lhe da a capacidade de bloquear uma instancia de dano e depois e consumida, e esta capacidade nao esta escrita como habilidade.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.31",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "Habilidades ativadas podem exigir suprimentos adicionais?",
+        "resposta": "em casos esoecificos sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.32",
+        "pagina_inicial_aproximada": 217,
+        "pergunta": "É possível responder à ativação de uma habilidade adversária antes de sua resolução?",
+        "resposta": "Sim com as cartas de MAGIA RAPIDA*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.33",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "Efeitos positivos e negativos podem ultrapassar os limites de 10 dos atributos durante a partida?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.34",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "Quais são todos os tipos oficiais de cartas?",
+        "resposta": "criatura magia construçao e item",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.35",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "As magias possuem efeitos imediatos, permanentes ou ambos?",
+        "resposta": "ambos",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.36",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "Como funcionam os equipamentos? Existe limite por criatura?",
+        "resposta": "itens fornecem uma variedade de bonus, podendo afetar criaturas (ex. concedendo dano ataque ou vida), o fluxo do jogo (Ex. bonus de suprimentos) ou mesmo ao castelo (ex. barreira). nao existe limite para itens afetando a mesma criatura",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.37",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "É possível combinar cartas de diferentes facções no mesmo deck?",
+        "resposta": "nao. 1 facçao. neutros podem de misturar",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.38",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "A raridade deve influenciar o Poder da carta ou apenas sua disponibilidade?",
+        "resposta": "apenas as chances dela surgir em um pacote",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.39",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "Qual é a duração ideal de uma partida em rodadas?",
+        "resposta": "13",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q1.40",
+        "pagina_inicial_aproximada": 218,
+        "pergunta": "Uma criatura de custo elevado deve ser proporcionalmente mais eficiente do que várias criaturas de custo baixo?",
+        "resposta": "nao necessariamente,",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.1",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Se uma criatura for destruída pelo ataque, ela ainda causa seu valor de Defesa no atacante?",
+        "resposta": "sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.2",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Uma criatura pode retaliar com sua Defesa ilimitadas vezes durante a mesma rodada?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.3",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Uma criatura recém-invocada pode retaliar normalmente, mesmo sem INVESTIDA?",
+        "resposta": "a criatura colocada em campo na retaguarda, com uma criatura a sua frente fica \"nas sombras\" e nao pode ser alvo ate o inicio do seu proximo turno. Fora esta regra ela usa sua defesa normalmente.*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.4",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Uma criatura com Ataque 0 pode declarar um ataque?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.5",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Uma criatura com Vida original 0 pode existir em campo?",
+        "resposta": "nao.ao chegar a 0 ela e destruid",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.6",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "O jogador pode atacar ou destruir voluntariamente suas próprias criaturas, sem depender de uma habilidade específica?",
+        "resposta": "nao. ele precisa causar dano a ela ou usar magias e efeitos.*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.7",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "REABASTECER aumenta permanentemente a capacidade de suprimentos ou apenas durante determinada rodada? Também fornece os suprimentos adicionais imediatamente?",
+        "resposta": "normalmente a caracteristica faz com que, enquanto a carta com reabastecer estiver em campo, o jogador recebe o bonus no inicio do turno.*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.8",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Suprimentos não utilizados permanecem disponíveis durante todo o turno adversário, até o início do próximo turno próprio?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.9",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "Uma rodada corresponde a um turno completo de cada jogador?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.10",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "O primeiro jogador possui alguma desvantagem compensatória, como não comprar carta no primeiro turno?",
+        "resposta": "DESENVOLVER EM CONJUNTO",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.11",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "A redução de custo pode tornar qualquer carta gratuita?",
+        "resposta": "nao*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.12",
+        "pagina_inicial_aproximada": 219,
+        "pergunta": "O tabuleiro possui exatamente cinco posições de vanguarda e cinco de retaguarda, organizadas em colunas?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.13",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "A criatura pode ser invocada diretamente em qualquer posição livre da vanguarda ou retaguarda?",
+        "resposta": "sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.14",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "Uma criatura da retaguarda pode atacar normalmente, mesmo tendo uma criatura aliada na sua frente?",
+        "resposta": "sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.15",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "ATIRADOR respeita a proteção da retaguarda ou pode atacar criaturas protegidas?",
+        "resposta": "Pode atacar qualquer criatura*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.16",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "A movimentação permite trocar duas criaturas de posição ou exige uma posição vazia?",
+        "resposta": "trocar duas criaturas de posiçao exigiria a açao das duas cartas, nao necessitando de espaçços vazios",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.17",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "Uma criatura recém-invocada pode se movimentar? Ativar habilidades também consome sua ação de ataque ou movimentação?",
+        "resposta": "uma criatura so pode agir como padrao no proximo turno do jogador. Cartas com INVESTIDA podem agir no turno que sao invocadas, inclusive ativar habilidades.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.18",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "BASTIÃO protege o castelo independentemente da posição da criatura? Também impede magias que causam dano direto ao castelo?",
+        "resposta": "a caracteristica bastiao faz com que ela precise ser destruida para que outras criaturas ou castelo seja alvo de ataques. magias podem ignorar bastiao.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.19",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "BARREIRA bloqueia qualquer fonte de dano, incluindo Defesa, magias e habilidades? É possível acumular múltiplas BARREIRAS?",
+        "resposta": "Sim. ela bloqueia a instancia total do dano e depois e consumida. porem ela pode ser removida por efeitos de magia como SILENCIAR. apenas uma barreira e permitida.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.20",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "REGENERAÇÃO recupera a Vida até o valor máximo modificado por itens e habilidades?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.21",
+        "pagina_inicial_aproximada": 220,
+        "pergunta": "SACRIFÍCIO é ativado por qualquer forma de destruição, inclusive efeitos do próprio controlador?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.22",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "MAGIA RÁPIDA precisa ser preparada previamente no tabuleiro ou pode ser ativada diretamente da mão? Quando seu custo é pago?",
+        "resposta": "sim precisa ser preparada em uma area destinada a ela. seu custo e pago na hora da ativaçao.*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.23",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "É possível responder a uma MAGIA RÁPIDA com outra MAGIA RÁPIDA? Qual delas é resolvida primeiro?",
+        "resposta": "Sim. ordem de ativaçao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.24",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "Construções possuem Ataque, Defesa e Vida? Ocupam as mesmas posições das criaturas ou possuem uma área exclusiva?",
+        "resposta": "construçoes nao possuem atributos*. construççoes tem efeitos unicos. Ex. Altar de Sacrificios: sempre que uma criatura morre em campo (inimigo ou aliado) o altar recebe um acumulo. Criaturas podem ser invocadas usando os acumulos do altar ao inves de suprimentos. Elas possuem uma area exclusiva no castelo.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.25",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "Itens permanecem vinculados aos seus alvos? O que acontece com eles quando o alvo é destruído?",
+        "resposta": "sim. quando a criatura e destruida o item vai para o cemiterio*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.26",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "Magias permanentes e itens que afetam o fluxo do jogo ocupam espaços próprios? Podem ser destruídos ou removidos pelo adversário?",
+        "resposta": "magias e itens ficam vinculados a criatura (a forma viisual em campo precisa ser trabalhada, talvez ocupando a mesma area da carta). elas nao podem ser alvos de ataques, mas efeitos como SILENCIAR podem remover os efeitos da criatura e enviar itens e magias para o cemiterio.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.27",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "O castelo deve retaliar contra criaturas que o atacam, da mesma forma que uma criatura com Defesa?",
+        "resposta": "nao*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.28",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "Os castelos serão iguais para todos os jogadores ou poderão possuir atributos e habilidades diferentes conforme a facção ou escolha do jogador?",
+        "resposta": "haverao castelos diferentes com caracteristicas e atributos diferentes. alguns com mais espaços para construçoes, outros com mais vida, outros com mais espaços para criaturas. este sistema precisa ser desenvolvido.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.29",
+        "pagina_inicial_aproximada": 221,
+        "pergunta": "A Vida e a Defesa dos castelos também devem respeitar o limite de 10, ou terão uma escala própria a ser calculada?",
+        "resposta": "escala propria",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q2.30",
+        "pagina_inicial_aproximada": 222,
+        "pergunta": "O que acontece quando um jogador tenta comprar uma carta com o deck vazio ou com a mão já contendo 10 cartas?",
+        "resposta": "ja tendo 10 cartas ele nao compra mais. sem cartas no deck ele nao compra mais. se ficar sem cartas ele nao baixa cartas e passa o turno automaticamente caso nao tenha açoes para realizar.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.1",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Quais atributos são afetados pela notação +1/+1 das definições originais?",
+        "resposta": "Ataque e defesa.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.2",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Devemos substituir a notação antiga por uma notação de três valores, na ordem Ataque/Defesa/Vida?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.3",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Quando um efeito aumenta a Vida máxima, ele também aumenta a Vida atual na mesma quantidade?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.4",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Quando um bônus temporário de Vida é removido, a Vida atual também diminui?",
+        "resposta": "Depende. Se a vida base da criatura é 5 e ela tem bônus que a faz ficar com 10 de vida máxima e ela está com a vida cheia, no momento da redução dos 5 pontos extras que ela tinha, ela voltará a ficar com 5. Porém, se ela tinha 10 de vida máxima graças aos 5 de bônus e está com 5 de vida atualmente, quando perder os 5 de vida bônus, ela se manterá com 5.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.5",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Ataque e Defesa possuem valor mínimo de zero durante a partida?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.6",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Uma redução de Vida máxima que leve a criatura a zero provoca sua destruição e ativa SACRIFÍCIO?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.7",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATIRADOR pode atacar criaturas que estejam no estado de SOMBRAS?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.8",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATIRADOR pode ignorar BASTIÃO?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.9",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "A criatura com ATIRADOR ignora apenas a Defesa do alvo ou também habilidades ativadas quando o alvo é atacado?",
+        "resposta": "apenas defesa*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.10",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATIRADOR pode ser combinado livremente com MULT-ATAQUE?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.11",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATIRADOR pode ser combinado livremente com MULT-ALVOS?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.12",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Uma criatura atordoada ainda pode retaliar com sua Defesa?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.13",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Uma criatura atordoada continua produzindo efeitos passivos, como GENERAL e REABASTECER?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.14",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATORDOAR impede efeitos de início de turno, como REGENERAÇÃO e ESCUDO DIVINO?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.15",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Aplicar ATORDOAR novamente aumenta sua duração ou apenas renova o efeito?",
+        "resposta": "Apenas renova o efeito. Por exemplo, uma criatura que é afetada por mais de um atordoar no mesmo turno perderá apenas seu próximo turno e não seus próximos dois turnos.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.16",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATORDOAR possui sempre duração de um turno ou pode ter duração variável conforme a habilidade?",
+        "resposta": "pode variar. por padrao é apenas um.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.17",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "ATORDOAR pode ser aplicado ao castelo?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.18",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "AUXILIAR funciona apenas como um classificador de habilidades exclusivas, sem um efeito numérico padronizado?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.19",
+        "pagina_inicial_aproximada": 223,
+        "pergunta": "Os bônus de AUXILIAR podem afetar atributos, características, suprimentos e outras mecânicas?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.20",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "AUXILIAR pode beneficiar o castelo e construções?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.21",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Os efeitos de AUXILIAR podem ser ativos, passivos ou ativados por gatilhos, conforme o texto da carta?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.22",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Os bônus permanecem após a destruição da criatura que os concedeu ou isso depende da habilidade?",
+        "resposta": "Depende da habilidade, mas normalmente quando a carta origem da habilidade e destruida o efeito se desfaz",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.23",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Um ataque de valor zero consome BARREIRA?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.24",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Uma criatura que perdeu BARREIRA pode receber outra posteriormente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.25",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Uma criatura que já possui BARREIRA pode receber uma nova sem acumular, simplesmente mantendo a proteção?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.26",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "BARREIRA protege contra redução direta de Vida que não seja considerada dano?",
+        "resposta": "Uma carta com barreira que recebe redução direta de vida máxima manterá a barreira.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.27",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "BARREIRA protege contra efeitos de destruição direta?",
+        "resposta": "Não. a Barreira magica protegeria desde que a fonte fosse uma carta de magia. sea estruiçao viesse de um efeito de criatura, nem a barreira magica a protegeria.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.28",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Se um ataque bloqueado por BARREIRA possuir DEBILITAR, o efeito de redução de atributos ainda acontece?",
+        "resposta": "nao. debilitar precisa causar dano",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.29",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "BARREIRA MÁGICA é consumida após bloquear um efeito?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.30",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Protege contra dano causado por magias?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.31",
+        "pagina_inicial_aproximada": 224,
+        "pergunta": "Protege contra habilidades mágicas de criaturas?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.32",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Protege contra SILENCIAR, ATORDOAR e CONTROLAR quando originados de uma magia?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.33",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Se uma magia possuir vários efeitos nocivos, BARREIRA MÁGICA anula todos os efeitos daquela magia sobre a criatura?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.34",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "BARREIRA MÁGICA protege contra magias de área que não selecionam diretamente a criatura?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.35",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Quando uma criatura possui BARREIRA e BARREIRA MÁGICA e recebe dano mágico, qual proteção é consumida primeiro?",
+        "resposta": "barreira magica",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.36",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "BASTIÃO funciona normalmente quando a criatura está na retaguarda?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.37",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Uma criatura com BASTIÃO na retaguarda pode ser atacada mesmo quando existe outra criatura à sua frente?",
+        "resposta": "na retaguarda bastia nao funciona",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.38",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Uma criatura com BASTIÃO pode permanecer nas sombras e impedir ataques contra todos os outros alvos?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.39",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "BASTIÃO impede que MULT-ALVOS atinja outras criaturas como alvos secundários?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.40",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "Uma criatura atordoada mantém BASTIÃO ativo?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.41",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "BASTIÃO protege apenas contra ataques ou também contra habilidades não mágicas que selecionam inimigos?",
+        "resposta": "apenas ataques",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.42",
+        "pagina_inicial_aproximada": 225,
+        "pergunta": "O controle é permanente como regra geral?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.43",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Uma criatura com INVESTIDA pode agir imediatamente após ser controlada?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.44",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Ela mantém seus atributos modificados, dano recebido, itens e magias vinculados?",
+        "resposta": "Sim, à exceção de alguns, mas modificações condicionais, como por exemplo o buff da característica general. Se ele tiver o buff do general, porque está numa fileira que tem um general, ao ser transferido para o outro lado ele perde esse bônus. a não ser que no outro lado também tenha um general.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.45",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Ela pode retaliar normalmente no turno em que foi controlada?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.46",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "O que acontece quando o jogador não possui espaços livres para receber a criatura controlada?",
+        "resposta": "a habilidade nao funciona",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.47",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Quando a criatura controlada é destruída, ela vai para o cemitério do proprietário original ou do controlador atual?",
+        "resposta": "do controlador atual",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.48",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Qual jogador recebe os benefícios de SACRIFÍCIO e HERANÇA de uma criatura controlada?",
+        "resposta": "o jogador que tem la em campo",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.49",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Uma criatura pode ser controlada novamente pelo proprietário original?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.50",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "CONVOCAR é um classificador de habilidades exclusivas, cujo funcionamento depende do texto da carta?",
+        "resposta": "Convocar sempre será uma característica que fará com que novas criaturas surjam em campo. O que pode mudar é a quantidade de criaturas que virá e qual criatura virá.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.51",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "As criaturas convocadas podem vir da mão, deck, cemitério ou ser criadas diretamente pelo efeito?",
+        "resposta": "Normalmente elas são criadas em campo, mas podem haver variações onde elas vêm da mão, do deck ou mesmo do cemitério.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.52",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Como regra geral, criaturas convocadas exigem pagamento de suprimentos?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.53",
+        "pagina_inicial_aproximada": 226,
+        "pergunta": "Criaturas convocadas seguem a regra normal de não agir no turno em que entram em campo?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.54",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "Uma criatura convocada com INVESTIDA pode agir imediatamente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.55",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "Quando não existem espaços livres suficientes, a convocação falha integralmente ou convoca apenas o que couber?",
+        "resposta": "O que couber",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.56",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "Uma criatura criada por CONVOCAR pode ser enviada ao cemitério e recuperada posteriormente?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.57",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "A redução de atributos é permanente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.58",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "DEBILITAR acumula a cada ataque realizado contra a mesma criatura?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.59",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "O efeito é aplicado antes ou depois da retaliação do defensor?",
+        "resposta": "antes",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.60",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "É necessário causar pelo menos um ponto de dano para ativar DEBILITAR?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.61",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "DEBILITAR é ativado quando a criatura causa dano por meio de sua Defesa?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.62",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "DEBILITAR afeta todos os alvos adicionais de MULT-ALVOS?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.63",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "DEBILITAR pode afetar o castelo?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.64",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "SILENCIAR remove reduções de atributos provocadas por DEBILITAR?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.65",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "DRENAR recupera apenas a Vida da criatura que possui a característica?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.66",
+        "pagina_inicial_aproximada": 227,
+        "pergunta": "A recuperação respeita o limite máximo de Vida da criatura?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.67",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "DRENAR também é ativado pelo dano de retaliação causado pela Defesa?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.68",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "DRENAR funciona ao causar dano ao castelo?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.69",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "DRENAR considera o dano efetivamente sofrido pelo alvo ou o valor total do ataque, incluindo dano excedente?",
+        "resposta": "dano sofrido pelo alvo",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.70",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "A recuperação de Vida acontece antes ou depois da retaliação do alvo?",
+        "resposta": "Antes",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.71",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "Se a criatura possui MULT-ALVOS, ela recupera Vida equivalente à soma dos danos causados?",
+        "resposta": "sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.72",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "DRENAR pode impedir a destruição da criatura caso a recuperação aconteça durante o mesmo combate?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.73",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "A criatura entra em campo já possuindo BARREIRA ou recebe a primeira apenas no início do próximo turno?",
+        "resposta": "entra ja com barreira",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.74",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "Se a BARREIRA anterior ainda estiver ativa, ESCUDO DIVINO apenas mantém uma única BARREIRA?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.75",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "SILENCIAR remove tanto ESCUDO DIVINO quanto a BARREIRA que ele concedeu?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.76",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "Uma criatura atordoada continua recebendo BARREIRA por ESCUDO DIVINO?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.77",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "ESCUDO DIVINO pode ser concedido temporariamente por outra carta?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.78",
+        "pagina_inicial_aproximada": 228,
+        "pergunta": "EVOLUIR é um classificador cujo gatilho e condições dependem do texto da carta?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.79",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "A evolução substitui integralmente os atributos e características originais pelos da nova criatura?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.80",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "A criatura evoluída mantém o dano recebido anteriormente?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.81",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Ela mantém itens, magias e efeitos vinculados?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.82",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Ela mantém bônus e penalidades de atributos anteriores?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.83",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Uma criatura que já utilizou sua ação pode agir novamente após evoluir?",
+        "resposta": "A evolução por padrão acontece no início do turno.Ou seja, ela ainda terá sua ação.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.84",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "A evolução é considerada uma nova invocação?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.85",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "A criatura original é enviada ao cemitério ou deixa de existir como carta independente?",
+        "resposta": "cemiterio",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.86",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "A evolução ativa SACRIFÍCIO ou HERANÇA da criatura original?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.87",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Os bônus recebidos são permanentes?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.88",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "FORTALECER é ativado mesmo quando o ataque não causa dano ao alvo?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.89",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "FORTALECER é ativado ao atacar o castelo?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.90",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Uma criatura com MULT-ATAQUE recebe o bônus após cada ataque em que sobreviver?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.91",
+        "pagina_inicial_aproximada": 229,
+        "pergunta": "Uma criatura com MULT-ALVOS recebe um único bônus por ataque ou um bônus por alvo atingido?",
+        "resposta": "um bonus por alvo",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.92",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "FORTALECER também é ativado quando a criatura sobrevive após defender-se?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.93",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "SILENCIAR remove os bônus acumulados anteriormente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.94",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "FORTALECER I e FORTALECER II podem coexistir na mesma criatura?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.95",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "Podem existir níveis superiores de FORTALECER?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.96",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "Fileira significa toda a vanguarda ou toda a retaguarda, independentemente da coluna?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.97",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "O próprio GENERAL recebe seu bônus?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.98",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "O efeito beneficia qualquer criatura aliada da mesma fileira, independentemente de sua facção?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.99",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "O bônus permanece apenas enquanto GENERAL e a criatura beneficiada estiverem na mesma fileira?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.100",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "Ao movimentar GENERAL para outra fileira, os bônus são imediatamente transferidos para a nova fileira?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.101",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "Os bônus de vários GENERAIS são cumulativos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.102",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "GENERAL I e GENERAL II podem coexistir na mesma criatura?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.103",
+        "pagina_inicial_aproximada": 230,
+        "pergunta": "Podem existir níveis superiores de GENERAL?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.104",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "O item é retirado do próprio deck do jogador?",
+        "resposta": "Depende da carta",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.105",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "O item é escolhido pelo jogador ou é o primeiro item encontrado no deck?",
+        "resposta": "Depende da carta",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.106",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "O item é colocado na mão ou diretamente em campo?",
+        "resposta": "na mao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.107",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "O que acontece se não houver itens disponíveis no deck?",
+        "resposta": "nada acontece",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.108",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "O que acontece se a mão já estiver cheia?",
+        "resposta": "o item e sacado e destruido (cemiterio)",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.109",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "HERANÇA é ativada por qualquer forma de destruição?",
+        "resposta": "Sim, exceto banimento. Banir uma carta faz com que ela seja destruída sem que nenhum dos seus efeitos sejam ativados.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.110",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "HERANÇA pode conceder mais de um item, conforme o texto da carta?",
+        "resposta": "Herança normalmente concede de um item específico já listado no efeito da característica. E sim, ele pode conceder mais de um item.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.111",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "HERANÇA e SACRIFÍCIO podem ser ativados simultaneamente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.112",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "INDOMÁVEL protege apenas contra efeitos nocivos ou também impede efeitos mágicos benéficos?",
+        "resposta": "Apena feitos nocivos",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.113",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "INDOMÁVEL protege contra dano mágico?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.114",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "INDOMÁVEL protege contra DEBILITAR?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.115",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "INDOMÁVEL protege contra destruição direta provocada por magia?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.116",
+        "pagina_inicial_aproximada": 231,
+        "pergunta": "INDOMÁVEL protege contra habilidades não mágicas que provocam ATORDOAR, SILENCIAR ou CONTROLAR?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.117",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "INDOMÁVEL pode ser removido por algum efeito específico?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.118",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "INDOMÁVEL é uma imunidade permanente enquanto a criatura possui a característica, diferentemente de BARREIRA MÁGICA?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.120",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "INVESTIDA funciona para criaturas invocadas por CONVOCAR?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.121",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "INVESTIDA funciona para criaturas recuperadas do cemitério?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.122",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "Uma criatura que recebe INVESTIDA após ser invocada pode agir imediatamente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.123",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "INVESTIDA permite agir normalmente enquanto a criatura está nas sombras?",
+        "resposta": "Sim. Porem Se ela agir no turno que foi baixada, ela perde as sombras.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.124",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "A quantidade de alvos adicionais é definida individualmente pelo texto da carta?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.125",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "O atacante escolhe os alvos adicionais ou eles são determinados pelo posicionamento?",
+        "resposta": "Depende da carta",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.126",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "Todos os alvos recebem o valor integral do Ataque?",
+        "resposta": "Depende da carta",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.127",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "Todos os alvos atingidos retaliam com sua Defesa?",
+        "resposta": "Apenas o alvo primario",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.128",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "Alvos adicionais precisam respeitar as regras de proteção da retaguarda?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.129",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "Alvos adicionais podem incluir criaturas nas sombras?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.130",
+        "pagina_inicial_aproximada": 232,
+        "pergunta": "O castelo pode ser atingido como alvo adicional?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.131",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Características associadas ao ataque, como DEBILITAR e DRENAR, funcionam sobre todos os alvos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.132",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "MULT-ALVOS pode atingir criaturas aliadas quando o texto da carta não especifica isso?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.133",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Existe algum limite natural de ataques sucessivos além da sobrevivência da criatura?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.134",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Uma criatura pode atacar o mesmo alvo repetidamente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.135",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "A criatura pode interromper voluntariamente sua sequência de ataques?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.136",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "A criatura recebe retaliação individualmente em cada ataque?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.137",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Os efeitos de FORTALECER e DRENAR são resolvidos entre os ataques sucessivos?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.138",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "MULT-ATAQUE permite atacar o castelo repetidamente no mesmo turno?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.139",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Uma criatura com MULT-ATAQUE e ATIRADOR pode eliminar sucessivamente todos os inimigos sem sofrer retaliação?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.140",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Uma criatura com Ataque zero e MULT-ATAQUE pode realizar ataques sucessivos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.141",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "Após realizar um ataque, a criatura pode utilizar sua capacidade de MULT- ATAQUE para movimentar-se ou ativar uma habilidade?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.142",
+        "pagina_inicial_aproximada": 233,
+        "pergunta": "REABASTECER aumenta simultaneamente a capacidade máxima e os suprimentos recebidos? Ex.: rodada 3 com bônus 2 permite possuir 5 suprimentos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.143",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "REABASTECER permite ultrapassar o limite natural de 10 suprimentos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.144",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Os bônus de várias cartas com REABASTECER são cumulativos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.145",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "A quantidade de suprimentos extras depende do texto exclusivo da carta?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.146",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Quando a criatura é destruída, os suprimentos excedentes são removidos imediatamente ou apenas deixam de ser gerados no próximo turno?",
+        "resposta": "deixam de ser gerados",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.147",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Uma criatura atordoada continua gerando suprimentos?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.148",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Uma criatura com REABASTECER pode conceder suprimentos imediatamente ao entrar em campo, caso sua habilidade especifique isso?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.149",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "REGENERAÇÃO acontece antes dos demais efeitos de início de turno?",
+        "resposta": "ultimo efeito",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.150",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "REGENERAÇÃO continua funcionando quando a criatura está atordoada?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.151",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "REGENERAÇÃO remove efeitos negativos ou apenas recupera Vida?",
+        "resposta": "apenas recupera",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.152",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "REGENERAÇÃO pode recuperar a Vida perdida por reduções permanentes de atributos, sem restaurar a Vida máxima anterior?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.153",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Podem existir efeitos que impeçam temporariamente REGENERAÇÃO?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.154",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "Qual é a definição oficial de SACAR?",
+        "resposta": "Ao entrar em campo o jogador saca um item do baralho.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.155",
+        "pagina_inicial_aproximada": 234,
+        "pergunta": "SACAR significa comprar cartas adicionais do deck?",
+        "resposta": "vem de \"Sacar uma Espada\". o nome da caracteristica precisa ser revisto. talvez mudar para Armar",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.156",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "É uma característica com gatilho padronizado ou um classificador de habilidades exclusivas?",
+        "resposta": "Padronizado",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.157",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "A quantidade de cartas compradas depende do texto da carta?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.158",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "SACAR pode selecionar tipos específicos de cartas, como criaturas, magias ou itens?",
+        "resposta": "Sim. Itens",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.159",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "SACAR permite ultrapassar o limite de dez cartas na mão?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.160",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "SACRIFÍCIO é resolvido antes ou depois da retaliação quando a criatura é destruída em combate?",
+        "resposta": "no momento que ela e destruida, ou seja depois da retaliaçao.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.161",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "Quando várias criaturas são destruídas simultaneamente, qual é a ordem de resolução dos seus efeitos?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.162",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "O efeito é obrigatório ou pode ser recusado pelo controlador?",
+        "resposta": "obrigatorio",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.163",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "Uma criatura recuperada do cemitério pode ativar novamente SACRIFÍCIO quando for destruída?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.164",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "Remover uma criatura do jogo sem destruí-la ativa SACRIFÍCIO?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.165",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "SACRIFÍCIO pode ser impedido por SILENCIAR?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.166",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "SACRIFÍCIO pode possuir um custo adicional de ativação?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.167",
+        "pagina_inicial_aproximada": 235,
+        "pergunta": "A remoção das características e habilidades originais é permanente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.168",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR remove todas as características simultaneamente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.169",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR remove bônus permanentes de atributos adquiridos anteriormente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.170",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR remove penalidades de atributos adquiridas anteriormente?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.171",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR remove estados negativos, como ATORDOAR?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.172",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR envia todos os itens e magias vinculados ao cemitério?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.173",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Uma criatura silenciada pode receber novas características e habilidades posteriormente?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.174",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Uma criatura silenciada recupera suas características originais caso seja destruída e posteriormente recuperada do cemitério?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.175",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "SILENCIAR pode remover características do castelo e habilidades de construções?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.176",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Magias e habilidades podem selecionar criaturas nas sombras?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.177",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Uma criatura perde SOMBRAS se a unidade posicionada à sua frente for destruída?",
+        "resposta": "Criaturas invocadas na retaguarda recebem sombra independente de terem uma criatura à sua frente ou não.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.178",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Uma criatura perde SOMBRAS ao atacar?",
+        "resposta": "O único caso em que isso aconteceria, que uma criatura fosse baixada e estivesse nas sombras e pudesse atacar, seria se ela tivesse investida. E sim, ela perderia sombras.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.179",
+        "pagina_inicial_aproximada": 236,
+        "pergunta": "Uma criatura perde SOMBRAS ao ativar uma habilidade?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.180",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Após perder SOMBRAS, permanece a proteção normal da retaguarda?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.181",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Uma criatura que se movimenta para a retaguarda durante a partida pode adquirir SOMBRAS?",
+        "resposta": "Não. A sombra é um mecanismo de proteção para a carta, para que ela não seja destruída até que possa fazer pelo menos uma ação. A sombra só é ativada na rodada em que ela é posicionada em campo.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.182",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "SOMBRAS deve ser cadastrada como característica ou tratada apenas como estado temporário do jogo?",
+        "resposta": "Condição",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.183",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Ativar uma habilidade voluntária consome a mesma ação utilizada para atacar ou movimentar a criatura?",
+        "resposta": "Depende. Por padrão, as regras são pensadas para que as habilidades sejam ativadas no momento de entrada em campo ou no momento dela sair de campo. Ou seja, a criatura normalmente não escolhe quando ativar as suas habilidades, a não ser que sejam características que funcionam junto com ações como atacar.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.184",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Uma criatura pode ativar várias habilidades no mesmo turno caso possua recursos suficientes?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.185",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Uma criatura pode atacar, movimentar-se e ativar habilidades no mesmo turno se efeitos específicos concederem ações adicionais?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.186",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "Uma criatura com Ataque zero ativa normalmente efeitos associados à realização de um ataque?",
+        "resposta": "Depende. Se a habilidade estiver relacionada apenas a atacar, sim. Se a habilidade estiver relacionada a causar dano, não.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.187",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "É possível desistir de um ataque declarado caso uma MAGIA RÁPIDA altere as condições do combate?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.188",
+        "pagina_inicial_aproximada": 237,
+        "pergunta": "O que acontece quando o alvo de um ataque é destruído antes da resolução do ataque?",
+        "resposta": "Isso nao deveria ser possivel",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.189",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Ações adicionais podem ser acumuladas por diferentes habilidades?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.190",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Quantas MAGIAS RÁPIDAS podem permanecer preparadas simultaneamente?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.191",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "O adversário consegue visualizar a identidade da magia preparada?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.192",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Uma MAGIA RÁPIDA pode ser ativada na mesma rodada em que foi preparada?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.193",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "A ativação é voluntária ou obrigatória quando o gatilho acontece?",
+        "resposta": "Voluntaria",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.194",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Se a magia A for ativada e o adversário responder com a magia B, confirma que A será resolvida primeiro?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.195",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Se a magia A invalidar o alvo da magia B, a magia B é cancelada? Seu custo é devolvido?",
+        "resposta": "Ela e invalidada e os custos nao sao devolvidos",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.196",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "MAGIAS RÁPIDAS preparadas podem ser removidas por efeitos adversários?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.197",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Se o jogador não possuir suprimentos suficientes quando o gatilho acontece, a magia permanece preparada?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.198",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Quantas construções um castelo padrão poderá possuir?",
+        "resposta": "Os castelos são áreas que serão personalizáveis e podem ser escolhidas antes do início do jogo. Os castelos farão parte de uma gama de itens que podem ser compradas pelo jogador e cada um terá suas próprias peculiaridades, como espaços a mais para construções, quantidades maiores de vidas, espaços adicionais para criaturas na guarnição e outras características que podemos criar.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.199",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "Construções podem ser destruídas ou removidas por magias e habilidades?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.200",
+        "pagina_inicial_aproximada": 238,
+        "pergunta": "É possível possuir várias cópias da mesma construção simultaneamente?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.201",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Uma construção começa a produzir efeitos imediatamente após ser colocada em campo?",
+        "resposta": "a partir do inicio da proxima rodada",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.202",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "No Altar de Sacrifícios, cada acúmulo equivale a um suprimento?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.203",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "É possível combinar acúmulos do Altar de Sacrifícios e suprimentos para pagar uma carta?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.204",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Itens e magias que afetam diretamente o castelo ou a economia ficam vinculados ao castelo?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.205",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Itens e magias permanentes podem ser removidos voluntariamente pelo controlador?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.206",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Itens podem ser transferidos entre criaturas?",
+        "resposta": "Não*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.207",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "O castelo é escolhido durante a construção do deck?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.208",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Os castelos são exclusivos de facções ou podem existir castelos neutros?",
+        "resposta": "Normalmente cada facção terá seus próprios castelos exclusivos, porém existirão os castelos compartilhados entre todas as facções, com alinhamento neutro.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.209",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "O castelo pode ativar habilidades utilizando suprimentos?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.210",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "O castelo pode recuperar Vida por meio de magias, itens e habilidades?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.211",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Qual será a função da Defesa dos castelos, considerando que normalmente não retaliam?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.212",
+        "pagina_inicial_aproximada": 239,
+        "pergunta": "Castelos com mais espaços para criaturas podem ultrapassar o limite padrão de dez criaturas?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.213",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Quando ambos os castelos são destruídos pela mesma sequência de efeitos, o resultado é empate?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.214",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Aprova experimentalmente que o primeiro jogador não compre carta no primeiro turno?",
+        "resposta": "Podemos fazer esse teste, mas também podemos pensar em outras formas de dar uma desvantagem para quem joga primeiro. Talvez fazendo com que a pessoa que joga em segundo tenha um bônus de suprimento.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.215",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "O custo mínimo natural de uma carta que recebe redução de custo é 1?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.216",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Todas as características podem ser concedidas temporariamente por outras cartas?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.217",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Uma mesma característica pode ser acumulada várias vezes na mesma criatura, salvo quando houver regra contrária?",
+        "resposta": "Não",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.218",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "O texto exclusivo de uma carta pode modificar o funcionamento padrão de uma característica?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.219",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Quando uma habilidade exclusiva contradiz uma regra geral, o texto da habilidade possui prioridade?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.220",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Características poderão possuir parâmetros numéricos, como REABASTECER 2?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.221",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Quando vários efeitos do mesmo jogador são ativados simultaneamente, ele pode escolher a ordem de resolução?",
+        "resposta": "Sim*",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.222",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Quando efeitos de ambos os jogadores são ativados simultaneamente, qual jogador possui prioridade?",
+        "resposta": "Desenvolver em conjunto",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.223",
+        "pagina_inicial_aproximada": 240,
+        "pergunta": "Devemos diferenciar oficialmente características com efeitos padronizados de características que apenas classificam habilidades exclusivas?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.224",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "Existe alguma característica cadastrada que deve ser removida ou renomeada?",
+        "resposta": "Sim. Sacar por exemplo deve ser renomeada.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "Q4.225",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "Existem outras características que precisam ser adicionadas ao catálogo oficial?",
+        "resposta": "Sim",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.1",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "MULT-ATAQUE — Resolver FORTALECER e DRENAR integralmente entre ataques sucessivos.",
+        "resposta": "Aprovado com alterações Observações: vamos ajustar o mult-ataque para 1 e 2. MA 1 ataca mais uma vez, MA 2 ataca mais 2 vezes. e sim integralmente",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.2",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "MULT-ATAQUE — Limitar a um ataque ao castelo por turno, salvo efeitos específicos.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.3",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "MULT-ATAQUE + ATIRADOR — Permitir a combinação, mas exigir um limite explícito de ataques na carta.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.4",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "MULT-ATAQUE — Encerrar a sequência quando um ataque não causar dano, salvo efeitos específicos.",
+        "resposta": "Aprovado com alterações Observações: vamos ajustar o mult-ataque para 1 e 2. MA 1 ataca mais uma vez, MA 2 ataca mais 2 vezes",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.5",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "REABASTECER — Padronizar a característica utilizando parâmetros numéricos.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.6",
+        "pagina_inicial_aproximada": 241,
+        "pergunta": "INDOMÁVEL — Permitir sua remoção apenas por efeitos que indiquem expressamente a remoção de imunidades.",
+        "resposta": "Aprovado Observações: Precisamos criar cartas de magias com e e dar esta caracteristica a criaturas",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.7",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "SACAR — Renomear oficialmente para ARMAR.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.8",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Efeitos simultâneos — Dar prioridade de resolução ao jogador ativo.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.9",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "MAGIA RÁPIDA — Estabelecer inicialmente três espaços no castelo padrão.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.10",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Construções — Estabelecer inicialmente dois espaços no castelo padrão.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.11",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Construções — Permitir construções duplicadas, exceto construções únicas.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.12",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Altar de Sacrifícios — Cada acúmulo equivale a um suprimento.",
+        "resposta": "Aprovado com alterações Observações: cada acumulo equivale a 1/2",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.13",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Altar de Sacrifícios — Permitir combinar acúmulos e suprimentos.",
+        "resposta": "Reprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.14",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Efeitos permanentes — Vincular itens e magias econômicas ao castelo.",
+        "resposta": "Aprovado com alterações Observações: como funcionaria?",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.15",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "Castelos — Permitir habilidades ativas que consumam suprimentos.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.16",
+        "pagina_inicial_aproximada": 242,
+        "pergunta": "INVESTIDA — pergunta 119 — Permitir movimentação e troca de posição no turno da invocação.",
+        "resposta": "Aprovado Observações: porem sopode fazer uma açao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.17",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "BANIMENTO — Enviar a criatura ao cemitério sem ativar efeitos de destruição.",
+        "resposta": "Aprovado com alterações Observações: ela nao ativa os efeitos e nao e enviada para o cemiterio. a criatura sai do jogo.poucos efeitos podem conter isso.Banimento e uma mecanica e Banido é uma condiçao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.18",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "MAGIA RÁPIDA — Caso uma magia destrua o alvo de um ataque antes de sua resolução, cancelar o ataque e consumir a ação.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.19",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "SACAR / ARMAR — Caso a mão esteja cheia, enviar o item obtido ao cemitério, como ocorre com HERANÇA.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.20",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "SILENCIAR — Manter DEBILITAR como exceção explícita à remoção de penalidades.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V4.21",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "ATIRADOR e INFILTRAR — Confirmar se apenas INFILTRAR ignora a condição PROTEGIDO, ou se ATIRADOR também possui essa capacidade.",
+        "resposta": "Pendente Observações: Apenas infiltrar ignora",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.1",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "Adotar a nova distribuição horizontal do campo.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.2",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "Posicionar deck e cemitério na lateral oposta ao castelo.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.3",
+        "pagina_inicial_aproximada": 243,
+        "pergunta": "Adicionar um espaço exclusivo de guarnição, além dos dez espaços convencionais.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.4",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Adotar o Modelo A: o guardião precisa ser destruído antes que o castelo possa ser atacado.",
+        "resposta": "Aprovado com alterações Observações: Vamos usar os modelos A, B e C que você criou, não como uma só das opções, mas vamos criar isso como formas de instâncias do guardião. Você pode selecionar o guardião e colocá-lo em uma dessas instâncias. E ele terá uma dessas propriedades que foram listadas. Podemos futuramente também criar novas instâncias.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.5",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Permitir invocação diretamente na guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.6",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Permitir transferências entre guarnição e campo convencional mediante consumo de uma ação.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.7",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Impedir ataques ofensivos enquanto a criatura estiver na guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.8",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Manter efeitos passivos e retaliação do guardião.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.9",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Não conceder SOMBRAS a criaturas invocadas na guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.10",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Manter BASTIÃO como prioridade anterior à guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.11",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Não permitir que o dano excedente da destruição do guardião seja transferido ao castelo.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.12",
+        "pagina_inicial_aproximada": 244,
+        "pergunta": "Permitir que magias e habilidades ignorem a guarnição e atinjam diretamente o castelo.",
+        "resposta": "Aprovado com alterações Observações: depende das capcidades do guardiao",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.13",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Não considerar a guarnição parte da vanguarda ou retaguarda para efeitos de GENERAL.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V44.14",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Permitir que qualquer criatura ocupe a guarnição, sem exigir uma característica específica.",
+        "resposta": "Aprovado com alterações Observações: Sim, podemos permitir que qualquer criatura ocupe a guarnição, porém podemos desenvolver uma categoria específica de criaturas que, ao estar na guarnição, como guardião, teriam habilidades ou capacidades específicas. Talvez um sistema de leveling ou algo do tipo.",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.1",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Efeitos vinculados ao castelo — Aprovar o sistema de vinculação apresentado, com espaços independentes das construções.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.2",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "MULT-ATAQUE — Permitir continuar a sequência mesmo quando um ataque causar zero de dano, respeitando o limite de ataques.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.3",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "MULT-ATAQUE — Impedir que MULT-ATAQUE I e II coexistam na mesma criatura.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.4",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Altar de Sacrifícios — Criaturas banidas não geram acúmulos.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.5",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Altar de Sacrifícios — Todos os acúmulos são perdidos quando a construção é destruída.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.6",
+        "pagina_inicial_aproximada": 245,
+        "pergunta": "Altar de Sacrifícios — Não estabelecer limite máximo de acúmulos.",
+        "resposta": "Reprovado Observações: 10",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.7",
+        "pagina_inicial_aproximada": 246,
+        "pergunta": "INDOMÁVEL — Desenvolver cartas que concedam e removam especificamente essa característica.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.8",
+        "pagina_inicial_aproximada": 246,
+        "pergunta": "ARMAR — Atualizar também as cartas existentes que possuem a antiga característica SACAR.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V41.9",
+        "pagina_inicial_aproximada": 246,
+        "pergunta": "MULT-ATAQUE — Converter as cartas existentes individualmente para MULT- ATAQUE I ou II, mediante avaliação de balanceamento.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.1",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Nomenclatura — Adotar os nomes Sentinela, Protetor e Vingador para as três instâncias.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.2",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Exclusividade — Permitir apenas uma instância ativa por guardião.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.3",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Configuração inicial — Permitir escolher gratuitamente a instância ao posicionar a criatura na guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.4",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Alternância — Trocar de instância consome a ação natural da criatura.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.5",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Alternância — Permitir trocar de instância apenas durante o próprio turno.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.6",
+        "pagina_inicial_aproximada": 168,
+        "pergunta": "Protetor — Reduzir o dano recebido pelo castelo em valor igual à Defesa do guardião, podendo reduzir o dano a zero.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.7",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Protetor — Não transferir o dano mitigado para a Vida do guardião.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.8",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Vingador — Permitir que ATIRADOR ignore a retaliação do guardião.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.9",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Seleção de alvos — Permitir atacar diretamente guardiões em qualquer instância, respeitando BASTIÃO e demais restrições.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.10",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Especialização — Criar GUARDIÃO como característica classificadora de habilidades exclusivas de guarnição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.11",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Progressão — Adotar três níveis de especialização durante a partida.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.12",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Experiência — Definir os gatilhos de experiência individualmente em cada carta especializada.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.13",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Progressão — Utilizar inicialmente os limites de 3 XP para o nível II e 6 XP para o nível III.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.14",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Progressão — Manter a experiência quando o guardião sair da guarnição, mas perder temporariamente os benefícios exclusivos da posição.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.15",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "Progressão — Reiniciar a experiência quando a criatura for destruída e posteriormente recuperada.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.16",
+        "pagina_inicial_aproximada": 169,
+        "pergunta": "SILENCIAR — Remover as habilidades exclusivas de GUARDIÃO, mantendo o acesso às três instâncias básicas.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.17",
+        "pagina_inicial_aproximada": 170,
+        "pergunta": "ATORDOAR — Manter a instância defensiva ativa, mas impedir a troca de instância enquanto estiver atordoado.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.18",
+        "pagina_inicial_aproximada": 170,
+        "pergunta": "Magias e habilidades — Permitir proteção contra magias e habilidades direcionadas ao castelo somente quando prevista nas capacidades específicas do guardião.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      },
+      {
+        "id": "V45.19",
+        "pagina_inicial_aproximada": 170,
+        "pergunta": "Expansão — Permitir que futuras cartas ou castelos desbloqueiem novas instâncias defensivas.",
+        "resposta": "Aprovado Observações: Nenhuma",
+        "status": "transcricao_extraida_revisao_pendente"
+      }
+    ],
+    "02_Manual_Regras_V4.5.json": {
+      "projeto": "Tharis Doom TCG",
+      "titulo": "Manual de Regras",
+      "versao": "4.5",
+      "data": "2026-12-07",
+      "secoes": [
+        {
+          "titulo": "Fundamentos e preparação",
+          "regras": [
+            {
+              "id": "R01.01",
+              "titulo": "Objetivo",
+              "texto": "Na versão inicial, vencer destruindo o castelo adversário. Destruição simultânea dos castelos resulta em empate.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R01.02",
+              "titulo": "Baralho",
+              "texto": "40 a 100 cartas; até três cópias de cada carta. Uma facção e cartas neutras. Castelo escolhido na montagem do baralho, normalmente da facção escolhida ou neutro.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R01.03",
+              "titulo": "Mão",
+              "texto": "Cinco cartas iniciais; compra de uma carta por rodada, como regra geral. Limite de dez cartas na mão. Com mão cheia ou baralho vazio, não ocorre compra normal.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R01.04",
+              "titulo": "Tipos",
+              "texto": "Criatura, magia, construção e item. Castelo possui escala própria. Magias podem ser imediatas ou permanentes.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R01.05",
+              "titulo": "Exceções",
+              "texto": "Regras gerais podem ser alteradas por características, habilidades únicas e efeitos específicos. Texto específico prevalece. Raridade determina probabilidade em pacotes, não poder.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Turnos, economia e ações",
+          "regras": [
+            {
+              "id": "R02.01",
+              "titulo": "Rodada",
+              "texto": "Uma rodada contém um turno completo de cada jogador. Meta de duração: aproximadamente 13 rodadas, não limite obrigatório.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R02.02",
+              "titulo": "Suprimentos",
+              "texto": "Capacidade e geração naturais iguais ao número da rodada, limitadas a dez. Restauração integral no início do próprio turno; saldo não gasto permanece disponível durante o turno adversário até o próximo turno próprio.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R02.03",
+              "titulo": "Custos",
+              "texto": "Cartas custam de zero a dez. Redução de custo não torna gratuita uma carta originalmente paga, salvo exceção específica. Não há limite de cartas jogadas além de recursos e demais restrições.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R02.04",
+              "titulo": "Ações",
+              "texto": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R02.05",
+              "titulo": "Movimento",
+              "texto": "Mover para espaço livre consome ação; trocar duas criaturas consome a ação de ambas. INVESTIDA permite agir no turno de invocação, inclusive mover ou trocar, sem conceder ação extra.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Campo e combate",
+          "regras": [
+            {
+              "id": "R03.01",
+              "titulo": "Campo",
+              "texto": "Cinco posições de vanguarda e cinco de retaguarda, alinhadas em colunas. Guarnição adicional exclusiva. Castelo e guarnição em uma lateral, deck e cemitério na oposta; construções e magias rápidas lado a lado, efeitos vinculados atrás. Distribuição espelhada.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.02",
+              "titulo": "Alvos",
+              "texto": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.03",
+              "titulo": "Atributos",
+              "texto": "Ataque, Defesa e Vida (A/D/V), impressos entre zero e dez; Vida zero não pode permanecer em campo. Modificadores podem ultrapassar dez. Ataque e Defesa mínimos zero. +1/+1 significa +1/+1/0.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.04",
+              "titulo": "Vida",
+              "texto": "Dano persiste. Aumento de Vida máxima aumenta Vida atual igualmente; remoção limita Vida atual ao novo máximo. Vida máxima reduzida a zero destrói e ativa efeitos de destruição.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.05",
+              "titulo": "Combate",
+              "texto": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.06",
+              "titulo": "Resolução",
+              "texto": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R03.07",
+              "titulo": "Aliados",
+              "texto": "Não se pode atacar ou destruir voluntariamente criatura própria por ação convencional; efeitos específicos podem fazê-lo. Castelo normalmente não retalia; pode ser curado.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Catálogo de características",
+          "regras": [
+            {
+              "id": "R04.01",
+              "titulo": "ARMAR",
+              "texto": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.02",
+              "titulo": "ATIRADOR",
+              "texto": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.03",
+              "titulo": "ATORDOAR",
+              "texto": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.04",
+              "titulo": "AUXILIAR",
+              "texto": "Classificador de habilidades que beneficiam atributos, características, suprimentos, criaturas, castelos ou construções. Pode ser ativo, passivo ou disparado; normalmente termina com a perda da fonte.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.05",
+              "titulo": "BARREIRA",
+              "texto": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.06",
+              "titulo": "BARREIRA MÁGICA",
+              "texto": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.07",
+              "titulo": "BASTIÃO",
+              "texto": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.08",
+              "titulo": "CONTROLAR",
+              "texto": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.09",
+              "titulo": "CONVOCAR",
+              "texto": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.10",
+              "titulo": "DEBILITAR",
+              "texto": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.11",
+              "titulo": "DRENAR",
+              "texto": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.12",
+              "titulo": "ESCUDO DIVINO",
+              "texto": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.13",
+              "titulo": "EVOLUIR",
+              "texto": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.14",
+              "titulo": "FORTALECER I",
+              "texto": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.15",
+              "titulo": "FORTALECER II",
+              "texto": "Como FORTALECER I, mas +2/+2/0. Níveis futuros possíveis.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.16",
+              "titulo": "GENERAL I",
+              "texto": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.17",
+              "titulo": "GENERAL II",
+              "texto": "Como GENERAL I, mas +2/+2/0. Níveis futuros possíveis.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.18",
+              "titulo": "GUARDIÃO",
+              "texto": "Classificador de habilidades exclusivas de guarnição, com progressão individual durante a partida. Ver capítulo Guarnição.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.19",
+              "titulo": "HERANÇA",
+              "texto": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.20",
+              "titulo": "INDOMÁVEL",
+              "texto": "Imune a efeitos nocivos de controle, como SILENCIAR, ATORDOAR e CONTROLAR, inclusive de habilidades não mágicas. Não impede dano mágico, DEBILITAR ou destruição mágica direta. Só efeito explicitamente removedor de imunidade pode removê-la.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.21",
+              "titulo": "INFILTRAR",
+              "texto": "Ignora PROTEGIDO, não SOMBRAS ou BASTIÃO. Não elimina retaliação.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.22",
+              "titulo": "INVESTIDA",
+              "texto": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.23",
+              "titulo": "MULT-ALVOS",
+              "texto": "Ataca alvos adicionais conforme quantidade, seleção e dano definidos pela carta. Só alvo primário retalia. Respeita proteções, não atinge SOMBRAS; pode atingir castelo como secundário. Características de ataque aplicam-se aos alvos; aliados apenas quando permitido.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.24",
+              "titulo": "MULT-ATAQUE I",
+              "texto": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.25",
+              "titulo": "MULT-ATAQUE II",
+              "texto": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.26",
+              "titulo": "REABASTECER",
+              "texto": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.27",
+              "titulo": "REGENERAÇÃO",
+              "texto": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.28",
+              "titulo": "SACRIFÍCIO",
+              "texto": "Efeito obrigatório na destruição, após retaliação; qualquer controlador pode causar a morte. Pode exigir custo específico. Pode disparar novamente após recuperação. Não dispara por remoção sem destruição ou BANIMENTO; SILENCIAR impede.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R04.29",
+              "titulo": "SILENCIAR",
+              "texto": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Condições, magias e prioridade",
+          "regras": [
+            {
+              "id": "R05.01",
+              "titulo": "SOMBRAS",
+              "texto": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R05.02",
+              "titulo": "PROTEGIDO",
+              "texto": "Criatura na retaguarda com aliado diretamente à frente não pode ser alvo de ataque convencional; INFILTRAR ignora. ATIRADOR não ignora.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R05.03",
+              "titulo": "BANIMENTO / BANIDO",
+              "texto": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R05.04",
+              "titulo": "Magia rápida",
+              "texto": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R05.05",
+              "titulo": "Prioridade",
+              "texto": "Respostas de magia rápida resolvem na ordem de ativação (FIFO). Efeitos simultâneos dão prioridade ao jogador ativo; cada jogador escolhe ordem dos próprios efeitos simultâneos, salvo regra específica.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R05.06",
+              "titulo": "Concessões",
+              "texto": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Itens, construções e castelos",
+          "regras": [
+            {
+              "id": "R06.01",
+              "titulo": "Itens e vínculos",
+              "texto": "Itens podem beneficiar criaturas, castelo ou fluxo do jogo. Não há limite geral de itens vinculados a criatura. Itens e magias vinculados não são alvos de ataque convencional; normalmente vão ao cemitério quando criatura destruída. Transferência e remoção voluntária normalmente não permitidas.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R06.02",
+              "titulo": "Vínculos ao castelo",
+              "texto": "Itens e magias permanentes econômicos, globais ou estruturais ocupam área independente, não consomem espaços de construção ou magia rápida. Remoção por efeitos específicos; SILENCIAR convencional não remove. Duração e acumulação conforme carta; limite global ainda aberto.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R06.03",
+              "titulo": "Construções",
+              "texto": "Dois espaços padrão no castelo. Normalmente sem atributos, efeitos exclusivos, funcionam a partir da próxima rodada. Duplicatas permitidas exceto únicas. Podem ser removidas por efeitos; remoção voluntária normalmente não permitida.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R06.04",
+              "titulo": "Altar de Sacrifícios",
+              "texto": "Cada criatura aliada ou inimiga destruída gera um acúmulo, máximo dez. Dois acúmulos equivalem a um suprimento para invocar criatura. Pagamento integral por um único recurso, sem mistura. Banimento não gera acúmulo; destruição do altar perde todos. Custo máximo pagável pelo altar padrão: cinco.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R06.05",
+              "titulo": "Castelos",
+              "texto": "Podem variar Vida, características, habilidades, espaços e capacidades. Habilidades ativas podem consumir suprimentos. Castelos personalizáveis e adquiríveis; escala de avaliação própria. Defesa e valores iniciais ainda não definidos.",
+              "status": "aprovado"
+            }
+          ]
+        },
+        {
+          "titulo": "Guarnição",
+          "regras": [
+            {
+              "id": "R07.01",
+              "titulo": "Posição",
+              "texto": "Um espaço adicional, qualquer criatura pode ocupar. Invocação direta permitida. Transferência entre campo e guarnição consome ação. Sem ataques ofensivos, SOMBRAS ou bônus de fileira GENERAL; passivos, vínculos e retaliação preservados.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.02",
+              "titulo": "Instâncias",
+              "texto": "Uma ativa por vez. Escolha gratuita ao posicionar; troca consome ação natural e somente no turno próprio. Futuras cartas e castelos podem desbloquear novas instâncias.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.03",
+              "titulo": "Sentinela",
+              "texto": "Impede ataque direto ao castelo enquanto ocupado; guardião deve ser enfrentado antes. Dano excedente não passa ao castelo.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.04",
+              "titulo": "Protetor",
+              "texto": "Castelo pode ser atacado; reduz dano do ataque pela Defesa do guardião, mínimo zero. Dano mitigado não é transferido ao guardião.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.05",
+              "titulo": "Vingador",
+              "texto": "Castelo recebe dano normalmente; guardião retalia com Defesa contra atacante. ATIRADOR ignora essa retaliação.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.06",
+              "titulo": "Alvos e efeitos",
+              "texto": "Guardião pode ser atacado em qualquer instância, respeitando BASTIÃO e outras restrições. Proteção contra magias e habilidades direcionadas ao castelo depende de capacidades específicas. ATORDOAR mantém instância, impede troca. SILENCIAR mantém instâncias básicas e remove especialização.",
+              "status": "aprovado"
+            },
+            {
+              "id": "R07.07",
+              "titulo": "Progressão",
+              "texto": "GUARDIÃO possui três níveis durante a partida: I inicial, II com 3 XP, III com 6 XP. Gatilhos de XP e benefícios definidos na carta. Saída da guarnição mantém XP e suspende benefícios exclusivos; retorno reativa. Destruição e recuperação reiniciam XP; nova partida reinicia progressão.",
+              "status": "aprovado"
+            }
+          ]
+        }
+      ],
+      "exemplos": [
+        {
+          "titulo": "Combate",
+          "texto": "A3 contra criatura D2 V5: alvo fica V2; atacante perde 2 de Vida. Se o alvo tivesse V3, ainda retaliaria."
+        },
+        {
+          "titulo": "MULT-ATAQUE II + FORTALECER II",
+          "texto": "A3 V8 contra três alvos D2 com Vida suficiente: ataques 3, 5 e 7; Vida restante 6, 4 e 2; Ataque final 9. Sem outras habilidades."
+        },
+        {
+          "titulo": "Altar",
+          "texto": "8 acúmulos e 3 suprimentos não pagam criatura de custo 5: seriam necessários 10 acúmulos ou 5 suprimentos."
+        },
+        {
+          "titulo": "Guarnição",
+          "texto": "Ataque 7, guardião D4 V8, invasor V6: Sentinela recebe 7 e retalia 4; Protetor deixa 3 de dano ao castelo; Vingador deixa 7 e retalia 4. ATIRADOR elimina retaliação."
+        },
+        {
+          "titulo": "Criação e motor",
+          "texto": "Validar custo e atributos impressos; registrar gatilho, alvo, duração, parâmetros, exceções e origem de cada efeito. Separar dano, destruição e banimento; registrar ação, instância, XP, vínculos e prioridade. Não converter automaticamente MULT-ATAQUE antigo. Matriz de Poder ainda não aprovada; soma A+D+V é apenas referência bruta de 0 a 30, não preço definitivo."
+        }
+      ],
+      "pendencias": [
+        {
+          "id": "P01",
+          "status": "pendente",
+          "texto": "Compensação do primeiro/segundo jogador: testar primeira compra omitida ou suprimento adicional ao segundo; nenhuma opção aprovada."
+        },
+        {
+          "id": "P02",
+          "status": "pendente",
+          "texto": "Vida inicial e função da Defesa dos castelos; expansão de posições além do padrão; custo de habilidades de castelo."
+        },
+        {
+          "id": "P03",
+          "status": "pendente",
+          "texto": "Ordem detalhada de destruições simultâneas e conflitos entre gatilhos de ambos os jogadores além da prioridade geral."
+        },
+        {
+          "id": "P04",
+          "status": "pendente",
+          "texto": "Limites globais de vínculos permanentes, custo do altar, parâmetros e coeficientes de poder; modos de jogo futuros."
+        },
+        {
+          "id": "P05",
+          "status": "pendente",
+          "texto": "Interações ainda não especificadas: XP após silêncio/controle/evolução, ordem de múltiplas proteções do castelo, detalhes de BANIMENTO de cartas vinculadas. Não presumir resolução."
+        },
+        {
+          "id": "P06",
+          "status": "pendente",
+          "texto": "Auditar cartas com MULT-ATAQUE individualmente para nível I ou II; migrar SACAR para ARMAR; criar cartas que concedam ou removam INDOMÁVEL. Nenhuma migração realizada neste documento."
+        }
+      ]
+    },
+    "03_Matriz_Poder.json": {
+      "status": "experimental_suspensa_para_calibracao",
+      "fonte": "Relatório de mecânicas pp. 13–32, 111–113",
+      "PB": {
+        "formula": "A+D+V",
+        "pesos": [
+          1,
+          1,
+          1
+        ],
+        "intervalo": [
+          0,
+          30
+        ]
+      },
+      "modelo_original": "PB+PC+PH+PE-FL",
+      "modelo_ampliado": "PB+PC+PH+PS+PE-PL",
+      "PE": {
+        "escala": [
+          0,
+          5
+        ],
+        "pesos": {
+          "imediato": 0.6,
+          "inicial": 1,
+          "sinergia": 0.8,
+          "flexibilidade": 0.4,
+          "exploracao": 1.2
+        },
+        "maximo": 20
+      },
+      "PC": {
+        "categorias": [
+          0.5,
+          1,
+          2,
+          3,
+          5,
+          8
+        ],
+        "exemplos_historicos": {
+          "ATIRADOR": "1.2+0.2*A",
+          "regeneracao": 3,
+          "ataque_imediato": 3,
+          "ataque_duplo": 5,
+          "imunidade_magias": 5,
+          "imunidade_dano": 8
+        }
+      },
+      "PH": {
+        "formula": "E*F*A*P",
+        "efeitos": {
+          "dano": 1,
+          "cura": 0.7,
+          "ataque_permanente": 1.2,
+          "defesa_permanente": 1,
+          "vida_permanente": 0.8,
+          "compra": 3,
+          "suprimento": 3,
+          "descarte_forcado": 2.5,
+          "anular_habilidade": 3,
+          "destruir_sem_restricao": 8,
+          "recuperar_descartada": 4
+        },
+        "frequencia": {
+          "partida": 0.7,
+          "destruicao": 0.8,
+          "invocacao": 1,
+          "condicional": [
+            0.4,
+            0.9
+          ],
+          "turno": 1.8,
+          "ilimitada_min": 2.5
+        },
+        "alcance": {
+          "aleatorio": 0.7,
+          "determinado": 1,
+          "escolhido": 1.2
+        }
+      },
+      "FL": {
+        "teto_desconto_proposto": 0.3,
+        "condicao_moderada": 1,
+        "condicao_dificil": 2,
+        "posicionamento": [
+          1,
+          3
+        ],
+        "nao_ataca": [
+          2,
+          5
+        ],
+        "descarte": 2,
+        "sacrificio": [
+          2,
+          5
+        ],
+        "autodestruicao": [
+          3,
+          5
+        ],
+        "dependencia": [
+          2,
+          4
+        ]
+      },
+      "curva_original_maximos": [
+        2,
+        5,
+        9,
+        14,
+        19,
+        25,
+        31,
+        38,
+        45,
+        53,
+        61,
+        70
+      ],
+      "curva_revisada_maximos": [
+        3,
+        7,
+        12,
+        17,
+        23,
+        30,
+        38,
+        47,
+        57,
+        68
+      ],
+      "custo_zero": "sem faixa aprovada",
+      "acima_teto": "revisar, nunca truncar",
+      "PS": "sem coeficiente recuperado; evitar dupla contagem com PE",
+      "custo_oficial_automatico": false
+    },
+    "04_Auditoria_Regras.json": [
+      {
+        "id": "R01.01",
+        "titulo": "Objetivo",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R01.02",
+        "titulo": "Baralho",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R01.03",
+        "titulo": "Mão",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R01.04",
+        "titulo": "Tipos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R01.05",
+        "titulo": "Exceções",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R02.01",
+        "titulo": "Rodada",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R02.02",
+        "titulo": "Suprimentos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R02.03",
+        "titulo": "Custos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R02.04",
+        "titulo": "Ações",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R02.05",
+        "titulo": "Movimento",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.01",
+        "titulo": "Campo",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.02",
+        "titulo": "Alvos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.03",
+        "titulo": "Atributos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.04",
+        "titulo": "Vida",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.05",
+        "titulo": "Combate",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.06",
+        "titulo": "Resolução",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R03.07",
+        "titulo": "Aliados",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.01",
+        "titulo": "ARMAR",
+        "status_auditoria": "confirmado",
+        "evidencia": "V4.7,19 e V41.8."
+      },
+      {
+        "id": "R04.02",
+        "titulo": "ATIRADOR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.03",
+        "titulo": "ATORDOAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.04",
+        "titulo": "AUXILIAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.05",
+        "titulo": "BARREIRA",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.06",
+        "titulo": "BARREIRA MÁGICA",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.07",
+        "titulo": "BASTIÃO",
+        "status_auditoria": "confirmado_parcial",
+        "evidencia": "V44.10 confirma prioridade sobre guarnição."
+      },
+      {
+        "id": "R04.08",
+        "titulo": "CONTROLAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.09",
+        "titulo": "CONVOCAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.10",
+        "titulo": "DEBILITAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.11",
+        "titulo": "DRENAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.12",
+        "titulo": "ESCUDO DIVINO",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.13",
+        "titulo": "EVOLUIR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.14",
+        "titulo": "FORTALECER I",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.15",
+        "titulo": "FORTALECER II",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.16",
+        "titulo": "GENERAL I",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.17",
+        "titulo": "GENERAL II",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.18",
+        "titulo": "GUARDIÃO",
+        "status_auditoria": "confirmado",
+        "evidencia": "V45.10–12 pp.169–170."
+      },
+      {
+        "id": "R04.19",
+        "titulo": "HERANÇA",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.20",
+        "titulo": "INDOMÁVEL",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.21",
+        "titulo": "INFILTRAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.22",
+        "titulo": "INVESTIDA",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.23",
+        "titulo": "MULT-ALVOS",
+        "status_auditoria": "divergencia",
+        "evidencia": "Q4.132 p.233; resposta Sim* permite aliados sem texto; manter V4.5 operacional até decisão."
+      },
+      {
+        "id": "R04.24",
+        "titulo": "MULT-ATAQUE I",
+        "status_auditoria": "confirmado",
+        "evidencia": "V4.1–4 e V41.2–3 pp.241–245."
+      },
+      {
+        "id": "R04.25",
+        "titulo": "MULT-ATAQUE II",
+        "status_auditoria": "confirmado",
+        "evidencia": "V4.1–4 e V41.2–3 pp.241–245; limite explícito com ATIRADOR vale ambos."
+      },
+      {
+        "id": "R04.26",
+        "titulo": "REABASTECER",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.27",
+        "titulo": "REGENERAÇÃO",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.28",
+        "titulo": "SACRIFÍCIO",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R04.29",
+        "titulo": "SILENCIAR",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R05.01",
+        "titulo": "SOMBRAS",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R05.02",
+        "titulo": "PROTEGIDO",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R05.03",
+        "titulo": "BANIMENTO / BANIDO",
+        "status_auditoria": "confirmado",
+        "evidencia": "V4.17 p.243."
+      },
+      {
+        "id": "R05.04",
+        "titulo": "Magia rápida",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R05.05",
+        "titulo": "Prioridade",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R05.06",
+        "titulo": "Concessões",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R06.01",
+        "titulo": "Itens e vínculos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R06.02",
+        "titulo": "Vínculos ao castelo",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R06.03",
+        "titulo": "Construções",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R06.04",
+        "titulo": "Altar de Sacrifícios",
+        "status_auditoria": "confirmado_parcial",
+        "evidencia": "V4.12–13 e V41.4–6."
+      },
+      {
+        "id": "R06.05",
+        "titulo": "Castelos",
+        "status_auditoria": "a_rastrear",
+        "evidencia": "Preservado do manual V4.5; confronto individual com questionários ainda necessário."
+      },
+      {
+        "id": "R07.01",
+        "titulo": "Posição",
+        "status_auditoria": "confirmado",
+        "evidencia": "V44.3,5–9,13–14 pp.243–245."
+      },
+      {
+        "id": "R07.02",
+        "titulo": "Instâncias",
+        "status_auditoria": "confirmado",
+        "evidencia": "V45.2–5 pp.168–169."
+      },
+      {
+        "id": "R07.03",
+        "titulo": "Sentinela",
+        "status_auditoria": "confirmado",
+        "evidencia": "V44.4,11 pp.244–245."
+      },
+      {
+        "id": "R07.04",
+        "titulo": "Protetor",
+        "status_auditoria": "confirmado",
+        "evidencia": "V45.6–7 pp.168–169."
+      },
+      {
+        "id": "R07.05",
+        "titulo": "Vingador",
+        "status_auditoria": "confirmado_parcial",
+        "evidencia": "V45.8 p.169; modelo C na V44.4."
+      },
+      {
+        "id": "R07.06",
+        "titulo": "Alvos e efeitos",
+        "status_auditoria": "confirmado",
+        "evidencia": "V45.9,16–18 pp.169–170."
+      },
+      {
+        "id": "R07.07",
+        "titulo": "Progressão",
+        "status_auditoria": "confirmado",
+        "evidencia": "V45.11–15 pp.169–170: níveis e XP 3/6 aprovados."
+      }
+    ],
+    "05_Manual_Balanceamento.md": "# Manual de balanceamento — v0.2 experimental\n## Arquitetura recuperada\nPB = A+D+V (pesos iniciais 1:1:1). PC mede características padronizadas; PH efeitos exclusivos; PS interação incremental; PE valor estratégico residual; PL limitações reais. PT = PB+PC+PH+PS+PE−PL (PDF p.112). A matriz anterior usava PE incluindo sinergia e FL como desconto (pp.13–32). Não somar PS ao PE histórico sem retirar a parcela de sinergia. Os coeficientes recuperados estão em 03_Matriz_Poder.json, todos experimentais.\n## Calibração proposta\n1. Fixar cenários de referência por rodada, posição, custo, adversário e Vida disponível. Comparar criaturas sem efeitos de PB igual, incluindo 4/4/4, 10/1/1, 1/10/1, 1/1/10 (pp.14–15).\n2. Medir dano efetivo, retaliação, sobrevivência, ações úteis, pressão sobre castelo e cartas consumidas. Estimar pesos por regressão com validação em partidas não usadas no ajuste. Não assumir equivalência de A/D/V.\n3. Medir efeito isolado de cada característica; PC variável conforme atributos, frequência e alvos. Classificadores AUXILIAR, GUARDIÃO, SACRIFÍCIO e EVOLUIR não recebem automaticamente bônus por nome.\n4. PH: decompor efeitos, quantidades, frequência, alcance e probabilidade; não descontar a mesma condição em PH e PL. PS = resultado conjunto menos resultado aditivo isolado, na mesma unidade de poder. PE mede somente vantagem residual de tempo, flexibilidade e território não contabilizada.\n5. PL: desconto por restrição efetivamente onerosa; sacrifício pode beneficiar o próprio deck. Teto histórico de 30% é hipótese. Não recompensar restrições irrelevantes.\n6. Conversão experimental revisada: máximos de PT por custo 1–10 = 3,7,12,17,23,30,38,47,57,68. Para simulação contínua usar primeiro teto >= PT; convenção nova, não aprovada. PT acima de 68 exige revisão; custo zero precisa de orçamento próprio. Não limitar automaticamente a 10.\n## Exemplos de diagnóstico\nA3/D3/V3 tem PB9; pela curva revisada, sem outros componentes, custo experimental 3. ATIRADOR histórico 1,2+0,2×A daria 1,8 para A3; a regra atual evita retaliação, logo o benefício depende também da Defesa adversária e número de ataques. Não publicar preço a partir deste exemplo. PE original para indicadores 1,2,2,1,0 = 4,6; na fórmula ampliada retirar sinergia de 1,6 antes de acrescentar PS separado. EC histórica = 100×PT/orçamento do custo; acima de 100 sinaliza revisão, não prova desequilíbrio.\n## Escalas separadas\nCriaturas: atributos e ações. Magias: efeito imediato, alvo, resposta, duração e custo de oportunidade. Itens: duração esperada do portador, vulnerabilidade a silêncio e destruição. Construções: atraso de ativação, ocupação de slot e rendimento. Castelos: Vida, proteção, slots, habilidades e valor ao longo da partida; não aplicar curva de criaturas automaticamente.\n## Critério de liberação\nCoeficientes aprovados, curva incluindo zero, casos de teste, análise de sensibilidade, comparação por arquétipo e justificativa de exceções. Até lá, calculadora em modo experimental, sem alterar custos oficiais.\n",
+    "06_Criacao_Cartas.md": "# Manual de criação de cartas — v0.2 proposta\nCada carta começa com função estratégica e contrajogo, não com raridade ou arte. Definir facção, tipo, custo pretendido, atributos impressos, posição preferida, janela de uso, gatilho, alvo, quantidade, duração, custo de ativação, limite de usos, exceções e destino. Raridade regula aquisição, não poder (R01.05).\n## Fluxo de produção\nConceito → revisão de identidade → texto mecânico inequívoco → validação V4.5 → avaliação PB/PC/PH/PS/PE/PL → teste isolado → teste em deck → revisão humana → versão publicada. Registrar custo recomendado separado do oficial, com justificativa e versão da matriz.\n## Checklist por tipo\nCriatura: A/D/V 0–10, Vida zero não permanece; ação e retaliação; verificar níveis exclusivos. Magia: imediata/permanente/rápida, janela, alvo inválido, vínculo. Item: portador elegível, duração e remoção. Construção: slot, unicidade, início de atividade, destruição. Castelo: escala própria, instâncias, habilidades e capacidade; valores iniciais pendentes.\n## Casos especiais\nREABASTECER N exige parâmetro; MULT-ATAQUE I/II exige nível, combinação com ATIRADOR exige limite explícito; GUARDIÃO exige gatilhos XP e benefícios por nível; ARMAR e HERANÇA exigem origem e quantidade. Não converter MULT-ATAQUE legado em massa. SACAR deve migrar para ARMAR com auditoria de cartas. Não confundir dano, destruição e banimento.\n## Critérios de rejeição\nLoop sem custo ou limite, ausência de contrajogo, alvo ambíguo, efeito sem duração definida quando necessária, duplicação de benefício na matriz, violação de regra sem exceção expressa. Carta acima do orçamento experimental deve ser revisada, não simplesmente limitada ao custo 10.\n",
+    "07_Estrategias_Faccoes.md": "# Estratégias e identidade de facções — v0.2 proposta\nO PDF pp.6–7 propõe identidade por filosofia, especialidade, fraqueza, mecânica central, secundárias, sinergias, contrajogo e restrições. O deck admite uma facção mais neutras (R01.02). Não há catálogo narrativo integral de facções validado nesta fonte; não atribuir arquétipos a facções reais sem consulta.\n## Arquétipos transversais para teste\n| Arquétipo | Plano | Mecânicas candidatas | Fraqueza / contrajogo |\n|---|---|---|---|\n| Pressão | Antecipar dano ao castelo | INVESTIDA, INFILTRAR | BASTIÃO, Sentinela, remoção |\n| Controle | Negar ações e ameaças | ATORDOAR, SILENCIAR, CONTROLAR | INDOMÁVEL, BARREIRA MÁGICA |\n| Crescimento | Preservar unidade e acumular valor | FORTALECER, DRENAR, MULT-ATAQUE | silêncio, remoção, retaliação alta |\n| Formação | Multiplicar valor de fileira | GENERAL, AUXILIAR | remover fonte, desorganizar posição |\n| Economia | Antecipar custos altos | REABASTECER, ARMAR | pressão inicial, destruir fonte |\n| Sacrifício | Converter perdas em recursos | SACRIFÍCIO, HERANÇA, altar | BANIMENTO, silêncio, destruir altar |\n| Fortaleza | Proteger castelo e ganhar tempo | GUARDIÃO, BASTIÃO, REGENERAÇÃO | INFILTRAR quando aplicável, remoção, pressão múltipla |\n## Moiras\nExemplo histórico sugestivo (p.7): destino, presságio, manipulação de ordem, fatalidade, sacrifício e inevitabilidade. Não constitui identidade oficial nem autorização de novas regras.\n## Modelo por facção\nRegistrar nome, fonte narrativa, condição de vitória favorecida (sem mudar vitória oficial), curva de custos, recursos, mecânica central, secundárias, acesso limitado, fraquezas, neutras críticas, respostas disponíveis, três decks de referência e resultados por confronto. Evitar que neutras eliminem todas as fraquezas. Comparar diversidade e contrajogo, não exigir que todas as facções joguem da mesma forma.\n",
+    "08_Mecanicas_Sinergias.md": "# Mecânicas e sinergias — v0.2 análise\nA regra de Defesa como retaliação cria valor dependente do adversário; Vida protege ações futuras e Ataque ameaça diretamente o castelo. Retaguarda protegida ainda ataca, portanto posição pode multiplicar sobrevivência sem reduzir produção ofensiva. SOMBRAS protege entrada, mas agir encerra a condição conforme regra.\n## Interações prioritárias\nMULT-ATAQUE + FORTALECER II: A3/V8 contra três D2 com Vida suficiente produz 3+5+7=15 de dano, Vida final2 e A9. MULT-ATAQUE + ATIRADOR remove custo de retaliação; limite explícito obrigatório. DRENAR antes da retaliação pode prolongar sequência; cura limitada ao dano efetivo e Vida máxima. GENERAL II com quatro outros aliados dá até +8 A e +8 D distribuídos; perda da fonte altera imediatamente. ESCUDO DIVINO + REGENERAÇÃO exige separar dano evitado e cura real. CONTROLAR remove recurso inimigo e acrescenta aliado, condicionado a slot. REABASTECER + CONVOCAR pode antecipar ocupação e ações. HERANÇA + SACRIFÍCIO + altar: medir gatilhos de destruição, não contar banimento. GUARDIÃO: valor da Defesa muda entre instâncias, sem ataque ofensivo.\n## Catálogo de avaliação\nPara cada característica do Manual V4.5 registrar regra ID, gatilho, duração, parâmetro, efeito, interação, contrajogo, risco, teste e valor experimental. Priorizar MULT-ATAQUE, CONTROLAR, REABASTECER, CONVOCAR (risco qualitativo 5/5 no PDF p.112; não é pontuação PC). Revisar MULT-ALVOS quanto a aliados (Q4.132 divergente).\n## Método de sinergia\nComparar cenário sem efeitos, com X, com Y e com X+Y; interação = resultado(X+Y)−resultado(X)−resultado(Y)+resultado(base). Converter para unidade de poder apenas após calibrar métrica. Testar também combinações de três efeitos, ciclos e repetição por turno. Não confundir compatibilidade com sinergia positiva.\n",
+    "09_Economia.md": "# Economia e ritmo — v0.2 análise\nCapacidade e geração naturais min(rodada,10); saldo disponível no turno inimigo até restauração. Até rodada 10, total natural potencial por jogador = 55; até rodada 13 = 85. Não significa saldo acumulável nem gasto real. REABASTECER N aumenta capacidade e geração enquanto aplicável; antecipação vale mais no início quando abre acesso a cartas de custo superior à rodada. Medir recursos efetivamente gastos e desperdício, não só gerados.\n## Curva e oportunidade\nCusto c entre 1 e 10 normalmente acessível na rodada c, sem bônus. Criatura sem INVESTIDA normalmente age no turno seguinte; magia imediata pode alterar campo antes. Reservar suprimentos para magia rápida tem custo de oportunidade. Custo zero é permitido, mas precisa de teste de spam e loops; redução de carta originalmente paga normalmente não chega a zero.\n## Altar\nCada destruição elegível gera um acúmulo; máximo 10; dois por suprimento; pagamento integral de invocação por uma única fonte. Capacidade máxima de pagamento pelo altar = 5. Não misturar recursos; banimento não gera; destruir altar perde acúmulos. Medir rodada de instalação, perdas, invocações antecipadas e oportunidade de slot.\n## Ritmo\nMeta aproximada 13 rodadas. Medir duração mediana e distribuição, dano ao castelo por rodada, mão, ocupação, recursos desperdiçados, tempo até primeira ameaça, frequência de partidas sem resposta. Compensação do segundo jogador pendente: comparar sem compensação, omissão de primeira compra e bônus de suprimento, com posições alternadas e decks idênticos.\n## Economia de coleção\nSeparar suprimentos de partida de moedas, loja e recompensas. Raridade não é poder. Roadmap exige transações auditáveis, proteção de dados e preservação de versões. Preços e probabilidades não definidos aqui.\n",
+    "10_Playtest.md": "# Manual de playtest — v0.2 proposta\n## Camadas\nTeste unitário de regra → cenário controlado → confronto de decks → torneio simulado → teste humano. Registrar versão de regras, matriz, cartas, seed, jogador inicial, decks, ações, duração, vencedor, motivo, incidentes e métricas. PvP e PvE compartilham motor.\n## Casos mínimos\nCombate A3 contra D2/V5: alvo V2, atacante perde2; letal ainda retalia. BARREIRA absorve instância positiva inteira, não destruição direta. BARREIRA MÁGICA precede BARREIRA. DRENAR e DEBILITAR antes de retaliação; FORTALECER após sobrevivência. MULT-ATAQUE II limita a três ataques e um ao castelo salvo exceção. Zero dano não encerra sequência por si. Altar 8+3 não paga custo5. GUARDIÃO D4 contra A7: Protetor deixa3 ao castelo; Vingador deixa7 e retalia4; Sentinela recebe7 sem excedente ao castelo. XP 0/3/6, saída preserva e recuperação reinicia. BANIMENTO não dispara destruição. Testar alvo de ataque destruído por magia rápida: ação consumida.\n## Experimento proposto\nComeçar com 30 pares de partidas por confronto, alternar primeiro jogador e seed; aumentar amostra conforme incerteza. Reportar taxa de vitória e intervalo de confiança, não declarar equilíbrio por 50% observado em amostra pequena. Comparar duração, vantagem inicial, eficiência de custo, frequência de carta morta, uso de ações, recursos e contrajogo. Investigar resultados extremos por replay. Nenhum resultado de playtest foi produzido neste pacote.\n## Aprovação\nFalha de regra bloqueia publicação; desequilíbrio gera hipótese e ajuste isolado; repetir teste com mesma configuração e conjunto independente. Guardar versões anteriores. Não usar win rate isolada para determinar preço.\n",
+    "11_Especificacao_Tecnica.md": "# Especificação técnica — v0.2 proposta\nMotor puro independente de UI; servidor valida ações; mão privada; replay preserva versões (Roadmap). Separar definição de carta de instância em partida. Estado: rodada, jogador ativo, suprimentos/capacidade, mão/deck/cemitério/banidos, castelo, slots, instâncias de criaturas, Vida atual/máxima, modificadores, ação, XP, vínculos, fila de efeitos. Eventos: invocar, mover, atacar, dano, retaliar, destruir, banir, ativar, trocar instância, início/fim de turno. Não implementar pendências como regra definitiva.\n## Calculadora\nMódulo independente e versionado; entrada de carta, matriz e cenário; saída PB/PC/PH/PS/PE/PL/PT, memória de cálculo, custo experimental, alertas, comparação e versão. Biblioteca e criador compartilham o mesmo módulo. Não salvar custo automaticamente; aprovação explícita. Exibir componentes ausentes como não avaliados, não zero. Gráficos de composição, curva, comparação e sinergias. Acima do teto retorna revisão. Custo zero sem faixa definida. Exportar relatório com entradas e fontes.\n## Dados e migração\nCampos opcionais e compatíveis: rulesVersion, matrixVersion, traitParameters, abilities, guardianProgression, balanceReport. Preservar IDs e campos desconhecidos. Integrar seletivamente à versão estável do gerenciador; não substituir aplicação inteira. Testes de contrato, leitura/gravação e regressão antes de implantação. Nenhuma alteração de código ou banco realizada neste pacote.\n",
+    "12_Roadmap_original.txt": "# THARIS DOOM TCG\n## Roadmap oficial de desenvolvimento\n\n**Versão:** 1.0  \n**Data de referência:** 29/11/2026  \n**Status geral:** Em desenvolvimento  \n**Objetivo:** Construir um Trading Card Game digital, jogável diretamente no navegador, com modos PvP e PvE, gerenciamento de cartas, economia, coleção, progressão e ferramentas administrativas.\n\n---\n\n## 1. Visão geral do projeto\n\nO Tharis Doom será dividido em duas grandes aplicações integradas:\n\n1. **Gerenciador Tharis Doom:** ambiente administrativo e dos jogadores, responsável por cartas, facções, coleções, decks, perfis, economia, pacotes, loja e conteúdo.\n2. **Jogo Tharis Doom:** ambiente de partidas, com tabuleiro 2D, criaturas animadas, efeitos visuais, partidas contra outros jogadores e contra inteligência artificial.\n\nAs duas aplicações compartilharão a mesma estrutura de contas, cartas, coleções e dados do jogo.\n\n### Diretrizes fundamentais\n\n- O jogo deverá funcionar diretamente no navegador, sem instalação.\n- O projeto deverá priorizar ferramentas gratuitas e open-source.\n- Não depender de serviços pagos de inteligência artificial durante as partidas.\n- PvP e PvE deverão utilizar o mesmo motor de regras.\n- As informações privadas dos jogadores, especialmente suas mãos, deverão ser protegidas.\n- Alterações nas cartas não poderão modificar retroativamente partidas antigas.\n- O desenvolvimento deverá preservar e aproveitar o trabalho já realizado.\n- Nenhum marco será considerado concluído sem validação.\n\n---\n\n# 2. Roadmap completo\n\n## ETAPA 1 — Fundação do universo e do gerenciador\n\n**Status: 🟡 Desenvolvida parcialmente — validação técnica pendente**\n\n### Objetivos\n- [x] Criar a identidade visual do Tharis Doom.\n- [x] Desenvolver modelos visuais de cartas.\n- [x] Criar referências e insignias das facções.\n- [x] Desenvolver o editor e a biblioteca de cartas.\n- [x] Criar características e atributos.\n- [x] Criar o glossário de termos do jogo.\n- [x] Desenvolver áreas administrativas e de desenvolvimento.\n- [x] Criar ferramentas para colaboradores.\n- [x] Desenvolver elementos visuais da loja e do perfil.\n- [ ] Revisar e consolidar todas as regras oficiais.\n- [ ] Validar a consistência dos dados das cartas.\n- [ ] Confirmar que todas as funcionalidades existentes estão preservadas e operacionais.\n\n**Critério de conclusão:** gerenciador funcional, estrutura de cartas consistente e regras suficientemente definidas para alimentar o motor de jogo.\n\n## ETAPA 2 — Perfis, economia e coleção\n\n**Status: 🟡 Em desenvolvimento — estrutura de dados já existente**\n\n### Objetivos\n- [x] Criar estrutura de contas individuais.\n- [x] Criar perfis de jogadores.\n- [x] Criar papéis de administrador, colaborador e jogador.\n- [x] Criar estrutura de carteiras e moedas.\n- [x] Criar histórico de transações.\n- [x] Criar coleção de cartas dos jogadores.\n- [x] Criar estrutura de decks.\n- [x] Criar estrutura de abertura de pacotes.\n- [x] Criar ferramentas de convite de jogadores.\n- [ ] Validar integralmente o fluxo de cadastro e autenticação.\n- [ ] Validar permissões e segurança da economia.\n- [ ] Implementar e testar todas as regras de aquisição de cartas.\n- [ ] Consolidar regras de raridade e probabilidades dos pacotes.\n- [ ] Implementar histórico completo de recompensas e compras.\n- [ ] Validar restrições e regras de construção de decks.\n\n**Critério de conclusão:** um jogador consegue criar sua conta, receber saldo, adquirir pacotes, obter cartas, consultar sua coleção e montar decks com segurança.\n\n## ETAPA 3 — Auditoria e arquitetura técnica\n\n**Status: 🔵 Em andamento — etapa atual**\n\n### Objetivos\n- [x] Localizar o repositório do gerenciador.\n- [x] Identificar as principais branches do GitHub.\n- [x] Localizar o projeto Supabase.\n- [x] Identificar as tabelas existentes.\n- [x] Identificar as Edge Functions existentes.\n- [x] Executar uma primeira análise de alertas de segurança.\n- [ ] Identificar a versão correta e funcional do gerenciador.\n- [ ] Auditar o código atual e suas dependências.\n- [ ] Mapear as relações entre tabelas, funções e interfaces.\n- [ ] Revisar as políticas RLS e permissões.\n- [ ] Investigar os alertas de segurança encontrados.\n- [ ] Identificar dados duplicados, inconsistentes ou desnecessários.\n- [ ] Definir a arquitetura definitiva das aplicações.\n- [ ] Definir o formato universal de dados das cartas.\n- [ ] Definir o versionamento de cartas e regras.\n- [ ] Definir os contratos de comunicação entre gerenciador, jogo e banco.\n- [ ] Preparar um plano de migração gradual, sem perda de dados.\n\n**Critério de conclusão:** arquitetura documentada, código e banco compreendidos, riscos identificados e plano seguro de evolução aprovado.\n\n## ETAPA 4 — Motor de regras do jogo\n\n**Status: ⚪ Pendente**\n\nO motor de regras será o núcleo do Tharis Doom. Ele deverá funcionar independentemente da interface visual.\n\n### Objetivos\n- [ ] Definir o estado completo de uma partida.\n- [ ] Implementar início e preparação da partida.\n- [ ] Implementar turnos e fases.\n- [ ] Implementar suprimentos e gerenciamento de recursos.\n- [ ] Implementar compra e utilização de cartas.\n- [ ] Implementar invocação de criaturas.\n- [ ] Implementar posicionamento no tabuleiro.\n- [ ] Implementar movimentação, quando aplicável.\n- [ ] Implementar ataques e combate.\n- [ ] Implementar habilidades e efeitos.\n- [ ] Implementar magias e equipamentos.\n- [ ] Implementar efeitos contínuos e temporários.\n- [ ] Implementar condições de vitória e derrota.\n- [ ] Implementar histórico de ações.\n- [ ] Criar testes automatizados para as regras.\n\n**Critério de conclusão:** uma partida completa pode ser executada e validada sem depender de animações ou interface gráfica.\n\n## ETAPA 5 — Interface visual de batalha\n\n**Status: ⚪ Pendente**\n\n### Direção visual aprovada\n**Tabuleiro 2D com efeitos visuais e criaturas animadas.**\n\n### Objetivos\n- [ ] Criar a tela de batalha.\n- [ ] Criar o tabuleiro e suas áreas.\n- [ ] Implementar castelos, territórios e zonas de jogo.\n- [ ] Implementar mão de cartas.\n- [ ] Implementar seleção e posicionamento de cartas.\n- [ ] Criar representações visuais das criaturas.\n- [ ] Criar animações de invocação.\n- [ ] Criar animações de ataques.\n- [ ] Criar efeitos de magias e habilidades.\n- [ ] Criar indicadores de vida, recursos e estados.\n- [ ] Criar histórico visual de ações.\n- [ ] Implementar efeitos sonoros.\n- [ ] Adaptar a interface para diferentes resoluções.\n\n**Critério de conclusão:** uma partida completa pode ser jogada visualmente, com todas as ações refletidas corretamente no tabuleiro.\n\n## ETAPA 6 — Multiplayer e PvE\n\n**Status: ⚪ Pendente**\n\n### Parte A — PvP online\n- [ ] Criar sistema de salas.\n- [ ] Criar convites e entrada em partidas.\n- [ ] Implementar sincronização dos jogadores.\n- [ ] Implementar validação autoritativa das ações.\n- [ ] Proteger informações privadas de cada jogador.\n- [ ] Implementar reconexão.\n- [ ] Implementar encerramento e registro das partidas.\n- [ ] Testar partidas com dois jogadores reais.\n\n### Parte B — PvE contra inteligência artificial\n- [ ] Criar controlador de adversário artificial.\n- [ ] Criar níveis de dificuldade.\n- [ ] Implementar avaliação de jogadas.\n- [ ] Implementar decisões de ataque e defesa.\n- [ ] Implementar estratégias e combinações de cartas.\n- [ ] Criar arena de treinamento.\n- [ ] Criar missões e desafios PvE.\n- [ ] Criar chefes com habilidades próprias.\n- [ ] Criar estrutura de campanhas e masmorras.\n\nA inteligência artificial deverá utilizar o mesmo motor de regras do PvP. A diferença será apenas quem controla o adversário: outro jogador ou a IA.\n\n**Critério de conclusão:** partidas online funcionais e partidas contra IA com diferentes dificuldades.\n\n## ETAPA 7 — Conteúdo, progressão e comunidade\n\n**Status: ⚪ Pendente**\n\n### Objetivos\n- [ ] Expandir a coleção de cartas.\n- [ ] Implementar recompensas de campanha.\n- [ ] Implementar conquistas.\n- [ ] Implementar missões diárias.\n- [ ] Implementar ranking.\n- [ ] Implementar histórico de partidas.\n- [ ] Criar eventos especiais.\n- [ ] Criar temporadas.\n- [ ] Criar recompensas sazonais.\n- [ ] Implementar novas campanhas PvE.\n- [ ] Implementar novos chefes e desafios.\n- [ ] Criar suporte para expansões de cartas.\n- [ ] Desenvolver ferramentas de balanceamento.\n\n**Critério de conclusão:** o jogo possui conteúdo recorrente, progressão de jogadores e estrutura para receber expansões.\n\n## ETAPA 8 — Testes, lançamento e manutenção\n\n**Status: ⚪ Pendente**\n\n### Objetivos\n- [ ] Realizar testes fechados.\n- [ ] Corrigir bugs críticos.\n- [ ] Balancear cartas e facções.\n- [ ] Testar segurança e integridade dos dados.\n- [ ] Testar desempenho com vários jogadores.\n- [ ] Otimizar carregamento de imagens e recursos.\n- [ ] Otimizar a experiência em dispositivos móveis.\n- [ ] Configurar hospedagem.\n- [ ] Configurar domínio, se houver orçamento.\n- [ ] Publicar a versão inicial.\n- [ ] Criar rotina de backups.\n- [ ] Criar rotina de monitoramento.\n- [ ] Planejar manutenção e atualizações.\n\n**Critério de conclusão:** versão pública estável, segura e preparada para receber jogadores.\n\n---\n\n# 3. Arquitetura tecnológica planejada\n\nAs tecnologias abaixo são a direção prevista. A adoção definitiva depende da auditoria e da compatibilidade com o projeto existente.\n\n| Tecnologia | Responsabilidade |\n|---|---|\n| React | Interfaces das aplicações |\n| TypeScript | Segurança e organização do código |\n| Phaser 3 | Tabuleiro e ambiente 2D |\n| GSAP | Animações complementares |\n| Supabase | Banco de dados, autenticação e sincronização |\n| PostgreSQL | Persistência e integridade dos dados |\n| GitHub | Código, histórico e versionamento |\n| VS Code | Ambiente de desenvolvimento |\n| Cloudflare Pages | Hospedagem inicial, sujeita aos limites do plano gratuito |\n\nA prioridade é manter o projeto com custo zero durante o desenvolvimento e os primeiros testes.\n\n---\n\n# 4. Organização futura do projeto\n\nEstrutura desejada, sujeita à auditoria:\n\n```text\ntharis-doom/\n├── apps/\n│   ├── manager/\n│   └── game/\n├── packages/\n│   ├── cards/\n│   ├── game-engine/\n│   ├── shared/\n│   └── ui/\n├── supabase/\n│   ├── migrations/\n│   └── functions/\n├── assets/\n│   ├── cards/\n│   ├── creatures/\n│   ├── effects/\n│   ├── backgrounds/\n│   └── sounds/\n└── docs/\n    ├── BIBLIA-THARIS-DOOM.md\n    └── ROADMAP-THARIS-DOOM.md\n```\n\nEssa estrutura não deverá ser criada por migração automática. Primeiro precisamos confirmar como o projeto atual está organizado e definir a melhor estratégia.\n\n---\n\n# 5. Regras de arquitetura que não poderão ser ignoradas\n\n1. O motor de regras será independente da interface.\n2. PvP e PvE compartilharão o mesmo motor.\n3. O servidor será responsável por validar ações importantes.\n4. O cliente não poderá decidir sozinho resultados de combate ou recompensas.\n5. Dados privados dos jogadores nunca poderão ser expostos ao adversário.\n6. As partidas deverão preservar as versões das cartas e regras utilizadas.\n7. A economia deverá ter registro auditável de transações.\n8. Toda alteração importante deverá ser testada.\n9. Nenhuma migração deverá eliminar recursos existentes sem substituição validada.\n10. A segurança terá prioridade sobre a conveniência de implementação.\n\n---\n\n# 6. Sistema de acompanhamento e conquistas\n\nCada marco será acompanhado por um dos seguintes estados:\n\n- **Pendente:** ainda não iniciado.\n- **Em desenvolvimento:** trabalho em andamento.\n- **Em validação:** implementação realizada, aguardando testes.\n- **Concluído:** critérios atendidos e resultado validado.\n\n### Regra de comemoração\n\nSempre que um marco for concluído, o assistente deverá apresentar uma mensagem de conquista nesta conversa.\n\nA mensagem deverá conter:\n- Nome do marco concluído.\n- O que foi conquistado.\n- O que isso permite fazer a partir de agora.\n- Qual será o próximo marco.\n\nNão anunciar conclusão antes da validação.\n\n### Histórico de conquistas\n\n| Data | Marco | Resultado |\n|---|---|---|\n| 29/11/2026 | Início da auditoria técnica | Repositório, branches e Supabase identificados |\n\n---\n\n# 7. Situação atual do projeto\n\n**Etapa atual:** 3 — Auditoria e arquitetura técnica.\n\n**Último avanço:** identificação do repositório, branches, estrutura de dados do Supabase e primeiras recomendações de segurança.\n\n**Próxima atividade:** auditar a versão mais recente do gerenciador, mapear seus recursos e dependências e revisar as permissões do banco.\n\n**Importante:** os estados das etapas anteriores são provisórios até que a auditoria confirme o funcionamento real. O roadmap deverá ser atualizado sempre que um marco for validado.\n\n---\n\n# 8. Objetivo final\n\nEntregar um TCG digital completo, acessível pelo navegador, com:\n\n- Gerenciador administrativo completo.\n- Contas e perfis individuais.\n- Economia e loja.\n- Coleções e construção de decks.\n- Cartas com efeitos e habilidades.\n- Tabuleiro 2D animado.\n- Multiplayer online.\n- Campanhas PvE contra inteligência artificial.\n- Progressão, recompensas e ranking.\n- Estrutura preparada para expansões futuras.\n\n**Tharis Doom deverá ser desenvolvido como um único ecossistema integrado, e não como ferramentas independentes que precisem ser reconstruídas a cada nova funcionalidade.**",
+    "13_Registro_Decisoes.json": {
+      "decisoes": [
+        {
+          "id": "D01",
+          "estado": "aprovado",
+          "mudanca": "MULT-ATAQUE I/II limitado",
+          "fonte": "V4.1–4; V41.2–3"
+        },
+        {
+          "id": "D02",
+          "estado": "aprovado",
+          "mudanca": "SACAR → ARMAR",
+          "fonte": "V4.7; V41.8"
+        },
+        {
+          "id": "D03",
+          "estado": "aprovado",
+          "mudanca": "Guarnição e progressão 0/3/6 XP",
+          "fonte": "V44; V45.1–19"
+        },
+        {
+          "id": "D04",
+          "estado": "divergente",
+          "mudanca": "MULT-ALVOS aliados",
+          "fonte": "Q4.132 vs R04.23"
+        },
+        {
+          "id": "D05",
+          "estado": "experimental_suspenso",
+          "mudanca": "Matriz de poder e curva",
+          "fonte": "PDF pp.13–32,112"
+        }
+      ],
+      "pendencias_manual": [
+        {
+          "id": "P01",
+          "status": "pendente",
+          "texto": "Compensação do primeiro/segundo jogador: testar primeira compra omitida ou suprimento adicional ao segundo; nenhuma opção aprovada."
+        },
+        {
+          "id": "P02",
+          "status": "pendente",
+          "texto": "Vida inicial e função da Defesa dos castelos; expansão de posições além do padrão; custo de habilidades de castelo."
+        },
+        {
+          "id": "P03",
+          "status": "pendente",
+          "texto": "Ordem detalhada de destruições simultâneas e conflitos entre gatilhos de ambos os jogadores além da prioridade geral."
+        },
+        {
+          "id": "P04",
+          "status": "pendente",
+          "texto": "Limites globais de vínculos permanentes, custo do altar, parâmetros e coeficientes de poder; modos de jogo futuros."
+        },
+        {
+          "id": "P05",
+          "status": "pendente",
+          "texto": "Interações ainda não especificadas: XP após silêncio/controle/evolução, ordem de múltiplas proteções do castelo, detalhes de BANIMENTO de cartas vinculadas. Não presumir resolução."
+        },
+        {
+          "id": "P06",
+          "status": "pendente",
+          "texto": "Auditar cartas com MULT-ATAQUE individualmente para nível I ou II; migrar SACAR para ARMAR; criar cartas que concedam ou removam INDOMÁVEL. Nenhuma migração realizada neste documento."
+        }
+      ],
+      "pendencias_adicionais": [
+        "Revisar extração dos questionários contra PDF",
+        "Auditar regras ainda sem referência individual",
+        "Calibrar PC/PH/PS/PE/PL e custo zero",
+        "Recuperar catálogo narrativo das facções",
+        "Validar modelos por tipo de carta"
+      ]
+    }
+  }
+}

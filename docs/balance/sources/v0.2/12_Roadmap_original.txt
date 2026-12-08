@@ -1,0 +1,348 @@
+# THARIS DOOM TCG
+## Roadmap oficial de desenvolvimento
+
+**Versão:** 1.0  
+**Data de referência:** 29/11/2026  
+**Status geral:** Em desenvolvimento  
+**Objetivo:** Construir um Trading Card Game digital, jogável diretamente no navegador, com modos PvP e PvE, gerenciamento de cartas, economia, coleção, progressão e ferramentas administrativas.
+
+---
+
+## 1. Visão geral do projeto
+
+O Tharis Doom será dividido em duas grandes aplicações integradas:
+
+1. **Gerenciador Tharis Doom:** ambiente administrativo e dos jogadores, responsável por cartas, facções, coleções, decks, perfis, economia, pacotes, loja e conteúdo.
+2. **Jogo Tharis Doom:** ambiente de partidas, com tabuleiro 2D, criaturas animadas, efeitos visuais, partidas contra outros jogadores e contra inteligência artificial.
+
+As duas aplicações compartilharão a mesma estrutura de contas, cartas, coleções e dados do jogo.
+
+### Diretrizes fundamentais
+
+- O jogo deverá funcionar diretamente no navegador, sem instalação.
+- O projeto deverá priorizar ferramentas gratuitas e open-source.
+- Não depender de serviços pagos de inteligência artificial durante as partidas.
+- PvP e PvE deverão utilizar o mesmo motor de regras.
+- As informações privadas dos jogadores, especialmente suas mãos, deverão ser protegidas.
+- Alterações nas cartas não poderão modificar retroativamente partidas antigas.
+- O desenvolvimento deverá preservar e aproveitar o trabalho já realizado.
+- Nenhum marco será considerado concluído sem validação.
+
+---
+
+# 2. Roadmap completo
+
+## ETAPA 1 — Fundação do universo e do gerenciador
+
+**Status: 🟡 Desenvolvida parcialmente — validação técnica pendente**
+
+### Objetivos
+- [x] Criar a identidade visual do Tharis Doom.
+- [x] Desenvolver modelos visuais de cartas.
+- [x] Criar referências e insignias das facções.
+- [x] Desenvolver o editor e a biblioteca de cartas.
+- [x] Criar características e atributos.
+- [x] Criar o glossário de termos do jogo.
+- [x] Desenvolver áreas administrativas e de desenvolvimento.
+- [x] Criar ferramentas para colaboradores.
+- [x] Desenvolver elementos visuais da loja e do perfil.
+- [ ] Revisar e consolidar todas as regras oficiais.
+- [ ] Validar a consistência dos dados das cartas.
+- [ ] Confirmar que todas as funcionalidades existentes estão preservadas e operacionais.
+
+**Critério de conclusão:** gerenciador funcional, estrutura de cartas consistente e regras suficientemente definidas para alimentar o motor de jogo.
+
+## ETAPA 2 — Perfis, economia e coleção
+
+**Status: 🟡 Em desenvolvimento — estrutura de dados já existente**
+
+### Objetivos
+- [x] Criar estrutura de contas individuais.
+- [x] Criar perfis de jogadores.
+- [x] Criar papéis de administrador, colaborador e jogador.
+- [x] Criar estrutura de carteiras e moedas.
+- [x] Criar histórico de transações.
+- [x] Criar coleção de cartas dos jogadores.
+- [x] Criar estrutura de decks.
+- [x] Criar estrutura de abertura de pacotes.
+- [x] Criar ferramentas de convite de jogadores.
+- [ ] Validar integralmente o fluxo de cadastro e autenticação.
+- [ ] Validar permissões e segurança da economia.
+- [ ] Implementar e testar todas as regras de aquisição de cartas.
+- [ ] Consolidar regras de raridade e probabilidades dos pacotes.
+- [ ] Implementar histórico completo de recompensas e compras.
+- [ ] Validar restrições e regras de construção de decks.
+
+**Critério de conclusão:** um jogador consegue criar sua conta, receber saldo, adquirir pacotes, obter cartas, consultar sua coleção e montar decks com segurança.
+
+## ETAPA 3 — Auditoria e arquitetura técnica
+
+**Status: 🔵 Em andamento — etapa atual**
+
+### Objetivos
+- [x] Localizar o repositório do gerenciador.
+- [x] Identificar as principais branches do GitHub.
+- [x] Localizar o projeto Supabase.
+- [x] Identificar as tabelas existentes.
+- [x] Identificar as Edge Functions existentes.
+- [x] Executar uma primeira análise de alertas de segurança.
+- [ ] Identificar a versão correta e funcional do gerenciador.
+- [ ] Auditar o código atual e suas dependências.
+- [ ] Mapear as relações entre tabelas, funções e interfaces.
+- [ ] Revisar as políticas RLS e permissões.
+- [ ] Investigar os alertas de segurança encontrados.
+- [ ] Identificar dados duplicados, inconsistentes ou desnecessários.
+- [ ] Definir a arquitetura definitiva das aplicações.
+- [ ] Definir o formato universal de dados das cartas.
+- [ ] Definir o versionamento de cartas e regras.
+- [ ] Definir os contratos de comunicação entre gerenciador, jogo e banco.
+- [ ] Preparar um plano de migração gradual, sem perda de dados.
+
+**Critério de conclusão:** arquitetura documentada, código e banco compreendidos, riscos identificados e plano seguro de evolução aprovado.
+
+## ETAPA 4 — Motor de regras do jogo
+
+**Status: ⚪ Pendente**
+
+O motor de regras será o núcleo do Tharis Doom. Ele deverá funcionar independentemente da interface visual.
+
+### Objetivos
+- [ ] Definir o estado completo de uma partida.
+- [ ] Implementar início e preparação da partida.
+- [ ] Implementar turnos e fases.
+- [ ] Implementar suprimentos e gerenciamento de recursos.
+- [ ] Implementar compra e utilização de cartas.
+- [ ] Implementar invocação de criaturas.
+- [ ] Implementar posicionamento no tabuleiro.
+- [ ] Implementar movimentação, quando aplicável.
+- [ ] Implementar ataques e combate.
+- [ ] Implementar habilidades e efeitos.
+- [ ] Implementar magias e equipamentos.
+- [ ] Implementar efeitos contínuos e temporários.
+- [ ] Implementar condições de vitória e derrota.
+- [ ] Implementar histórico de ações.
+- [ ] Criar testes automatizados para as regras.
+
+**Critério de conclusão:** uma partida completa pode ser executada e validada sem depender de animações ou interface gráfica.
+
+## ETAPA 5 — Interface visual de batalha
+
+**Status: ⚪ Pendente**
+
+### Direção visual aprovada
+**Tabuleiro 2D com efeitos visuais e criaturas animadas.**
+
+### Objetivos
+- [ ] Criar a tela de batalha.
+- [ ] Criar o tabuleiro e suas áreas.
+- [ ] Implementar castelos, territórios e zonas de jogo.
+- [ ] Implementar mão de cartas.
+- [ ] Implementar seleção e posicionamento de cartas.
+- [ ] Criar representações visuais das criaturas.
+- [ ] Criar animações de invocação.
+- [ ] Criar animações de ataques.
+- [ ] Criar efeitos de magias e habilidades.
+- [ ] Criar indicadores de vida, recursos e estados.
+- [ ] Criar histórico visual de ações.
+- [ ] Implementar efeitos sonoros.
+- [ ] Adaptar a interface para diferentes resoluções.
+
+**Critério de conclusão:** uma partida completa pode ser jogada visualmente, com todas as ações refletidas corretamente no tabuleiro.
+
+## ETAPA 6 — Multiplayer e PvE
+
+**Status: ⚪ Pendente**
+
+### Parte A — PvP online
+- [ ] Criar sistema de salas.
+- [ ] Criar convites e entrada em partidas.
+- [ ] Implementar sincronização dos jogadores.
+- [ ] Implementar validação autoritativa das ações.
+- [ ] Proteger informações privadas de cada jogador.
+- [ ] Implementar reconexão.
+- [ ] Implementar encerramento e registro das partidas.
+- [ ] Testar partidas com dois jogadores reais.
+
+### Parte B — PvE contra inteligência artificial
+- [ ] Criar controlador de adversário artificial.
+- [ ] Criar níveis de dificuldade.
+- [ ] Implementar avaliação de jogadas.
+- [ ] Implementar decisões de ataque e defesa.
+- [ ] Implementar estratégias e combinações de cartas.
+- [ ] Criar arena de treinamento.
+- [ ] Criar missões e desafios PvE.
+- [ ] Criar chefes com habilidades próprias.
+- [ ] Criar estrutura de campanhas e masmorras.
+
+A inteligência artificial deverá utilizar o mesmo motor de regras do PvP. A diferença será apenas quem controla o adversário: outro jogador ou a IA.
+
+**Critério de conclusão:** partidas online funcionais e partidas contra IA com diferentes dificuldades.
+
+## ETAPA 7 — Conteúdo, progressão e comunidade
+
+**Status: ⚪ Pendente**
+
+### Objetivos
+- [ ] Expandir a coleção de cartas.
+- [ ] Implementar recompensas de campanha.
+- [ ] Implementar conquistas.
+- [ ] Implementar missões diárias.
+- [ ] Implementar ranking.
+- [ ] Implementar histórico de partidas.
+- [ ] Criar eventos especiais.
+- [ ] Criar temporadas.
+- [ ] Criar recompensas sazonais.
+- [ ] Implementar novas campanhas PvE.
+- [ ] Implementar novos chefes e desafios.
+- [ ] Criar suporte para expansões de cartas.
+- [ ] Desenvolver ferramentas de balanceamento.
+
+**Critério de conclusão:** o jogo possui conteúdo recorrente, progressão de jogadores e estrutura para receber expansões.
+
+## ETAPA 8 — Testes, lançamento e manutenção
+
+**Status: ⚪ Pendente**
+
+### Objetivos
+- [ ] Realizar testes fechados.
+- [ ] Corrigir bugs críticos.
+- [ ] Balancear cartas e facções.
+- [ ] Testar segurança e integridade dos dados.
+- [ ] Testar desempenho com vários jogadores.
+- [ ] Otimizar carregamento de imagens e recursos.
+- [ ] Otimizar a experiência em dispositivos móveis.
+- [ ] Configurar hospedagem.
+- [ ] Configurar domínio, se houver orçamento.
+- [ ] Publicar a versão inicial.
+- [ ] Criar rotina de backups.
+- [ ] Criar rotina de monitoramento.
+- [ ] Planejar manutenção e atualizações.
+
+**Critério de conclusão:** versão pública estável, segura e preparada para receber jogadores.
+
+---
+
+# 3. Arquitetura tecnológica planejada
+
+As tecnologias abaixo são a direção prevista. A adoção definitiva depende da auditoria e da compatibilidade com o projeto existente.
+
+| Tecnologia | Responsabilidade |
+|---|---|
+| React | Interfaces das aplicações |
+| TypeScript | Segurança e organização do código |
+| Phaser 3 | Tabuleiro e ambiente 2D |
+| GSAP | Animações complementares |
+| Supabase | Banco de dados, autenticação e sincronização |
+| PostgreSQL | Persistência e integridade dos dados |
+| GitHub | Código, histórico e versionamento |
+| VS Code | Ambiente de desenvolvimento |
+| Cloudflare Pages | Hospedagem inicial, sujeita aos limites do plano gratuito |
+
+A prioridade é manter o projeto com custo zero durante o desenvolvimento e os primeiros testes.
+
+---
+
+# 4. Organização futura do projeto
+
+Estrutura desejada, sujeita à auditoria:
+
+```text
+tharis-doom/
+├── apps/
+│   ├── manager/
+│   └── game/
+├── packages/
+│   ├── cards/
+│   ├── game-engine/
+│   ├── shared/
+│   └── ui/
+├── supabase/
+│   ├── migrations/
+│   └── functions/
+├── assets/
+│   ├── cards/
+│   ├── creatures/
+│   ├── effects/
+│   ├── backgrounds/
+│   └── sounds/
+└── docs/
+    ├── BIBLIA-THARIS-DOOM.md
+    └── ROADMAP-THARIS-DOOM.md
+```
+
+Essa estrutura não deverá ser criada por migração automática. Primeiro precisamos confirmar como o projeto atual está organizado e definir a melhor estratégia.
+
+---
+
+# 5. Regras de arquitetura que não poderão ser ignoradas
+
+1. O motor de regras será independente da interface.
+2. PvP e PvE compartilharão o mesmo motor.
+3. O servidor será responsável por validar ações importantes.
+4. O cliente não poderá decidir sozinho resultados de combate ou recompensas.
+5. Dados privados dos jogadores nunca poderão ser expostos ao adversário.
+6. As partidas deverão preservar as versões das cartas e regras utilizadas.
+7. A economia deverá ter registro auditável de transações.
+8. Toda alteração importante deverá ser testada.
+9. Nenhuma migração deverá eliminar recursos existentes sem substituição validada.
+10. A segurança terá prioridade sobre a conveniência de implementação.
+
+---
+
+# 6. Sistema de acompanhamento e conquistas
+
+Cada marco será acompanhado por um dos seguintes estados:
+
+- **Pendente:** ainda não iniciado.
+- **Em desenvolvimento:** trabalho em andamento.
+- **Em validação:** implementação realizada, aguardando testes.
+- **Concluído:** critérios atendidos e resultado validado.
+
+### Regra de comemoração
+
+Sempre que um marco for concluído, o assistente deverá apresentar uma mensagem de conquista nesta conversa.
+
+A mensagem deverá conter:
+- Nome do marco concluído.
+- O que foi conquistado.
+- O que isso permite fazer a partir de agora.
+- Qual será o próximo marco.
+
+Não anunciar conclusão antes da validação.
+
+### Histórico de conquistas
+
+| Data | Marco | Resultado |
+|---|---|---|
+| 29/11/2026 | Início da auditoria técnica | Repositório, branches e Supabase identificados |
+
+---
+
+# 7. Situação atual do projeto
+
+**Etapa atual:** 3 — Auditoria e arquitetura técnica.
+
+**Último avanço:** identificação do repositório, branches, estrutura de dados do Supabase e primeiras recomendações de segurança.
+
+**Próxima atividade:** auditar a versão mais recente do gerenciador, mapear seus recursos e dependências e revisar as permissões do banco.
+
+**Importante:** os estados das etapas anteriores são provisórios até que a auditoria confirme o funcionamento real. O roadmap deverá ser atualizado sempre que um marco for validado.
+
+---
+
+# 8. Objetivo final
+
+Entregar um TCG digital completo, acessível pelo navegador, com:
+
+- Gerenciador administrativo completo.
+- Contas e perfis individuais.
+- Economia e loja.
+- Coleções e construção de decks.
+- Cartas com efeitos e habilidades.
+- Tabuleiro 2D animado.
+- Multiplayer online.
+- Campanhas PvE contra inteligência artificial.
+- Progressão, recompensas e ranking.
+- Estrutura preparada para expansões futuras.
+
+**Tharis Doom deverá ser desenvolvido como um único ecossistema integrado, e não como ferramentas independentes que precisem ser reconstruídas a cada nova funcionalidade.**
