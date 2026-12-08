@@ -1,0 +1,126 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "entries": [
+    {
+      "id": "R05.01",
+      "name": "SOMBRAS",
+      "ruleText": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "application": "Invocação na retaguarda",
+      "removal": "Início do próximo turno próprio ou ataque/ativação de habilidade, salvo exceção",
+      "effect": "Não pode ser alvo de ataques, magias ou habilidades",
+      "relatedRules": [
+        "R04.21",
+        "R04.22",
+        "R04.23"
+      ],
+      "scenario": {
+        "input": "Mover criatura posteriormente à retaguarda",
+        "expected": "Não recebe SOMBRAS",
+        "status": "proposto_nao_executado"
+      },
+      "pending": [],
+      "analysisStatus": "resumo_tecnico"
+    },
+    {
+      "id": "R05.02",
+      "name": "PROTEGIDO",
+      "ruleText": "Criatura na retaguarda com aliado diretamente à frente não pode ser alvo de ataque convencional; INFILTRAR ignora. ATIRADOR não ignora.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "application": "Retaguarda com aliado diretamente à frente",
+      "removal": "Deixa de satisfazer condição posicional (inferência)",
+      "effect": "Impede ataque convencional; INFILTRAR ignora",
+      "relatedRules": [
+        "R04.02",
+        "R04.21"
+      ],
+      "scenario": {
+        "input": "Atacar criatura protegida com INFILTRAR",
+        "expected": "PROTEGIDO não impede o ataque; demais restrições permanecem",
+        "status": "proposto_nao_executado"
+      },
+      "pending": [],
+      "analysisStatus": "resumo_tecnico"
+    },
+    {
+      "id": "R05.03",
+      "name": "BANIDO",
+      "ruleText": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado",
+      "application": "BANIMENTO",
+      "removal": "Não especificada separadamente; retirada da partida",
+      "effect": "Sem cemitério, gatilhos de destruição ou acúmulos no altar",
+      "relatedRules": [
+        "R04.19",
+        "R04.28",
+        "R06.04"
+      ],
+      "scenario": {
+        "input": "Banir criatura com HERANÇA e SACRIFÍCIO",
+        "expected": "Nenhum dos dois dispara; sem acúmulo no altar",
+        "status": "proposto_nao_executado"
+      },
+      "pending": [
+        "P05: detalhes de BANIMENTO de cartas vinculadas"
+      ],
+      "analysisStatus": "resumo_tecnico"
+    }
+  ],
+  "relatedCharacteristics": [
+    {
+      "id": "R04.03",
+      "name": "ATORDOAR",
+      "ruleText": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.05",
+      "name": "BARREIRA",
+      "ruleText": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.06",
+      "name": "BARREIRA MÁGICA",
+      "ruleText": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.10",
+      "name": "DEBILITAR",
+      "ruleText": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.12",
+      "name": "ESCUDO DIVINO",
+      "ruleText": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.20",
+      "name": "INDOMÁVEL",
+      "ruleText": "Imune a efeitos nocivos de controle, como SILENCIAR, ATORDOAR e CONTROLAR, inclusive de habilidades não mágicas. Não impede dano mágico, DEBILITAR ou destruição mágica direta. Só efeito explicitamente removedor de imunidade pode removê-la.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    },
+    {
+      "id": "R04.29",
+      "name": "SILENCIAR",
+      "ruleText": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem.",
+      "classification": "caracteristica_com_estado_ou_efeito_relacionado",
+      "notIndependentCondition": true
+    }
+  ],
+  "policy": "Catálogo explícito R05.01–03; BANIMENTO é mecânica, BANIDO condição. Estados relacionados não são novas condições oficiais. Resumos e inferências não substituem regras. Sem coeficientes."
+}
