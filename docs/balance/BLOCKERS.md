@@ -4,3 +4,5 @@
 - Calibração matemática e custo zero pendentes.
 - HTML legado divergente; não sobrescrever sem auditoria 01.7.
 - Snapshot profundo e persistência futura não implementados.
+
+- 01.7: distribuição focal aponta index.html; consumidores externos do legado não descartados. Resolver paridade antes de alteração funcional; regressão real e persistência ainda pendentes.
