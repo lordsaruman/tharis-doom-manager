@@ -41,3 +41,6 @@ Resultado: scripts/balance/patch-forge-pb.mjs publicado 86bf917d8c166262723d53f2
 HEAD ec948474f9c9e0666f31de3687da7781ab86900d confirmado. Intenção: aplicar patch seletivo ao index.html após conferir âncoras e sintaxe; preservar legado divergente. Validar ESM e atualização no servidor do responsável após publicação. PB continua experimental, sem escrita de dados.
 
 Resultado: index.html publicado 27837d94e5f2e6c6b6b8f5bf4725f69a99502bac, blob f6d725e1b48ddfd985a8c1fa04363010ed225e5f idêntico ao patch local. node --check inline aprovado, reversão cmp aprovada. 9 testes executados na cópia antiga (não representam motor atualizado). ESM real ainda pendente; usuário deve atualizar cópia local pelo procedimento habitual e testar Criatura A6/D5/V8=19, A7=20, vazio=—, custo inalterado. Legado sem td-forge-inline preservado. Homologação 5/13 até teste real. Sem alterações main/Supabase.
+
+## Falha observada no navegador
+Captura do responsável: A6/D5/V8, PB experimental Indisponível. Import dinâmico rejeitado; causa específica (MIME, 404 ou outra) não comprovada. Intenção: gerar bundle inline a partir dos três módulos publicados, mantendo fontes modulares e evitando dependência de MIME no servidor local; usar linha PB existente no painel. Sem alteração de dados.
