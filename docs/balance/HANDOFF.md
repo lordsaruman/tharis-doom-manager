@@ -26,3 +26,6 @@ Resultado: presenter publicado 40d1cc3e22f75dae899f8c91a55d4cf1144c0014 e teste 
 
 ## Identificação do ambiente pelo responsável
 URL local 127.0.0.1:8080; captura do console confirma true para !!document.getElementById('td-forge-inline'). Estrutura ativa compatível com index.html da branch; identidade integral e nome físico do arquivo não comprovados. Captura também mostra 404 de asset de moldura, pendência separada. Próximo: preparar patch reversível para estrutura identificada, verificar limites de atributos e testar antes da publicação. Nenhuma alteração funcional nesta unidade.
+
+## Unidade atual
+HEAD 37558f406c8222981c915c1aba74a83ce59d565d confirmado. Manual V4.5, índice, especificação e balanceamento consultados: atributos impressos 0–10; PB experimental 0–30. Corrigir validação de teto e testar. Preparar patch reversível separado, sem sincronizar HTML legado divergente nem modificar produção.
