@@ -40,7 +40,7 @@
         {
           "id": "01.7",
           "title": "Compatibilidade",
-          "status": "pending"
+          "status": "completed"
         }
       ]
     },
@@ -736,11 +736,12 @@
       ]
     }
   ],
-  "next": "01.7",
+  "next": "02.1",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
     "BLOCKERS.md": "eb27e8cad34c260075df0bd9d7ab7d30b155938f",
-    "CHANGELOG.md": "f0ce592dc2f9024b21e7911c44ad978632e5a15c"
+    "CHANGELOG.md": "f0ce592dc2f9024b21e7911c44ad978632e5a15c",
+    "COMPATIBILITY.md": "12e7fe8d6827a1c09e0170e50d63e5ab0ebc5dba"
   }
 }
