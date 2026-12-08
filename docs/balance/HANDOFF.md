@@ -110,3 +110,5 @@ Upload confirmado; HEAD b7f4ce7f342683293acda689a64170c6ce9e3f35. 16/16 textos r
 
 ## Validação 01.4 e início 01.5
 HEAD 1dcd36a7ef65a4fae6f49f98dcc386d629de3a49 conferido. Validar referências e coerência do registro com fontes e motor; publicar política de evolução e classificação inicial rastreável a D01–D05/P01–P06. Sem alteração funcional.
+
+01.4 concluída: 8 verificações isoladas aprovadas; VERSION_POLICY.md 555c0cd1ba42ee7bc06100de1d6c2374c12e9e4b. 4/7. Registro declarativo, sem enforcement em persistência. Próximo 01.5: catálogo inicial de estados.
