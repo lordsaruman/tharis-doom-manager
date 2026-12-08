@@ -189,3 +189,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.9 classificação: HEAD aa44c077bfbc8cbc4d161e238fa488f7cd35c8cc; corrigir busca nominal: Lady Jocasta D'Meer existe. Revisão individual proposta dos 47 registros, sem alterar originais.
 
 02.9 revisão textual individual publicada: 47 registros, 5 verificações aprovadas, 0369ee5da968ce2db0768f3424244c20f4ff00fb. Lady Jocasta D'Meer localizada (grafia anterior incorreta). Importação e revisão do snapshot concluídas; paridade local e decomposição executável não verificadas. Próximo 02.10 lacunas; 16/132 no escopo do snapshot.
+
+Correção 02.9: usuário identificou que a Biblioteca vigente é a do host doméstico, não Supabase. Reabrir 02.9; snapshot e revisão Supabase preservados como secundários, não representativos da Biblioteca vigente. Solicitar exportação local somente leitura; sem alteração de banco. Progresso 15/132.
