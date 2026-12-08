@@ -1,0 +1,430 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "technicalSource": "docs/balance/sources/v0.2/11_Especificacao_Tecnica.md",
+  "entries": [
+    {
+      "id": "turn.start",
+      "name": "Início do turno próprio",
+      "refs": [
+        "R02.02",
+        "R04.12",
+        "R04.13",
+        "R04.26",
+        "R04.27",
+        "R05.01"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.02",
+          "text": "Capacidade e geração naturais iguais ao número da rodada, limitadas a dez. Restauração integral no início do próprio turno; saldo não gasto permanece disponível durante o turno adversário até o próximo turno próprio."
+        },
+        {
+          "id": "R04.12",
+          "text": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário."
+        },
+        {
+          "id": "R04.13",
+          "text": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA."
+        },
+        {
+          "id": "R04.26",
+          "text": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado."
+        },
+        {
+          "id": "R04.27",
+          "text": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades."
+        },
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "turn.end",
+      "name": "Fim do turno",
+      "refs": [
+        "R02.01",
+        "R02.04"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.01",
+          "text": "Uma rodada contém um turno completo de cada jogador. Meta de duração: aproximadamente 13 rodadas, não limite obrigatório."
+        },
+        {
+          "id": "R02.04",
+          "text": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática."
+        }
+      ]
+    },
+    {
+      "id": "summon",
+      "name": "Invocação",
+      "refs": [
+        "R03.02",
+        "R04.09",
+        "R04.22",
+        "R05.01"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.02",
+          "text": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica."
+        },
+        {
+          "id": "R04.09",
+          "text": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas."
+        },
+        {
+          "id": "R04.22",
+          "text": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra."
+        },
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "field.enter",
+      "name": "Entrada em campo",
+      "refs": [
+        "R04.01",
+        "R04.12"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.01",
+          "text": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério."
+        },
+        {
+          "id": "R04.12",
+          "text": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário."
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Movimento",
+      "refs": [
+        "R02.05",
+        "R04.16"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.05",
+          "text": "Mover para espaço livre consome ação; trocar duas criaturas consome a ação de ambas. INVESTIDA permite agir no turno de invocação, inclusive mover ou trocar, sem conceder ação extra."
+        },
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "name": "Troca de criaturas",
+      "refs": [
+        "R02.05"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.05",
+          "text": "Mover para espaço livre consome ação; trocar duas criaturas consome a ação de ambas. INVESTIDA permite agir no turno de invocação, inclusive mover ou trocar, sem conceder ação extra."
+        }
+      ]
+    },
+    {
+      "id": "attack.declare",
+      "name": "Declaração de ataque",
+      "refs": [
+        "R03.05",
+        "R03.06"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        },
+        {
+          "id": "R03.06",
+          "text": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida."
+        }
+      ]
+    },
+    {
+      "id": "damage",
+      "name": "Dano",
+      "refs": [
+        "R03.05",
+        "R04.05"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        },
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        }
+      ]
+    },
+    {
+      "id": "attack.damage.positive",
+      "name": "Dano positivo por ataque",
+      "refs": [
+        "R04.10",
+        "R04.14"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        },
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        }
+      ]
+    },
+    {
+      "id": "attack.damage.effective",
+      "name": "Dano efetivo por ataque",
+      "refs": [
+        "R04.11"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.11",
+          "text": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo."
+        }
+      ]
+    },
+    {
+      "id": "retaliate",
+      "name": "Retaliação",
+      "refs": [
+        "R03.05",
+        "R03.06"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        },
+        {
+          "id": "R03.06",
+          "text": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida."
+        }
+      ]
+    },
+    {
+      "id": "attack.survived",
+      "name": "Sobrevivência após ataque",
+      "refs": [
+        "R04.14",
+        "R04.15"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        },
+        {
+          "id": "R04.15",
+          "text": "Como FORTALECER I, mas +2/+2/0. Níveis futuros possíveis."
+        }
+      ]
+    },
+    {
+      "id": "destroy",
+      "name": "Destruição",
+      "refs": [
+        "R03.06",
+        "R04.19",
+        "R04.28"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.06",
+          "text": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida."
+        },
+        {
+          "id": "R04.19",
+          "text": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO."
+        },
+        {
+          "id": "R04.28",
+          "text": "Efeito obrigatório na destruição, após retaliação; qualquer controlador pode causar a morte. Pode exigir custo específico. Pode disparar novamente após recuperação. Não dispara por remoção sem destruição ou BANIMENTO; SILENCIAR impede."
+        }
+      ]
+    },
+    {
+      "id": "banish",
+      "name": "Banimento",
+      "refs": [
+        "R05.03"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.03",
+          "text": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar."
+        }
+      ]
+    },
+    {
+      "id": "ability.activate",
+      "name": "Ativação de habilidade",
+      "refs": [
+        "R02.04",
+        "R05.01"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.04",
+          "text": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática."
+        },
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "quickspell.activate",
+      "name": "Ativação de magia rápida",
+      "refs": [
+        "R05.04",
+        "R05.05"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.04",
+          "text": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo."
+        },
+        {
+          "id": "R05.05",
+          "text": "Respostas de magia rápida resolvem na ordem de ativação (FIFO). Efeitos simultâneos dão prioridade ao jogador ativo; cada jogador escolhe ordem dos próprios efeitos simultâneos, salvo regra específica."
+        }
+      ]
+    },
+    {
+      "id": "guardian.swap",
+      "name": "Troca de instância",
+      "refs": [
+        "R07.02"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R07.02",
+          "text": "Uma ativa por vez. Escolha gratuita ao posicionar; troca consome ação natural e somente no turno próprio. Futuras cartas e castelos podem desbloquear novas instâncias."
+        }
+      ]
+    },
+    {
+      "id": "control.transfer",
+      "name": "Transferência de controle",
+      "refs": [
+        "R04.08"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.08",
+          "text": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual."
+        }
+      ]
+    },
+    {
+      "id": "evolve",
+      "name": "Transformação",
+      "refs": [
+        "R04.13"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.13",
+          "text": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA."
+        }
+      ]
+    },
+    {
+      "id": "trait.grant",
+      "name": "Concessão de característica",
+      "refs": [
+        "R05.06"
+      ],
+      "status": "identificador_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.06",
+          "text": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados."
+        }
+      ]
+    }
+  ],
+  "ordering": [
+    {
+      "before": "retaliate",
+      "effectsBefore": [
+        "DRENAR",
+        "DEBILITAR"
+      ],
+      "ref": "R03.06",
+      "relativeOrder": null
+    },
+    {
+      "after": "retaliate",
+      "effectsAfter": [
+        "efeitos de destruição"
+      ],
+      "ref": "R03.06"
+    },
+    {
+      "event": "attack.survived",
+      "effect": "FORTALECER",
+      "ref": "R04.14"
+    },
+    {
+      "event": "turn.start",
+      "lastEffect": "REGENERAÇÃO",
+      "ref": "R04.27"
+    },
+    {
+      "event": "quickspell.activate",
+      "order": "FIFO",
+      "ref": "R05.05"
+    },
+    {
+      "simultaneous": "prioridade jogador ativo; cada jogador ordena próprios efeitos salvo regra específica",
+      "ref": "R05.05"
+    }
+  ],
+  "pending": [
+    "P03",
+    "P05"
+  ],
+  "policy": "Vocabulário técnico proposto, não motor executável. Eventos distintos não implicam ordem total, nem disparo automático. Fim de turno é evento técnico da especificação."
+}
