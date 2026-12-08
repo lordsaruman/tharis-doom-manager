@@ -1,0 +1,746 @@
+{
+  "version": "0.1",
+  "phase00": "homologated",
+  "totalSteps": 132,
+  "phases": [
+    {
+      "id": "01",
+      "title": "Fundação e governança",
+      "steps": [
+        {
+          "id": "01.1",
+          "title": "Auditoria da Forja ativa",
+          "status": "completed"
+        },
+        {
+          "id": "01.2",
+          "title": "Arquitetura modular",
+          "status": "completed"
+        },
+        {
+          "id": "01.3",
+          "title": "Importação das fontes",
+          "status": "completed"
+        },
+        {
+          "id": "01.4",
+          "title": "Versionamento",
+          "status": "completed"
+        },
+        {
+          "id": "01.5",
+          "title": "Classificação",
+          "status": "completed"
+        },
+        {
+          "id": "01.6",
+          "title": "Roadmap permanente",
+          "status": "completed"
+        },
+        {
+          "id": "01.7",
+          "title": "Compatibilidade",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Conhecimento mecânico",
+      "steps": [
+        {
+          "id": "02.1",
+          "title": "Características",
+          "status": "pending"
+        },
+        {
+          "id": "02.2",
+          "title": "Condições",
+          "status": "pending"
+        },
+        {
+          "id": "02.3",
+          "title": "Eventos e gatilhos",
+          "status": "pending"
+        },
+        {
+          "id": "02.4",
+          "title": "Alvos e restrições",
+          "status": "pending"
+        },
+        {
+          "id": "02.5",
+          "title": "Efeitos duração frequência",
+          "status": "pending"
+        },
+        {
+          "id": "02.6",
+          "title": "Combate e posição",
+          "status": "pending"
+        },
+        {
+          "id": "02.7",
+          "title": "Economia",
+          "status": "pending"
+        },
+        {
+          "id": "02.8",
+          "title": "Exceções",
+          "status": "pending"
+        },
+        {
+          "id": "02.9",
+          "title": "Importar habilidades da biblioteca",
+          "status": "pending"
+        },
+        {
+          "id": "02.10",
+          "title": "Identificar lacunas",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Construtor de habilidades",
+      "steps": [
+        {
+          "id": "03.1",
+          "title": "Interface",
+          "status": "pending"
+        },
+        {
+          "id": "03.2",
+          "title": "Gatilhos",
+          "status": "pending"
+        },
+        {
+          "id": "03.3",
+          "title": "Categorias de efeito",
+          "status": "pending"
+        },
+        {
+          "id": "03.4",
+          "title": "Intensidade",
+          "status": "pending"
+        },
+        {
+          "id": "03.5",
+          "title": "Alvos e cobertura",
+          "status": "pending"
+        },
+        {
+          "id": "03.6",
+          "title": "Condições",
+          "status": "pending"
+        },
+        {
+          "id": "03.7",
+          "title": "Duração e frequência",
+          "status": "pending"
+        },
+        {
+          "id": "03.8",
+          "title": "Custos de ativação",
+          "status": "pending"
+        },
+        {
+          "id": "03.9",
+          "title": "Limites",
+          "status": "pending"
+        },
+        {
+          "id": "03.10",
+          "title": "Múltiplos efeitos",
+          "status": "pending"
+        },
+        {
+          "id": "03.11",
+          "title": "Condicionais e alternativas",
+          "status": "pending"
+        },
+        {
+          "id": "03.12",
+          "title": "Texto mecânico proposto",
+          "status": "pending"
+        },
+        {
+          "id": "03.13",
+          "title": "Modelos reutilizáveis",
+          "status": "pending"
+        },
+        {
+          "id": "03.14",
+          "title": "Editar e duplicar",
+          "status": "pending"
+        },
+        {
+          "id": "03.15",
+          "title": "Prévia",
+          "status": "pending"
+        },
+        {
+          "id": "03.16",
+          "title": "Validar biblioteca e Lady Jocastha",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Poder individual",
+      "steps": [
+        {
+          "id": "04.1",
+          "title": "PB",
+          "status": "pending"
+        },
+        {
+          "id": "04.2",
+          "title": "PC",
+          "status": "pending"
+        },
+        {
+          "id": "04.3",
+          "title": "PH",
+          "status": "pending"
+        },
+        {
+          "id": "04.4",
+          "title": "PS",
+          "status": "pending"
+        },
+        {
+          "id": "04.5",
+          "title": "PE",
+          "status": "pending"
+        },
+        {
+          "id": "04.6",
+          "title": "PL",
+          "status": "pending"
+        },
+        {
+          "id": "04.7",
+          "title": "Editor de coeficientes",
+          "status": "pending"
+        },
+        {
+          "id": "04.8",
+          "title": "Memória de cálculo",
+          "status": "pending"
+        },
+        {
+          "id": "04.9",
+          "title": "Incerteza",
+          "status": "pending"
+        },
+        {
+          "id": "04.10",
+          "title": "Testes matemáticos",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Poder total e custo",
+      "steps": [
+        {
+          "id": "05.1",
+          "title": "Integrar componentes",
+          "status": "pending"
+        },
+        {
+          "id": "05.2",
+          "title": "Fórmula",
+          "status": "pending"
+        },
+        {
+          "id": "05.3",
+          "title": "Curva",
+          "status": "pending"
+        },
+        {
+          "id": "05.4",
+          "title": "Custo recomendado",
+          "status": "pending"
+        },
+        {
+          "id": "05.5",
+          "title": "Eficiência",
+          "status": "pending"
+        },
+        {
+          "id": "05.6",
+          "title": "Comparar custo pretendido",
+          "status": "pending"
+        },
+        {
+          "id": "05.7",
+          "title": "Sensibilidade",
+          "status": "pending"
+        },
+        {
+          "id": "05.8",
+          "title": "Sugestões de ajuste",
+          "status": "pending"
+        },
+        {
+          "id": "05.9",
+          "title": "Acima do teto",
+          "status": "pending"
+        },
+        {
+          "id": "05.10",
+          "title": "Custo zero",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Sinergias",
+      "steps": [
+        {
+          "id": "06.1",
+          "title": "Catálogo",
+          "status": "pending"
+        },
+        {
+          "id": "06.2",
+          "title": "Característica com característica",
+          "status": "pending"
+        },
+        {
+          "id": "06.3",
+          "title": "Característica com habilidade",
+          "status": "pending"
+        },
+        {
+          "id": "06.4",
+          "title": "Habilidade com habilidade",
+          "status": "pending"
+        },
+        {
+          "id": "06.5",
+          "title": "Atributos",
+          "status": "pending"
+        },
+        {
+          "id": "06.6",
+          "title": "Posição",
+          "status": "pending"
+        },
+        {
+          "id": "06.7",
+          "title": "Economia",
+          "status": "pending"
+        },
+        {
+          "id": "06.8",
+          "title": "Combinações de três ou mais",
+          "status": "pending"
+        },
+        {
+          "id": "06.9",
+          "title": "Antissinergias",
+          "status": "pending"
+        },
+        {
+          "id": "06.10",
+          "title": "Biblioteca externa",
+          "status": "pending"
+        },
+        {
+          "id": "06.11",
+          "title": "Quantificação calibrada",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Riscos",
+      "steps": [
+        {
+          "id": "07.1",
+          "title": "Violações",
+          "status": "pending"
+        },
+        {
+          "id": "07.2",
+          "title": "Ambiguidades",
+          "status": "pending"
+        },
+        {
+          "id": "07.3",
+          "title": "Limites ausentes",
+          "status": "pending"
+        },
+        {
+          "id": "07.4",
+          "title": "Loops",
+          "status": "pending"
+        },
+        {
+          "id": "07.5",
+          "title": "Crescimento excessivo",
+          "status": "pending"
+        },
+        {
+          "id": "07.6",
+          "title": "Aceleração econômica",
+          "status": "pending"
+        },
+        {
+          "id": "07.7",
+          "title": "Contrajogo insuficiente",
+          "status": "pending"
+        },
+        {
+          "id": "07.8",
+          "title": "Redundância",
+          "status": "pending"
+        },
+        {
+          "id": "07.9",
+          "title": "Severidade",
+          "status": "pending"
+        },
+        {
+          "id": "07.10",
+          "title": "Correções e fontes",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Estratégia",
+      "steps": [
+        {
+          "id": "08.1",
+          "title": "Arquétipos",
+          "status": "pending"
+        },
+        {
+          "id": "08.2",
+          "title": "Função",
+          "status": "pending"
+        },
+        {
+          "id": "08.3",
+          "title": "Forças",
+          "status": "pending"
+        },
+        {
+          "id": "08.4",
+          "title": "Fraquezas",
+          "status": "pending"
+        },
+        {
+          "id": "08.5",
+          "title": "Contrajogo",
+          "status": "pending"
+        },
+        {
+          "id": "08.6",
+          "title": "Sugestões de características",
+          "status": "pending"
+        },
+        {
+          "id": "08.7",
+          "title": "Sugestões de habilidades",
+          "status": "pending"
+        },
+        {
+          "id": "08.8",
+          "title": "Combos da biblioteca",
+          "status": "pending"
+        },
+        {
+          "id": "08.9",
+          "title": "Decks",
+          "status": "pending"
+        },
+        {
+          "id": "08.10",
+          "title": "Identidade validada de facções",
+          "status": "pending"
+        },
+        {
+          "id": "08.11",
+          "title": "IA opcional",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Simulador",
+      "steps": [
+        {
+          "id": "09.1",
+          "title": "Motor de combate",
+          "status": "pending"
+        },
+        {
+          "id": "09.2",
+          "title": "Ataque e retaliação",
+          "status": "pending"
+        },
+        {
+          "id": "09.3",
+          "title": "Sobrevivência",
+          "status": "pending"
+        },
+        {
+          "id": "09.4",
+          "title": "Características ofensivas",
+          "status": "pending"
+        },
+        {
+          "id": "09.5",
+          "title": "Defensivas",
+          "status": "pending"
+        },
+        {
+          "id": "09.6",
+          "title": "Coletivas",
+          "status": "pending"
+        },
+        {
+          "id": "09.7",
+          "title": "Contínuas",
+          "status": "pending"
+        },
+        {
+          "id": "09.8",
+          "title": "Sequências de gatilhos",
+          "status": "pending"
+        },
+        {
+          "id": "09.9",
+          "title": "Recursos",
+          "status": "pending"
+        },
+        {
+          "id": "09.10",
+          "title": "Comparação",
+          "status": "pending"
+        },
+        {
+          "id": "09.11",
+          "title": "Gráficos",
+          "status": "pending"
+        },
+        {
+          "id": "09.12",
+          "title": "Registros",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Integração visual",
+      "steps": [
+        {
+          "id": "10.1",
+          "title": "Painel ao vivo",
+          "status": "pending"
+        },
+        {
+          "id": "10.2",
+          "title": "Seis poderes",
+          "status": "pending"
+        },
+        {
+          "id": "10.3",
+          "title": "PT",
+          "status": "pending"
+        },
+        {
+          "id": "10.4",
+          "title": "Custo",
+          "status": "pending"
+        },
+        {
+          "id": "10.5",
+          "title": "Gráfico de composição",
+          "status": "pending"
+        },
+        {
+          "id": "10.6",
+          "title": "Curva",
+          "status": "pending"
+        },
+        {
+          "id": "10.7",
+          "title": "Perfil estratégico",
+          "status": "pending"
+        },
+        {
+          "id": "10.8",
+          "title": "Sinergias",
+          "status": "pending"
+        },
+        {
+          "id": "10.9",
+          "title": "Alertas",
+          "status": "pending"
+        },
+        {
+          "id": "10.10",
+          "title": "Recomendações",
+          "status": "pending"
+        },
+        {
+          "id": "10.11",
+          "title": "Revisão",
+          "status": "pending"
+        },
+        {
+          "id": "10.12",
+          "title": "Exportação",
+          "status": "pending"
+        },
+        {
+          "id": "10.13",
+          "title": "Padrão visual",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Calibração",
+      "steps": [
+        {
+          "id": "11.1",
+          "title": "Cartas de referência",
+          "status": "pending"
+        },
+        {
+          "id": "11.2",
+          "title": "Pesos A/D/V",
+          "status": "pending"
+        },
+        {
+          "id": "11.3",
+          "title": "Características",
+          "status": "pending"
+        },
+        {
+          "id": "11.4",
+          "title": "Habilidades",
+          "status": "pending"
+        },
+        {
+          "id": "11.5",
+          "title": "Frequência duração cobertura",
+          "status": "pending"
+        },
+        {
+          "id": "11.6",
+          "title": "Sinergias",
+          "status": "pending"
+        },
+        {
+          "id": "11.7",
+          "title": "Limitações",
+          "status": "pending"
+        },
+        {
+          "id": "11.8",
+          "title": "Curva",
+          "status": "pending"
+        },
+        {
+          "id": "11.9",
+          "title": "Playtests",
+          "status": "pending"
+        },
+        {
+          "id": "11.10",
+          "title": "Regressão",
+          "status": "pending"
+        },
+        {
+          "id": "11.11",
+          "title": "Aprovação",
+          "status": "pending"
+        },
+        {
+          "id": "11.12",
+          "title": "Publicação",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Expansão",
+      "steps": [
+        {
+          "id": "12.1",
+          "title": "Magias",
+          "status": "pending"
+        },
+        {
+          "id": "12.2",
+          "title": "Itens",
+          "status": "pending"
+        },
+        {
+          "id": "12.3",
+          "title": "Construções",
+          "status": "pending"
+        },
+        {
+          "id": "12.4",
+          "title": "Castelos",
+          "status": "pending"
+        },
+        {
+          "id": "12.5",
+          "title": "Biblioteca",
+          "status": "pending"
+        },
+        {
+          "id": "12.6",
+          "title": "Comparação",
+          "status": "pending"
+        },
+        {
+          "id": "12.7",
+          "title": "Criador de decks",
+          "status": "pending"
+        },
+        {
+          "id": "12.8",
+          "title": "Poder e sinergia de decks",
+          "status": "pending"
+        },
+        {
+          "id": "12.9",
+          "title": "Playtest",
+          "status": "pending"
+        },
+        {
+          "id": "12.10",
+          "title": "Ambiente definitivo",
+          "status": "pending"
+        }
+      ]
+    }
+  ],
+  "next": "01.7",
+  "evidence": {
+    "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
+    "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
+    "BLOCKERS.md": "eb27e8cad34c260075df0bd9d7ab7d30b155938f",
+    "CHANGELOG.md": "f0ce592dc2f9024b21e7911c44ad978632e5a15c"
+  }
+}
