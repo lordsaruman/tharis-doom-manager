@@ -149,3 +149,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.1 revisão: HEAD 072d391e87d95f32e5edbe966118b1eaf8de7e5d conferido; completar interações, contrajogo e riscos como hipóteses rastreáveis, sem coeficientes.
 
 02.1 concluída no escopo de catálogo preliminar: 29 perfis com interações, contrajogo e risco como análises propostas; 4 verificações estruturais aprovadas; 73844db75d9d31f0db9dd60dba2f478430efd8a3. STATUS 5b3f5700d8ba79510d37b717d375e85da8d74f30. 8/132; próximo 02.2 condições. Cenários não executados, riscos não calibrados, divergência MULT-ALVOS preservada. Sem alteração funcional.
+
+02.2 intenção: HEAD 04807be0b2891ca887caa03104e54ec22423abb8 conferido. Catalogar R05.01–03 e distinguir estados derivados de características; preservar pendência P05.
