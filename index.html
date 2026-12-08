@@ -3280,6 +3280,8 @@ const RARITY_METALS={
  Platina:{dark:[65,70,83],mid:[174,185,201],light:[250,252,255]}
 };
 function rarityKey(value){return ({Dark:'Platina',Esmeralda:'Platina',Rubi:'Cobre',Topázio:'Bronze'})[value]||(['Cobre','Bronze','Prata','Ouro','Platina'].includes(value)?value:'Bronze')}
+const creatureRarityFrames=Object.fromEntries(['Cobre','Bronze','Prata','Ouro','Platina'].map(key=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{render();if($('modal').classList.contains('open'))drawCard($('preview'),collect());document.querySelector('#tdForge .master-canvas')&&window.dispatchEvent(new Event('td-creature-frame-ready'))};img.src='assets/molduras/criaturas/criatura-'+key.toLowerCase()+'.png';return [key,img]}));
+function getCreatureRarityFrame(rarity){const img=creatureRarityFrames[rarityKey(rarity)];return img?.complete&&img.naturalWidth?img:creatureFrame.complete&&creatureFrame.naturalWidth?getRarityFrame(creatureFrame,rarity):null}
 function getRarityFrame(source,rarity){
  if(!source?.complete||!source.naturalWidth)return source;
  const key=rarityKey(rarity);if(key==='Ouro')return source;
@@ -3713,7 +3715,7 @@ function drawCreatureCard(canvas,c){
  const paint=()=>{
   // A haste da bandeira passa por trás da moldura e da esfera de custo.
   drawInsigniaFlag(ctx,c,w,h,'background');
-  if(creatureFrame.complete&&creatureFrame.naturalWidth)ctx.drawImage(getRarityFrame(creatureFrame,c.rarity),0,0,w,h);
+  const frame=getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);
   if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
   drawInsigniaFlag(ctx,c,w,h,'emblems');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#29231b';
