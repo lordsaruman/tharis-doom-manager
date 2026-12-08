@@ -40,3 +40,7 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Glossário V3 — 07/12/2026: layout e pergaminho aprovados nas conversas anteriores; acabamento CSS publicado em index.html (commit c60ab7d0412eaa1cd071081bf74a15339fff5477). Remoção de rolagem interna, preenchimento dos termos, contraste das plaquetas, títulos em linha única e preservação da textura V3. Releitura do arquivo publicado confirmou igualdade integral com o conteúdo enviado. HTML legado divergente e sem layout V3; preservado para evitar sobrescrever trabalho independente. Sem alteração de scripts ou banco. Etapa 10: validação visual no navegador e aprovação final pendentes.
 
 - Glossário V3 — revisão após captura do responsável: altura dos termos sincronizada com categorias via ResizeObserver, rolagem interna invisível, rótulos limitados a duas linhas e pergaminho aplicado diretamente com cor de fallback. Commit 348f360457c3ab96cabc6fa26039dbc7e3ba0d4e; releitura integral confirmada. Validação no navegador pendente; HTML legado preservado.
+
+
+## Forja de Cartas — 08/12/2026
+- Molduras aprovadas pelo responsável; sete arquivos confirmados em assets/molduras/criaturas. Etapa 08: correção do redesenho da prévia ao carregar cada moldura e remoção do fallback de raridade incorreta em index.html (810f8edaa6cebcbf8c545acd1389dc663d40af3f). Releitura confirmou patch. HTML legado divergente preservado. Animação WebP/GIF presente, integração e validação visual pendentes. Próxima ação: testar cinco raridades no navegador e validar animação Platina. Marco 10 pendente.
