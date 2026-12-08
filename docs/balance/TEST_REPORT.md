@@ -1,6 +1,6 @@
 # Relatório de homologação — Etapa 00
 
-Estado: 10/13 critérios; homologação parcial.
+Estado: 11/13 critérios; homologação parcial.
 
 ## Evidências
 - Motor, adaptador e apresentação: testes isolados registrados no HANDOFF.md, com versões e limitações por execução.
@@ -15,3 +15,6 @@ Estado: 10/13 critérios; homologação parcial.
 
 ## Restrições
 PB experimental, pesos 1:1:1; outros componentes não avaliados. Sem alteração automática de custos. Fontes: índice v0.2, Manual de Balanceamento v0.2 e Especificação Técnica v0.2. Main e Supabase de produção fora do escopo. Não iniciar etapa 01 antes de homologação.
+
+## Identificação do servidor local
+server.js fornecido pelo responsável e inspecionado sem execução; node --check aprovado. Raiz Gerenciador relativa ao diretório Servidor; rota / serve index.html. BAT anterior estabelece D:\TharisDoom. Tharis Sync baixa exclusivamente index.html da branch preview/ajustes-gerenciador, com validação de hash e backup; MIME .mjs suportado. Ausência de módulos locais é hipótese para falha anterior, não comprovada. Identificação física por configuração e testes humanos anteriores: 11/13 critérios. Hash da cópia local não medido. Restam verificação de navegação e dependências no ambiente real e homologação explícita. Próximo: usuário consultar /health e /api/sync/status e confirmar navegação Biblioteca, Glossário e Desenvolvimento sem gravar dados. Nenhuma alteração funcional, servidor não iniciado, banco e Supabase intocados.
