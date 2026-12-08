@@ -6897,26 +6897,7 @@ body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main:
 #tdForge .td-power-art{position:relative;margin:12px 0 18px;padding-top:22px}
 #tdForge .td-power-art img{display:block;width:100%;height:auto}
 #tdForge .td-power-art output{position:absolute;left:50%;top:0;transform:translateX(-50%);color:#f3dbff;font-size:18px}
-</style><script id="td-forge-art-v7-js">(()=>{const r=document.getElementById('tdForge'),h=r.querySelector('header'),base='assets/forja/';function load(n){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>{i.onerror=reject;i.src=base+n+'.png'};i.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/forja/'+n+'.png?v=11'})}Promise.all(['forja-artesao','forja-mestre','forja-central'].map(load)).then(([a,m,c])=>{a.alt='';m.alt='';c.alt='Forja de Cartas';h.querySelector('#tdForgeArtisan').append(a);h.querySelector('#tdForgeMaster').append(m);h.querySelector('.td-forge-banner-title').append(c);h.classList.add('td-art-ready')}).catch(()=>{});load('poder-barra-fina').then(i=>{i.alt='Escala de poder experimental';const d=document.createElement('div');d.className='td-power-art';const o=document.createElement('output');o.textContent='—';d.append(i,o);r.querySelector('.power h3').after(d)}).catch(()=>{})})();</script><style id="td-forge-art-v8">
-#tdForge:target{--td-forge-head:clamp(90px,14dvh,120px);grid-template-rows:var(--td-forge-head) auto minmax(0,1fr) auto!important}
-#tdForge.td-embedded:target{grid-template-rows:var(--td-forge-head) auto minmax(0,1fr)!important}
-#tdForge>header.td-forge-banner{box-sizing:border-box!important;height:var(--td-forge-head)!important;min-height:0!important;max-height:var(--td-forge-head)!important;align-self:stretch!important;overflow:hidden!important}
-#tdForge>header.td-forge-banner.td-art-ready{display:grid!important;grid-template-columns:minmax(0,1fr) calc(var(--td-forge-head) * .72) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;background:linear-gradient(90deg,#28190e,#120f14 50%,#21122e)!important}
-#tdForge>header.td-art-ready>button{position:relative!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;min-width:0!important;overflow:hidden!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-#tdForge>header.td-art-ready>#tdForgeArtisan{grid-column:1!important;background:linear-gradient(90deg,#29180e,#4a260e)!important}
-#tdForge>header.td-art-ready>#tdForgeMaster{grid-column:3!important;background:linear-gradient(90deg,#382047,#20102d)!important}
-#tdForge>header.td-art-ready>button img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;object-fit:contain!important;object-position:center!important}
-#tdForge>header.td-art-ready>.td-forge-banner-title{position:absolute!important;left:50%!important;top:0!important;bottom:0!important;transform:translateX(-50%)!important;width:calc(var(--td-forge-head) * .84)!important;height:100%!important;max-height:100%!important;min-height:0!important;overflow:hidden!important;pointer-events:none!important;z-index:3!important}
-#tdForge>header.td-art-ready>.td-forge-banner-title img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
-#tdForge>header.td-art-ready>button:is(.active,[aria-pressed=true]){box-shadow:inset 0 0 0 1px #b68b48!important}
-#tdForge>.layout{min-height:0!important;max-height:100%!important}
-</style><style id="td-forge-art-v9">
-#tdForge:target{--td-forge-head:clamp(90px,14dvh,160px)}
-#tdForge>header.td-forge-banner.td-art-ready{grid-template-columns:minmax(0,39fr) minmax(0,22fr) minmax(0,39fr)!important}
-#tdForge>header.td-art-ready>.td-forge-banner-title{width:26%!important}
-#tdForge>header.td-art-ready>button img,#tdForge>header.td-art-ready>.td-forge-banner-title img{object-fit:contain!important}
-@media(max-width:900px){#tdForge:target{--td-forge-head:clamp(72px,12dvh,110px)}}
-</style><style id="td-forge-art-v10">
+</style><script id="td-forge-art-v7-js">(()=>{const r=document.getElementById('tdForge'),h=r.querySelector('header'),base='assets/forja/';function load(n){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>{i.onerror=reject;i.src=base+n+'.png'};i.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/forja/'+n+'.png?v=11'})}Promise.all(['forja-artesao','forja-mestre','forja-central'].map(load)).then(([a,m,c])=>{a.alt='';m.alt='';c.alt='Forja de Cartas';h.querySelector('#tdForgeArtisan').append(a);h.querySelector('#tdForgeMaster').append(m);h.querySelector('.td-forge-banner-title').append(c);h.classList.add('td-art-ready')}).catch(()=>{});load('poder-barra-fina').then(i=>{i.alt='Escala de poder experimental';const d=document.createElement('div');d.className='td-power-art';const o=document.createElement('output');o.textContent='—';d.append(i,o);r.querySelector('.power h3').after(d)}).catch(()=>{})})();</script><style id="td-forge-art-v10">
 #tdForge:target{padding:12px clamp(24px,3.5vw,62px) clamp(30px,5vh,52px)!important;box-sizing:border-box!important;background-color:#171310!important}
 #tdForge>.td-forge-frame{position:absolute;pointer-events:none!important;z-index:12;display:block;object-fit:fill;max-width:none!important;max-height:none!important}
 #tdForge>.td-forge-frame.left{left:0;top:0;height:100%;width:clamp(24px,3.5vw,62px)}
@@ -6930,4 +6911,29 @@ body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main:
 #tdForge .steps button:is(.active,[aria-current=true]){background:linear-gradient(90deg,#513063,#2b2037)!important;color:#f2e2bf!important;box-shadow:inset 2px 0 #b49a69!important}
 #tdForge .steps button:hover{background:#35283e!important}
 #tdForge .panel h3{border-bottom:1px solid #786044!important;color:#d9c29b!important}
-</style><script id="td-forge-art-v10-js">(()=>{const r=document.getElementById('tdForge');for(const [side,n] of [['left','esquerda'],['right','direita'],['bottom','inferior']]){const i=new Image();i.className='td-forge-frame '+side;i.alt='';i.setAttribute('aria-hidden','true');i.onload=()=>{if(!i.isConnected)r.append(i)};i.onerror=()=>{i.onerror=null;i.src='assets/forja/borda-'+n+'.png'};i.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/forja/borda-'+n+'.png?v=10'}})();</script></body></html>
+</style><script id="td-forge-art-v10-js">(()=>{const r=document.getElementById('tdForge');for(const [side,n] of [['left','esquerda'],['right','direita'],['bottom','inferior']]){const i=new Image();i.className='td-forge-frame '+side;i.alt='';i.setAttribute('aria-hidden','true');i.onload=()=>{if(!i.isConnected)r.append(i)};i.onerror=()=>{i.onerror=null;i.src='assets/forja/borda-'+n+'.png'};i.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/forja/borda-'+n+'.png?v=10'}})();</script><style id="td-forge-art-v11">
+#tdForge:target{--td-forge-head:min(15dvh,calc((100vw - 100px)/13.25));--frame-side:clamp(24px,2.5vw,44px);--frame-bottom:clamp(24px,4dvh,38px);padding:8px calc(var(--frame-side) + 6px) calc(var(--frame-bottom) + 5px)!important;grid-template-rows:var(--td-forge-head) auto minmax(0,1fr) auto!important;background:#151217!important;border:0!important;margin:0!important}
+#tdForge.td-embedded:target{grid-template-rows:var(--td-forge-head) auto minmax(0,1fr)!important}
+#tdForge>header.td-forge-banner{display:grid!important;grid-template-columns:5fr 3.25fr 5fr!important;grid-template-rows:minmax(0,1fr)!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;gap:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;align-items:stretch!important;justify-items:stretch!important}
+#tdForge>header.td-forge-banner::before,#tdForge>header.td-forge-banner::after{display:none!important}
+#tdForge>header.td-forge-banner>#tdForgeArtisan{grid-column:1!important}
+#tdForge>header.td-forge-banner>#tdForgeMaster{grid-column:3!important}
+#tdForge>header.td-forge-banner>button:not([data-close]),#tdForge>header.td-forge-banner>.td-forge-banner-title{position:relative!important;inset:auto!important;transform:none!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important;align-self:stretch!important;justify-self:stretch!important}
+#tdForge>header.td-forge-banner>.td-forge-banner-title{grid-column:2!important;pointer-events:none!important}
+#tdForge>header.td-art-ready img{position:absolute!important;inset:0!important;transform:none!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;display:block!important}
+#tdForge>header.td-forge-banner [data-close]{position:absolute!important;inset:0 0 auto auto!important;z-index:20!important;background:#17131a!important;padding:3px 6px!important}
+#tdForge>.td-forge-frame{position:absolute!important;inset:auto!important;transform:none!important;margin:0!important;padding:0!important;pointer-events:none!important;z-index:12!important;object-fit:contain!important}
+#tdForge>.td-forge-frame.left{left:0!important;top:0!important;width:var(--frame-side)!important;height:calc(100% - var(--frame-bottom))!important;object-position:left top!important}
+#tdForge>.td-forge-frame.right{right:0!important;top:0!important;width:var(--frame-side)!important;height:calc(100% - var(--frame-bottom))!important;object-position:right top!important}
+#tdForge>.td-forge-frame.bottom{bottom:0!important;left:0!important;width:100%!important;height:var(--frame-bottom)!important;object-position:center bottom!important}
+#tdForge>.layout>main.paper{background:#211b22!important;color:#e8d8bc!important}
+#tdForge>.layout>main.paper :is(input,select,textarea){background:#151217!important;color:#eadcc5!important;border-color:#65513a!important}
+#tdForge>.layout>main.paper label{color:#c8b18a!important}
+#tdForge progress{accent-color:#a88b59!important;width:100%}
+#tdForge .td-power-art img{width:100%!important;height:auto!important;object-fit:contain!important}
+#tdForge>.layout>.panel{box-shadow:none!important;border-color:#665039!important}
+#tdForge>.modes>button,#tdForge>footer>button{background:#241e26!important;color:#dfc9a5!important;transform:none!important}
+#tdForge>.modes>button.active{background:#442953!important}
+#tdForge>.modes>button:disabled,#tdForge>footer>button:disabled{opacity:.55}
+@media(max-width:900px){#tdForge>.layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;grid-template-rows:auto auto!important;overflow:auto!important}#tdForge>.layout>.panel{height:auto!important;min-height:200px!important}}
+</style></body></html>
