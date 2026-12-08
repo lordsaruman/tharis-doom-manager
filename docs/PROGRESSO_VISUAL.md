@@ -44,3 +44,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 
 ## Forja de Cartas — 08/12/2026
 - Molduras aprovadas pelo responsável; sete arquivos confirmados em assets/molduras/criaturas. Etapa 08: correção do redesenho da prévia ao carregar cada moldura e remoção do fallback de raridade incorreta em index.html (810f8edaa6cebcbf8c545acd1389dc663d40af3f). Releitura confirmou patch. HTML legado divergente preservado. Animação WebP/GIF presente, integração e validação visual pendentes. Próxima ação: testar cinco raridades no navegador e validar animação Platina. Marco 10 pendente.
+
+- Revisão após captura: canvas sem moldura; assets confirmados na preview e diretório ausente na main. Adicionado fallback raw.githubusercontent.com da preview para cada raridade e redesenho prioritário. Commit 9ab0165b3fd4d5633c406b086edd389ec5eb7a8c, releitura confirmada. Causa de rede ainda não comprovada no navegador; validação pendente.
