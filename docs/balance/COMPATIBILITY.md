@@ -13,3 +13,6 @@
 - missing: aprovado
 - noCost: aprovado
 Gerador executado em memória a partir do código remoto, não CLI Node. Fixture sintética preserva ID e campos desconhecidos; cópia superficial, não snapshot profundo. Nenhuma gravação real ou regressão de navegador executada. Biblioteca e navegação têm homologação histórica da etapa 00, não nova homologação. Não alterar HTML legado até identificar consumidores; integração futura exige regressão e testes de leitura/gravação. Nenhuma mudança funcional nesta auditoria.
+
+## Dependências de distribuição
+Árvore Git recursiva recuperada por SHA, não truncada. Varredura integral excedeu limite de chamadas; inspeção focal de 10 arquivos concluída. agent.js, agent-v2.js e agent-v2-single.js distribuem index.html; AGENTS.md exige igualdade enquanto ambos necessários. Nos outros sete arquivos inspecionados (README, operations, maintenance, manifest, install-all, install-final-update e AGENTS incluído na contagem total de dez) não foi identificado consumidor executável do legado. Não prova ausência de dependências externas. Preservar ambos sem alteração; antes de qualquer mudança funcional resolver política de paridade ou obter autorização explícita para descontinuar legado. Compatibilidade de fundação concluída no escopo documental e isolado; regressão real permanece requisito de implantação.
