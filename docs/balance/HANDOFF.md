@@ -153,3 +153,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.2 intenção: HEAD 04807be0b2891ca887caa03104e54ec22423abb8 conferido. Catalogar R05.01–03 e distinguir estados derivados de características; preservar pendência P05.
 
 02.2 concluída no escopo documental: 3 condições explícitas, 7 características relacionadas, 3 cenários não executados, 6 verificações estruturais aprovadas. conditions-v4.5.json 856b256dc7354b5559f92c34e6411dbec3230163; STATUS c03b43be7afe873527a025984d813fefb1a8675b. Inferência de remoção posicional sinalizada; P05 preservada. 9/132. Próximo 02.3 eventos e gatilhos. Sem alteração funcional.
+
+02.3 intenção: HEAD 7f28fc023204de421a826ff30c4bb393125e3fc0 conferido. Catalogar eventos técnicos da especificação e gatilhos do manual; preservar P03/P05 e ordem parcial.
