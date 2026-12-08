@@ -91,7 +91,7 @@
         {
           "id": "02.9",
           "title": "Importar habilidades da biblioteca",
-          "status": "completed"
+          "status": "pending"
         },
         {
           "id": "02.10",
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.10",
+  "next": "02.9",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
