@@ -34,3 +34,5 @@ Resultado: limite 0–10 publicado ab7fd0391b50452016dbb78f2b44fbb2ddb6a609; tes
 
 ## Patch seletivo
 HEAD a52ec70639a62ad6441be37fe853acfe39b14e9e confirmado. Intenção: publicar script de aplicação/reversão com âncoras exatas do index.html, sem alterar HTML principal até teste local. Fontes índice e especificação v0.2 e manual de balanceamento consultadas.
+
+Resultado: scripts/balance/patch-forge-pb.mjs publicado 86bf917d8c166262723d53f2a378435f40d4cfc6; blob a8863c965cfa3f3a63076f1b9dbfcee0d15e8161 confirmado por git hash-object local. Aplicação em cópia do ZIP, node --check do script inline modificado e reversão byte a byte (cmp) aprovados. Importação ESM no navegador real ainda não testada. HTML principal não alterado. Próximo: validar patch em navegador e publicar seletivamente no index.html, preservar legado; homologação 5/13, reversão do patch comprovada isoladamente. Nenhuma ação do usuário agora.
