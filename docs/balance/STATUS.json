@@ -71,7 +71,7 @@
         {
           "id": "02.5",
           "title": "Efeitos duração frequência",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "02.6",
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.5",
+  "next": "02.6",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
@@ -746,6 +746,7 @@
     "trait-profiles-v4.5.json": "73844db75d9d31f0db9dd60dba2f478430efd8a3",
     "conditions-v4.5.json": "856b256dc7354b5559f92c34e6411dbec3230163",
     "events-v4.5.json": "93f924b3ffc7a745df103f9d151d1d611dbd54e2",
-    "targets-v4.5.json": "5816ae409c241872c67ddf341cd0ab61b78aabfa"
+    "targets-v4.5.json": "5816ae409c241872c67ddf341cd0ab61b78aabfa",
+    "effects-v4.5.json": "7e9894fc34881ae0b74586af899cea2cc6fecb2f"
   }
 }
