@@ -119,3 +119,5 @@ HEAD 1dcd36a7ef65a4fae6f49f98dcc386d629de3a49 conferido. Validar referências e 
 HEAD f1c259d8ce38858fd0093eb00727c88beabe3161 conferido. Separar estado de auditoria de autoridade normativa; indexar integralmente auditoria focal sem promover regras parcialmente confirmadas ou a rastrear. Publicar política de consumo e verificar referências ao manual.
 
 Índice rule-audit-index.json publicado a5577ace5e7281e4463369e2bbfd69158cb39c13; quatro verificações estruturais aprovadas, 64 referências ao manual. Estado de auditoria separado da classificação normativa. Próximo: política de consumo e roadmap.
+
+01.5 concluída no escopo de governança: 64 entradas de auditoria (11 confirmadas, 3 parciais, 1 divergente, 49 a rastrear), 16 decisões/pendências indexadas separadamente. KNOWLEDGE_POLICY.md cfe0679e83214be183cbababfe5f3b8c7f8c80be conferido. Auditoria individual futura não encerrada. 5/7 (71,4%). Próximo 01.6: roadmap permanente e estado estruturado. Nenhuma alteração funcional.
