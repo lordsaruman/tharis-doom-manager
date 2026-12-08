@@ -185,3 +185,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.9 falha anterior: parser de retorno SQL; retomar em lotes de 8 para evitar truncamento. Contagem SELECT confirmada 47.
 
 02.9 snapshot publicado: 47 cartas, 5 verificações aprovadas, 9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5. Leitura paginada não atômica; classificação e paridade local pendentes. Sem escrita Supabase.
+
+02.9 classificação: HEAD aa44c077bfbc8cbc4d161e238fa488f7cd35c8cc; corrigir busca nominal: Lady Jocasta D'Meer existe. Revisão individual proposta dos 47 registros, sem alterar originais.
