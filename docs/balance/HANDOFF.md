@@ -31,3 +31,6 @@ URL local 127.0.0.1:8080; captura do console confirma true para !!document.getEl
 HEAD 37558f406c8222981c915c1aba74a83ce59d565d confirmado. Manual V4.5, índice, especificação e balanceamento consultados: atributos impressos 0–10; PB experimental 0–30. Corrigir validação de teto e testar. Preparar patch reversível separado, sem sincronizar HTML legado divergente nem modificar produção.
 
 Resultado: limite 0–10 publicado ab7fd0391b50452016dbb78f2b44fbb2ddb6a609; teste 401b44fc202c5a3c4173b65d270195eddc3726d7. Node 22.16.0 executou 10/10 testes do motor/adaptador na cópia ZIP atualizada; hashes dos dois arquivos alterados coincidem com GitHub. Presenter não incluído nessa execução (ZIP anterior). Próximo: preparar patch ESM e testar sintaxe e integração; HTML ainda intacto. Homologação 5/13. Nenhuma ação do usuário.
+
+## Patch seletivo
+HEAD a52ec70639a62ad6441be37fe853acfe39b14e9e confirmado. Intenção: publicar script de aplicação/reversão com âncoras exatas do index.html, sem alterar HTML principal até teste local. Fontes índice e especificação v0.2 e manual de balanceamento consultadas.
