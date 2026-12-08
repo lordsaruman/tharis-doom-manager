@@ -54,3 +54,6 @@ Resultado: {"commit_sha":"d157dbd8172a377aa024a3e8a4f7aea8df817ddf","content_sha
 
 ## Evidência de execução real — terceira captura
 HEAD ec47694f70b058416ea356294670121cc0c88b2a conferido; index.html blob ccc326a8fc16327e1be3c62e40aa3f3bfd743b0c contém correção. Captura do responsável no servidor 127.0.0.1:8080 mostra A5/D5/V5 e PB 15 (provisório) na etapa Atributos. Integração real do PB comprovada para esse estado; tipo presumido sinalizado. Não comprova sequência de atualização sem recarga, persistência real ou regressão Artesão. Homologação 6/13 (integração PB acrescentada). Próximo: atualizar mecanismo de geração/reversão do bundle e testar; depois agrupar validações restantes em uma única intervenção do responsável. Nenhum código funcional alterado nesta unidade. Nenhuma ação do usuário agora.
+
+## Manutenção do bundle
+Intenção: substituir patch ESM obsoleto por gerador/reversor do bundle atual, testar contra HTML publicado sem alterar interface. Fontes índice, Base v0.2, manual de balanceamento e especificação reabertos. Preservar módulos e comportamento provisório.
