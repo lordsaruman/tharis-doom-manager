@@ -3280,7 +3280,8 @@ const RARITY_METALS={
  Platina:{dark:[65,70,83],mid:[174,185,201],light:[250,252,255]}
 };
 function rarityKey(value){return ({Dark:'Platina',Esmeralda:'Platina',Rubi:'Cobre',Topázio:'Bronze'})[value]||(['Cobre','Bronze','Prata','Ouro','Platina'].includes(value)?value:'Bronze')}
-const creatureRarityFrames=Object.fromEntries(['Cobre','Bronze','Prata','Ouro','Platina'].map(key=>{const img=new Image();img.crossOrigin='anonymous';const path='assets/molduras/criaturas/criatura-'+key.toLowerCase()+'.png';const sources=[new URL(path+'?v=20261208-4',document.baseURI).href,'https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/'+path+'?v=20261208-4'];let attempt=0;img.onload=()=>{window.dispatchEvent(new Event('td-creature-frame-ready'));if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};img.onerror=()=>{if(++attempt<sources.length)img.src=sources[attempt];else console.error('Falha ao carregar moldura de criatura:',key,sources)};img.src=sources[0];return [key,img]}));
+const creatureFrameBlobs={Cobre:'9b191df7696796e5de3e167e11fd8ad80f60df32',Bronze:'0b0bc18da4da8fbf9f07d015c019628bd5044277',Prata:'41f9e0ee83b27fd275e55eea9b26f7ae9a8da751',Ouro:'4279028034457ead7c392292bc92200b56ef1ae7',Platina:'a2ac5c2d598cf7e4486f0f164fed6d6dc8868592'};
+const creatureRarityFrames=Object.fromEntries(Object.keys(creatureFrameBlobs).map(key=>{const img=new Image();img.crossOrigin='anonymous';const path='assets/molduras/criaturas/criatura-'+key.toLowerCase()+'.png';const sources=['https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/'+path,new URL(path,document.baseURI).href];let attempt=0;const notify=()=>window.dispatchEvent(new Event('td-creature-frame-ready'));img.onload=()=>{notify();if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};img.onerror=async()=>{if(++attempt<sources.length){img.src=sources[attempt];return}if(attempt===sources.length){try{const response=await fetch('https://api.github.com/repos/lordsaruman/tharis-doom-manager/git/blobs/'+creatureFrameBlobs[key]);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.json();if(blob.encoding!=='base64'||!blob.content)throw Error('Formato inesperado');img.src='data:image/png;base64,'+blob.content.replace(/\s/g,'');return}catch(error){console.error('Moldura '+key,error)}}img.dataset.failed='true';notify()};img.src=sources[0];return [key,img]}));
 function getCreatureRarityFrame(rarity){const img=creatureRarityFrames[rarityKey(rarity)];return img?.complete&&img.naturalWidth?img:null}
 function getRarityFrame(source,rarity){
  if(!source?.complete||!source.naturalWidth)return source;
@@ -3715,7 +3716,7 @@ function drawCreatureCard(canvas,c){
  const paint=()=>{
   // A haste da bandeira passa por trás da moldura e da esfera de custo.
   drawInsigniaFlag(ctx,c,w,h,'background');
-  const frame=getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);
+  const frame=getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
   if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
   drawInsigniaFlag(ctx,c,w,h,'emblems');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#29231b';
@@ -5767,7 +5768,7 @@ document.querySelectorAll('input,textarea,[contenteditable="true"]').forEach(fie
 });
 </script>
 
-<meta name="td-app-version" content="20261203-profile-v1-22">
+<meta name="td-app-version" content="20261208-forge-frames-v5">
 <script>
 /* THARIS DOOM · DETECÇÃO DE NOVA VERSÃO E RECARGA SEM CACHE */
 (()=>{
