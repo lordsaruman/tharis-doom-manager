@@ -3723,22 +3723,22 @@ function drawCreatureCard(canvas,c){
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   const stat=(value,x,y,size)=>{if(value!==undefined&&value!==null&&value!==''){ctx.font='normal '+(w*size)+'px Georgia';ctx.fillText(String(value),w*x,h*y)}};
   // Números maiores; custo ligeiramente elevado para o centro vertical da esfera.
-  stat(c.life,.50,.041,.105);
-  stat(c.cost??0,.95,.024,.090);
-  stat(c.power,.105,.945,.105);
-  stat(c.defense,.895,.945,.105);
+  stat(c.life,.50,.047,.105);
+  stat(c.cost??0,.934,.032,.090);
+  stat(c.power,.099,.947,.105);
+  stat(c.defense,.890,.947,.105);
   ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   ctx.fillStyle=creatureTextColor;ctx.font='normal '+(w*.050)+'px Georgia';
-  ctx.fillText(String(c.name||'NOVA CARTA').toUpperCase(),w*.5,h*(.708+(+c.nameOffsetY||0)),w*.79);
-  if(c.trait)drawRichText(c.trait,w*.5,h*.741,w*.72,h*.034,w*.5*.060,w*.5*.052,h*.027,creatureTextColor);
+  ctx.fillText(String(c.name||'NOVA CARTA').toUpperCase(),w*.5,h*(.622+(+c.nameOffsetY||0)),w*.79);
+  if(c.trait)drawRichText(c.trait,w*.5,h*.691,w*.72,h*.034,w*.5*.060,w*.5*.052,h*.027,creatureTextColor);
   // Habilidades: painel central claro, com margens internas e parágrafos preservados.
-  const abilityTop=h*(.765+(+c.effectOffsetY||0)),abilityBottom=h*(.872+(+c.effectOffsetY||0));
+  const abilityTop=h*(.718+(+c.effectOffsetY||0)),abilityBottom=h*(.850+(+c.effectOffsetY||0));
   if(c.faction==='Moiras'&&moirasMarkImage.complete&&moirasMarkImage.naturalWidth){
    const maxMarkWidth=w*1.014,maxMarkHeight=(abilityBottom-abilityTop)*1.3;
    const scale=Math.min(maxMarkWidth/moirasMarkImage.naturalWidth,maxMarkHeight/moirasMarkImage.naturalHeight);
    const markWidth=moirasMarkImage.naturalWidth*scale,markHeight=moirasMarkImage.naturalHeight*scale;
    ctx.save();ctx.globalAlpha=1;
-   const markCenterY=(h*(.708+(+c.nameOffsetY||0))+h*.864)/2;
+   const markCenterY=(h*.718+h*.850)/2;
    ctx.drawImage(moirasMarkImage,w*.5-markWidth/2,markCenterY-markHeight/2,markWidth,markHeight);
    ctx.restore();
   }
@@ -3804,10 +3804,10 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  if(factionImg?.complete&&factionImg.naturalWidth)items.push(factionImg);
  if(!items.length)return;
  const size=w*.088,gap=w*.012,pad=w*.012,flagWidth=w*.112;
- const flagX=w*.95-flagWidth/2,flagY=-h*.105;
+ const flagX=w*(c.type==='Criatura'?.934:.95)-flagWidth/2,flagY=-h*.105;
  const flagTopWidth=flagWidth,flagTopX=flagX;
  // As insígnias permanecem na posição atual; somente a bandeira se estende para cima.
- const emblemTop=Math.max(flagY+pad,h*.075);
+ const emblemTop=Math.max(flagY+pad,h*(c.type==='Criatura'?.063:.075));
  const flagHeight=(emblemTop-flagY)+pad+items.length*size+(items.length-1)*gap+items.length*w*.025;
  ctx.save();
  if(layer==='all'||layer==='background'){
@@ -4293,7 +4293,7 @@ async function exportPNG(){const c=collect();if(!c.name){alert('Informe o nome d
 $('creationMode').addEventListener('change',updateCreationMode);
 $('factionPicker').addEventListener('click',e=>{const pick=e.target.closest('[data-faction]');if(!pick)return;const current=$('faction').value;$('faction').value=current===pick.dataset.faction?'':pick.dataset.faction;updateFactionPicker();drawCard($('preview'),collect())});
 $('traitPicker').addEventListener('change',syncTraitSelection);$('traitPicker').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-trait]'),remove=e.target.closest('[data-delete-trait]');if(edit){e.preventDefault();e.stopPropagation();editCreatureTrait(edit.dataset.editTrait)}else if(remove){e.preventDefault();e.stopPropagation();deleteCreatureTrait(remove.dataset.deleteTrait)}});$('addTraitBtn').addEventListener('click',addCreatureTrait);$('newTraitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCreatureTrait()}});
-$('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>{location.hash='tdForge'};window.tdInitForgeArtisan=()=>openEditor();window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
+$('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>{location.hash='tdForge'};window.tdInitForgeArtisan=(card=null)=>openEditor(card);window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
 
 $('deleteBtn').onclick=async()=>{if(tdHomeHost)return alert('Exclusão local ainda não habilitada.');if(!editingId||!confirm('Excluir esta carta?'))return;
  if(cloudUser){const c=cards.find(x=>x.id===editingId);try{const {error}=await sb.from('cards').delete().eq('id',editingId);if(error)throw error;if(c?.imagePath)await sb.storage.from('tharis-cartas').remove([c.imagePath]);cards=cards.filter(x=>x.id!==editingId);render();$('modal').classList.remove('open')}catch(error){alert('Não foi possível excluir online: '+error.message)}}
@@ -4408,7 +4408,7 @@ document.querySelectorAll('[data-effect-format]').forEach(btn=>btn.addEventListe
 }));
 ['search','filterFaction','filterRarity','filterType','filterNew','sort'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',render)});
 $('library').addEventListener('click',e=>{const tile=e.target.closest('[data-id]');if(tile){selectedCardId=tile.dataset.id;document.querySelectorAll('.cardtile[data-id]').forEach(el=>el.classList.toggle('is-selected',el.dataset.id===selectedCardId));updateCardInspector()}});
-$('library').addEventListener('dblclick',e=>{const tile=e.target.closest('.cardtile[data-id]');if(!tile)return;const c=cards.find(card=>card.id===tile.dataset.id);if(c)openEditor(c)});
+$('library').addEventListener('dblclick',e=>{const tile=e.target.closest('.cardtile[data-id]');if(!tile)return;const c=cards.find(card=>card.id===tile.dataset.id);if(c)window.tdOpenForgeArtisan(c)});
 $('editSelectedBtn').onclick=()=>{const c=cards.find(x=>x.id===selectedCardId);if(c)openEditor(c)};
 
 $('cardVisualsBtn').onclick=()=>{$('cardVisualsStatus').textContent='';if(cardBackArt)$('cardBackPreview').src=cardBackArt;else $('cardBackPreview').removeAttribute('src');if(defaultCardArt)$('defaultCardArtPreview').src=defaultCardArt;else $('defaultCardArtPreview').removeAttribute('src');$('cardVisualsModal').classList.add('open')};
@@ -6874,7 +6874,7 @@ body:has(#sector-rules.active)>main::before,body:has(#sector-rules.active)>main:
 #tdForge>#modal .preview-wrap> *{flex-shrink:0!important}
 #tdForge>#modal .preview-wrap>.preview-actions-top{order:8!important}
 #tdForge .td-build-label{font:10px system-ui;color:#b49c75;letter-spacing:.05em}
-</style><script id="td-forge-v6-js">(()=>{const root=document.getElementById('tdForge'),modal=document.getElementById('modal'),a=document.getElementById('tdForgeArtisan'),m=document.getElementById('tdForgeMaster'),origin=document.createComment('modal original');modal.before(origin);let active=false;function state(v){active=v;root.classList.toggle('td-embedded',v);a.classList.toggle('active',v);m.classList.toggle('active',!v);a.setAttribute('aria-pressed',String(v));m.setAttribute('aria-pressed',String(!v));}function restore(){if(!active)return;state(false);origin.after(modal);modal.classList.remove('open','td-forge-artisan');}a.addEventListener('click',()=>{if(active)return;try{if(typeof window.tdInitForgeArtisan!=='function')throw Error('Editor não inicializado');root.append(modal);modal.classList.add('td-forge-artisan');state(true);window.tdInitForgeArtisan();if(!modal.classList.contains('open'))restore();}catch(e){restore();console.error(e);alert('Não foi possível iniciar a Forja: '+e.message);}});m.addEventListener('click',()=>{if(active&&confirm('Retornar à Forja do Mestre? Os dados não salvos não serão transferidos.'))restore();});window.addEventListener('hashchange',()=>{if(location.hash!=='#tdForge')restore();});new MutationObserver(()=>{if(active&&!modal.classList.contains('open'))restore();}).observe(modal,{attributes:true,attributeFilter:['class']});})();</script><style id="td-forge-functional-v12">
+</style><script id="td-forge-v6-js">(()=>{const root=document.getElementById('tdForge'),modal=document.getElementById('modal'),a=document.getElementById('tdForgeArtisan'),m=document.getElementById('tdForgeMaster'),origin=document.createComment('modal original');modal.before(origin);let active=false;function state(v){active=v;root.classList.toggle('td-embedded',v);a.classList.toggle('active',v);m.classList.toggle('active',!v);a.setAttribute('aria-pressed',String(v));m.setAttribute('aria-pressed',String(!v));}function restore(){if(!active)return;state(false);origin.after(modal);modal.classList.remove('open','td-forge-artisan');}function openArtisan(card=null){if(active){if(card)window.tdInitForgeArtisan(card);return;}try{if(typeof window.tdInitForgeArtisan!=='function')throw Error('Editor não inicializado');root.append(modal);modal.classList.add('td-forge-artisan');state(true);window.tdInitForgeArtisan(card);if(!modal.classList.contains('open'))restore();}catch(e){restore();console.error(e);alert('Não foi possível iniciar a Forja: '+e.message);}}a.addEventListener('click',()=>openArtisan());window.tdOpenForgeArtisan=card=>{location.hash='tdForge';openArtisan(card)};m.addEventListener('click',()=>{if(active&&confirm('Retornar à Forja do Mestre? Os dados não salvos não serão transferidos.'))restore();});window.addEventListener('hashchange',()=>{if(location.hash!=='#tdForge')restore();});new MutationObserver(()=>{if(active&&!modal.classList.contains('open'))restore();}).observe(modal,{attributes:true,attributeFilter:['class']});})();</script><style id="td-forge-functional-v12">
 #tdForge:target{--gold:#98764a;--light:#e4c99a;--ink:#110e15;display:grid!important;position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:14px!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:10px!important;overflow:hidden!important;background:radial-gradient(ellipse at top,#282031,#110e15 65%)!important;border:3px double var(--gold)!important;box-shadow:inset 0 0 0 4px #211923!important;color:var(--light)!important;isolation:isolate}
 #tdForge.td-embedded:target{grid-template-rows:auto auto minmax(0,1fr)!important}
 #tdForge>header.td-forge-banner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;justify-items:stretch!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;margin:0!important;padding:10px!important;gap:12px!important;background:linear-gradient(180deg,#241d28,#151117)!important;border:3px double var(--gold)!important;overflow:visible!important}
