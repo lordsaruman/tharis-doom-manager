@@ -155,3 +155,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.2 concluída no escopo documental: 3 condições explícitas, 7 características relacionadas, 3 cenários não executados, 6 verificações estruturais aprovadas. conditions-v4.5.json 856b256dc7354b5559f92c34e6411dbec3230163; STATUS c03b43be7afe873527a025984d813fefb1a8675b. Inferência de remoção posicional sinalizada; P05 preservada. 9/132. Próximo 02.3 eventos e gatilhos. Sem alteração funcional.
 
 02.3 intenção: HEAD 7f28fc023204de421a826ff30c4bb393125e3fc0 conferido. Catalogar eventos técnicos da especificação e gatilhos do manual; preservar P03/P05 e ordem parcial.
+
+02.3 concluída no escopo documental: 20 eventos técnicos, 6 registros de ordenação parcial, 6 verificações estruturais aprovadas. events-v4.5.json 93f924b3ffc7a745df103f9d151d1d611dbd54e2. P03/P05 preservadas; sem motor ou testes de combate. 10/132; próximo 02.4 alvos e restrições.
