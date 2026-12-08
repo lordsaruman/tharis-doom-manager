@@ -1,0 +1,71 @@
+{
+  "version": "0.2",
+  "state": "awaiting_upload",
+  "source": "originais do projeto",
+  "files": [
+    {
+      "file": "00_Indice_Governanca.md",
+      "sha256": "d4716a2f1bfa84bb7b72740cdf6b09ea5c0b4999dfd34cc92d9a1c159e3da31b"
+    },
+    {
+      "file": "01_Questionarios.json",
+      "sha256": "3264be517310ebaa27e4b06e276ff6ec665d69670e17e5d51e5df770a0f61aba"
+    },
+    {
+      "file": "02_Manual_Regras_V4.5.json",
+      "sha256": "72d82d6fa3c849e22a590fc421fc912be715c32958db1b996d544ec0bce41f7e"
+    },
+    {
+      "file": "03_Matriz_Poder.json",
+      "sha256": "e03baaeac130d0f17131dc634344ec802bae07e89aedfb6212e5b4e182b0e189"
+    },
+    {
+      "file": "04_Auditoria_Regras.json",
+      "sha256": "d4fe0ac27717e13268d609cb63e5ea59b9083b22d1bbac05b235ccb7dc89b86b"
+    },
+    {
+      "file": "05_Manual_Balanceamento.md",
+      "sha256": "2b38000737d02f49dade7f881e5af54f104a4596bc67deef71f173aa444a8f3e"
+    },
+    {
+      "file": "06_Criacao_Cartas.md",
+      "sha256": "b6ce4373e1bab45ebdfffed990e8a572ff4601e238c76ebefc5b85d17f08a2c0"
+    },
+    {
+      "file": "07_Estrategias_Faccoes.md",
+      "sha256": "2ca0f743734a78599ef070cffd0613889e0b63fff43fdeba542c9ba629fae3b5"
+    },
+    {
+      "file": "08_Mecanicas_Sinergias.md",
+      "sha256": "1d1e82b8deb2e4da86e150725551f4e67b428f51fe0496cbcf9ae13a287b5ac8"
+    },
+    {
+      "file": "09_Economia.md",
+      "sha256": "0194bb00c959537f4207a1cea346ab67621a067c9d4f69c9bc0d78d9b3917b54"
+    },
+    {
+      "file": "10_Playtest.md",
+      "sha256": "7d5fd199f7cabd743d41fa4ca86492b270ea4f416c697dd28e545e4c2192433b"
+    },
+    {
+      "file": "11_Especificacao_Tecnica.md",
+      "sha256": "bf34f8c8a43f4bbea8ebfba4c60250c93fa917cacc906cf6cc2736d0207f4752"
+    },
+    {
+      "file": "12_Roadmap_original.txt",
+      "sha256": "c54c9bc7a4d33a84c7e5f0d49dc7777e5da2d2bb7f587f624248d2031f01e6df"
+    },
+    {
+      "file": "13_Registro_Decisoes.json",
+      "sha256": "ea56149338f9a215d1bc85ed238c881216a55f1f96865eb31ab6e85a7d3bbf0d"
+    },
+    {
+      "file": "Tharis_Doom_Base_Consulta_v0.2.json",
+      "sha256": "84efda5566908a295b40c46e5f48fcb97aa8e9d26447136804c432093752a264"
+    },
+    {
+      "file": "90_Transcricao_PDF.txt",
+      "sha256": "49b6fbd7eb24e60a54349fbb05b5d735b5cf1d4ecab126f40d72f6a409e9f2cf"
+    }
+  ]
+}
