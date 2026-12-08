@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "rulesVersion": "4.5",
   "status": "descriptive_draft",
   "policy": "Resumos técnicos não substituem texto original; cenários propostos não executados; null indica revisão pendente.",
@@ -16,9 +16,19 @@
         "expected": "Item vai ao cemitério",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "HERANÇA: comparar obtenção de itens em eventos distintos",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Mão cheia limita obtenção útil",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Acesso recorrente a itens",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -33,9 +43,19 @@
         "expected": "Sem dano de retaliação",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "MULT-ATAQUE: elimina retaliação; limite explícito",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BASTIÃO e SOMBRAS permanecem",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Ataques repetidos sem retaliação",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -50,9 +70,19 @@
         "expected": "Renova sem acumular",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "REGENERAÇÃO e REABASTECER permanecem ativos",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "INDOMÁVEL impede aplicação",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Renovação repetida impede ações",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -67,9 +97,19 @@
         "expected": "Benefício termina",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "GENERAL: comparar bônus condicionais sem duplicar",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Remover fonte quando efeito depender dela",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Acúmulo de benefícios",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -84,9 +124,19 @@
         "expected": "Barreira permanece",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "BARREIRA MÁGICA tem precedência",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Destruição direta não é bloqueada",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Restauração repetida",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -101,9 +151,19 @@
         "expected": "Ambos bloqueados",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "BARREIRA: precedência mágica",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Habilidade nociva de criatura não é bloqueada",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Proteção contra magia multiefeito",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -118,9 +178,19 @@
         "expected": "Prioridade permanece",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "INFILTRAR e ATIRADOR não ignoram prioridade",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Magias podem ignorar",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Restrição de seleção de alvos",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -135,9 +205,19 @@
         "expected": "Transferência não ocorre",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "GENERAL: recalcular bônus condicionais",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "INDOMÁVEL; ausência de espaço",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Transferência simultânea de recursos",
+        "status": "hipotese_nao_calibrada",
+        "priority": "prioridade_documentada"
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -152,9 +232,19 @@
         "expected": "Preenche apenas espaços",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "INVESTIDA e REABASTECER: antecipação de ações",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Limite de espaços",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Ocupação acelerada",
+        "status": "hipotese_nao_calibrada",
+        "priority": "prioridade_documentada"
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -169,9 +259,19 @@
         "expected": "Redução permanece",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "MULT-ALVOS: aplica aos atingidos",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BARREIRA impede dano positivo",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Redução cumulativa de atributos",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -186,9 +286,19 @@
         "expected": "Cura limitada ao dano efetivo e Vida máxima",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "MULT-ATAQUE: cura antes da retaliação",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BARREIRA impede dano efetivo",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Prolongamento de sequência",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -203,9 +313,19 @@
         "expected": "Uma barreira",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "REGENERAÇÃO: separar cura de dano evitado",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "SILENCIAR remove ambos",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Proteção renovável",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -220,9 +340,19 @@
         "expected": "Vínculo preservado",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "HERANÇA e SACRIFÍCIO não disparam na transformação",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Avaliar restrições específicas da carta",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Transformações repetidas; gatilhos dependentes da carta",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -237,9 +367,19 @@
         "expected": "Sem bônus",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "MULT-ATAQUE: crescimento por alvo sobrevivido",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "SILENCIAR remove bônus",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Crescimento cumulativo",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -254,9 +394,19 @@
         "expected": "A/D +2",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "MULT-ATAQUE: cenário A3/V8 contra três D2",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "SILENCIAR remove bônus",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Crescimento acelerado",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -271,9 +421,19 @@
         "expected": "Perde bônus",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "GENERAL II: níveis exclusivos; fontes distintas acumulam",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Remover fonte ou separar fileira",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Acúmulo coletivo",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -288,9 +448,19 @@
         "expected": "+8 A e +8 D distribuídos",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "Quatro aliados: +8 A e +8 D distribuídos",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Remover fonte ou separar fileira",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Escala com ocupação",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -305,9 +475,19 @@
         "expected": "Aplicar capítulo R07; detalhes conforme carta",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "Instâncias de guarnição: Defesa varia de função",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Avaliar cada instância; XP após controle pendente",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Progressão e proteção do castelo",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -322,9 +502,19 @@
         "expected": "Sem HERANÇA",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "SACRIFÍCIO e altar: medir destruição separadamente",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BANIMENTO não dispara",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Recuperação repetida de itens",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -339,9 +529,19 @@
         "expected": "Imune",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "Bloqueia SILENCIAR, ATORDOAR e CONTROLAR",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Dano mágico ou destruição direta",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Redução de opções de controle",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -356,9 +556,19 @@
         "expected": "Não permitido pela característica",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "BASTIÃO e SOMBRAS não ignorados",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BASTIÃO restringe seleção",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Acesso à retaguarda",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -373,9 +583,19 @@
         "expected": "INVESTIDA não permite agir por si",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "CONVOCAR permite ação imediata",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "CONTROLAR impede ação na transferência",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Pressão imediata",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -390,9 +610,19 @@
         "expected": "Só primário retalia",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "DEBILITAR e DRENAR aplicam conforme regra",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Proteções e SOMBRAS restringem alvos",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Multiplicação de efeitos; aliados divergentes",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -407,9 +637,19 @@
         "expected": "Não permitido",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "ATIRADOR e FORTALECER: avaliar sequência",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Limites de alvo e retaliação normal",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Ataques repetidos",
+        "status": "hipotese_nao_calibrada",
+        "priority": "prioridade_documentada"
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -424,9 +664,19 @@
         "expected": "Não permitido",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "FORTALECER II e ATIRADOR: avaliar separadamente",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Limite explícito com ATIRADOR",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Ataques repetidos e crescimento",
+        "status": "hipotese_nao_calibrada",
+        "priority": "prioridade_documentada"
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -441,9 +691,19 @@
         "expected": "Interrompe geração futura",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "CONVOCAR: antecipação de ocupação",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Destruir fonte interrompe geração futura",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Aceleração econômica",
+        "status": "hipotese_nao_calibrada",
+        "priority": "prioridade_documentada"
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -458,9 +718,19 @@
         "expected": "Cura até Vida máxima se não bloqueada",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "ESCUDO DIVINO: separar cura e dano evitado",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "Bloqueio temporário de cura",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Sobrevivência repetida",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -475,9 +745,19 @@
         "expected": "Sem SACRIFÍCIO",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "HERANÇA e altar: medir gatilhos separadamente",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "BANIMENTO ou SILENCIAR",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Repetição após recuperação",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     },
     {
@@ -492,10 +772,25 @@
         "expected": "DEBILITAR permanece",
         "status": "proposto_nao_executado"
       },
-      "interactionReview": null,
-      "counterplayReview": null,
-      "riskReview": null,
+      "interactionReview": {
+        "text": "DEBILITAR permanece; ESCUDO DIVINO removido",
+        "status": "analise_proposta"
+      },
+      "counterplayReview": {
+        "text": "INDOMÁVEL impede aplicação",
+        "status": "analise_proposta"
+      },
+      "riskReview": {
+        "text": "Remoção ampla de benefícios",
+        "status": "hipotese_nao_calibrada",
+        "priority": null
+      },
       "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
     }
+  ],
+  "reviewSources": [
+    "docs/balance/sources/v0.2/08_Mecanicas_Sinergias.md",
+    "docs/balance/sources/v0.2/10_Playtest.md",
+    "docs/balance/sources/v0.2/13_Registro_Decisoes.json"
   ]
 }
