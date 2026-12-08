@@ -1,0 +1,582 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "balanceSource": "docs/balance/sources/v0.2/05_Manual_Balanceamento.md",
+  "effects": [
+    {
+      "id": "damage",
+      "name": "Dano",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        }
+      ]
+    },
+    {
+      "id": "heal",
+      "name": "Cura",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.11",
+          "text": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo."
+        },
+        {
+          "id": "R04.27",
+          "text": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades."
+        }
+      ]
+    },
+    {
+      "id": "modify.attributes",
+      "name": "Modificar atributos",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R03.03",
+          "text": "Ataque, Defesa e Vida (A/D/V), impressos entre zero e dez; Vida zero não pode permanecer em campo. Modificadores podem ultrapassar dez. Ataque e Defesa mínimos zero. +1/+1 significa +1/+1/0."
+        },
+        {
+          "id": "R03.04",
+          "text": "Dano persiste. Aumento de Vida máxima aumenta Vida atual igualmente; remoção limita Vida atual ao novo máximo. Vida máxima reduzida a zero destrói e ativa efeitos de destruição."
+        },
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        },
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        }
+      ]
+    },
+    {
+      "id": "draw",
+      "name": "Compra",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R01.03",
+          "text": "Cinco cartas iniciais; compra de uma carta por rodada, como regra geral. Limite de dez cartas na mão. Com mão cheia ou baralho vazio, não ocorre compra normal."
+        }
+      ]
+    },
+    {
+      "id": "obtain.item",
+      "name": "Obter item",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.01",
+          "text": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério."
+        },
+        {
+          "id": "R04.19",
+          "text": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO."
+        }
+      ]
+    },
+    {
+      "id": "supply",
+      "name": "Modificar capacidade e geração",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.26",
+          "text": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado."
+        }
+      ]
+    },
+    {
+      "id": "summon",
+      "name": "Convocar",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.09",
+          "text": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Transferir controle",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.08",
+          "text": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual."
+        }
+      ]
+    },
+    {
+      "id": "grant.trait",
+      "name": "Conceder característica",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R05.06",
+          "text": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados."
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "name": "Silenciar",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.29",
+          "text": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem."
+        }
+      ]
+    },
+    {
+      "id": "stun",
+      "name": "Atordoar",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.03",
+          "text": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo."
+        }
+      ]
+    },
+    {
+      "id": "prevent.damage",
+      "name": "Prevenir dano",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        },
+        {
+          "id": "R07.04",
+          "text": "Castelo pode ser atacado; reduz dano do ataque pela Defesa do guardião, mínimo zero. Dano mitigado não é transferido ao guardião."
+        }
+      ]
+    },
+    {
+      "id": "prevent.magic",
+      "name": "Bloquear magia",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.06",
+          "text": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA."
+        }
+      ]
+    },
+    {
+      "id": "destroy",
+      "name": "Destruição",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R03.04",
+          "text": "Dano persiste. Aumento de Vida máxima aumenta Vida atual igualmente; remoção limita Vida atual ao novo máximo. Vida máxima reduzida a zero destrói e ativa efeitos de destruição."
+        },
+        {
+          "id": "R03.07",
+          "text": "Não se pode atacar ou destruir voluntariamente criatura própria por ação convencional; efeitos específicos podem fazê-lo. Castelo normalmente não retalia; pode ser curado."
+        }
+      ]
+    },
+    {
+      "id": "banish",
+      "name": "Banimento",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R05.03",
+          "text": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar."
+        }
+      ]
+    },
+    {
+      "id": "transform",
+      "name": "Transformar",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.13",
+          "text": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA."
+        }
+      ]
+    },
+    {
+      "id": "extra.attack",
+      "name": "Ataques adicionais",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        },
+        {
+          "id": "R04.25",
+          "text": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta."
+        }
+      ]
+    },
+    {
+      "id": "enable.action",
+      "name": "Permitir ação na invocação",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.22",
+          "text": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra."
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Movimento e troca",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R02.05",
+          "text": "Mover para espaço livre consome ação; trocar duas criaturas consome a ação de ambas. INVESTIDA permite agir no turno de invocação, inclusive mover ou trocar, sem conceder ação extra."
+        }
+      ]
+    },
+    {
+      "id": "xp",
+      "name": "Progressão XP",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R07.07",
+          "text": "GUARDIÃO possui três níveis durante a partida: I inicial, II com 3 XP, III com 6 XP. Gatilhos de XP e benefícios definidos na carta. Saída da guarnição mantém XP e suspende benefícios exclusivos; retorno reativa. Destruição e recuperação reiniciam XP; nova partida reinicia progressão."
+        }
+      ]
+    }
+  ],
+  "durations": [
+    {
+      "id": "instant",
+      "name": "Instantâneo",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.11",
+          "text": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo."
+        }
+      ]
+    },
+    {
+      "id": "next.own.turn",
+      "name": "Próximo turno próprio",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.03",
+          "text": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo."
+        },
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "permanent",
+      "name": "Permanente sujeito às regras de remoção",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.08",
+          "text": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual."
+        },
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        },
+        {
+          "id": "R04.29",
+          "text": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem."
+        }
+      ]
+    },
+    {
+      "id": "until.consumed",
+      "name": "Até consumo",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        },
+        {
+          "id": "R04.06",
+          "text": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA."
+        }
+      ]
+    },
+    {
+      "id": "while.source",
+      "name": "Enquanto fonte ativa",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.04",
+          "text": "Classificador de habilidades que beneficiam atributos, características, suprimentos, criaturas, castelos ou construções. Pode ser ativo, passivo ou disparado; normalmente termina com a perda da fonte."
+        },
+        {
+          "id": "R04.26",
+          "text": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado."
+        }
+      ]
+    },
+    {
+      "id": "while.position",
+      "name": "Enquanto posição válida",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        },
+        {
+          "id": "R04.07",
+          "text": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar."
+        }
+      ]
+    },
+    {
+      "id": "card.defined",
+      "name": "Conforme carta",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R05.06",
+          "text": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados."
+        },
+        {
+          "id": "R06.02",
+          "text": "Itens e magias permanentes econômicos, globais ou estruturais ocupam área independente, não consomem espaços de construção ou magia rápida. Remoção por efeitos específicos; SILENCIAR convencional não remove. Duração e acumulação conforme carta; limite global ainda aberto."
+        }
+      ]
+    }
+  ],
+  "frequencies": [
+    {
+      "id": "entry",
+      "name": "Na entrada",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.01",
+          "text": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério."
+        }
+      ]
+    },
+    {
+      "id": "own.turn.start",
+      "name": "Início do turno próprio",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.12",
+          "text": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário."
+        },
+        {
+          "id": "R04.27",
+          "text": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades."
+        }
+      ]
+    },
+    {
+      "id": "attack.target",
+      "name": "Por alvo atingido elegível",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        },
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        }
+      ]
+    },
+    {
+      "id": "destruction",
+      "name": "Na destruição",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.19",
+          "text": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO."
+        },
+        {
+          "id": "R04.28",
+          "text": "Efeito obrigatório na destruição, após retaliação; qualquer controlador pode causar a morte. Pode exigir custo específico. Pode disparar novamente após recuperação. Não dispara por remoção sem destruição ou BANIMENTO; SILENCIAR impede."
+        }
+      ]
+    },
+    {
+      "id": "activation",
+      "name": "Ativação conforme efeito",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R02.04",
+          "text": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática."
+        },
+        {
+          "id": "R05.04",
+          "text": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo."
+        }
+      ]
+    },
+    {
+      "id": "attack.limit",
+      "name": "Limite de ataques por turno",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        },
+        {
+          "id": "R04.25",
+          "text": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta."
+        }
+      ]
+    },
+    {
+      "id": "retaliation",
+      "name": "Retaliação ilimitada por rodada",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        }
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "id": "renew",
+      "name": "Renova sem acumular",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.03",
+          "text": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo."
+        }
+      ]
+    },
+    {
+      "id": "restore",
+      "name": "Restaura sem acumular",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        },
+        {
+          "id": "R04.12",
+          "text": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário."
+        }
+      ]
+    },
+    {
+      "id": "cumulative",
+      "name": "Cumulativo",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        }
+      ]
+    },
+    {
+      "id": "distinct.sources",
+      "name": "Fontes distintas acumulam",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        },
+        {
+          "id": "R04.26",
+          "text": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado."
+        }
+      ]
+    },
+    {
+      "id": "exclusive.levels",
+      "name": "Níveis exclusivos",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        },
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        },
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        }
+      ]
+    },
+    {
+      "id": "same.trait",
+      "name": "Mesma característica não acumula salvo regra expressa",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R05.06",
+          "text": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados."
+        }
+      ]
+    },
+    {
+      "id": "card.defined",
+      "name": "Acumulação conforme carta",
+      "classification": "convencao_tecnica_proposta",
+      "ruleEvidence": [
+        {
+          "id": "R06.02",
+          "text": "Itens e magias permanentes econômicos, globais ou estruturais ocupam área independente, não consomem espaços de construção ou magia rápida. Remoção por efeitos específicos; SILENCIAR convencional não remove. Duração e acumulação conforme carta; limite global ainda aberto."
+        }
+      ]
+    }
+  ],
+  "proposedParameters": {
+    "effectId": null,
+    "amount": null,
+    "attribute": null,
+    "targetSelector": null,
+    "durationId": null,
+    "durationAmount": null,
+    "frequencyId": null,
+    "activationLimit": null,
+    "stackingId": null,
+    "activationCost": null,
+    "condition": null
+  },
+  "powerCoefficient": null,
+  "pending": [
+    "D05",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "policy": "Taxonomia proposta, não autorização de efeitos nem regras universais. Frequência de evento não equivale a limite de ativação. Duração e acúmulo dependem do efeito específico. Ausência de parâmetro não equivale a zero. Classificadores não recebem bônus automático."
+}
