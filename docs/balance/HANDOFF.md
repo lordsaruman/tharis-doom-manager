@@ -157,3 +157,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.3 intenção: HEAD 7f28fc023204de421a826ff30c4bb393125e3fc0 conferido. Catalogar eventos técnicos da especificação e gatilhos do manual; preservar P03/P05 e ordem parcial.
 
 02.3 concluída no escopo documental: 20 eventos técnicos, 6 registros de ordenação parcial, 6 verificações estruturais aprovadas. events-v4.5.json 93f924b3ffc7a745df103f9d151d1d611dbd54e2. P03/P05 preservadas; sem motor ou testes de combate. 10/132; próximo 02.4 alvos e restrições.
+
+02.4 intenção: HEAD 2a911684842775eb42cceef0b0a01629d2b7689a conferido. Estruturar alvos e restrições com evidência V4.5, separar elegibilidade e resolução, preservar D04/P05.
