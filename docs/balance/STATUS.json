@@ -56,7 +56,7 @@
         {
           "id": "02.2",
           "title": "Condições",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "02.3",
@@ -736,13 +736,14 @@
       ]
     }
   ],
-  "next": "02.2",
+  "next": "02.3",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
     "BLOCKERS.md": "eb27e8cad34c260075df0bd9d7ab7d30b155938f",
     "CHANGELOG.md": "f0ce592dc2f9024b21e7911c44ad978632e5a15c",
     "COMPATIBILITY.md": "12e7fe8d6827a1c09e0170e50d63e5ab0ebc5dba",
-    "trait-profiles-v4.5.json": "73844db75d9d31f0db9dd60dba2f478430efd8a3"
+    "trait-profiles-v4.5.json": "73844db75d9d31f0db9dd60dba2f478430efd8a3",
+    "conditions-v4.5.json": "856b256dc7354b5559f92c34e6411dbec3230163"
   }
 }
