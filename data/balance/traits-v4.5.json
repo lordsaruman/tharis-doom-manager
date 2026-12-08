@@ -1,0 +1,451 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "parameterPolicy": "Campos técnicos propostos para configuração por carta, não lista exaustiva; null não é zero nem valor padrão. Texto original prevalece.",
+  "legacyAliases": [
+    {
+      "name": "SACAR",
+      "replacement": "ARMAR",
+      "decision": "D02",
+      "automaticMigration": false
+    },
+    {
+      "name": "MULT-ATAQUE",
+      "replacement": null,
+      "decision": "D01",
+      "automaticMigration": false
+    }
+  ],
+  "entries": [
+    {
+      "id": "R04.01",
+      "name": "ARMAR",
+      "ruleText": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado",
+      "auditEvidence": "V4.7,19 e V41.8.",
+      "decisionRefs": [
+        "D02"
+      ],
+      "parameters": [
+        {
+          "name": "quantidade",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.02",
+      "name": "ATIRADOR",
+      "ruleText": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.03",
+      "name": "ATORDOAR",
+      "ruleText": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "duracao",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.04",
+      "name": "AUXILIAR",
+      "ruleText": "Classificador de habilidades que beneficiam atributos, características, suprimentos, criaturas, castelos ou construções. Pode ser ativo, passivo ou disparado; normalmente termina com a perda da fonte.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "efeito",
+          "value": null
+        },
+        {
+          "name": "gatilho",
+          "value": null
+        },
+        {
+          "name": "duracao",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.05",
+      "name": "BARREIRA",
+      "ruleText": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.06",
+      "name": "BARREIRA MÁGICA",
+      "ruleText": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.07",
+      "name": "BASTIÃO",
+      "ruleText": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado_parcial",
+      "auditEvidence": "V44.10 confirma prioridade sobre guarnição.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.08",
+      "name": "CONTROLAR",
+      "ruleText": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.09",
+      "name": "CONVOCAR",
+      "ruleText": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "origem",
+          "value": null
+        },
+        {
+          "name": "quantidade",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.10",
+      "name": "DEBILITAR",
+      "ruleText": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.11",
+      "name": "DRENAR",
+      "ruleText": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.12",
+      "name": "ESCUDO DIVINO",
+      "ruleText": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.13",
+      "name": "EVOLUIR",
+      "ruleText": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "transformacao",
+          "value": null
+        },
+        {
+          "name": "gatilho",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.14",
+      "name": "FORTALECER I",
+      "ruleText": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.15",
+      "name": "FORTALECER II",
+      "ruleText": "Como FORTALECER I, mas +2/+2/0. Níveis futuros possíveis.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.16",
+      "name": "GENERAL I",
+      "ruleText": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.17",
+      "name": "GENERAL II",
+      "ruleText": "Como GENERAL I, mas +2/+2/0. Níveis futuros possíveis.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.18",
+      "name": "GUARDIÃO",
+      "ruleText": "Classificador de habilidades exclusivas de guarnição, com progressão individual durante a partida. Ver capítulo Guarnição.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado",
+      "auditEvidence": "V45.10–12 pp.169–170.",
+      "decisionRefs": [
+        "D03"
+      ],
+      "parameters": [
+        {
+          "name": "gatilhosXP",
+          "value": null
+        },
+        {
+          "name": "habilidades",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.19",
+      "name": "HERANÇA",
+      "ruleText": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "fonte",
+          "value": null
+        },
+        {
+          "name": "quantidade",
+          "value": null
+        },
+        {
+          "name": "selecao",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.20",
+      "name": "INDOMÁVEL",
+      "ruleText": "Imune a efeitos nocivos de controle, como SILENCIAR, ATORDOAR e CONTROLAR, inclusive de habilidades não mágicas. Não impede dano mágico, DEBILITAR ou destruição mágica direta. Só efeito explicitamente removedor de imunidade pode removê-la.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.21",
+      "name": "INFILTRAR",
+      "ruleText": "Ignora PROTEGIDO, não SOMBRAS ou BASTIÃO. Não elimina retaliação.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.22",
+      "name": "INVESTIDA",
+      "ruleText": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.23",
+      "name": "MULT-ALVOS",
+      "ruleText": "Ataca alvos adicionais conforme quantidade, seleção e dano definidos pela carta. Só alvo primário retalia. Respeita proteções, não atinge SOMBRAS; pode atingir castelo como secundário. Características de ataque aplicam-se aos alvos; aliados apenas quando permitido.",
+      "manualStatus": "aprovado",
+      "auditStatus": "divergencia",
+      "auditEvidence": "Q4.132 p.233; resposta Sim* permite aliados sem texto; manter V4.5 operacional até decisão.",
+      "decisionRefs": [
+        "D04"
+      ],
+      "parameters": [
+        {
+          "name": "quantidade",
+          "value": null
+        },
+        {
+          "name": "selecao",
+          "value": null
+        },
+        {
+          "name": "dano",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.24",
+      "name": "MULT-ATAQUE I",
+      "ruleText": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado",
+      "auditEvidence": "V4.1–4 e V41.2–3 pp.241–245.",
+      "decisionRefs": [
+        "D01"
+      ],
+      "parameters": [
+        {
+          "name": "limiteComAtirador",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.25",
+      "name": "MULT-ATAQUE II",
+      "ruleText": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta.",
+      "manualStatus": "aprovado",
+      "auditStatus": "confirmado",
+      "auditEvidence": "V4.1–4 e V41.2–3 pp.241–245; limite explícito com ATIRADOR vale ambos.",
+      "decisionRefs": [
+        "D01"
+      ],
+      "parameters": [
+        {
+          "name": "limiteComAtirador",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.26",
+      "name": "REABASTECER",
+      "ruleText": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "N",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.27",
+      "name": "REGENERAÇÃO",
+      "ruleText": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.28",
+      "name": "SACRIFÍCIO",
+      "ruleText": "Efeito obrigatório na destruição, após retaliação; qualquer controlador pode causar a morte. Pode exigir custo específico. Pode disparar novamente após recuperação. Não dispara por remoção sem destruição ou BANIMENTO; SILENCIAR impede.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [
+        {
+          "name": "efeito",
+          "value": null
+        },
+        {
+          "name": "custoEspecifico",
+          "value": null
+        }
+      ],
+      "experimentalPower": null
+    },
+    {
+      "id": "R04.29",
+      "name": "SILENCIAR",
+      "ruleText": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem.",
+      "manualStatus": "aprovado",
+      "auditStatus": "a_rastrear",
+      "auditEvidence": "Preservado do manual V4.5; confronto individual com questionários ainda necessário.",
+      "decisionRefs": [],
+      "parameters": [],
+      "experimentalPower": null
+    }
+  ]
+}
