@@ -163,3 +163,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.4 tentativa inicial interrompida: contagem esperada de registros de resolução incorreta (6 em vez de 7). Nenhum catálogo publicado. Corrigir teste e repetir.
 
 02.4 concluída no escopo documental: 19 registros com texto original, 10 campos propostos sem defaults, 6 verificações estruturais aprovadas após correção da contagem. targets-v4.5.json 5816ae409c241872c67ddf341cd0ab61b78aabfa. D04/P05 preservadas. Sem validador executável. 11/132; próximo 02.5 efeitos duração frequência.
+
+02.5 intenção: HEAD 9d50e2519da1599fb54036cf2c80a89218c2c17b conferido. Catalogar efeitos, duração, frequência e acumulação com evidências; sem coeficientes.
