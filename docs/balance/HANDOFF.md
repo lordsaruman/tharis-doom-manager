@@ -151,3 +151,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.1 concluída no escopo de catálogo preliminar: 29 perfis com interações, contrajogo e risco como análises propostas; 4 verificações estruturais aprovadas; 73844db75d9d31f0db9dd60dba2f478430efd8a3. STATUS 5b3f5700d8ba79510d37b717d375e85da8d74f30. 8/132; próximo 02.2 condições. Cenários não executados, riscos não calibrados, divergência MULT-ALVOS preservada. Sem alteração funcional.
 
 02.2 intenção: HEAD 04807be0b2891ca887caa03104e54ec22423abb8 conferido. Catalogar R05.01–03 e distinguir estados derivados de características; preservar pendência P05.
+
+02.2 concluída no escopo documental: 3 condições explícitas, 7 características relacionadas, 3 cenários não executados, 6 verificações estruturais aprovadas. conditions-v4.5.json 856b256dc7354b5559f92c34e6411dbec3230163; STATUS c03b43be7afe873527a025984d813fefb1a8675b. Inferência de remoção posicional sinalizada; P05 preservada. 9/132. Próximo 02.3 eventos e gatilhos. Sem alteração funcional.
