@@ -1,0 +1,333 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "entries": [
+    {
+      "id": "R02.04",
+      "name": "Ações",
+      "ruleText": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R02.05",
+      "name": "Movimento",
+      "ruleText": "Mover para espaço livre consome ação; trocar duas criaturas consome a ação de ambas. INVESTIDA permite agir no turno de invocação, inclusive mover ou trocar, sem conceder ação extra.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.01",
+      "name": "Campo",
+      "ruleText": "Cinco posições de vanguarda e cinco de retaguarda, alinhadas em colunas. Guarnição adicional exclusiva. Castelo e guarnição em uma lateral, deck e cemitério na oposta; construções e magias rápidas lado a lado, efeitos vinculados atrás. Distribuição espelhada.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.02",
+      "name": "Alvos",
+      "ruleText": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.03",
+      "name": "Atributos",
+      "ruleText": "Ataque, Defesa e Vida (A/D/V), impressos entre zero e dez; Vida zero não pode permanecer em campo. Modificadores podem ultrapassar dez. Ataque e Defesa mínimos zero. +1/+1 significa +1/+1/0.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.04",
+      "name": "Vida",
+      "ruleText": "Dano persiste. Aumento de Vida máxima aumenta Vida atual igualmente; remoção limita Vida atual ao novo máximo. Vida máxima reduzida a zero destrói e ativa efeitos de destruição.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.05",
+      "name": "Combate",
+      "ruleText": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.06",
+      "name": "Resolução",
+      "ruleText": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R03.07",
+      "name": "Aliados",
+      "ruleText": "Não se pode atacar ou destruir voluntariamente criatura própria por ação convencional; efeitos específicos podem fazê-lo. Castelo normalmente não retalia; pode ser curado.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.01",
+      "name": "Posição",
+      "ruleText": "Um espaço adicional, qualquer criatura pode ocupar. Invocação direta permitida. Transferência entre campo e guarnição consome ação. Sem ataques ofensivos, SOMBRAS ou bônus de fileira GENERAL; passivos, vínculos e retaliação preservados.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.02",
+      "name": "Instâncias",
+      "ruleText": "Uma ativa por vez. Escolha gratuita ao posicionar; troca consome ação natural e somente no turno próprio. Futuras cartas e castelos podem desbloquear novas instâncias.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.03",
+      "name": "Sentinela",
+      "ruleText": "Impede ataque direto ao castelo enquanto ocupado; guardião deve ser enfrentado antes. Dano excedente não passa ao castelo.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.04",
+      "name": "Protetor",
+      "ruleText": "Castelo pode ser atacado; reduz dano do ataque pela Defesa do guardião, mínimo zero. Dano mitigado não é transferido ao guardião.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.05",
+      "name": "Vingador",
+      "ruleText": "Castelo recebe dano normalmente; guardião retalia com Defesa contra atacante. ATIRADOR ignora essa retaliação.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.06",
+      "name": "Alvos e efeitos",
+      "ruleText": "Guardião pode ser atacado em qualquer instância, respeitando BASTIÃO e outras restrições. Proteção contra magias e habilidades direcionadas ao castelo depende de capacidades específicas. ATORDOAR mantém instância, impede troca. SILENCIAR mantém instâncias básicas e remove especialização.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R07.07",
+      "name": "Progressão",
+      "ruleText": "GUARDIÃO possui três níveis durante a partida: I inicial, II com 3 XP, III com 6 XP. Gatilhos de XP e benefícios definidos na carta. Saída da guarnição mantém XP e suspende benefícios exclusivos; retorno reativa. Destruição e recuperação reiniciam XP; nova partida reinicia progressão.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.02",
+      "name": "ATIRADOR",
+      "ruleText": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.05",
+      "name": "BARREIRA",
+      "ruleText": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.06",
+      "name": "BARREIRA MÁGICA",
+      "ruleText": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.07",
+      "name": "BASTIÃO",
+      "ruleText": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.10",
+      "name": "DEBILITAR",
+      "ruleText": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.11",
+      "name": "DRENAR",
+      "ruleText": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.14",
+      "name": "FORTALECER I",
+      "ruleText": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.15",
+      "name": "FORTALECER II",
+      "ruleText": "Como FORTALECER I, mas +2/+2/0. Níveis futuros possíveis.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.16",
+      "name": "GENERAL I",
+      "ruleText": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.17",
+      "name": "GENERAL II",
+      "ruleText": "Como GENERAL I, mas +2/+2/0. Níveis futuros possíveis.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.22",
+      "name": "INVESTIDA",
+      "ruleText": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.23",
+      "name": "MULT-ALVOS",
+      "ruleText": "Ataca alvos adicionais conforme quantidade, seleção e dano definidos pela carta. Só alvo primário retalia. Respeita proteções, não atinge SOMBRAS; pode atingir castelo como secundário. Características de ataque aplicam-se aos alvos; aliados apenas quando permitido.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.24",
+      "name": "MULT-ATAQUE I",
+      "ruleText": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.25",
+      "name": "MULT-ATAQUE II",
+      "ruleText": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.01",
+      "name": "SOMBRAS",
+      "ruleText": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.02",
+      "name": "PROTEGIDO",
+      "ruleText": "Criatura na retaguarda com aliado diretamente à frente não pode ser alvo de ataque convencional; INFILTRAR ignora. ATIRADOR não ignora.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.04",
+      "name": "Magia rápida",
+      "ruleText": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.05",
+      "name": "Prioridade",
+      "ruleText": "Respostas de magia rápida resolvem na ordem de ativação (FIFO). Efeitos simultâneos dão prioridade ao jogador ativo; cada jogador escolhe ordem dos próprios efeitos simultâneos, salvo regra específica.",
+      "status": "aprovado"
+    }
+  ],
+  "board": {
+    "frontSlots": 5,
+    "rearSlots": 5,
+    "columns": 5,
+    "garrisonSlots": 1,
+    "ref": "R03.01",
+    "slotIdentifiers": "proposta tecnica; sem coordenadas visuais"
+  },
+  "naturalAction": {
+    "count": 1,
+    "ref": "R02.04"
+  },
+  "guardianXP": {
+    "thresholds": [
+      0,
+      3,
+      6
+    ],
+    "ref": "R07.07"
+  },
+  "scenarios": [
+    {
+      "id": "basic",
+      "ref": "R03.05",
+      "input": {
+        "attack": 3,
+        "defense": 2,
+        "targetLife": 5,
+        "attackerLife": 5
+      },
+      "expected": {
+        "targetLife": 2,
+        "attackerLife": 3
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "lethal",
+      "ref": "R03.05",
+      "input": {
+        "attack": 5,
+        "defense": 2,
+        "targetLife": 5,
+        "attackerLife": 5
+      },
+      "expected": {
+        "targetLife": 0,
+        "attackerLife": 3
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "protector",
+      "ref": "R07.04",
+      "input": {
+        "attack": 7,
+        "guardianDefense": 4
+      },
+      "expected": {
+        "castleDamage": 3,
+        "guardianDamage": 0
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "avenger",
+      "ref": "R07.05",
+      "input": {
+        "attack": 7,
+        "guardianDefense": 4
+      },
+      "expected": {
+        "castleDamage": 7,
+        "retaliation": 4
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "sentinel",
+      "ref": "R07.03",
+      "input": {
+        "attack": 7,
+        "guardianLife": 3
+      },
+      "expected": {
+        "castleDamage": 0,
+        "guardianDestroyed": true
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "zero",
+      "ref": "R04.05",
+      "input": {
+        "damage": 0,
+        "barrier": true
+      },
+      "expected": {
+        "barrier": true
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "cancel",
+      "ref": "R03.06",
+      "input": {
+        "targetDestroyedByQuickSpell": true
+      },
+      "expected": {
+        "attackCancelled": true,
+        "actionConsumed": true
+      },
+      "status": "proposto_nao_executado"
+    }
+  ],
+  "pending": [
+    "P02",
+    "P03",
+    "P05",
+    "D04"
+  ],
+  "policy": "Catálogo descritivo; regras específicas prevalecem. Cenários pressupõem ausência de outros efeitos. Sem ordem total ou motor executável."
+}
