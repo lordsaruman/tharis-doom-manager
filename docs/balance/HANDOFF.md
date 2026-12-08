@@ -187,3 +187,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.9 snapshot publicado: 47 cartas, 5 verificações aprovadas, 9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5. Leitura paginada não atômica; classificação e paridade local pendentes. Sem escrita Supabase.
 
 02.9 classificação: HEAD aa44c077bfbc8cbc4d161e238fa488f7cd35c8cc; corrigir busca nominal: Lady Jocasta D'Meer existe. Revisão individual proposta dos 47 registros, sem alterar originais.
+
+02.9 revisão textual individual publicada: 47 registros, 5 verificações aprovadas, 0369ee5da968ce2db0768f3424244c20f4ff00fb. Lady Jocasta D'Meer localizada (grafia anterior incorreta). Importação e revisão do snapshot concluídas; paridade local e decomposição executável não verificadas. Próximo 02.10 lacunas; 16/132 no escopo do snapshot.
