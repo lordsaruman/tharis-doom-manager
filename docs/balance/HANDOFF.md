@@ -94,3 +94,6 @@ Builder evaluation-contract.mjs publicado 6ad75784ba7703c7f4d0840640953c929d8a1e
 
 ## Testes permanentes 01.2
 HEAD 93fc8c2ae977a9d1b531efdefb85531d6f689b44 conferido. Fontes locais índice, Base v0.2, manual balanceamento e especificação reabertas. Intenção: publicar testes Node ESM e validação formal Python jsonschema, sem alterar motor ou HTML. Cópia superficial mantida como limite explícito; persistência futura exige snapshot JSON.
+
+## Fechamento 01.2 — 08/12/2026
+Testes permanentes publicados: evaluation-contract.test.mjs (d1d9aa7038bd94455546940003bb879c7af4a354) e validate_contract.py (c4e72e08f46ef23875d9e5076808de8bc0c046c3). Cinco arquivos reconstruídos em ambiente isolado e hashes Git idênticos aos remotos. Node 22.16.0: 6 testes ESM aprovados, zero falhas. Python jsonschema 4.26.0 Draft202012: schema válido, 3 fixtures válidas aceitas e 8 inválidas rejeitadas. Contrato inicial e fronteiras modulares concluídos no escopo 01.2; 2/7 (28,6%). Cópia superficial, snapshot profundo, validação semântica completa e integração UI/persistência permanecem futuras; não aprova coeficientes. Próximo 01.3: importar fontes vigentes com hashes e classificação. HTML, main e bancos intocados.
