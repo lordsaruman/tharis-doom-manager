@@ -1,0 +1,518 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "entries": [
+    {
+      "id": "specific",
+      "category": "precedencia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R01.05",
+          "text": "Regras gerais podem ser alteradas por características, habilidades únicas e efeitos específicos. Texto específico prevalece. Raridade determina probabilidade em pacotes, não poder."
+        }
+      ]
+    },
+    {
+      "id": "cost.floor",
+      "category": "economia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R02.03",
+          "text": "Cartas custam de zero a dez. Redução de custo não torna gratuita uma carta originalmente paga, salvo exceção específica. Não há limite de cartas jogadas além de recursos e demais restrições."
+        }
+      ]
+    },
+    {
+      "id": "lethal.retaliation",
+      "category": "combate",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.05",
+          "text": "Ataque causa dano à Vida do alvo; depois Defesa do alvo causa dano à Vida do atacante, inclusive se o alvo recebeu dano letal. Defesa não reduz dano no combate convencional. Retaliação ilimitada por rodada. Ataque zero pode ser declarado, mas não ativa efeitos que exigem dano positivo."
+        }
+      ]
+    },
+    {
+      "id": "cancel.attack",
+      "category": "combate",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.06",
+          "text": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida."
+        }
+      ]
+    },
+    {
+      "id": "friendly",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R03.07",
+          "text": "Não se pode atacar ou destruir voluntariamente criatura própria por ação convencional; efeitos específicos podem fazê-lo. Castelo normalmente não retalia; pode ser curado."
+        }
+      ]
+    },
+    {
+      "id": "shooter",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.02",
+          "text": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS."
+        }
+      ]
+    },
+    {
+      "id": "stun.passives",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.03",
+          "text": "Impede ação no próximo turno por padrão; duração variável. Retaliação, passivos e efeitos de início de turno permanecem. Reaplicação renova, não acumula. Não afeta castelo."
+        }
+      ]
+    },
+    {
+      "id": "barrier.bypass",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        }
+      ]
+    },
+    {
+      "id": "magic.first",
+      "category": "precedencia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.06",
+          "text": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA."
+        },
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.07",
+          "text": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar."
+        }
+      ]
+    },
+    {
+      "id": "control.charge",
+      "category": "acao",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.08",
+          "text": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual."
+        },
+        {
+          "id": "R04.22",
+          "text": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra."
+        }
+      ]
+    },
+    {
+      "id": "debilitate.silence",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.10",
+          "text": "Ao causar dano positivo por ataque, aplica −1/−1/0 permanente e cumulativo antes da retaliação. Normalmente não por retaliação; aplica a alvos adicionais atingidos. Não afeta castelo. SILENCIAR não remove."
+        },
+        {
+          "id": "R04.29",
+          "text": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem."
+        }
+      ]
+    },
+    {
+      "id": "drain.cap",
+      "category": "combate",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.11",
+          "text": "Cura o atacante pelo dano efetivo causado, sem excesso sobre Vida do alvo; soma alvos secundários. Antes da retaliação, limitado à Vida máxima. Normalmente não funciona por retaliação nem contra castelo."
+        }
+      ]
+    },
+    {
+      "id": "divine.silence",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.12",
+          "text": "Entra com BARREIRA e a restaura a cada turno próprio, sem acumular. Funciona atordoado; SILENCIAR remove ambos. Pode ser temporário."
+        },
+        {
+          "id": "R04.29",
+          "text": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem."
+        }
+      ]
+    },
+    {
+      "id": "evolve",
+      "category": "gatilho",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.13",
+          "text": "Classificador de transformação. Substitui atributos base e características; não mantém dano, mas mantém vínculos e modificadores. Normalmente no início do turno, preservando ação. Não é invocação; original vai ao cemitério sem SACRIFÍCIO ou HERANÇA."
+        }
+      ]
+    },
+    {
+      "id": "strength.levels",
+      "category": "incompatibilidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.14",
+          "text": "Após ataque com dano positivo contra criatura e sobrevivência, ganha +1/+1/0 permanente por alvo. Não por defesa ou ataque ao castelo. SILENCIAR remove bônus. Exclusivo com nível II."
+        },
+        {
+          "id": "R04.15",
+          "text": "Como FORTALECER I, mas +2/+2/0. Níveis futuros possíveis."
+        }
+      ]
+    },
+    {
+      "id": "general.levels",
+      "category": "incompatibilidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        },
+        {
+          "id": "R04.17",
+          "text": "Como GENERAL I, mas +2/+2/0. Níveis futuros possíveis."
+        }
+      ]
+    },
+    {
+      "id": "indomitable",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.20",
+          "text": "Imune a efeitos nocivos de controle, como SILENCIAR, ATORDOAR e CONTROLAR, inclusive de habilidades não mágicas. Não impede dano mágico, DEBILITAR ou destruição mágica direta. Só efeito explicitamente removedor de imunidade pode removê-la."
+        }
+      ]
+    },
+    {
+      "id": "infiltrate",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.21",
+          "text": "Ignora PROTEGIDO, não SOMBRAS ou BASTIÃO. Não elimina retaliação."
+        }
+      ]
+    },
+    {
+      "id": "charge.recovery",
+      "category": "acao",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.22",
+          "text": "Permite agir no turno de invocação, inclusive ataque, habilidade, movimento ou troca, respeitando uma ação natural. Funciona com CONVOCAR; não com recuperação do cemitério. Concessão após invocação permite agir. Agir em SOMBRAS remove a condição conforme regra."
+        }
+      ]
+    },
+    {
+      "id": "multi.targets",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.23",
+          "text": "Ataca alvos adicionais conforme quantidade, seleção e dano definidos pela carta. Só alvo primário retalia. Respeita proteções, não atinge SOMBRAS; pode atingir castelo como secundário. Características de ataque aplicam-se aos alvos; aliados apenas quando permitido."
+        }
+      ]
+    },
+    {
+      "id": "multi.levels",
+      "category": "incompatibilidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        },
+        {
+          "id": "R04.25",
+          "text": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta."
+        }
+      ]
+    },
+    {
+      "id": "multi.shooter",
+      "category": "limite",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        },
+        {
+          "id": "R04.25",
+          "text": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta."
+        },
+        {
+          "id": "R04.02",
+          "text": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS."
+        }
+      ]
+    },
+    {
+      "id": "regen.last",
+      "category": "precedencia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.27",
+          "text": "Último efeito de início do turno: cura integral até Vida máxima modificada. Funciona atordoado; pode ser bloqueada temporariamente. Não restaura outras propriedades."
+        }
+      ]
+    },
+    {
+      "id": "banish",
+      "category": "gatilho",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.03",
+          "text": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar."
+        },
+        {
+          "id": "R04.19",
+          "text": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO."
+        },
+        {
+          "id": "R04.28",
+          "text": "Efeito obrigatório na destruição, após retaliação; qualquer controlador pode causar a morte. Pode exigir custo específico. Pode disparar novamente após recuperação. Não dispara por remoção sem destruição ou BANIMENTO; SILENCIAR impede."
+        },
+        {
+          "id": "R06.04",
+          "text": "Cada criatura aliada ou inimiga destruída gera um acúmulo, máximo dez. Dois acúmulos equivalem a um suprimento para invocar criatura. Pagamento integral por um único recurso, sem mistura. Banimento não gera acúmulo; destruição do altar perde todos. Custo máximo pagável pelo altar padrão: cinco."
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "category": "imunidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R04.29",
+          "text": "Remove permanentemente características, habilidades, estados negativos e modificadores anteriores, exceto DEBILITAR; itens e magias vinculados vão ao cemitério. Novas características podem ser concedidas. Recuperação restaura originais. Normalmente não afeta castelos ou construções; instâncias básicas da guarnição permanecem."
+        },
+        {
+          "id": "R07.06",
+          "text": "Guardião pode ser atacado em qualquer instância, respeitando BASTIÃO e outras restrições. Proteção contra magias e habilidades direcionadas ao castelo depende de capacidades específicas. ATORDOAR mantém instância, impede troca. SILENCIAR mantém instâncias básicas e remove especialização."
+        },
+        {
+          "id": "R06.02",
+          "text": "Itens e magias permanentes econômicos, globais ou estruturais ocupam área independente, não consomem espaços de construção ou magia rápida. Remoção por efeitos específicos; SILENCIAR convencional não remove. Duração e acumulação conforme carta; limite global ainda aberto."
+        }
+      ]
+    },
+    {
+      "id": "shadows",
+      "category": "alvos",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "quickspell",
+      "category": "precedencia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.04",
+          "text": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo."
+        },
+        {
+          "id": "R05.05",
+          "text": "Respostas de magia rápida resolvem na ordem de ativação (FIFO). Efeitos simultâneos dão prioridade ao jogador ativo; cada jogador escolhe ordem dos próprios efeitos simultâneos, salvo regra específica."
+        }
+      ]
+    },
+    {
+      "id": "grant",
+      "category": "incompatibilidade",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R05.06",
+          "text": "Características podem ser concedidas temporariamente; mesma característica não acumula, salvo regra expressa. Parâmetros numéricos e texto específico são permitidos. Distinguir classificadores de efeitos padronizados."
+        }
+      ]
+    },
+    {
+      "id": "altar",
+      "category": "economia",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R06.04",
+          "text": "Cada criatura aliada ou inimiga destruída gera um acúmulo, máximo dez. Dois acúmulos equivalem a um suprimento para invocar criatura. Pagamento integral por um único recurso, sem mistura. Banimento não gera acúmulo; destruição do altar perde todos. Custo máximo pagável pelo altar padrão: cinco."
+        }
+      ]
+    },
+    {
+      "id": "garrison",
+      "category": "acao",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R07.01",
+          "text": "Um espaço adicional, qualquer criatura pode ocupar. Invocação direta permitida. Transferência entre campo e guarnição consome ação. Sem ataques ofensivos, SOMBRAS ou bônus de fileira GENERAL; passivos, vínculos e retaliação preservados."
+        },
+        {
+          "id": "R07.02",
+          "text": "Uma ativa por vez. Escolha gratuita ao posicionar; troca consome ação natural e somente no turno próprio. Futuras cartas e castelos podem desbloquear novas instâncias."
+        },
+        {
+          "id": "R07.06",
+          "text": "Guardião pode ser atacado em qualquer instância, respeitando BASTIÃO e outras restrições. Proteção contra magias e habilidades direcionadas ao castelo depende de capacidades específicas. ATORDOAR mantém instância, impede troca. SILENCIAR mantém instâncias básicas e remove especialização."
+        }
+      ]
+    },
+    {
+      "id": "guardian.xp",
+      "category": "gatilho",
+      "classification": "indice_tecnico_proposto",
+      "ruleEvidence": [
+        {
+          "id": "R07.07",
+          "text": "GUARDIÃO possui três níveis durante a partida: I inicial, II com 3 XP, III com 6 XP. Gatilhos de XP e benefícios definidos na carta. Saída da guarnição mantém XP e suspende benefícios exclusivos; retorno reativa. Destruição e recuperação reiniciam XP; nova partida reinicia progressão."
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "ref": "magic.first",
+      "input": "Magia nociva com dano contra portador de ambas barreiras",
+      "expected": "BARREIRA MÁGICA consumida antes de BARREIRA",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "control.charge",
+      "input": "Criatura com INVESTIDA controlada neste turno",
+      "expected": "Não age no turno da transferência",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "debilitate.silence",
+      "input": "Silenciar criatura debilitada",
+      "expected": "DEBILITAR permanece",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "evolve",
+      "input": "Transformação com HERANÇA e SACRIFÍCIO",
+      "expected": "Não dispara esses efeitos",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "banish",
+      "input": "Banir criatura com HERANÇA e SACRIFÍCIO",
+      "expected": "Sem gatilhos de destruição ou acúmulo no altar",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "multi.levels",
+      "input": "Conceder ambos níveis de MULT-ATAQUE",
+      "expected": "Níveis exclusivos; procedimento de resolução não definido",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "stun.passives",
+      "input": "Atordoar criatura com REGENERAÇÃO",
+      "expected": "Regeneração e retaliação permanecem",
+      "status": "proposto_nao_executado"
+    },
+    {
+      "ref": "charge.recovery",
+      "input": "Recuperar criatura do cemitério com INVESTIDA",
+      "expected": "INVESTIDA não permite ação imediata por recuperação",
+      "status": "proposto_nao_executado"
+    }
+  ],
+  "divergences": [
+    {
+      "id": "D04",
+      "estado": "divergente",
+      "mudanca": "MULT-ALVOS aliados",
+      "fonte": "Q4.132 vs R04.23"
+    }
+  ],
+  "pending": [
+    {
+      "id": "P01",
+      "status": "pendente",
+      "texto": "Compensação do primeiro/segundo jogador: testar primeira compra omitida ou suprimento adicional ao segundo; nenhuma opção aprovada."
+    },
+    {
+      "id": "P02",
+      "status": "pendente",
+      "texto": "Vida inicial e função da Defesa dos castelos; expansão de posições além do padrão; custo de habilidades de castelo."
+    },
+    {
+      "id": "P03",
+      "status": "pendente",
+      "texto": "Ordem detalhada de destruições simultâneas e conflitos entre gatilhos de ambos os jogadores além da prioridade geral."
+    },
+    {
+      "id": "P04",
+      "status": "pendente",
+      "texto": "Limites globais de vínculos permanentes, custo do altar, parâmetros e coeficientes de poder; modos de jogo futuros."
+    },
+    {
+      "id": "P05",
+      "status": "pendente",
+      "texto": "Interações ainda não especificadas: XP após silêncio/controle/evolução, ordem de múltiplas proteções do castelo, detalhes de BANIMENTO de cartas vinculadas. Não presumir resolução."
+    },
+    {
+      "id": "P06",
+      "status": "pendente",
+      "texto": "Auditar cartas com MULT-ATAQUE individualmente para nível I ou II; migrar SACAR para ARMAR; criar cartas que concedam ou removam INDOMÁVEL. Nenhuma migração realizada neste documento."
+    }
+  ],
+  "policy": "Índice descritivo, não algoritmo de precedência. D04 segue texto operacional V4.5 até decisão. Não resolver conflitos de concessão, imunidades ou simultaneidade sem fonte. Sem migração automática."
+}
