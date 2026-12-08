@@ -61,7 +61,7 @@
         {
           "id": "02.3",
           "title": "Eventos e gatilhos",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "02.4",
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.3",
+  "next": "02.4",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
@@ -744,6 +744,7 @@
     "CHANGELOG.md": "f0ce592dc2f9024b21e7911c44ad978632e5a15c",
     "COMPATIBILITY.md": "12e7fe8d6827a1c09e0170e50d63e5ab0ebc5dba",
     "trait-profiles-v4.5.json": "73844db75d9d31f0db9dd60dba2f478430efd8a3",
-    "conditions-v4.5.json": "856b256dc7354b5559f92c34e6411dbec3230163"
+    "conditions-v4.5.json": "856b256dc7354b5559f92c34e6411dbec3230163",
+    "events-v4.5.json": "93f924b3ffc7a745df103f9d151d1d611dbd54e2"
   }
 }
