@@ -183,3 +183,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.9 intenção: HEAD 53e73b95bca80fbf81a060626e9767a472ddb0df conferido. Importar projeção mecânica de cards Supabase somente SELECT, sem imagens ou dados de usuários; preservar texto e IDs, sem migração.
 
 02.9 falha anterior: parser de retorno SQL; retomar em lotes de 8 para evitar truncamento. Contagem SELECT confirmada 47.
+
+02.9 snapshot publicado: 47 cartas, 5 verificações aprovadas, 9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5. Leitura paginada não atômica; classificação e paridade local pendentes. Sem escrita Supabase.
