@@ -1,0 +1,40 @@
+{
+  "registryVersion": "0.1",
+  "sourceArchive": {
+    "version": "0.2",
+    "manifest": "docs/balance/sources/v0.2/MANIFEST.json"
+  },
+  "rules": {
+    "version": "4.5",
+    "status": "operational_reference",
+    "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+    "decisionLog": "docs/balance/sources/v0.2/13_Registro_Decisoes.json"
+  },
+  "matrix": {
+    "version": "0.2-experimental",
+    "status": "experimental_suspensa_para_calibracao",
+    "source": "docs/balance/sources/v0.2/03_Matriz_Poder.json",
+    "implementedComponents": [
+      "PB"
+    ],
+    "uncomputedComponents": [
+      "PC",
+      "PH",
+      "PS",
+      "PE",
+      "PL",
+      "PT"
+    ],
+    "officialCostWrite": false
+  },
+  "contract": {
+    "version": "0.1",
+    "schema": "data/balance/contracts/evaluation-v0.1.schema.json"
+  },
+  "policy": {
+    "preservePreviousVersions": true,
+    "approvalRequiredForRuleChanges": true,
+    "approvalRequiredForCoefficientRelease": true,
+    "unknownIsNotZero": true
+  }
+}
