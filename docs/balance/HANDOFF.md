@@ -86,3 +86,6 @@ Etapa 01.1 concluída no escopo da auditoria de entrada ativa; ARCHITECTURE.md c
 HEAD b30524ac879fb4f303fe5bee3bc768d8f47521d9 conferido. Índice, especificação e manual de balanceamento reabertos. Intenção: publicar contrato JSON v0.1 de envelope de avaliação, independente de persistência, compatível com saída PB atual, sem alterar HTML. Testar casos válidos e inválidos; não definir estruturas mecânicas ainda desconhecidas.
 
 Contrato inicial publicado f4382924affe766fbd8775c8cbb1c43ca60a124a; releitura true. Schema estrutural permissivo para extensões; não valida coerência entre versões, fórmulas ou regras de outros tipos. Validação formal e fixtures pendentes; 01.2 permanece em andamento, 1/7 concluída. Nenhuma alteração funcional. Próximo: testes de contrato e integração não destrutiva.
+
+## Validação 01.2
+HEAD abf0d2acafe254657618a9ef2ae65560e11553d3 conferido. Intenção: testar envelope e coerência de versões com motor atual, sem alterar interface. Fontes índice, especificação e balanceamento consultadas. Validação estrutural separada da semântica.
