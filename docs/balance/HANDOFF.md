@@ -181,3 +181,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.8 concluída documentalmente: 32 registros de exceções, 8 cenários propostos, 8 verificações estruturais aprovadas. exceptions-v4.5.json 4fe4a1cc826bb69a1e7c86028ade0e368febdfc6. D04 e P01–P06 preservadas; sem motor ou resolução de conflitos novos. 15/132; próximo 02.9 importação de habilidades da Biblioteca.
 
 02.9 intenção: HEAD 53e73b95bca80fbf81a060626e9767a472ddb0df conferido. Importar projeção mecânica de cards Supabase somente SELECT, sem imagens ou dados de usuários; preservar texto e IDs, sem migração.
+
+02.9 falha anterior: parser de retorno SQL; retomar em lotes de 8 para evitar truncamento. Contagem SELECT confirmada 47.
