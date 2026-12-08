@@ -131,3 +131,6 @@ HEAD a83c800c15a7485d469166d2f1209208be6d9b77 conferido; cinco registros planeja
 HEAD 113b1600d401764e4c9a5d2dd4eb1e48d8807c21 conferido. Auditar compatibilidade estática, roundtrip gerador e preservação de dados em fixtures, sem gravar HTML ou banco. Legado divergente permanece protegido.
 
 01.7 auditoria inicial: 11 verificações isoladas aprovadas; COMPATIBILITY.md f031bd72fa7cd3d9089335dc855c111bb7c9429b conferido. HTMLs intactos. Legado rejeitado pelo gerador como esperado; consumidores residuais não identificados. Testes reais de leitura/gravação e regressão não executados. 01.7 em andamento, 6/7; próximo consolidar critérios e verificar consumidores do legado antes do fechamento.
+
+## 01.7 — continuidade
+HEAD 5168edd69578e4b5117a772d673b908f94d4e12c conferido. Tentativa de árvore recursiva via GitHub fetch rejeitada HTTP 400 (invalid repository path). Investigar listagem alternativa; não afirmar ausência de consumidores sem evidência.
