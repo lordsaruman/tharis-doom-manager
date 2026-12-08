@@ -161,3 +161,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.4 intenção: HEAD 2a911684842775eb42cceef0b0a01629d2b7689a conferido. Estruturar alvos e restrições com evidência V4.5, separar elegibilidade e resolução, preservar D04/P05.
 
 02.4 tentativa inicial interrompida: contagem esperada de registros de resolução incorreta (6 em vez de 7). Nenhum catálogo publicado. Corrigir teste e repetir.
+
+02.4 concluída no escopo documental: 19 registros com texto original, 10 campos propostos sem defaults, 6 verificações estruturais aprovadas após correção da contagem. targets-v4.5.json 5816ae409c241872c67ddf341cd0ab61b78aabfa. D04/P05 preservadas. Sem validador executável. 11/132; próximo 02.5 efeitos duração frequência.
