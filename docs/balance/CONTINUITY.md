@@ -1,0 +1,17 @@
+# Protocolo obrigatório de continuidade — Balanceamento
+Aprovado pelo responsável em 08/12/2026. Escopo: Forja do Mestre e motor de balanceamento, com portabilidade futura para Supabase.
+## Retomada
+1. Ler AGENTS.md, docs/balance/HANDOFF.md e este arquivo; consultar ROADMAP.md, STATUS.json, DECISIONS.md, BLOCKERS.md, TEST_REPORT.md, ARCHITECTURE.md e CHANGELOG.md quando existentes. Não presumir que arquivos planejados já existem.
+2. Consultar fontes vigentes do projeto (Base de Consulta v0.2 e documentos temáticos). Bíblia original exclusivamente histórica.
+3. Conferir HEAD da branch preview/ajustes-gerenciador, commits posteriores ao checkpoint e conteúdo efetivo dos arquivos. Não confiar apenas no histórico do chat.
+4. Identificar última atividade concluída, atividade em andamento, testes pendentes e próxima ação. Retomar sem repetir trabalho comprovado.
+## Durante o trabalho
+Antes de cada unidade de alteração, registrar intenção e estado em HANDOFF.md. Após cada commit ou tentativa relevante, registrar SHA, arquivos, resultados de testes efetivamente executados, impedimentos, próxima ação e estado. Se houver interrupção entre commit e checkpoint, reconciliar histórico Git antes de continuar. Não marcar como concluído sem evidência. Não sobrescrever trabalho alheio. Não alterar main nem Supabase de produção sem autorização específica.
+## Restrições
+Motor puro e modular; adaptadores de persistência separados; contratos JSON versionados; preservar IDs e campos desconhecidos; validação de permissões no servidor e RLS na futura migração. Coeficientes experimentais não são regras oficiais; ausência de avaliação não equivale a zero.
+## Estado inicial
+Etapa 00 parcialmente homologada. HANDOFF.md contém checkpoint inicial. Os demais registros planejados devem ser criados incrementalmente e não são declarados existentes por este protocolo.
+## Comando de retomada
+Retome o desenvolvimento da Forja do Mestre seguindo docs/balance/CONTINUITY.md e HANDOFF.md na branch preview/ajustes-gerenciador. Confira commits e fontes vigentes, recupere o progresso e execute a próxima atividade pendente sem repetir etapas concluídas.
+## Limite
+Este protocolo reduz perda de contexto, mas não garante acesso futuro ao conector, execução ininterrupta ou recuperação de alterações nunca gravadas. Se o acesso falhar, informar o impedimento e solicitar os registros necessários.
