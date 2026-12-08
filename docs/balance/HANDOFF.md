@@ -169,3 +169,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.5 concluída no escopo documental: 20 efeitos, 7 durações, 7 frequências, 7 padrões de acumulação, 11 parâmetros nulos; 7 verificações estruturais aprovadas. effects-v4.5.json 7e9894fc34881ae0b74586af899cea2cc6fecb2f. D05/P03/P04/P05 preservadas. Sem motor executável ou coeficientes. 12/132; próximo 02.6 combate e posicionamento.
 
 02.6 intenção: HEAD be3b941a9414387744e373974507b6b3aca164ab conferido; publicar catálogo documental de combate e posicionamento, sem motor executável.
+
+02.6 concluída documentalmente: 34 regras, 7 cenários propostos, 7 verificações estruturais aprovadas; combat-v4.5.json 15ad8533af8fe1aaf4d53c8ee6a1ad8930556bc7. P02/P03/P05/D04 preservadas. Sem execução de combate. 13/132; próximo 02.7 economia.
