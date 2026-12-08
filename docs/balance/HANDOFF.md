@@ -177,3 +177,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.7 concluída documentalmente: 16 regras, curva natural 13 rodadas, 8 cenários propostos, 9 verificações estruturais/aritméticas aprovadas. economy-v4.5.json ec3a9441134f0199b7dd32bfb3f403cfb41523d9. P01/P02/P04/D05 preservadas; sem motor, coeficientes ou alterações de economia real. 14/132; próximo 02.8 exceções.
 
 02.8 intenção: HEAD f89ba3ebd15c06c2fe7a60940f4232d1813c2b86 conferido; indexar exceções e conflitos sem criar precedência global.
+
+02.8 concluída documentalmente: 32 registros de exceções, 8 cenários propostos, 8 verificações estruturais aprovadas. exceptions-v4.5.json 4fe4a1cc826bb69a1e7c86028ade0e368febdfc6. D04 e P01–P06 preservadas; sem motor ou resolução de conflitos novos. 15/132; próximo 02.9 importação de habilidades da Biblioteca.
