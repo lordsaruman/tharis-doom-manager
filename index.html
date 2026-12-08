@@ -3729,7 +3729,7 @@ function drawCreatureCard(canvas,c){
   stat(c.defense,.890-2/408,.947-5/771,.105);
   ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   ctx.fillStyle=creatureTextColor;ctx.font='normal '+(w*.050)+'px Georgia';
-  ctx.fillText(String(c.name||'NOVA CARTA').toUpperCase(),w*.5,h*(.622+(+c.nameOffsetY||0)),w*.79);
+  ctx.fillText(String(c.name||'NOVA CARTA').toUpperCase(),w*.5,h*(.622-4/771+(+c.nameOffsetY||0)),w*.79);
   if(c.trait)drawRichText(c.trait,w*.5,h*.691,w*.72,h*.034,w*.5*.060,w*.5*.052,h*.027,creatureTextColor);
   // Habilidades: painel central claro, com margens internas e parágrafos preservados.
   const abilityTop=h*(.718+(+c.effectOffsetY||0)),abilityBottom=h*(.850+(+c.effectOffsetY||0));
