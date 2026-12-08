@@ -1,6 +1,6 @@
 # Relatório de homologação — Etapa 00
 
-Estado: 11/13 critérios; homologação parcial.
+Estado: 12/13 critérios; aguardando homologação explícita.
 
 ## Evidências
 - Motor, adaptador e apresentação: testes isolados registrados no HANDOFF.md, com versões e limitações por execução.
@@ -18,3 +18,6 @@ PB experimental, pesos 1:1:1; outros componentes não avaliados. Sem alteração
 
 ## Identificação do servidor local
 server.js fornecido pelo responsável e inspecionado sem execução; node --check aprovado. Raiz Gerenciador relativa ao diretório Servidor; rota / serve index.html. BAT anterior estabelece D:\TharisDoom. Tharis Sync baixa exclusivamente index.html da branch preview/ajustes-gerenciador, com validação de hash e backup; MIME .mjs suportado. Ausência de módulos locais é hipótese para falha anterior, não comprovada. Identificação física por configuração e testes humanos anteriores: 11/13 critérios. Hash da cópia local não medido. Restam verificação de navegação e dependências no ambiente real e homologação explícita. Próximo: usuário consultar /health e /api/sync/status e confirmar navegação Biblioteca, Glossário e Desenvolvimento sem gravar dados. Nenhuma alteração funcional, servidor não iniciado, banco e Supabase intocados.
+
+## Diagnósticos finais — 08/12/2026
+Capturas do responsável: /health status ok, managerPresent true, SQLite 3.54.1, cardWriteApi e cardArtApi true; /api/sync/status unchanged, checkedAt 2026-12-08T21:56:41.367Z. Cinco itens da lista de verificação marcados pelo responsável, incluindo navegação Biblioteca, Glossário e Desenvolvimento (declaração via checklist, não teste automatizado). Critério de execução integral limitado ao escopo de navegação e diagnósticos acordado: aprovado. 12/13 critérios. Homologação explícita ainda pendente; não iniciar etapa 01 até autorização. APIs habilitadas não comprovam gravação real; nenhuma alteração funcional ou de banco. HEAD anterior 48dd57d7d859c37d4a5845b2a5b5bceab87364ec.
