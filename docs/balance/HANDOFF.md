@@ -147,3 +147,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.1: trait-profiles-v4.5.json 2c358c0f5f622f6dfe15bfad77e4d6f4711eefea; 29 perfis e 29 cenários propostos, cinco verificações estruturais aprovadas, releitura true. Interações, contrajogo e risco ainda nulos; testes de combate não executados. Próximo completar revisão desses campos. 7/132.
 
 02.1 revisão: HEAD 072d391e87d95f32e5edbe966118b1eaf8de7e5d conferido; completar interações, contrajogo e riscos como hipóteses rastreáveis, sem coeficientes.
+
+02.1 concluída no escopo de catálogo preliminar: 29 perfis com interações, contrajogo e risco como análises propostas; 4 verificações estruturais aprovadas; 73844db75d9d31f0db9dd60dba2f478430efd8a3. STATUS 5b3f5700d8ba79510d37b717d375e85da8d74f30. 8/132; próximo 02.2 condições. Cenários não executados, riscos não calibrados, divergência MULT-ALVOS preservada. Sem alteração funcional.
