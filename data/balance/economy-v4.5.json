@@ -1,0 +1,310 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "analysisSource": "docs/balance/sources/v0.2/09_Economia.md",
+  "entries": [
+    {
+      "id": "R01.03",
+      "name": "Mão",
+      "ruleText": "Cinco cartas iniciais; compra de uma carta por rodada, como regra geral. Limite de dez cartas na mão. Com mão cheia ou baralho vazio, não ocorre compra normal.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R01.05",
+      "name": "Exceções",
+      "ruleText": "Regras gerais podem ser alteradas por características, habilidades únicas e efeitos específicos. Texto específico prevalece. Raridade determina probabilidade em pacotes, não poder.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R02.01",
+      "name": "Rodada",
+      "ruleText": "Uma rodada contém um turno completo de cada jogador. Meta de duração: aproximadamente 13 rodadas, não limite obrigatório.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R02.02",
+      "name": "Suprimentos",
+      "ruleText": "Capacidade e geração naturais iguais ao número da rodada, limitadas a dez. Restauração integral no início do próprio turno; saldo não gasto permanece disponível durante o turno adversário até o próximo turno próprio.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R02.03",
+      "name": "Custos",
+      "ruleText": "Cartas custam de zero a dez. Redução de custo não torna gratuita uma carta originalmente paga, salvo exceção específica. Não há limite de cartas jogadas além de recursos e demais restrições.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R02.04",
+      "name": "Ações",
+      "ruleText": "Criatura normalmente só age a partir do próximo turno próprio. Uma ação natural: ataque, movimento ou habilidade que a consuma. Habilidades podem exigir suprimentos; múltiplas ativações e ações extras dependem do efeito. Sem ações disponíveis, passagem automática.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.01",
+      "name": "ARMAR",
+      "ruleText": "Antigo SACAR. Na entrada em campo, obtém item do baralho para a mão; quantidade conforme carta. Mão cheia: item vai ao cemitério.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.09",
+      "name": "CONVOCAR",
+      "ruleText": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.19",
+      "name": "HERANÇA",
+      "ruleText": "Na destruição, obtém item conforme fonte, quantidade e seleção definidas pela carta; normalmente item específico. Vai à mão; se cheia, ao cemitério. Sem item disponível, nada ocorre. Compatível com SACRIFÍCIO; não dispara por BANIMENTO.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R04.26",
+      "name": "REABASTECER",
+      "ruleText": "Parâmetro numérico N aumenta capacidade e geração em N, inclusive acima de dez. Fontes acumulam. Normalmente no início do turno enquanto fonte ativa; pode ser imediato se especificado. Destruição interrompe geração futura; funciona atordoado.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.03",
+      "name": "BANIMENTO / BANIDO",
+      "ruleText": "BANIMENTO é mecânica rara que retira criatura da partida sem enviá-la ao cemitério ou disparar efeitos de destruição. BANIDO é a condição resultante. Não gera acúmulos no altar.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R05.04",
+      "name": "Magia rápida",
+      "ruleText": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R06.02",
+      "name": "Vínculos ao castelo",
+      "ruleText": "Itens e magias permanentes econômicos, globais ou estruturais ocupam área independente, não consomem espaços de construção ou magia rápida. Remoção por efeitos específicos; SILENCIAR convencional não remove. Duração e acumulação conforme carta; limite global ainda aberto.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R06.03",
+      "name": "Construções",
+      "ruleText": "Dois espaços padrão no castelo. Normalmente sem atributos, efeitos exclusivos, funcionam a partir da próxima rodada. Duplicatas permitidas exceto únicas. Podem ser removidas por efeitos; remoção voluntária normalmente não permitida.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R06.04",
+      "name": "Altar de Sacrifícios",
+      "ruleText": "Cada criatura aliada ou inimiga destruída gera um acúmulo, máximo dez. Dois acúmulos equivalem a um suprimento para invocar criatura. Pagamento integral por um único recurso, sem mistura. Banimento não gera acúmulo; destruição do altar perde todos. Custo máximo pagável pelo altar padrão: cinco.",
+      "status": "aprovado"
+    },
+    {
+      "id": "R06.05",
+      "name": "Castelos",
+      "ruleText": "Podem variar Vida, características, habilidades, espaços e capacidades. Habilidades ativas podem consumir suprimentos. Castelos personalizáveis e adquiríveis; escala de avaliação própria. Defesa e valores iniciais ainda não definidos.",
+      "status": "aprovado"
+    }
+  ],
+  "naturalCurve": {
+    "status": "derivacao_aritmetica",
+    "notAccumulatedBalance": true,
+    "rows": [
+      {
+        "round": 1,
+        "naturalCapacity": 1,
+        "potentialCumulative": 1
+      },
+      {
+        "round": 2,
+        "naturalCapacity": 2,
+        "potentialCumulative": 3
+      },
+      {
+        "round": 3,
+        "naturalCapacity": 3,
+        "potentialCumulative": 6
+      },
+      {
+        "round": 4,
+        "naturalCapacity": 4,
+        "potentialCumulative": 10
+      },
+      {
+        "round": 5,
+        "naturalCapacity": 5,
+        "potentialCumulative": 15
+      },
+      {
+        "round": 6,
+        "naturalCapacity": 6,
+        "potentialCumulative": 21
+      },
+      {
+        "round": 7,
+        "naturalCapacity": 7,
+        "potentialCumulative": 28
+      },
+      {
+        "round": 8,
+        "naturalCapacity": 8,
+        "potentialCumulative": 36
+      },
+      {
+        "round": 9,
+        "naturalCapacity": 9,
+        "potentialCumulative": 45
+      },
+      {
+        "round": 10,
+        "naturalCapacity": 10,
+        "potentialCumulative": 55
+      },
+      {
+        "round": 11,
+        "naturalCapacity": 10,
+        "potentialCumulative": 65
+      },
+      {
+        "round": 12,
+        "naturalCapacity": 10,
+        "potentialCumulative": 75
+      },
+      {
+        "round": 13,
+        "naturalCapacity": 10,
+        "potentialCumulative": 85
+      }
+    ]
+  },
+  "altar": {
+    "maxStacks": 10,
+    "stacksPerSupply": 2,
+    "maxPayment": 5,
+    "installationCost": null,
+    "mixedPayment": false,
+    "ref": "R06.04"
+  },
+  "metrics": [
+    "suprimentos gastos",
+    "desperdício",
+    "rodada de instalação",
+    "invocações antecipadas",
+    "ocupação",
+    "duração mediana",
+    "dano ao castelo por rodada",
+    "tempo até primeira ameaça"
+  ],
+  "scenarios": [
+    {
+      "id": "natural-cap",
+      "ref": "R02.02",
+      "input": {
+        "round": 11
+      },
+      "expected": {
+        "capacity": 10,
+        "generation": 10
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "replenish",
+      "ref": "R04.26",
+      "input": {
+        "round": 10,
+        "activeBonuses": [
+          2,
+          1
+        ]
+      },
+      "expected": {
+        "capacity": 13,
+        "generation": 13
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "altar-cap",
+      "ref": "R06.04",
+      "input": {
+        "stacks": 9,
+        "eligibleDestructions": 2
+      },
+      "expected": {
+        "stacks": 10
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "altar-pay",
+      "ref": "R06.04",
+      "input": {
+        "stacks": 10,
+        "creatureCost": 5
+      },
+      "expected": {
+        "remainingStacks": 0
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "altar-mix",
+      "ref": "R06.04",
+      "input": {
+        "stacks": 8,
+        "supplies": 1,
+        "creatureCost": 5
+      },
+      "expected": {
+        "mixedPaymentAllowed": false
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "banish",
+      "ref": "R05.03",
+      "input": {
+        "stacks": 3,
+        "banishments": 1
+      },
+      "expected": {
+        "stacks": 3
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "cost-floor",
+      "ref": "R02.03",
+      "input": {
+        "originalCost": 1,
+        "reduction": 1,
+        "explicitException": false
+      },
+      "expected": {
+        "minimumCost": 1
+      },
+      "status": "proposto_nao_executado"
+    },
+    {
+      "id": "reserve",
+      "ref": "R02.02",
+      "input": {
+        "round": 4,
+        "spent": 2
+      },
+      "expected": {
+        "availableDuringEnemyTurn": 2
+      },
+      "status": "proposto_nao_executado"
+    }
+  ],
+  "pending": [
+    "P01",
+    "P02",
+    "P04",
+    "D05"
+  ],
+  "powerCoefficient": null,
+  "collectionEconomy": {
+    "separate": true,
+    "prices": null,
+    "probabilities": null
+  },
+  "policy": "Regras específicas prevalecem. Curva natural é potencial por jogador, não saldo ou gasto. Métricas são propostas de análise. Sem execução de partida."
+}
