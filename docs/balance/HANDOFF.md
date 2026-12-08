@@ -89,3 +89,5 @@ Contrato inicial publicado f4382924affe766fbd8775c8cbb1c43ca60a124a; releitura t
 
 ## Validação 01.2
 HEAD abf0d2acafe254657618a9ef2ae65560e11553d3 conferido. Intenção: testar envelope e coerência de versões com motor atual, sem alterar interface. Fontes índice, especificação e balanceamento consultadas. Validação estrutural separada da semântica.
+
+Builder evaluation-contract.mjs publicado 6ad75784ba7703c7f4d0840640953c929d8a1e75; releitura true. 11 verificações JS isoladas aprovadas usando fonte real do motor e builder (imports/exports removidos para execução). Não equivale a teste ESM Node ou validação JSON Schema formal. Preserva campos por cópia superficial; não é snapshot profundo. Próximo: fixtures e validação formal, testes persistentes. 01.2 em andamento, 1/7. HTML e banco intocados.
