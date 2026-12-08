@@ -107,3 +107,6 @@ Manifesto publicado 2218c59c4473f9ae5f7f20ad508a65628d072c74 e conferido. ZIP lo
 Upload confirmado; HEAD b7f4ce7f342683293acda689a64170c6ce9e3f35. 16/16 textos remotos recuperados, SHA-256 UTF-8 idênticos ao manifesto original; implementação SHA-256 conferida com vetor abc; JSON parse aprovado para todos os JSON. Manifesto atualizado commit 41abf8e1a9f0a4cb71165b21fcf89456d0fac07b. 3/7 concluídas. Início 01.4: registrar versões de regras, matriz histórica e motor experimental separadamente, sem modificar coeficientes ou interface.
 
 01.4: versions.json publicado 01973dd650159012ef1506d222136cd20403fb5f; releitura idêntica. Registro separa versão operacional V4.5, matriz experimental suspensa, contrato 0.1 e arquivo fonte 0.2. Registro declarativo, ainda não consumido pelo motor; validação de referências e política de evolução pendentes. 3/7 (42,9%). Próximo: conferir referências, coerência com motor e classificar informações 01.5. Nenhuma alteração de interface ou banco.
+
+## Validação 01.4 e início 01.5
+HEAD 1dcd36a7ef65a4fae6f49f98dcc386d629de3a49 conferido. Validar referências e coerência do registro com fontes e motor; publicar política de evolução e classificação inicial rastreável a D01–D05/P01–P06. Sem alteração funcional.
