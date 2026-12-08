@@ -114,3 +114,6 @@ HEAD 1dcd36a7ef65a4fae6f49f98dcc386d629de3a49 conferido. Validar referências e 
 01.4 concluída: 8 verificações isoladas aprovadas; VERSION_POLICY.md 555c0cd1ba42ee7bc06100de1d6c2374c12e9e4b. 4/7. Registro declarativo, sem enforcement em persistência. Próximo 01.5: catálogo inicial de estados.
 
 01.5: knowledge-status.json publicado af372e4aa3938800673e0d4fb2fcb9587e8b1f9d; 5 verificações estruturais aprovadas, 16 entradas (3 aprovadas, 1 experimental, 1 divergente, 11 pendentes, 0 inferidas). IDs AD-1–5 técnicos para pendências adicionais, sem nova decisão normativa. Classificação inicial não cobre todas as regras; revisão de auditoria focal e política de consumo pendentes. 4/7 (57,1%). Próximo: completar 01.5 com auditoria e iniciar roadmap. HTML e bancos preservados.
+
+## Fechamento 01.5 — intenção
+HEAD f1c259d8ce38858fd0093eb00727c88beabe3161 conferido. Separar estado de auditoria de autoridade normativa; indexar integralmente auditoria focal sem promover regras parcialmente confirmadas ou a rastrear. Publicar política de consumo e verificar referências ao manual.
