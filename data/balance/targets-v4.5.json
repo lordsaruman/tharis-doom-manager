@@ -1,0 +1,266 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json",
+  "status": "catalogo_descritivo",
+  "entries": [
+    {
+      "id": "attack.enemy",
+      "name": "Ataque convencional",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R03.02",
+          "text": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica."
+        },
+        {
+          "id": "R03.07",
+          "text": "Não se pode atacar ou destruir voluntariamente criatura própria por ação convencional; efeitos específicos podem fazê-lo. Castelo normalmente não retalia; pode ser curado."
+        }
+      ]
+    },
+    {
+      "id": "position.range",
+      "name": "Alcance",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R03.02",
+          "text": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica."
+        }
+      ]
+    },
+    {
+      "id": "shadows",
+      "name": "SOMBRAS",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R05.01",
+          "text": "Toda criatura invocada na retaguarda recebe SOMBRAS até início do próximo turno próprio, mesmo sem aliado à frente. Não pode ser alvo de ataques, magias ou habilidades. Perde ao atacar ou ativar habilidade, salvo exceção. Movimento posterior não concede SOMBRAS; guarnição não recebe."
+        }
+      ]
+    },
+    {
+      "id": "protected",
+      "name": "PROTEGIDO",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R05.02",
+          "text": "Criatura na retaguarda com aliado diretamente à frente não pode ser alvo de ataque convencional; INFILTRAR ignora. ATIRADOR não ignora."
+        },
+        {
+          "id": "R04.21",
+          "text": "Ignora PROTEGIDO, não SOMBRAS ou BASTIÃO. Não elimina retaliação."
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "BASTIÃO",
+      "stage": "prioridade",
+      "ruleEvidence": [
+        {
+          "id": "R04.07",
+          "text": "Ativo somente na vanguarda. Deve ser atacado antes de outras criaturas ou castelo, inclusive alvos secundários; entre vários, atacante escolhe. Atordoamento não desativa. Magias podem ignorar."
+        }
+      ]
+    },
+    {
+      "id": "shooter",
+      "name": "ATIRADOR",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R04.02",
+          "text": "Ignora dano de retaliação, inclusive VINGADOR. Não ignora PROTEGIDO, SOMBRAS ou BASTIÃO. Compatível com MULT-ATAQUE e MULT-ALVOS."
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "name": "MULT-ALVOS",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R04.23",
+          "text": "Ataca alvos adicionais conforme quantidade, seleção e dano definidos pela carta. Só alvo primário retalia. Respeita proteções, não atinge SOMBRAS; pode atingir castelo como secundário. Características de ataque aplicam-se aos alvos; aliados apenas quando permitido."
+        }
+      ]
+    },
+    {
+      "id": "castle.limit",
+      "name": "Castelo",
+      "stage": "limite",
+      "ruleEvidence": [
+        {
+          "id": "R04.24",
+          "text": "Um ataque adicional, total dois por turno. Pode repetir alvo, parar voluntariamente ou continuar após dano zero. Resolve cada combate integralmente. Apenas um ataque ao castelo por turno, salvo efeito específico. Não converte ataques em outras ações. Exclusivo com II."
+        },
+        {
+          "id": "R04.25",
+          "text": "Como nível I, mas dois ataques adicionais, total três. Combinação com ATIRADOR permitida, com limite explícito na carta."
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "name": "Guarnição",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R07.01",
+          "text": "Um espaço adicional, qualquer criatura pode ocupar. Invocação direta permitida. Transferência entre campo e guarnição consome ação. Sem ataques ofensivos, SOMBRAS ou bônus de fileira GENERAL; passivos, vínculos e retaliação preservados."
+        },
+        {
+          "id": "R07.06",
+          "text": "Guardião pode ser atacado em qualquer instância, respeitando BASTIÃO e outras restrições. Proteção contra magias e habilidades direcionadas ao castelo depende de capacidades específicas. ATORDOAR mantém instância, impede troca. SILENCIAR mantém instâncias básicas e remove especialização."
+        }
+      ]
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinela",
+      "stage": "eligibilidade",
+      "ruleEvidence": [
+        {
+          "id": "R07.03",
+          "text": "Impede ataque direto ao castelo enquanto ocupado; guardião deve ser enfrentado antes. Dano excedente não passa ao castelo."
+        }
+      ]
+    },
+    {
+      "id": "protector",
+      "name": "Protetor",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R07.04",
+          "text": "Castelo pode ser atacado; reduz dano do ataque pela Defesa do guardião, mínimo zero. Dano mitigado não é transferido ao guardião."
+        }
+      ]
+    },
+    {
+      "id": "avenger",
+      "name": "Vingador",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R07.05",
+          "text": "Castelo recebe dano normalmente; guardião retalia com Defesa contra atacante. ATIRADOR ignora essa retaliação."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "name": "CONTROLAR",
+      "stage": "precondicao",
+      "ruleEvidence": [
+        {
+          "id": "R04.08",
+          "text": "Transfere permanentemente criatura ao controlador, se houver espaço. Não age no turno da transferência, mesmo com INVESTIDA. Mantém dano, modificadores e vínculos; recalcula bônus condicionais. Retalia normalmente. Pode ser controlada novamente. Cemitério e efeitos de morte pertencem ao controlador atual."
+        }
+      ]
+    },
+    {
+      "id": "summon",
+      "name": "Invocação e CONVOCAR",
+      "stage": "precondicao",
+      "ruleEvidence": [
+        {
+          "id": "R03.02",
+          "text": "Invocação em qualquer posição livre permitida. Vanguarda normalmente atacável; retaguarda com aliado diretamente à frente fica PROTEGIDA. Retaguarda pode atacar mesmo com aliado à frente. Sem restrição natural de alcance. Castelo atacável salvo proteção específica."
+        },
+        {
+          "id": "R04.09",
+          "text": "Coloca novas criaturas em campo, normalmente criadas, podendo vir da mão, deck ou cemitério conforme carta. Normalmente sem custo; invoca até preencher espaços. Regras de ação normais e INVESTIDA aplicáveis. Criaturas criadas podem ir ao cemitério e ser recuperadas."
+        },
+        {
+          "id": "R07.01",
+          "text": "Um espaço adicional, qualquer criatura pode ocupar. Invocação direta permitida. Transferência entre campo e guarnição consome ação. Sem ataques ofensivos, SOMBRAS ou bônus de fileira GENERAL; passivos, vínculos e retaliação preservados."
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "name": "GENERAL",
+      "stage": "cobertura",
+      "ruleEvidence": [
+        {
+          "id": "R04.16",
+          "text": "Concede +1/+1/0 a outros aliados da mesma fileira, independentemente de facção. Bônus condicionado à posição, recalculado imediatamente ao mover. Fontes distintas acumulam; níveis exclusivos. Não inclui guarnição."
+        },
+        {
+          "id": "R04.17",
+          "text": "Como GENERAL I, mas +2/+2/0. Níveis futuros possíveis."
+        }
+      ]
+    },
+    {
+      "id": "immune",
+      "name": "INDOMÁVEL",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R04.20",
+          "text": "Imune a efeitos nocivos de controle, como SILENCIAR, ATORDOAR e CONTROLAR, inclusive de habilidades não mágicas. Não impede dano mágico, DEBILITAR ou destruição mágica direta. Só efeito explicitamente removedor de imunidade pode removê-la."
+        }
+      ]
+    },
+    {
+      "id": "magicbarrier",
+      "name": "BARREIRA MÁGICA",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R04.06",
+          "text": "Bloqueia todos os efeitos nocivos de uma mesma carta de magia sobre o portador, inclusive dano, destruição, silêncio, atordoamento e controle; não protege de habilidades de criaturas. Consumida antes de BARREIRA."
+        }
+      ]
+    },
+    {
+      "id": "barrier",
+      "name": "BARREIRA",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R04.05",
+          "text": "Bloqueia uma instância inteira de dano positivo e é consumida. Não acumula; pode ser restaurada. Dano zero, redução direta de Vida máxima e destruição direta não a consomem nem são impedidos por ela."
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "name": "Alvo invalidado",
+      "stage": "resolucao",
+      "ruleEvidence": [
+        {
+          "id": "R05.04",
+          "text": "Três espaços padrão. Preparada com identidade normalmente oculta; pode ativar no mesmo round, voluntariamente, inclusive no turno adversário e em resposta a outra magia. Paga na ativação; insuficiência mantém preparada. Pode ser removida. Alvo invalidado não restitui custo."
+        },
+        {
+          "id": "R03.06",
+          "text": "DRENAR antes da retaliação; DEBILITAR antes da retaliação; efeitos de destruição após retaliação. FORTALECER após sobreviver. Cada ataque sucessivo resolve integralmente antes do próximo. Ataque declarado normalmente não pode ser cancelado; se magia rápida destruir o alvo antes da resolução, ataque cancelado e ação consumida."
+        }
+      ]
+    }
+  ],
+  "proposedSelector": {
+    "entityType": null,
+    "allegiance": null,
+    "includeSelf": null,
+    "coverage": null,
+    "quantity": null,
+    "selectionMethod": null,
+    "zone": null,
+    "row": null,
+    "column": null,
+    "filters": null
+  },
+  "pending": [
+    "D04",
+    "P05"
+  ],
+  "policy": "Classificação técnica proposta; campos sem defaults não constituem permissões. Não inferir que efeito coletivo ignora SOMBRAS nem ordem global entre proteções. Elegibilidade e resolução distintas."
+}
