@@ -100,3 +100,5 @@ Testes permanentes publicados: evaluation-contract.test.mjs (d1d9aa7038bd9445554
 
 ## 01.3 — Importação de fontes
 HEAD 79433563ba06d84f4ee49fa40b39c1b05de54141 conferido. Arquivos originais locais disponíveis; SHA-256 calculados. Intenção: catálogo de integridade e importação literal em docs/balance/sources/v0.2, sem alterar regras. Conector aceita texto UTF-8, não caminho local; arquivos extensos exigem transferência íntegra, não reconstrução por resumo.
+
+Manifesto publicado 2218c59c4473f9ae5f7f20ad508a65628d072c74 e conferido. ZIP local de 16 originais, 759231 bytes descompactados; UTF-8 e JSON verificados, ZIP testzip e comparação byte a byte aprovados. Conector GitHub create_file aceita apenas texto, não referência de arquivo local; transferência integral dos arquivos grandes requer upload manual. Solicitar extração e upload dos 16 arquivos na pasta docs/balance/sources/v0.2; verificar hashes remotos antes de concluir. 01.3 em andamento, 2/7. PDF original não disponível; transcrição preservada. Nenhuma alteração funcional.
