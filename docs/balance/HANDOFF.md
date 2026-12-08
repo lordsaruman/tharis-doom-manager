@@ -79,3 +79,5 @@ Capturas do responsável: /health status ok, managerPresent true, SQLite 3.54.1,
 
 ## Encerramento Etapa 00 — 08/12/2026
 Responsável confirmou cinco testes finais: health, sync, Biblioteca, Glossário e Desenvolvimento; homologou explicitamente e autorizou Etapa 01. 13/13 critérios de aceitação definidos, sem alegar regressão exaustiva. HEAD anterior 48dd57d7d859c37d4a5845b2a5b5bceab87364ec. Início 01: auditar arquitetura ativa e documentar distribuição, versões e contratos; fontes índice, Base v0.2, balanceamento e especificação consultadas. Nenhuma mudança funcional.
+
+Etapa 01.1 concluída no escopo da auditoria de entrada ativa; ARCHITECTURE.md criado, commit ce77958de38f9fac87fde823dfd7845cce615804, releitura true. 01.2 iniciada, contrato definitivo e testes pendentes. Próximo: versionar contratos e catálogo de fontes, importar documentação vigente com integridade e registrar roadmap. Etapa 01: 1/7 concluída. Nenhum código funcional alterado ou novo teste de execução. Nenhuma ação do usuário.
