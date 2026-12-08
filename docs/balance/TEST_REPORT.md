@@ -24,3 +24,6 @@ Capturas do responsável: /health status ok, managerPresent true, SQLite 3.54.1,
 
 ## Fechamento
 Responsável confirmou os cinco testes finais e homologou explicitamente. Pendências de fechamento acima encerradas no escopo de aceitação definido; hash local não medido, regressão exaustiva não realizada. Autorizada Etapa 01.
+
+## Fechamento 01.2 — 08/12/2026
+Testes permanentes publicados: evaluation-contract.test.mjs (d1d9aa7038bd94455546940003bb879c7af4a354) e validate_contract.py (c4e72e08f46ef23875d9e5076808de8bc0c046c3). Cinco arquivos reconstruídos em ambiente isolado e hashes Git idênticos aos remotos. Node 22.16.0: 6 testes ESM aprovados, zero falhas. Python jsonschema 4.26.0 Draft202012: schema válido, 3 fixtures válidas aceitas e 8 inválidas rejeitadas. Contrato inicial e fronteiras modulares concluídos no escopo 01.2; 2/7 (28,6%). Cópia superficial, snapshot profundo, validação semântica completa e integração UI/persistência permanecem futuras; não aprova coeficientes. Próximo 01.3: importar fontes vigentes com hashes e classificação. HTML, main e bancos intocados.
