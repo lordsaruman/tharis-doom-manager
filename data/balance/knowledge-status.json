@@ -1,0 +1,136 @@
+{
+  "version": "0.1",
+  "scope": "registro inicial de decisões e pendências; não catálogo integral de regras",
+  "statuses": [
+    "aprovado",
+    "experimental",
+    "inferido",
+    "divergente",
+    "pendente"
+  ],
+  "defaultForUnclassified": "pendente",
+  "policy": {
+    "inferenceRequiresConfirmation": true,
+    "conflictsRequireReview": true,
+    "experimentalCannotChangeOfficialCost": true
+  },
+  "entries": [
+    {
+      "id": "D01",
+      "status": "aprovado",
+      "originalStatus": "aprovado",
+      "text": "MULT-ATAQUE I/II limitado",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "V4.1–4; V41.2–3"
+    },
+    {
+      "id": "D02",
+      "status": "aprovado",
+      "originalStatus": "aprovado",
+      "text": "SACAR → ARMAR",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "V4.7; V41.8"
+    },
+    {
+      "id": "D03",
+      "status": "aprovado",
+      "originalStatus": "aprovado",
+      "text": "Guarnição e progressão 0/3/6 XP",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "V44; V45.1–19"
+    },
+    {
+      "id": "D04",
+      "status": "divergente",
+      "originalStatus": "divergente",
+      "text": "MULT-ALVOS aliados",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "Q4.132 vs R04.23"
+    },
+    {
+      "id": "D05",
+      "status": "experimental",
+      "originalStatus": "experimental_suspenso",
+      "text": "Matriz de poder e curva",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "PDF pp.13–32,112"
+    },
+    {
+      "id": "P01",
+      "status": "pendente",
+      "text": "Compensação do primeiro/segundo jogador: testar primeira compra omitida ou suprimento adicional ao segundo; nenhuma opção aprovada.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P01"
+    },
+    {
+      "id": "P02",
+      "status": "pendente",
+      "text": "Vida inicial e função da Defesa dos castelos; expansão de posições além do padrão; custo de habilidades de castelo.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P02"
+    },
+    {
+      "id": "P03",
+      "status": "pendente",
+      "text": "Ordem detalhada de destruições simultâneas e conflitos entre gatilhos de ambos os jogadores além da prioridade geral.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P03"
+    },
+    {
+      "id": "P04",
+      "status": "pendente",
+      "text": "Limites globais de vínculos permanentes, custo do altar, parâmetros e coeficientes de poder; modos de jogo futuros.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P04"
+    },
+    {
+      "id": "P05",
+      "status": "pendente",
+      "text": "Interações ainda não especificadas: XP após silêncio/controle/evolução, ordem de múltiplas proteções do castelo, detalhes de BANIMENTO de cartas vinculadas. Não presumir resolução.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P05"
+    },
+    {
+      "id": "P06",
+      "status": "pendente",
+      "text": "Auditar cartas com MULT-ATAQUE individualmente para nível I ou II; migrar SACAR para ARMAR; criar cartas que concedam ou removam INDOMÁVEL. Nenhuma migração realizada neste documento.",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "P06"
+    },
+    {
+      "id": "AD-1",
+      "status": "pendente",
+      "text": "Revisar extração dos questionários contra PDF",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "pendencias_adicionais[0]"
+    },
+    {
+      "id": "AD-2",
+      "status": "pendente",
+      "text": "Auditar regras ainda sem referência individual",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "pendencias_adicionais[1]"
+    },
+    {
+      "id": "AD-3",
+      "status": "pendente",
+      "text": "Calibrar PC/PH/PS/PE/PL e custo zero",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "pendencias_adicionais[2]"
+    },
+    {
+      "id": "AD-4",
+      "status": "pendente",
+      "text": "Recuperar catálogo narrativo das facções",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "pendencias_adicionais[3]"
+    },
+    {
+      "id": "AD-5",
+      "status": "pendente",
+      "text": "Validar modelos por tipo de carta",
+      "source": "docs/balance/sources/v0.2/13_Registro_Decisoes.json",
+      "reference": "pendencias_adicionais[4]"
+    }
+  ]
+}
