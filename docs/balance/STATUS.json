@@ -91,7 +91,7 @@
         {
           "id": "02.9",
           "title": "Importar habilidades da biblioteca",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "02.10",
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.9",
+  "next": "02.10",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
@@ -750,6 +750,8 @@
     "effects-v4.5.json": "7e9894fc34881ae0b74586af899cea2cc6fecb2f",
     "combat-v4.5.json": "15ad8533af8fe1aaf4d53c8ee6a1ad8930556bc7",
     "economy-v4.5.json": "ec3a9441134f0199b7dd32bfb3f403cfb41523d9",
-    "exceptions-v4.5.json": "4fe4a1cc826bb69a1e7c86028ade0e368febdfc6"
+    "exceptions-v4.5.json": "4fe4a1cc826bb69a1e7c86028ade0e368febdfc6",
+    "library-abilities-snapshot.json": "9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5",
+    "library-ability-review.json": "0369ee5da968ce2db0768f3424244c20f4ff00fb"
   }
 }
