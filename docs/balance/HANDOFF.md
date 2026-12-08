@@ -173,3 +173,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.6 concluída documentalmente: 34 regras, 7 cenários propostos, 7 verificações estruturais aprovadas; combat-v4.5.json 15ad8533af8fe1aaf4d53c8ee6a1ad8930556bc7. P02/P03/P05/D04 preservadas. Sem execução de combate. 13/132; próximo 02.7 economia.
 
 02.7 intenção: HEAD 7d1611ac04135e28488f8cfe83efc82a9dd916bd conferido; catálogo econômico documental, sem alteração de economia real ou coeficientes.
+
+02.7 concluída documentalmente: 16 regras, curva natural 13 rodadas, 8 cenários propostos, 9 verificações estruturais/aritméticas aprovadas. economy-v4.5.json ec3a9441134f0199b7dd32bfb3f403cfb41523d9. P01/P02/P04/D05 preservadas; sem motor, coeficientes ou alterações de economia real. 14/132; próximo 02.8 exceções.
