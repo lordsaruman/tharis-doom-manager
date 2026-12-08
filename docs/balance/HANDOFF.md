@@ -126,3 +126,6 @@ HEAD f1c259d8ce38858fd0093eb00727c88beabe3161 conferido. Separar estado de audit
 HEAD a83c800c15a7485d469166d2f1209208be6d9b77 conferido; cinco registros planejados ausentes (404). Publicar roadmap recuperado do planejamento de 12 fases, estado, decisões técnicas, impedimentos e changelog. Não alterar código.
 
 01.6 concluída: cinco registros publicados e relidos integralmente; {"ROADMAP.md":"794e55450536820232a78da646251423af70d465","DECISIONS.md":"028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4","BLOCKERS.md":"eb27e8cad34c260075df0bd9d7ab7d30b155938f","CHANGELOG.md":"f0ce592dc2f9024b21e7911c44ad978632e5a15c","STATUS.json":"47828a8363e9d226ba3230e39657f1a7ec7cc214"}. Roadmap 132 subetapas em 12 fases, recuperado do planejamento histórico, sem nova aprovação normativa. 6/7 da etapa 01. Próximo 01.7 compatibilidade. Nenhuma alteração funcional.
+
+## 01.7 — intenção
+HEAD 113b1600d401764e4c9a5d2dd4eb1e48d8807c21 conferido. Auditar compatibilidade estática, roundtrip gerador e preservação de dados em fixtures, sem gravar HTML ou banco. Legado divergente permanece protegido.
