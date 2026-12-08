@@ -13,3 +13,6 @@ Resultado: adaptador forge-adapter.mjs publicado c1ddcce0f9cccaa2cbe2a930a2b0915
 
 ## ZIP recebido
 Arquivo da branch extraído (626 entradas); index.html hash 5aa9c7d08f221f49c076dc4196566ba23918dbe8. Node v22.16.0: 9/9 testes aprovados diretamente na cópia. Chromium/Playwright: navegação HTTP local bloqueada ERR_BLOCKED_BY_ADMINISTRATOR; tentativa set_content expirou em 10s. Não houve integração nem alteração de HTML. Próximo: testar fixture isolada da Forja com dependências externas explicitamente desativadas, sem contornar restrições de rede; validar ambiente real separadamente. Cópia integral obtida, homologação 5/13. Supabase e main intocados.
+
+## Próxima unidade
+Testar fixture isolada com script real da Forja e dependências simuladas explicitamente. Preferência aprovada: destacar em verde ausência de ação do usuário e em vermelho ação necessária, com instruções. Não modificar HTML principal antes de validar.
