@@ -134,3 +134,5 @@ HEAD 113b1600d401764e4c9a5d2dd4eb1e48d8807c21 conferido. Auditar compatibilidade
 
 ## 01.7 — continuidade
 HEAD 5168edd69578e4b5117a772d673b908f94d4e12c conferido. Tentativa de árvore recursiva via GitHub fetch rejeitada HTTP 400 (invalid repository path). Investigar listagem alternativa; não afirmar ausência de consumidores sem evidência.
+
+01.7 concluída no escopo de fundação: árvore por SHA recuperada, varredura integral excedeu limite, inspeção focal de 10 arquivos aponta index.html nos três agentes. Legado preservado; paridade/consumidores externos e regressão real pendentes antes de implantação. COMPATIBILITY 12e7fe8d6827a1c09e0170e50d63e5ab0ebc5dba; STATUS 88a298b573e5739016e44a3aa84304f03e0080d7; BLOCKERS 541c5132c3c05eb4d79ec94a1758b723a4ea342d. 7/7; 7/132. Próximo 02.1 características. Nenhuma alteração funcional.
