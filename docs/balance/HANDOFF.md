@@ -165,3 +165,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.4 concluída no escopo documental: 19 registros com texto original, 10 campos propostos sem defaults, 6 verificações estruturais aprovadas após correção da contagem. targets-v4.5.json 5816ae409c241872c67ddf341cd0ab61b78aabfa. D04/P05 preservadas. Sem validador executável. 11/132; próximo 02.5 efeitos duração frequência.
 
 02.5 intenção: HEAD 9d50e2519da1599fb54036cf2c80a89218c2c17b conferido. Catalogar efeitos, duração, frequência e acumulação com evidências; sem coeficientes.
+
+02.5 concluída no escopo documental: 20 efeitos, 7 durações, 7 frequências, 7 padrões de acumulação, 11 parâmetros nulos; 7 verificações estruturais aprovadas. effects-v4.5.json 7e9894fc34881ae0b74586af899cea2cc6fecb2f. D05/P03/P04/P05 preservadas. Sem motor executável ou coeficientes. 12/132; próximo 02.6 combate e posicionamento.
