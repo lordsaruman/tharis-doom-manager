@@ -68,3 +68,5 @@ Relatório TEST_REPORT.md criado e conferido: {"commit_sha":"7e6dea8bae98354c7ba
 Responsável informou inicialização por atalho na área de trabalho. Destino e diretório de trabalho ainda desconhecidos. Solicitada captura das propriedades, sem credenciais. Homologação permanece 10/13; nenhum teste novo ou alteração funcional.
 
 Capturas das propriedades confirmam arquivo THARIS-INICIAR-TUDO.bat na área de trabalho, não atalho .lnk. Conteúdo e diretório servido ainda desconhecidos. Solicitado arquivo ou texto sem credenciais. Homologação 10/13; nenhuma alteração funcional.
+
+BAT enviado e inspecionado como texto, sem execução. TD_ROOT D:\TharisDoom; inicia Servidor\server.js com diretório de trabalho TD_ROOT, além de publisher.js e receiver.js do Transfer. Node em D:\Nova pasta\node.exe. Arquivo físico HTML ainda não identificado; solicitado server.js local sem credenciais. Homologação 10/13; nenhuma alteração funcional ou novo teste de execução.
