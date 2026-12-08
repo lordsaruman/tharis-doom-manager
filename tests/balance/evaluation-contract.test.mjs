@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createEvaluation } from '../../modules/balance/evaluation-contract.mjs';
+const card=Object.freeze({id:'fixture',type:'Criatura',attack:6,defense:5,life:8,extra:{tag:'preserve'}});
+test('PB and versions',()=>{const r=createEvaluation(card,'4.5');assert.equal(r.balanceReport.PB,19);assert.equal(r.matrixVersion,r.balanceReport.matrixVersion);assert.equal(r.contractVersion,'0.1');assert.equal(r.rulesVersion,'4.5');});
+test('preserve fields and input',()=>{const r=createEvaluation(card,'4.5');assert.deepEqual(r.card,card);assert.notEqual(r.card,card);});
+test('zero versus missing',()=>{assert.equal(createEvaluation({...card,attack:0,defense:0,life:0},'4.5').balanceReport.PB,0);assert.equal(createEvaluation({...card,attack:null},'4.5').balanceReport.PB,null);});
+test('unsupported type',()=>assert.equal(createEvaluation({...card,type:'Magia'},'4.5').balanceReport.status,'not_evaluated'));
+test('uncomputed fields',()=>{const r=createEvaluation(card,'4.5').balanceReport;for(const k of ['PC','PH','PS','PE','PL','PT','suggestedCost','efficiency'])assert.equal(r[k],null);});
+test('invalid input',()=>{for(const args of [[null,'4.5'],[card,''],[card,'4.5',[]],[{...card,attack:11},'4.5'],[{...card,attack:1.5},'4.5'],[{...card,type:3},'4.5']])assert.throws(()=>createEvaluation(...args));});
