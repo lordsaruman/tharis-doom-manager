@@ -48,3 +48,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Revisão após captura: canvas sem moldura; assets confirmados na preview e diretório ausente na main. Adicionado fallback raw.githubusercontent.com da preview para cada raridade e redesenho prioritário. Commit 9ab0165b3fd4d5633c406b086edd389ec5eb7a8c, releitura confirmada. Causa de rede ainda não comprovada no navegador; validação pendente.
 
 - Forja do Mestre: integração experimental PB na etapa Atributos, sem nova arte ou alteração estrutural ampla. index.html commit 27837d94e5f2e6c6b6b8f5bf4725f69a99502bac, sintaxe do script alterado e reversão local aprovadas; validação visual/funcional real pendente. Legado sem estrutura equivalente preservado.
+
+- Forja do Mestre: captura confirmou falha de importação ESM. Correção db6b4c6afd3a5c33f679d2006dd35811628d62c3 move PB para painel Análise de Poder existente e incorpora bundle gerado dos módulos. Releitura confirmada; testes de sintaxe e navegador pendentes.
