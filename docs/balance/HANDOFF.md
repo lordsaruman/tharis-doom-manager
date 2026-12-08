@@ -121,3 +121,6 @@ HEAD f1c259d8ce38858fd0093eb00727c88beabe3161 conferido. Separar estado de audit
 Índice rule-audit-index.json publicado a5577ace5e7281e4463369e2bbfd69158cb39c13; quatro verificações estruturais aprovadas, 64 referências ao manual. Estado de auditoria separado da classificação normativa. Próximo: política de consumo e roadmap.
 
 01.5 concluída no escopo de governança: 64 entradas de auditoria (11 confirmadas, 3 parciais, 1 divergente, 49 a rastrear), 16 decisões/pendências indexadas separadamente. KNOWLEDGE_POLICY.md cfe0679e83214be183cbababfe5f3b8c7f8c80be conferido. Auditoria individual futura não encerrada. 5/7 (71,4%). Próximo 01.6: roadmap permanente e estado estruturado. Nenhuma alteração funcional.
+
+## 01.6 — intenção
+HEAD a83c800c15a7485d469166d2f1209208be6d9b77 conferido; cinco registros planejados ausentes (404). Publicar roadmap recuperado do planejamento de 12 fases, estado, decisões técnicas, impedimentos e changelog. Não alterar código.
