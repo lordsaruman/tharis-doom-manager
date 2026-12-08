@@ -145,3 +145,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.1 continuidade: HEAD 9af25f1a9cf2622299b176c25112c5ff70cd3862 conferido. Criar perfis descritivos e cenários propostos, sem execução de combate.
 
 02.1: trait-profiles-v4.5.json 2c358c0f5f622f6dfe15bfad77e4d6f4711eefea; 29 perfis e 29 cenários propostos, cinco verificações estruturais aprovadas, releitura true. Interações, contrajogo e risco ainda nulos; testes de combate não executados. Próximo completar revisão desses campos. 7/132.
+
+02.1 revisão: HEAD 072d391e87d95f32e5edbe966118b1eaf8de7e5d conferido; completar interações, contrajogo e riscos como hipóteses rastreáveis, sem coeficientes.
