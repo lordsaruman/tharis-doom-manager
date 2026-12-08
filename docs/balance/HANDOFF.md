@@ -49,3 +49,5 @@ Resultado: correção publicada db6b4c6afd3a5c33f679d2006dd35811628d62c3, blob a
 
 ## Segunda captura
 PB — com atributos 6/5/8. Código confirma revisão e prévia usam fallback Criatura quando tipo vazio, mas adaptador exige tipo explícito. Hipótese principal: divergência de tipo padrão. Corrigir na interface, usando mesmo tipo efetivo da prévia sem gravar rascunho; sinalizar tipo presumido. Manter adaptador estrito.
+
+Resultado: {"commit_sha":"d157dbd8172a377aa024a3e8a4f7aea8df817ddf","content_sha":"ccc326a8fc16327e1be3c62e40aa3f3bfd743b0c"}; cinco testes executados do trecho real com saída simulada: tipo vazio 19 provisório, explícito 19, ataque 7 =20, magia e atributo vazio —. Releitura true. Navegador real pendente; tipo vazio na captura é hipótese, não confirmado. Próximo atualizar e testar. Homologação 5/13.
