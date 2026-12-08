@@ -139,3 +139,5 @@ HEAD 5168edd69578e4b5117a772d673b908f94d4e12c conferido. Tentativa de árvore re
 
 ## 02.1 — intenção
 HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de características do manual V4.5 com IDs, texto, status, auditoria e decisões; parâmetros não definidos permanecem nulos. Sem alteração de UI ou banco.
+
+02.1: catálogo traits-v4.5.json c9742680192a6db0bee8dcfa81d490d2c935a7a0 publicado e relido. 29 características, sete verificações estruturais aprovadas. Parâmetros técnicos iniciais não exaustivos, sem valores inventados; PC nulo. Próximo: estruturar gatilhos/duração/efeitos e testes por característica, sem alterar regras. 02.1 em andamento; 7/132.
