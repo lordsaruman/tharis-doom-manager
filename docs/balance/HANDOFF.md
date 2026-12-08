@@ -143,3 +143,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.1: catálogo traits-v4.5.json c9742680192a6db0bee8dcfa81d490d2c935a7a0 publicado e relido. 29 características, sete verificações estruturais aprovadas. Parâmetros técnicos iniciais não exaustivos, sem valores inventados; PC nulo. Próximo: estruturar gatilhos/duração/efeitos e testes por característica, sem alterar regras. 02.1 em andamento; 7/132.
 
 02.1 continuidade: HEAD 9af25f1a9cf2622299b176c25112c5ff70cd3862 conferido. Criar perfis descritivos e cenários propostos, sem execução de combate.
+
+02.1: trait-profiles-v4.5.json 2c358c0f5f622f6dfe15bfad77e4d6f4711eefea; 29 perfis e 29 cenários propostos, cinco verificações estruturais aprovadas, releitura true. Interações, contrajogo e risco ainda nulos; testes de combate não executados. Próximo completar revisão desses campos. 7/132.
