@@ -21,3 +21,6 @@ server.js fornecido pelo responsável e inspecionado sem execução; node --chec
 
 ## Diagnósticos finais — 08/12/2026
 Capturas do responsável: /health status ok, managerPresent true, SQLite 3.54.1, cardWriteApi e cardArtApi true; /api/sync/status unchanged, checkedAt 2026-12-08T21:56:41.367Z. Cinco itens da lista de verificação marcados pelo responsável, incluindo navegação Biblioteca, Glossário e Desenvolvimento (declaração via checklist, não teste automatizado). Critério de execução integral limitado ao escopo de navegação e diagnósticos acordado: aprovado. 12/13 critérios. Homologação explícita ainda pendente; não iniciar etapa 01 até autorização. APIs habilitadas não comprovam gravação real; nenhuma alteração funcional ou de banco. HEAD anterior 48dd57d7d859c37d4a5845b2a5b5bceab87364ec.
+
+## Fechamento
+Responsável confirmou os cinco testes finais e homologou explicitamente. Pendências de fechamento acima encerradas no escopo de aceitação definido; hash local não medido, regressão exaustiva não realizada. Autorizada Etapa 01.
