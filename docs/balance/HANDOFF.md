@@ -66,3 +66,5 @@ HEAD 127f442d489bb910133e25e3360ae4d24f347da6 conferido. Responsável confirmou 
 Relatório TEST_REPORT.md criado e conferido: {"commit_sha":"7e6dea8bae98354c7ba95834fb9bb47369ee3f81"}. Próximo: identificar comando de inicialização do servidor local e validar navegação integral; não repetir cinco testes aprovados. Sem novos testes automatizados ou alterações funcionais nesta unidade.
 
 Responsável informou inicialização por atalho na área de trabalho. Destino e diretório de trabalho ainda desconhecidos. Solicitada captura das propriedades, sem credenciais. Homologação permanece 10/13; nenhum teste novo ou alteração funcional.
+
+Capturas das propriedades confirmam arquivo THARIS-INICIAR-TUDO.bat na área de trabalho, não atalho .lnk. Conteúdo e diretório servido ainda desconhecidos. Solicitado arquivo ou texto sem credenciais. Homologação 10/13; nenhuma alteração funcional.
