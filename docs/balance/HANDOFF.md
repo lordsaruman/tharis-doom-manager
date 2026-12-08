@@ -171,3 +171,5 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.6 intenção: HEAD be3b941a9414387744e373974507b6b3aca164ab conferido; publicar catálogo documental de combate e posicionamento, sem motor executável.
 
 02.6 concluída documentalmente: 34 regras, 7 cenários propostos, 7 verificações estruturais aprovadas; combat-v4.5.json 15ad8533af8fe1aaf4d53c8ee6a1ad8930556bc7. P02/P03/P05/D04 preservadas. Sem execução de combate. 13/132; próximo 02.7 economia.
+
+02.7 intenção: HEAD 7d1611ac04135e28488f8cfe83efc82a9dd916bd conferido; catálogo econômico documental, sem alteração de economia real ou coeficientes.
