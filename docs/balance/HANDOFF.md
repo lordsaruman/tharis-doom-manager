@@ -16,3 +16,5 @@ Arquivo da branch extraído (626 entradas); index.html hash 5aa9c7d08f221f49c076
 
 ## Próxima unidade
 Testar fixture isolada com script real da Forja e dependências simuladas explicitamente. Preferência aprovada: destacar em verde ausência de ação do usuário e em vermelho ação necessária, com instruções. Não modificar HTML principal antes de validar.
+
+Resultado desta unidade: Node 22.16.0 9/9 aprovados novamente. Chromium real via Playwright set_content com seção tdForge e script inline extraídos do ZIP, rede abortada, renderizador/catálogo/stepper e armazenamento simulados. Injeção local de evaluateForgeDraft em preview(): PB 19 para A6/D5/V8; vazio mostra —; A0 mostra 13; botão salvar preserva A0 em armazenamento simulado. 4 verificações aprovadas. Não testa persistência real, Artesão, hospedagem ou carregamento ESM real (exports removidos apenas na fixture). HTML GitHub não modificado. Próximo: preparar integração ESM reversível e validar em ambiente servido real; identificar HTML efetivamente servido. Homologação integral permanece 5/13; evidência parcial de integração e atualização em fixture. Nenhuma ação do usuário nesta unidade.
