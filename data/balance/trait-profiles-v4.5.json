@@ -1,0 +1,501 @@
+{
+  "version": "0.1",
+  "rulesVersion": "4.5",
+  "status": "descriptive_draft",
+  "policy": "Resumos técnicos não substituem texto original; cenários propostos não executados; null indica revisão pendente.",
+  "entries": [
+    {
+      "id": "R04.01",
+      "name": "ARMAR",
+      "trigger": "Entrada",
+      "effect": "Obter item do deck",
+      "duration": "Instantâneo",
+      "restriction": "Mão cheia envia ao cemitério",
+      "scenario": {
+        "input": "Mão cheia",
+        "expected": "Item vai ao cemitério",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.02",
+      "name": "ATIRADOR",
+      "trigger": "Ataque",
+      "effect": "Ignorar retaliação",
+      "duration": "Durante combate",
+      "restriction": "Não ignora proteções",
+      "scenario": {
+        "input": "Atacar alvo elegível com Defesa positiva",
+        "expected": "Sem dano de retaliação",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.03",
+      "name": "ATORDOAR",
+      "trigger": "Aplicação",
+      "effect": "Impedir ação",
+      "duration": "Próximo turno por padrão",
+      "restriction": "Não afeta castelo",
+      "scenario": {
+        "input": "Reaplicar",
+        "expected": "Renova sem acumular",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.04",
+      "name": "AUXILIAR",
+      "trigger": "Conforme carta",
+      "effect": "Beneficiar aliados ou recursos",
+      "duration": "Conforme carta",
+      "restriction": "Normalmente termina com perda da fonte",
+      "scenario": {
+        "input": "Remover fonte de efeito contínuo padrão",
+        "expected": "Benefício termina",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.05",
+      "name": "BARREIRA",
+      "trigger": "Dano positivo",
+      "effect": "Bloquear instância",
+      "duration": "Até consumo",
+      "restriction": "Não impede destruição direta",
+      "scenario": {
+        "input": "Receber dano zero",
+        "expected": "Barreira permanece",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.06",
+      "name": "BARREIRA MÁGICA",
+      "trigger": "Magia nociva",
+      "effect": "Bloquear efeitos da mesma magia",
+      "duration": "Até consumo",
+      "restriction": "Não protege de habilidade de criatura",
+      "scenario": {
+        "input": "Magia com dano e silêncio",
+        "expected": "Ambos bloqueados",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.07",
+      "name": "BASTIÃO",
+      "trigger": "Seleção de alvo",
+      "effect": "Priorizar portador",
+      "duration": "Na vanguarda",
+      "restriction": "Magias podem ignorar",
+      "scenario": {
+        "input": "Atordoar bastião na vanguarda",
+        "expected": "Prioridade permanece",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.08",
+      "name": "CONTROLAR",
+      "trigger": "Aplicação",
+      "effect": "Transferir controlador",
+      "duration": "Permanente",
+      "restriction": "Exige espaço",
+      "scenario": {
+        "input": "Sem espaço disponível",
+        "expected": "Transferência não ocorre",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.09",
+      "name": "CONVOCAR",
+      "trigger": "Conforme carta",
+      "effect": "Colocar criaturas em campo",
+      "duration": "Instantâneo",
+      "restriction": "Limitado a espaços",
+      "scenario": {
+        "input": "Convocar acima dos espaços livres",
+        "expected": "Preenche apenas espaços",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.10",
+      "name": "DEBILITAR",
+      "trigger": "Dano positivo por ataque",
+      "effect": "Reduzir A/D em 1",
+      "duration": "Permanente",
+      "restriction": "Antes da retaliação",
+      "scenario": {
+        "input": "Silenciar alvo debilitado",
+        "expected": "Redução permanece",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.11",
+      "name": "DRENAR",
+      "trigger": "Dano efetivo por ataque",
+      "effect": "Curar atacante",
+      "duration": "Instantâneo",
+      "restriction": "Antes da retaliação; máximo de Vida",
+      "scenario": {
+        "input": "Dano excede Vida do alvo",
+        "expected": "Cura limitada ao dano efetivo e Vida máxima",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.12",
+      "name": "ESCUDO DIVINO",
+      "trigger": "Entrada e turno próprio",
+      "effect": "Conceder/restaurar BARREIRA",
+      "duration": "Pode ser temporário",
+      "restriction": "Não acumula",
+      "scenario": {
+        "input": "Restaurar com barreira presente",
+        "expected": "Uma barreira",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.13",
+      "name": "EVOLUIR",
+      "trigger": "Conforme carta; normalmente início do turno",
+      "effect": "Transformar",
+      "duration": "Conforme carta",
+      "restriction": "Não é invocação",
+      "scenario": {
+        "input": "Transformar criatura com vínculo",
+        "expected": "Vínculo preservado",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.14",
+      "name": "FORTALECER I",
+      "trigger": "Ataque positivo e sobrevivência",
+      "effect": "A/D +1 por alvo",
+      "duration": "Permanente",
+      "restriction": "Não contra castelo",
+      "scenario": {
+        "input": "Atacar criatura e morrer na retaliação",
+        "expected": "Sem bônus",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.15",
+      "name": "FORTALECER II",
+      "trigger": "Ataque positivo e sobrevivência",
+      "effect": "A/D +2 por alvo",
+      "duration": "Permanente",
+      "restriction": "Exclusivo com I",
+      "scenario": {
+        "input": "Sobreviver a ataque positivo contra uma criatura",
+        "expected": "A/D +2",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.16",
+      "name": "GENERAL I",
+      "trigger": "Presença na fileira",
+      "effect": "A/D +1 a outros aliados",
+      "duration": "Condicionado à posição",
+      "restriction": "Exclui guarnição",
+      "scenario": {
+        "input": "Aliado sai da fileira",
+        "expected": "Perde bônus",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.17",
+      "name": "GENERAL II",
+      "trigger": "Presença na fileira",
+      "effect": "A/D +2 a outros aliados",
+      "duration": "Condicionado à posição",
+      "restriction": "Exclusivo com I",
+      "scenario": {
+        "input": "Quatro outros aliados na fileira",
+        "expected": "+8 A e +8 D distribuídos",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.18",
+      "name": "GUARDIÃO",
+      "trigger": "Conforme habilidade de guarnição",
+      "effect": "Classificar habilidades e progressão",
+      "duration": "Durante partida",
+      "restriction": "Exclusivo de guarnição",
+      "scenario": {
+        "input": "Consultar progressão específica",
+        "expected": "Aplicar capítulo R07; detalhes conforme carta",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.19",
+      "name": "HERANÇA",
+      "trigger": "Destruição",
+      "effect": "Obter item",
+      "duration": "Instantâneo",
+      "restriction": "Não dispara por banimento",
+      "scenario": {
+        "input": "Banir portador",
+        "expected": "Sem HERANÇA",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.20",
+      "name": "INDOMÁVEL",
+      "trigger": "Efeito nocivo de controle",
+      "effect": "Impedir controle",
+      "duration": "Enquanto presente",
+      "restriction": "Não impede dano mágico",
+      "scenario": {
+        "input": "Receber SILENCIAR",
+        "expected": "Imune",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.21",
+      "name": "INFILTRAR",
+      "trigger": "Seleção de alvo",
+      "effect": "Ignorar PROTEGIDO",
+      "duration": "Durante ataque",
+      "restriction": "Não ignora SOMBRAS/BASTIÃO",
+      "scenario": {
+        "input": "Atacar alvo em SOMBRAS",
+        "expected": "Não permitido pela característica",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.22",
+      "name": "INVESTIDA",
+      "trigger": "Invocação",
+      "effect": "Permitir ação imediata",
+      "duration": "Turno de invocação",
+      "restriction": "Uma ação natural; não recuperação",
+      "scenario": {
+        "input": "Recuperar do cemitério",
+        "expected": "INVESTIDA não permite agir por si",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.23",
+      "name": "MULT-ALVOS",
+      "trigger": "Ataque",
+      "effect": "Atingir alvos adicionais",
+      "duration": "Durante ataque",
+      "restriction": "Só primário retalia; aliados divergentes",
+      "scenario": {
+        "input": "Atacar dois alvos elegíveis",
+        "expected": "Só primário retalia",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.24",
+      "name": "MULT-ATAQUE I",
+      "trigger": "Ataque",
+      "effect": "Permitir ataque adicional",
+      "duration": "Turno",
+      "restriction": "Dois ataques; um ao castelo salvo exceção",
+      "scenario": {
+        "input": "Tentar terceiro ataque sem outro efeito",
+        "expected": "Não permitido",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.25",
+      "name": "MULT-ATAQUE II",
+      "trigger": "Ataque",
+      "effect": "Permitir dois ataques adicionais",
+      "duration": "Turno",
+      "restriction": "Três ataques; limite explícito com ATIRADOR",
+      "scenario": {
+        "input": "Tentar quarto ataque sem outro efeito",
+        "expected": "Não permitido",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.26",
+      "name": "REABASTECER",
+      "trigger": "Normalmente início do turno",
+      "effect": "Aumentar capacidade e geração em N",
+      "duration": "Enquanto fonte ativa, salvo especificação",
+      "restriction": "N conforme carta",
+      "scenario": {
+        "input": "Destruir fonte",
+        "expected": "Interrompe geração futura",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.27",
+      "name": "REGENERAÇÃO",
+      "trigger": "Último efeito de início do turno",
+      "effect": "Curar integralmente",
+      "duration": "Instantâneo",
+      "restriction": "Não restaura outras propriedades",
+      "scenario": {
+        "input": "Portador atordoado e ferido",
+        "expected": "Cura até Vida máxima se não bloqueada",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.28",
+      "name": "SACRIFÍCIO",
+      "trigger": "Destruição após retaliação",
+      "effect": "Executar efeito obrigatório",
+      "duration": "Instantâneo",
+      "restriction": "SILENCIAR impede; banimento não dispara",
+      "scenario": {
+        "input": "Banir portador",
+        "expected": "Sem SACRIFÍCIO",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    },
+    {
+      "id": "R04.29",
+      "name": "SILENCIAR",
+      "trigger": "Aplicação",
+      "effect": "Remover características e modificadores anteriores",
+      "duration": "Permanente até recuperação conforme regra",
+      "restriction": "Exceto DEBILITAR; vínculos ao cemitério",
+      "scenario": {
+        "input": "Silenciar portador debilitado",
+        "expected": "DEBILITAR permanece",
+        "status": "proposto_nao_executado"
+      },
+      "interactionReview": null,
+      "counterplayReview": null,
+      "riskReview": null,
+      "source": "docs/balance/sources/v0.2/02_Manual_Regras_V4.5.json"
+    }
+  ]
+}
