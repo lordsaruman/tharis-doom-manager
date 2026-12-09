@@ -56,3 +56,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapa 01: grade responsiva na etapa Habilidades da Forja do Mestre, editor manual preservado. Etapa 02 em andamento; sem arte definitiva.
 
 - Etapa 02: protótipo CSS publicado em index.html, commit 7cfad194cc38b2ac59269cd6c1ba3ff5c402e020, releitura confirmada. Etapa 03 parcial; persistência, sintaxe integral e navegador pendentes. Legado preservado.
+
+- Etapa 03 parcial: persistência do protótipo no rascunho existente, commit a1acc7123c982300eff65248ea9550005dad0b87; releitura e seis verificações textuais confirmadas. Testes de navegador e sintaxe integral pendentes.
