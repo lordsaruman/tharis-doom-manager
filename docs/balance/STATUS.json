@@ -91,7 +91,7 @@
         {
           "id": "02.9",
           "title": "Importar habilidades da biblioteca",
-          "status": "pending"
+          "status": "completed"
         },
         {
           "id": "02.10",
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.9",
+  "next": "02.10",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
@@ -752,6 +752,16 @@
     "economy-v4.5.json": "ec3a9441134f0199b7dd32bfb3f403cfb41523d9",
     "exceptions-v4.5.json": "4fe4a1cc826bb69a1e7c86028ade0e368febdfc6",
     "library-abilities-snapshot.json": "9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5",
-    "library-ability-review.json": "0369ee5da968ce2db0768f3424244c20f4ff00fb"
+    "library-ability-review.json": "0369ee5da968ce2db0768f3424244c20f4ff00fb",
+    "library-local-snapshot.json": "9ba4de0e31bd27644a845d4fd7792e0592ae608c",
+    "library-local-triage.json": "be0e3cffae3da54b08cecea6e992922667ff67d9"
+  },
+  "libraryAuthority": {
+    "primary": "data/balance/library-local-snapshot.json",
+    "secondary": [
+      "data/balance/library-abilities-snapshot.json",
+      "data/balance/library-ability-review.json"
+    ],
+    "scope": "snapshot documental; não sincronização contínua"
   }
 }
