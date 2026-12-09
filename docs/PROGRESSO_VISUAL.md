@@ -50,3 +50,7 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Forja do Mestre: integração experimental PB na etapa Atributos, sem nova arte ou alteração estrutural ampla. index.html commit 27837d94e5f2e6c6b6b8f5bf4725f69a99502bac, sintaxe do script alterado e reversão local aprovadas; validação visual/funcional real pendente. Legado sem estrutura equivalente preservado.
 
 - Forja do Mestre: captura confirmou falha de importação ESM. Correção db6b4c6afd3a5c33f679d2006dd35811628d62c3 move PB para painel Análise de Poder existente e incorpora bundle gerado dos módulos. Releitura confirmada; testes de sintaxe e navegador pendentes.
+
+## Construtor de habilidades V1 — 09/12/2026
+- Marco 00 aprovado explicitamente pelo responsável; [matriz estrutural V1](matrizes/construtor-habilidades-v1.md), referência textual arquivada.
+- Etapa 01: grade responsiva na etapa Habilidades da Forja do Mestre, editor manual preservado. Etapa 02 em andamento; sem arte definitiva.
