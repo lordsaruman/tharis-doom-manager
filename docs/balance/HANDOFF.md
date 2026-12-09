@@ -191,3 +191,7 @@ HEAD 510e38bd5652c6a917847c0723ac230a2daf4142 conferido. Extrair catálogo de ca
 02.9 revisão textual individual publicada: 47 registros, 5 verificações aprovadas, 0369ee5da968ce2db0768f3424244c20f4ff00fb. Lady Jocasta D'Meer localizada (grafia anterior incorreta). Importação e revisão do snapshot concluídas; paridade local e decomposição executável não verificadas. Próximo 02.10 lacunas; 16/132 no escopo do snapshot.
 
 Correção 02.9: usuário identificou que a Biblioteca vigente é a do host doméstico, não Supabase. Reabrir 02.9; snapshot e revisão Supabase preservados como secundários, não representativos da Biblioteca vigente. Solicitar exportação local somente leitura; sem alteração de banco. Progresso 15/132.
+
+
+## Retomada 09/12/2026 — Biblioteca local
+HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STATUS, BLOCKERS, ARCHITECTURE, DECISIONS, CHANGELOG, TEST_REPORT e índice v0.2 consultados. Intenção: obter snapshot somente leitura da Biblioteca vigente via GET /api/cards, identificado no index.html ativo. Não usar Supabase como fonte primária. Acesso ao loopback do responsável não disponível nesta sessão; solicitar exportação JSON local. 02.9 permanece pendente, 15/132. Nenhum teste de execução local, alteração funcional ou de banco realizado.
