@@ -207,3 +207,5 @@ HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STA
 02.10 intenção: cruzar snapshot local e triagem com catálogos V4.5; registrar lacunas propostas por carta e requisitos, sem resolver regras pendentes.
 
 02.10 catálogo publicado: bf11e2a75c923dffa69c747538a3c2f9714ef8b7; mechanical-gaps-v4.5.json, 48 IDs cobertos em 17 grupos, releitura idêntica. Classificação proposta, não validação executável. Próximo conferir critérios formais de encerramento e atualizar STATUS/CONTINUITY. 16/132.
+
+Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 documental e apontar 03.1; não homologar execução nem regras pendentes.
