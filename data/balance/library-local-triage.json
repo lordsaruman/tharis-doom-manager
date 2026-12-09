@@ -1,0 +1,296 @@
+{
+  "version": "0.1",
+  "source": "biblioteca-local.json fornecido pelo responsável; GET /api/cards",
+  "rulesVersion": "4.5",
+  "status": "triagem proposta; snapshot mecânico integral pendente",
+  "entries": [
+    {
+      "sourceIndex": 0,
+      "name": "A ANMAIAYARYA",
+      "review": "destruição global aparente; texto corrompido",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 1,
+      "name": "Abocanhador Ecoante",
+      "review": "entrada; atordoar uma criatura; possível redundância com característica",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 2,
+      "name": "Abominação Púrpura",
+      "review": "início do próprio turno; destruir criatura custo até 3; seleção",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 3,
+      "name": "Absorver Conhecimento",
+      "review": "busca de magia; destino textual ambíguo",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 4,
+      "name": "Althea Angíris",
+      "review": "convocar Zephiros; origem e gatilho",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 5,
+      "name": "Alycia, oráculo de ulmo",
+      "review": "uso de magia; fortalecer mais fraca; empate, duração e critério",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 6,
+      "name": "Animar os Mortos",
+      "review": "invocar dois esqueletos; ficha e espaço",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 7,
+      "name": "Barreira",
+      "review": "conceder barreira; alvo e duração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 8,
+      "name": "Barreira de Fé",
+      "review": "conceder barreira a criatura; duração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 9,
+      "name": "Calamidade",
+      "review": "transformação; referência e custo zero",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 10,
+      "name": "Chanceler Liena Soth",
+      "review": "entrada; invocar Garrastral de cada lado; espaço",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 11,
+      "name": "Cupula da Cidadela",
+      "review": "barreira no castelo; compatibilidade",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 12,
+      "name": "Domo de Platina",
+      "review": "proteção total do castelo por rodada; precedência",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 13,
+      "name": "Doppelganger",
+      "review": "magia sem efeito",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 14,
+      "name": "Elemental de Água",
+      "review": "atributos sem habilidade; possível carta base",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 15,
+      "name": "Escudo de Laminas",
+      "review": "+2 defesa; duração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 16,
+      "name": "Eutherpe",
+      "review": "entrada; dois capitães; referência e espaço",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 17,
+      "name": "Explosão de Gelo",
+      "review": "atordoar duas adjacentes; elegibilidade",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 18,
+      "name": "Ferreiro Mercenário",
+      "review": "sacar item; gatilho e seleção",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 19,
+      "name": "Grã-Mestra Meredith",
+      "review": "absorção uma vez por turno; destruição global inimiga ao morrer; precedência",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 20,
+      "name": "Guerreira Sirene",
+      "review": "somente INVESTIDA",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 21,
+      "name": "Ikaris Dawnstar",
+      "review": "ignorar dano da defesa ao atacar; possível redundância ATIRADOR",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 22,
+      "name": "Interceder aos Deuses",
+      "review": "d10; alternativas; falha e seleção",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 23,
+      "name": "Kamael Valonthir",
+      "review": "banimento ao matar; ordem de resolução",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 24,
+      "name": "Lady Ellaria Rakaro",
+      "review": "entrada; controle de unidade; duração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 25,
+      "name": "Lady Jocasta D'Meer",
+      "review": "entrada; barreira coletiva; saque nomeado; alcance de todos e gatilho do saque",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 26,
+      "name": "Lady Liorah",
+      "review": "retorno de carta banida/cemitério; saque nomeado e CURAR II; destino e gatilhos",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 27,
+      "name": "Lamentadora Afogada",
+      "review": "somente DEBILITAR",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 28,
+      "name": "Lord Turgon Bravehearth",
+      "review": "entrada e ataque; convocação repetida; espaço",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 29,
+      "name": "Lord Vorrus Minasthir",
+      "review": "morte; bloquear cartas próximo turno; saque Exordium; gatilho",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 30,
+      "name": "Magia Perfurante",
+      "review": "dano ao alvo e atrás; duração e custo zero",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 31,
+      "name": "Melusna",
+      "review": "entrada; controle criatura custo até 4; duração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 32,
+      "name": "Morthymer",
+      "review": "invisibilidade; revelação; evolução no terceiro turno; contagem",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 33,
+      "name": "Naga-Hidra",
+      "review": "ataque; dois alvos adicionais; redundância MULT-ATAQUE",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 34,
+      "name": "Nimui, Espectro da Vingança",
+      "review": "entrada; sete de dano não mitigável; precedência",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 35,
+      "name": "Peixe-Cadáver",
+      "review": "ataque; autoconvocação; limite e origem",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 36,
+      "name": "Protetores do Bastião",
+      "review": "magia sem efeito",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 37,
+      "name": "Rainha Garaelle",
+      "review": "morte; -2/-2 duas unidades; atributos e duração; saque nomeado",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 38,
+      "name": "Raio de Gelo",
+      "review": "provável dano 2; erro textual e alvo",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 39,
+      "name": "Resgate",
+      "review": "remover condição negativa e recuperar controle; espaço",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 40,
+      "name": "Rikon Neverember",
+      "review": "copiar disciplina ou inspirar; duração e gatilho",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 41,
+      "name": "Shiera Silverheir",
+      "review": "atordoar inimigo; primeiro retorno à mão; gatilho e memória",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 42,
+      "name": "Sono",
+      "review": "d10 de vida; seleção e despertar por ação",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 43,
+      "name": "TESTE LOCAL 2",
+      "review": "pendente; excluir calibração",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 44,
+      "name": "Tempestade de Gelo",
+      "review": "magia sem efeito",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 45,
+      "name": "Zyvia Ley'Fey",
+      "review": "vínculo; transferência na morte; arredondamento; conversão em almas com altar",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 46,
+      "name": "Zyviny Ley'Fey",
+      "review": "mitigar três por ataque; invocar dois e mais um por turno; limite",
+      "structuredAbility": null
+    },
+    {
+      "sourceIndex": 47,
+      "name": "reencontro",
+      "review": "resgate aleatório ou cura três; destino e escolha",
+      "structuredAbility": null
+    }
+  ]
+}
