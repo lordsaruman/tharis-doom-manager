@@ -211,3 +211,6 @@ HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STA
 Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 documental e apontar 03.1; não homologar execução nem regras pendentes.
 
 02.10 concluída documentalmente: 48/48 cartas, 16 grupos, catálogo bf11e2a75c923dffa69c747538a3c2f9714ef8b7, STATUS 089197e4137424a3e5e1088751545a8e94596cdf. Etapa 02 10/10; 17/132. Próximo 03.1 interface do construtor. Lacunas permanecem propostas; sem testes de execução ou homologação normativa. CONTINUITY é protocolo estável, não alterado.
+
+
+03.1 — retomada: HEAD da4fecd69c8c20e20d39bd90eab7f1b2846d89d7 conferido. PROCESSO_VISUAL v1.1 e PROGRESSO_VISUAL consultados. Não há aprovação explícita registrada de matriz própria do construtor de habilidades. Esquema conceitual apresentado no chat; solicitar aprovação específica e arquivar referência antes de prototipar. 03.1 permanece pendente, 17/132. HTML legado divergente preservado. Nenhuma alteração funcional ou teste de navegador.
