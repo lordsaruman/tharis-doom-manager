@@ -96,7 +96,7 @@
         {
           "id": "02.10",
           "title": "Identificar lacunas",
-          "status": "pending"
+          "status": "completed"
         }
       ]
     },
@@ -736,7 +736,7 @@
       ]
     }
   ],
-  "next": "02.10",
+  "next": "03.1",
   "evidence": {
     "ROADMAP.md": "794e55450536820232a78da646251423af70d465",
     "DECISIONS.md": "028a2ded06f977c0de4ec07a3a32bcf83bb8aeb4",
@@ -754,7 +754,8 @@
     "library-abilities-snapshot.json": "9f7f6c4e2047f27067cb6c303f2ab88e2e1123d5",
     "library-ability-review.json": "0369ee5da968ce2db0768f3424244c20f4ff00fb",
     "library-local-snapshot.json": "9ba4de0e31bd27644a845d4fd7792e0592ae608c",
-    "library-local-triage.json": "be0e3cffae3da54b08cecea6e992922667ff67d9"
+    "library-local-triage.json": "be0e3cffae3da54b08cecea6e992922667ff67d9",
+    "mechanical-gaps-v4.5.json": "bf11e2a75c923dffa69c747538a3c2f9714ef8b7"
   },
   "libraryAuthority": {
     "primary": "data/balance/library-local-snapshot.json",
