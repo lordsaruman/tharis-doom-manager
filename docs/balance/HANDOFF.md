@@ -218,3 +218,5 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1 intenção: HEAD 678266402693f4b4dcbaa3a168a298cdf0d14b7c; aprovação explícita 09/12/2026, matriz 545e9104e21326227245837ce9a396c549495897. Protótipo CSS na etapa Habilidades, isolado do editor manual, sem gravação de cartas. HTMLs divergentes: ccc326a8fc16327e1be3c62e40aa3f3bfd743b0c / 751a9b3267dfed680208d8401538c551faac0fe2. Preservar legado sem estrutura equivalente.
 
 03.1 tentativa inicial de patch interrompida por SyntaxError; verificar arquivo antes de repetir. Sem declaração de publicação.
+
+03.1 protótipo CSS publicado: 7cfad194cc38b2ac59269cd6c1ba3ff5c402e020; releitura integral confirmada, quatro verificações textuais true. Primeira tentativa SyntaxError, substituída por patch simplificado. Sintaxe integral e navegador não testados. Campos temporários reiniciam ao trocar etapa, duplicação apenas descritiva, validação de preenchimento não normativa. Legado preservado. 03.1 permanece aberta, 17/132; próximo persistência de rascunho e testes antes de concluir.
