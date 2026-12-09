@@ -121,7 +121,11 @@
       "Vida": "8",
       "Características": "MULT-ATAQUE II, BARREIRA MÁGICA",
       "Nome da habilidade 1": "Abraço das Profundezas",
-      "Descrição da habilidade 1": "Como ação, escolha até três criaturas inimigas da vanguarda. Cada uma sofre 2 de dano mágico e não pode agir durante seu próximo turno."
+      "Descrição da habilidade 1": "Como ação, escolha até três criaturas inimigas na vanguarda. Cada uma sofre 2 pontos de dano mágico e não pode agir durante seu próximo turno.",
+      "Função Estratégica": "Controle e supressão",
+      "Estratégia": "Atuar na vanguarda, restringindo as ações inimigas.",
+      "Limitações": "Controle recorrente sujeito a revisão de balanceamento. Custo experimental.",
+      "Lore": "Enquanto o Antigo repousar sob nossas águas, nenhum inimigo tocará esta cidade sem minha permissão."
     },
     "recoveryStatus": "partial-no-art"
   }
