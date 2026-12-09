@@ -6868,7 +6868,7 @@ async function forgeGitSave(v){
  let sha;if(current.ok){const f=await current.json();sha=f.sha;if(!confirm('Já existe uma versão deste rascunho no GitHub. Atualizar?'))return false}else if(current.status!==404){if([401,403].includes(current.status))forgeGitToken='';throw Error('Consulta GitHub: HTTP '+current.status)}
  const body={message:'Salvar rascunho da Forja: '+v.id,branch:forgeGitRef,content:forgeGitEncode(JSON.stringify(v)),...(sha?{sha}:{})};
  const result=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(body)});
- if(!result.ok){if([401,403].includes(result.status))forgeGitToken='';throw Error('Envio GitHub: HTTP '+result.status)}
+ if(!result.ok){const detail=await result.json().catch(()=>({}));const secret=forgeGitToken;let msg=String(detail.message||'Sem detalhe retornado');if(secret)msg=msg.split(secret).join('[oculto]');msg=msg.replace(/(?:github_pat_|gh[pousr]_)[a-zA-Z0-9_]+/g,'[oculto]').slice(0,350);const perms=result.headers.get('x-accepted-github-permissions');if([401,403].includes(result.status))forgeGitToken='';const diagnostic='Envio GitHub: HTTP '+result.status+' — '+msg+(perms?' | Permissões exigidas: '+perms:'');alert(diagnostic);throw Error(diagnostic)}
  const saved=await result.json();if(!saved.commit?.sha)throw Error('GitHub não confirmou o commit');return true
 }
 async function forgeGitList(){
