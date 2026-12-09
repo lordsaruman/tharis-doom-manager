@@ -228,3 +228,5 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1/03.2 intenção: HEAD 3a4010e3fbb76c9bb8f38e8e6ddbc01b114c8daa; integrar seleção de eventos do catálogo blob fac5de273f3e1bd487046c12c8f2e1e5321e76db, preservar texto legado e IDs técnicos propostos. Sem execução de regras.
 
 03.1/03.2 seletor de eventos publicado: 49ac31ed64cbe6c9f6173f854e86fbdd85898748; releitura integral confirmada, seis verificações textuais true. 20 eventos, IDs propostos, referências e texto legado preservados. Testes de sintaxe integral e execução não realizados; 03.1 permanece aberta, 17/132. Próximo testar navegação, salvamento e seleção; depois categorias de efeito. Nenhuma alteração de banco ou regras.
+
+03.1/03.2 intenção: HEAD 550605ff646bf884b2c2c96ce2a3600e4b8e2d95; corrigir hidratação de triggerId e publicar teste reproduzível de DOM simulado para navegação e serialização. Resumo curto por atualização solicitado pelo responsável.
