@@ -58,3 +58,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapa 02: protótipo CSS publicado em index.html, commit 7cfad194cc38b2ac59269cd6c1ba3ff5c402e020, releitura confirmada. Etapa 03 parcial; persistência, sintaxe integral e navegador pendentes. Legado preservado.
 
 - Etapa 03 parcial: persistência do protótipo no rascunho existente, commit a1acc7123c982300eff65248ea9550005dad0b87; releitura e seis verificações textuais confirmadas. Testes de navegador e sintaxe integral pendentes.
+
+- Etapa 03 parcial: seletor de 20 eventos V4.5 publicado em index.html (49ac31ed64cbe6c9f6173f854e86fbdd85898748). Releitura e verificações textuais confirmadas; execução pendente.
