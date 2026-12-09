@@ -232,3 +232,6 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1/03.2 intenção: HEAD 550605ff646bf884b2c2c96ce2a3600e4b8e2d95; corrigir hidratação de triggerId e publicar teste reproduzível de DOM simulado para navegação e serialização. Resumo curto por atualização solicitado pelo responsável.
 
 03.1/03.2: hidratação de triggerId corrigida 367d28dbd14a7e664561cbb3a500a07ebd13d617; teste reproduzível tests/ability-builder-draft.test.mjs dbd47326fecf9a4370b786f3a77ba2157a17930b, 6/6 asserções executadas em DOM simulado (seleção, ID, reconstrução, serialização, legado, hidratação). Sintaxe script Forja: aprovada. Navegador real não testado. 03.1 aberta, 17/132. Próximo integrar categorias de efeito após revisão de eventuais erros de sintaxe. Resumo final curto por atualização.
+
+## Rascunhos GitHub — intenção 09/12/2026
+Autorizado envio sem login Supabase. Implementar API Contents diretamente com autorização individual GitHub somente em memória, cópia IndexedDB, arquivos JSON individuais em data/drafts/forge, leitura dinâmica e proteção contra sobrescrita concorrente. HTML ativo blob 6d9a7fc2f1cc869d96a64a5b0e6d81c7c845a74a; legado divergente preservado. Consulta HEAD por URL codificada rejeitada. Sem alterações Supabase/main.
