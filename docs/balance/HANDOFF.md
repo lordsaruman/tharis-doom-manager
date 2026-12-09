@@ -239,3 +239,5 @@ Autorizado envio sem login Supabase. Implementar API Contents diretamente com au
 Resultado: commit 2027a30f0639c727deeb778407d1f810770a0d87, index.html blob f91f29ba6bd29beb5291630eab3fcd6e6e3354d7. Releitura e cinco verificações textuais aprovadas. Token GitHub solicitado na sessão, sem persistência; cópia local antes de envio; confirmação de substituição e SHA; listagem dinâmica pública (repositório privado exige token). Sem teste de navegador, sintaxe integral ou envio autenticado; publicação Pages não confirmada. Próximo: homologar criação, atualização e recuperação em dois dispositivos. Supabase/main/legado intocados.
 
 09/12: usuário confirmou publicação Pages, cópia local e PUT HTTP 403 persistente. Intenção: expor mensagem sanitizada da API e permissões aceitas, sem mudar autorização. Blob atual f91f29ba6bd29beb5291630eab3fcd6e6e3354d7.
+
+Diagnóstico publicado 0fe3358a06cb653685cb2f92da3f3e3ce52b5e8f; releitura confirmou alerta sanitizado, permissões quando disponíveis. Sem teste navegador/PUT; aguardar mensagem detalhada. Nenhuma mudança de permissões, Supabase ou main.
