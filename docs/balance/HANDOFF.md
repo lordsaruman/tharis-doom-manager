@@ -224,3 +224,5 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1 intenção: HEAD ce47015e65869622ad77149025b87295586e6d4e; persistir campos do protótipo em abilityBuilderDraftV1 no rascunho existente, sem alterar abilities oficiais ou editor manual. Preservar campos desconhecidos e legado.
 
 03.1 persistência publicada a1acc7123c982300eff65248ea9550005dad0b87; releitura integral confirmada; seis verificações textuais true. abilityBuilderDraftV1 usa rascunho existente, gravação explícita pelo botão Salvar. Limite técnico provisório de 100 campos por categoria, não regra. Sem testes de execução ou sintaxe integral; duplicação ainda descritiva. Próximo validar execução e integrar gatilhos do catálogo V4.5. 03.1 aberta, 17/132.
+
+03.1/03.2 intenção: HEAD 3a4010e3fbb76c9bb8f38e8e6ddbc01b114c8daa; integrar seleção de eventos do catálogo blob fac5de273f3e1bd487046c12c8f2e1e5321e76db, preservar texto legado e IDs técnicos propostos. Sem execução de regras.
