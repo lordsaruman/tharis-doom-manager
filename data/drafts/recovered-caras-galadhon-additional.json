@@ -1,0 +1,211 @@
+[
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-1",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Batedor Silvestre",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "2",
+      "Ataque": "2",
+      "Defesa": "0",
+      "Vida": "2",
+      "Características": "ATIRADOR",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-2",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Guardião do Bosque",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "4",
+      "Ataque": "2",
+      "Defesa": "3",
+      "Vida": "5",
+      "Características": "BASTIÃO",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-3",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Ancião da Floresta",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "8",
+      "Ataque": "6",
+      "Defesa": "5",
+      "Vida": "10",
+      "Características": "BASTIÃO, REGENERAÇÃO, GENERAL I",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-4",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Aprendiz Druida",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "1",
+      "Ataque": "0",
+      "Defesa": "0",
+      "Vida": "1",
+      "Características": "",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": "Como ação, cura 1 de Vida de outra criatura aliada."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-5",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Lobo Prateado",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "3",
+      "Ataque": "3",
+      "Defesa": "1",
+      "Vida": "3",
+      "Características": "INVESTIDA",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-6",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Sentinela Lunar",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "5",
+      "Ataque": "4",
+      "Defesa": "2",
+      "Vida": "4",
+      "Características": "SOMBRAS, DEBILITAR",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-7",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Espadachim Élfico",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "2",
+      "Ataque": "2",
+      "Defesa": "2",
+      "Vida": "3",
+      "Características": "",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-8",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Curandeira Silvestre",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "3",
+      "Ataque": "1",
+      "Defesa": "1",
+      "Vida": "4",
+      "Características": "",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": "Como ação, cura 1 de Vida de até duas outras criaturas aliadas."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-9",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Cavaleiro do Alce",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "4",
+      "Ataque": "4",
+      "Defesa": "2",
+      "Vida": "4",
+      "Características": "INVESTIDA",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-10",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Arcanista Élfica",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "5",
+      "Ataque": "2",
+      "Defesa": "2",
+      "Vida": "5",
+      "Características": "BARREIRA MÁGICA",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": "Como ação, concede BARREIRA MÁGICA a outra criatura aliada sem BARREIRA até o final da rodada."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "caras-galadhon-recovered-basic-11",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Aelthara Alta-General",
+      "Facção": "Caras Galadhon",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "7",
+      "Ataque": "5",
+      "Defesa": "3",
+      "Vida": "6",
+      "Características": "INVESTIDA",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": "Quando ataca, as outras criaturas aliadas da vanguarda com INVESTIDA e ação disponível atacam o inimigo válido diretamente oposto, consumindo suas ações e sofrendo retaliação normal."
+    },
+    "recoveryStatus": "partial-no-art"
+  }
+]
