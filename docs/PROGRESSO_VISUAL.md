@@ -60,3 +60,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapa 03 parcial: persistência do protótipo no rascunho existente, commit a1acc7123c982300eff65248ea9550005dad0b87; releitura e seis verificações textuais confirmadas. Testes de navegador e sintaxe integral pendentes.
 
 - Etapa 03 parcial: seletor de 20 eventos V4.5 publicado em index.html (49ac31ed64cbe6c9f6173f854e86fbdd85898748). Releitura e verificações textuais confirmadas; execução pendente.
+
+- Etapa 03: correção de hidratação e seis testes em DOM simulado aprovados; sintaxe script Forja: aprovada. Navegador real pendente.
