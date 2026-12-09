@@ -199,3 +199,5 @@ HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STA
 02.9 intenção: exportação local recebida, 48 cartas (29 criaturas, 19 magias), 41 efeitos não vazios. Publicar projeção mecânica local separada, preservar snapshot Supabase e revisar divergências sem alterar cartas.
 
 02.9 triagem local: commit be0e3cffae3da54b08cecea6e992922667ff67d9, data/balance/library-local-triage.json blob e778023e00f4ea1532ff6c7899c5334715746d5e. 48 entradas, nomes únicos e releitura textual idêntica verificados; análise proposta, não validação normativa. Snapshot integral com IDs e textos ainda pendente; 15/132. Próximo publicar projeção mecânica e verificar correspondência com triagem e fonte local. Nenhuma alteração funcional ou banco.
+
+02.9 intenção: publicar projeção de 14 campos do JSON local; SHA256 original 380818444ff165b52cb4e77034931b853388e32004e6cde5d224d656881a9839. Preservar textos e valores nulos.
