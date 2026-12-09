@@ -1,0 +1,59 @@
+[
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-basic-1",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Saqueador de Convés",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "1",
+      "Ataque": "1",
+      "Defesa": "0",
+      "Vida": "1",
+      "Características": "INVESTIDA",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-basic-2",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Rato de Porão",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "1",
+      "Ataque": "0",
+      "Defesa": "1",
+      "Vida": "2",
+      "Características": "",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-basic-3",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Arpoador",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Custo previsto": "2",
+      "Ataque": "2",
+      "Defesa": "1",
+      "Vida": "2",
+      "Características": "ATIRADOR",
+      "Nome da habilidade 1": "",
+      "Descrição da habilidade 1": ""
+    },
+    "recoveryStatus": "partial-no-art"
+  }
+]
