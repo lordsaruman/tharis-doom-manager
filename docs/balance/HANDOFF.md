@@ -220,3 +220,5 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1 tentativa inicial de patch interrompida por SyntaxError; verificar arquivo antes de repetir. Sem declaração de publicação.
 
 03.1 protótipo CSS publicado: 7cfad194cc38b2ac59269cd6c1ba3ff5c402e020; releitura integral confirmada, quatro verificações textuais true. Primeira tentativa SyntaxError, substituída por patch simplificado. Sintaxe integral e navegador não testados. Campos temporários reiniciam ao trocar etapa, duplicação apenas descritiva, validação de preenchimento não normativa. Legado preservado. 03.1 permanece aberta, 17/132; próximo persistência de rascunho e testes antes de concluir.
+
+03.1 intenção: HEAD ce47015e65869622ad77149025b87295586e6d4e; persistir campos do protótipo em abilityBuilderDraftV1 no rascunho existente, sem alterar abilities oficiais ou editor manual. Preservar campos desconhecidos e legado.
