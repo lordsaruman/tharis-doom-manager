@@ -1,0 +1,128 @@
+[
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-1",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Capitã Surisatha",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Neutro",
+      "Raridade": "Ouro",
+      "Custo previsto": "8",
+      "Ataque": "5",
+      "Defesa": "3",
+      "Vida": "7",
+      "Características": "SOMBRAS, BARREIRA MÁGICA",
+      "Nome da habilidade 1": "Sussurro da Tormenta",
+      "Descrição da habilidade 1": "Como ação, causa 3 de dano mágico a todas as criaturas inimigas da vanguarda."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-2",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Capitão Veydros",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Maligno",
+      "Raridade": "Ouro",
+      "Custo previsto": "7",
+      "Ataque": "5",
+      "Defesa": "3",
+      "Vida": "7",
+      "Características": "DRENAR, FORTALECER I",
+      "Nome da habilidade 1": "Oferenda Profana",
+      "Descrição da habilidade 1": "Como ação, destrua outra criatura aliada. Veydros recebe +2 Ataque e +2 Defesa permanentemente."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-3",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Capitão Sylven Marrostorm",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Neutro",
+      "Raridade": "Ouro",
+      "Custo previsto": "6",
+      "Ataque": "4",
+      "Defesa": "2",
+      "Vida": "5",
+      "Características": "SOMBRAS, ATIRADOR",
+      "Nome da habilidade 1": "Frota Fantasma",
+      "Descrição da habilidade 1": "Como ação, concede SOMBRAS a até duas outras criaturas aliadas sem essa característica até o início do próximo turno próprio."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-4",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Capitã Ssin-ithis",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Maligno",
+      "Raridade": "Ouro",
+      "Custo previsto": "7",
+      "Ataque": "6",
+      "Defesa": "2",
+      "Vida": "5",
+      "Características": "MULT-ATAQUE I, DEBILITAR",
+      "Nome da habilidade 1": "Veneno Carmesim",
+      "Descrição da habilidade 1": "Quando seu ataque causa dano a uma criatura inimiga que sobrevive ao combate, ela perde 2 de Vida ao final do turno, uma vez por alvo por turno."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-5",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Duque Almon Velimbras",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Maligno",
+      "Raridade": "Ouro",
+      "Custo previsto": "8",
+      "Ataque": "2",
+      "Defesa": "3",
+      "Vida": "6",
+      "Características": "GENERAL I",
+      "Nome da habilidade 1": "Influência Corruptora",
+      "Descrição da habilidade 1": "Como ação, controle permanentemente uma criatura inimiga de custo até 3 se houver espaço válido. Uma vez por partida."
+    },
+    "recoveryStatus": "partial-no-art"
+  },
+  {
+    "format": "tharis-forge-card",
+    "version": 1,
+    "id": "yalugoth-recovered-6",
+    "step": 0,
+    "data": {
+      "Nome da Carta": "Lady Naeva Ley Fey",
+      "Facção": "Yalugoth",
+      "Tipo de Carta": "Criatura",
+      "Alinhamento": "Maligno",
+      "Raridade": "Platina",
+      "Custo previsto": "9",
+      "Ataque": "5",
+      "Defesa": "4",
+      "Vida": "8",
+      "Características": "MULT-ATAQUE II, BARREIRA MÁGICA",
+      "Nome da habilidade 1": "Abraço das Profundezas",
+      "Descrição da habilidade 1": "Como ação, escolha até três criaturas inimigas da vanguarda. Cada uma sofre 2 de dano mágico e não pode agir durante seu próximo turno."
+    },
+    "recoveryStatus": "partial-no-art"
+  }
+]
