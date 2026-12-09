@@ -203,3 +203,5 @@ HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STA
 02.9 intenção: publicar projeção de 14 campos do JSON local; SHA256 original 380818444ff165b52cb4e77034931b853388e32004e6cde5d224d656881a9839. Preservar textos e valores nulos.
 
 02.9 concluída no escopo documental local: snapshot 9ba4de0e31bd27644a845d4fd7792e0592ae608c, blob ca00f43c33dd748efa98c876dfe0718939460541; 48 registros, 14 campos, IDs únicos, 41 efeitos, correspondência nominal e ordinal com triagem, releitura idêntica. Projeção transcrita da extração automatizada; comparação automatizada campo a campo entre ambientes não executada. Supabase secundário. STATUS 5622211313608e366307f75500fb8ec9cf148a87. 16/132; próximo 02.10 lacunas. Sem alteração funcional, banco ou coeficientes.
+
+02.10 intenção: cruzar snapshot local e triagem com catálogos V4.5; registrar lacunas propostas por carta e requisitos, sem resolver regras pendentes.
