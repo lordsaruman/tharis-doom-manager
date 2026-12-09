@@ -216,3 +216,5 @@ Correção: catálogo contém 16 grupos (não 17). Intenção: fechar 02.10 docu
 03.1 — retomada: HEAD da4fecd69c8c20e20d39bd90eab7f1b2846d89d7 conferido. PROCESSO_VISUAL v1.1 e PROGRESSO_VISUAL consultados. Não há aprovação explícita registrada de matriz própria do construtor de habilidades. Esquema conceitual apresentado no chat; solicitar aprovação específica e arquivar referência antes de prototipar. 03.1 permanece pendente, 17/132. HTML legado divergente preservado. Nenhuma alteração funcional ou teste de navegador.
 
 03.1 intenção: HEAD 678266402693f4b4dcbaa3a168a298cdf0d14b7c; aprovação explícita 09/12/2026, matriz 545e9104e21326227245837ce9a396c549495897. Protótipo CSS na etapa Habilidades, isolado do editor manual, sem gravação de cartas. HTMLs divergentes: ccc326a8fc16327e1be3c62e40aa3f3bfd743b0c / 751a9b3267dfed680208d8401538c551faac0fe2. Preservar legado sem estrutura equivalente.
+
+03.1 tentativa inicial de patch interrompida por SyntaxError; verificar arquivo antes de repetir. Sem declaração de publicação.
