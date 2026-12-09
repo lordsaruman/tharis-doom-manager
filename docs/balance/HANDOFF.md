@@ -195,3 +195,5 @@ Correção 02.9: usuário identificou que a Biblioteca vigente é a do host dom�
 
 ## Retomada 09/12/2026 — Biblioteca local
 HEAD 9552add8a679925935459e41eebcb63ec006bacd conferido. AGENTS, CONTINUITY, STATUS, BLOCKERS, ARCHITECTURE, DECISIONS, CHANGELOG, TEST_REPORT e índice v0.2 consultados. Intenção: obter snapshot somente leitura da Biblioteca vigente via GET /api/cards, identificado no index.html ativo. Não usar Supabase como fonte primária. Acesso ao loopback do responsável não disponível nesta sessão; solicitar exportação JSON local. 02.9 permanece pendente, 15/132. Nenhum teste de execução local, alteração funcional ou de banco realizado.
+
+02.9 intenção: exportação local recebida, 48 cartas (29 criaturas, 19 magias), 41 efeitos não vazios. Publicar projeção mecânica local separada, preservar snapshot Supabase e revisar divergências sem alterar cartas.
