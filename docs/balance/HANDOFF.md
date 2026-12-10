@@ -336,3 +336,5 @@ Teste falhou: Error: legacy condition preserved
 03.10 parcial: 00b8d66d075fa78f343e2b84fb29a69e9fa48ebc; testes c2607ce4c7e887a4123466a512028c06ac7ad938; 113 asserções DOM simulado e sintaxe aprovadas; releitura true. Remoção reversível por slot, marcador removed, dados preservados; consumidores futuros devem excluir removidos. Próximo prévia e exportação filtradas. Navegador/legado pendentes; 17/132.
 
 03.10–03.11 intenção: filtrar prévia e exportação descritiva independente, alternativas livres; baseline 113.
+
+03.10–03.11 parcial: deddb4bd0139335dfe872a542f7dff7ef00929bc; testes 95caf55d9b574e562144d4f7e1ce05c3294b7f45; 120 asserções simuladas, sintaxe aprovada, releitura true. Prévia e validação filtradas, exportação JSON descritiva independente (não exportação global de cartas), alternativas livres por efeito. Próximo texto mecânico e modelos. Navegador/legado pendentes; 17/132.
