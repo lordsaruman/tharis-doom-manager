@@ -142,3 +142,6 @@ Agregador experimental-power.mjs bloqueia PT e custo sugerido quando PS e PE sã
 
 ## Regressão PS/PE — correção de compatibilidade
 Runs 48600192558 e 48600224789 falharam por deepEqual: campo overlapReview:false adicional no contrato anterior, PT14 preservado. Corrigido em 175dd545302a466a3f69825a181d4d9cfc625dbd: campo presente apenas quando bloqueio ativo. Interface publicada em 99da0e3; validação Chromium e regressão nova pendentes. Manter 17/132 e 3/6 até evidência. Próximo: validar execução do commit corretivo e testar checkbox, persistência e mensagem.
+
+## Chromium PS/PE
+Teste HTML completo ampliado em 72af8e02dbea41bfe9b6c7f1c60003117d0e0f13: bloqueio, mensagem, confirmação, navegação e reabertura do rascunho no modo modular. Fallback legado ainda precisa de revisão de paridade PS/PE. Regressão 48600679425 estava na fila; D/E/F permanecem pendentes de validação, 17/132 e 3/6.
