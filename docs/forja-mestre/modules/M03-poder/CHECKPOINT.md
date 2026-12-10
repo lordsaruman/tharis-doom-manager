@@ -153,3 +153,6 @@ Teste HTML completo ampliado em 72af8e02dbea41bfe9b6c7f1c60003117d0e0f13: bloque
 
 ## Paridade PS/PE modular e legado
 Fallback corrigido em 25ea251013a7d798a0c6b7e2a985aeb3bbc40e05; testes Chromium nos dois modos em ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063. STATUS anterior conferido semanticamente. Runs 48600679425 e 48600797262 ainda na fila na consulta. Nova regressão: [{"id":48600911510,"status":"queued","conclusion":null}]. D/E/F aguardam evidência de aprovação; formal 17/132, técnico 3/6. Sem mudança de coeficientes.
+
+## Evidência de regressão
+48600679425: etapas JavaScript, contrato, Chromium e HTML completo reportaram sucesso; conclusão global ainda pendente na primeira consulta. 48600797262 e 48600911510 aguardavam runner. Não homologar D/E/F antes da paridade final. STATUS registra estados observados. Próxima atividade após validação: recuperar próxima subetapa do roteiro vigente, sem liberar PS numérico.
