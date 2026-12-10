@@ -74,3 +74,5 @@ Composição: commit 90341d8f29998a11fbf85074f4d5717122315d6e. Nome com estilo i
 Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical livre adicional ao posicionamento original vinculado ao nome, controles Mestre/Artesão, reset no Mestre. Releitura {"renderer":true,"master":true,"artisan":true}. Teste visual e publicação pendentes; próxima ação validar navegador.
 
 Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
+
+Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical interno, mantém largura, entrelinha e centralização do bloco completo. Releitura: true. Teste visual e publicação pendentes; textos podem sobrepor outros campos. Próxima ação: validar Aveline no navegador.
