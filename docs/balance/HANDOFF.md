@@ -350,3 +350,5 @@ Teste falhou: Error: legacy condition preserved
 03.15 intenção: prévia mecânica ao vivo, invalidar exportação desatualizada, avisos descritivos; baseline 133.
 
 03.15 parcial: 0c255d4b2a17420af3e46f272dd413f0fdc6c41f; testes 4971a44f41cea3095ad876462f0d4ae99b31bb06; 138 asserções simuladas, sintaxe aprovada, releitura true. Prévia textual ao vivo, exportação antiga invalidada, avisos de categoria e alternativa sem condição. 03.16 biblioteca local e Lady Jocastha ainda não verificadas. Navegador/legado pendentes; 17/132.
+
+04 intenção: iniciar motor puro experimental PB/PT e curva de criaturas conforme Manual v0.2; 03.16 permanece pendente por biblioteca doméstica. Baseline 138.
