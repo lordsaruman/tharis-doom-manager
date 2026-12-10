@@ -356,3 +356,5 @@ Teste falhou: Error: legacy condition preserved
 04 parcial: 088305cbaa77b2fbe0ca86ca9b1d6253bb7971f7; testes 39c682f874059441d8cffdd0668f1e317ca71b21; 25 asserções executadas em JS com imports adaptados, baseline 138. Motor puro não integrado à UI; tipo técnico creature, componentes não negativos explícitos, desconhecidos null; curva experimental somente criaturas, zero e acima de 68 revisão. 03.16 biblioteca doméstica pendente; 17/132. Próximo integrar adaptador e revisar contratos.
 
 04 intenção: painel manual experimental na etapa habilidades, sem alterar custo; baseline 138.
+
+04 parcial: cf490768721be3c81c8dc66a183f4073007a2d71; releitura true; 138 asserções anteriores e quatro verificações de painel simulado aprovadas, sintaxe Forja aprovada. Motor incorporado como cópia inline para compatibilidade atual; risco de divergência, migrar para módulo compartilhado. Avaliações manuais não negativas, sem cálculo automático de características; custo oficial preservado. Navegador e biblioteca doméstica pendentes.
