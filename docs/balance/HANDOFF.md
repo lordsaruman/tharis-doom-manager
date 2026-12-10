@@ -372,3 +372,6 @@ Diagnóstico de continuidade: duas respostas sem chamadas registradas ao conecto
 04 intenção: PH estruturado como alternativa explícita ao textual, assinatura do rascunho ativo, sem dupla contagem; memória de cálculo e regressão.
 
 04 parcial: 889b9afbf6863aba9658c360e8b65078d6ff80a2; 138 regressões simuladas e 6 verificações PH estruturado, sintaxe aprovada. Modo explícito textual/estruturado, sem soma duplicada; memória de cálculo exibida. Assinatura conservadora pode invalidar por campos inativos; DOM real e biblioteca pendentes. Próximo testes integrados e PS/PE/PL. 17/132.
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.

@@ -35,3 +35,6 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 - Seguir as etapas 00–10 em ordem. Os marcos de aprovação explícita 00 (Matriz Visual), 05 (estrutura funcional) e 10 (validação final) são obrigatórios.
 - A aprovação da matriz não autoriza produção artística definitiva. Não iniciar etapas 06–09 antes da aprovação estrutural.
 - Atualizar o registro por interface após cada intervenção e comunicar etapa atual, próxima ação e limitações.
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.

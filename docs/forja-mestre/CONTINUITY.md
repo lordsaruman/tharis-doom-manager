@@ -193,3 +193,6 @@ CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd
 04.8: reprodução de somas PC/PH registradas e curva, seleção histórica, testes 37e71405f5d819e0813c0981caa8a85301f54be6. 04.9 núcleo qualitativo inicial, intervalo observado não probabilístico. CI final pendente; reprodução não reconstrói assinaturas originais. Sem crédito formal.
 
 04.8 CI 48609894037 falhou na contagem de selects (3 vs 1); correção e testes seleção histórica em 6ee6a252fbf117e3b298cd716499460c9d52d0e9. A–F ainda pendentes de confirmação final. 04.9 interface modular e legado, cenários PT declarados, premissa/referência, delta ao PT base, persistência/exportação, sem inferência probabilística. 04.10 proposta docs/forja-mestre/modules/M03-poder/MATH-TESTS-PREPARATION.md. Sem crédito formal.
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.

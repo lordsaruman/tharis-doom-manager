@@ -31,3 +31,6 @@ Por solicitação do responsável, retomar o método anterior ao agrupamento int
 
 ## Entrada modular autorizada
 Consultar docs/forja-mestre/README.md e STATUS.json para retomada por módulo. Histórico e roadmap originais preservados; código ainda não extraído. M03 ativo, 04.4 PS.
+
+## Governança transversal obrigatória
+Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.
