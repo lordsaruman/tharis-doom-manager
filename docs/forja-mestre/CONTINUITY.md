@@ -175,3 +175,5 @@ CI inicial 48606233555 success. Motor acbefb5 e legado 7e971d9: múltiplos regis
 
 ## 04.7 — núcleo experimental inicial
 Fonte matriz v0.2 reaberta. Perfis isolados PB pesos e PH efeitos, revisão, histórico, restauração por parâmetro, comparação e exportação em 13eefb1da4d16facea0d23fd8858bae09fd335cc. Validação finita não negativa é decisão experimental para estes parâmetros, não limite oficial. Sem PS inventado, sem integração à calculadora ou UI. PL CI [{"id":48606779328,"status":"in_progress","conclusion":null}]. Próximo: verificar CI, ampliar catálogo com metadados e interface/persistência.
+
+CI 48606779328 concluída success: PL A–F atendidos no escopo experimental, sem homologação formal. CI editor: [{"id":48607024914,"status":"in_progress","conclusion":null}].
