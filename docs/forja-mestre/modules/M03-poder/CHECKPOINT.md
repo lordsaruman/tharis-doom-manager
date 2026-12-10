@@ -215,3 +215,6 @@ CI 48673711830 completed/success no commit a8de9d18fc7383c859a66479edb939a6654ef
 
 ## 04.9 / 04.10 — regressão de integridade aprovada
 CI 48675115752 completed/success. STATUS relido semanticamente, dados anteriores presentes. Testes de proveniência e indicador zero na interface/exportação publicados em ddf5934a5a84ff0f4d0f09f8ad4398003e1bad27; CI pendente. Falta testar rejeição positiva na interface e validar CI final. Sem homologação, 17/132.
+
+## 04.9 — rejeição positiva
+Teste HTML modular/fallback com cenário persistido inconsistente (PT 99, componentes zero), commit 04536dabcc609203755e5400748ea971213549d0, publicado e relido. CI anterior 48675435274 em andamento na primeira consulta. Validação final pendente. Sem crédito formal; 17/132.
