@@ -86,6 +86,13 @@ try{
  await residual.uncheck();assert.equal((await read()).PT,null);
  await residual.check();await ps.fill('0');await pe.fill('0');
  }
+ const review=panel.locator('[data-pe-review]');
+ const reviewStatus=review.locator('[data-pe-review-status]');
+ assert.match(await reviewStatus.innerText(),/incompleta/);
+ for(const [label,value] of [['Dimensão','tempo'],['Evidência estratégica','ação antecipada'],['Contexto e comparação','rodada 2'],['Contrajogo ou limitação','remoção']])await review.locator('label').filter({hasText:label}).locator('input').fill(value);
+ for(const k of ['PC','PH','PS','PL'])await review.locator('label').filter({hasText:'exclui '+k}).locator('input').check();
+ assert.match(await reviewStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
+ await steps.nth(0).click();await steps.nth(3).click();assert.match(await reviewStatus.innerText(),/Elegível/);
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -100,6 +107,7 @@ try{
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
  if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
+ assert.match(await reviewStatus.innerText(),/Elegível/);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
