@@ -68,3 +68,5 @@ Construção — etapa 08: moldura aprovada aplicada ao renderer compartilhado e
 Construção: commit 21bb75a659424a74243a2449a8c367f6a98b02c7 aplica máscara alfa calculada por preenchimento das transparências externas conectadas às bordas, cacheada, somente para Construção. Releitura confirmou máscara e composição. Teste visual e sintaxe integral pendentes; depende de contorno fechado e PNG com alfa. Main e legado preservados.
 
 Lore: commit 503c9f1636d9d43625d47e7006aadf9a5daa1392, barra equivalente às habilidades, posição e fonte independentes, repassadas à prévia. Itálico padrão informativo, não alternável. Releitura confirmou integração; teste visual e publicação Pages pendentes. Próxima ação: validação no navegador.
+
+Composição: commit 90341d8f29998a11fbf85074f4d5717122315d6e. Nome com estilo integral e tamanho, posição livre de nome/habilidades/Lore/divisória, zoom 0–250% (100% original). Releitura: {"name":true,"divider":true,"zoom":true,"unlimited":true}. Nome avançado no Mestre, renderizadores Criatura/Magia/Construção. Navegador e publicação pendentes; deslocamento pode sair do canvas. Próxima ação: validação visual.
