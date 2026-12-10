@@ -1207,15 +1207,33 @@
   },
   "coefficientPreparation": {
     "step": "04.7",
-    "state": "panel_pending_ci",
+    "state": "final_tests_pending_ci",
     "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md",
-    "commit": "673a7e035a3967b00502ed44b4254217912f6fbe",
+    "commit": "0b35878b7f19fa673a79caf65d957e23981b4305",
     "runs": [],
     "prior": [
       {
         "status": "completed",
         "conclusion": "success"
       }
-    ]
+    ],
+    "technicalChecklist": {
+      "passed": [],
+      "pending": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "total": 6
+    },
+    "formalCredit": 0
+  },
+  "calculationMemoryPreparation": {
+    "step": "04.8",
+    "state": "prepared",
+    "path": "docs/forja-mestre/modules/M03-poder/CALCULATION-MEMORY-PREPARATION.md"
   }
 }
