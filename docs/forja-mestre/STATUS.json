@@ -1078,7 +1078,7 @@
   },
   "parallelDevelopment": {
     "step": "04.5",
-    "state": "migration_and_redundancy_pending_ci",
+    "state": "technical_scope_passed",
     "commit": "dea59f90cfadfb7e33ca8c789ee920440608fdea",
     "runs": [
       {
@@ -1167,20 +1167,26 @@
     "technicalChecklist": {
       "passed": [
         "A",
-        "B"
-      ],
-      "pending": [
+        "B",
         "C",
         "D",
         "E",
         "F"
       ],
+      "pending": [],
       "total": 6
+    },
+    "finalRun": {
+      "id": 48605499827,
+      "conclusion": "success"
     }
   },
   "nextIndependent": {
     "step": "04.6",
-    "state": "prepared",
-    "path": "modules/M03-poder/PL-PREPARATION.md"
+    "state": "initial_panel_pending_ci",
+    "path": "modules/M03-poder/PL-PREPARATION.md",
+    "commit": "21a11f05163e51d4fc4c1513594f3f036095f7ad",
+    "runs": [],
+    "formalCredit": 0
   }
 }
