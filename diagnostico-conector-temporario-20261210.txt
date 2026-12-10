@@ -1,0 +1,1 @@
+Teste controlado de leitura e escrita. Arquivo temporario.
