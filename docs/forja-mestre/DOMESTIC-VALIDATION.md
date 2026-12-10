@@ -17,3 +17,6 @@ Seis testes domésticos aprovados conforme relato do operador; sem discriminaç�
 
 ## E.02 — confirmação do loader doméstico
 Atualize a branch de desenvolvimento pelo procedimento habitual, abra a Forja do Mestre, recarregue a página e abra o console do navegador (F12). Execute `typeof window.TharisExperimentalPower?.mountExperimentalPanel`. Resultado esperado: `function`. Na etapa 04, execute `typeof document.querySelector('[data-experimental-panel]')?.refreshExperimental`. Esperado: `function`. Informe ambos os resultados; se o primeiro retornar `undefined`, não remova o fallback e investigue a entrega dos arquivos .mjs. Não é necessário fornecer token ou dados privados.
+
+## E.02 — confirmação doméstica
+Captura do operador confirma typeof window.TharisExperimentalPower?.mountExperimentalPanel === 'function' após correção do manifesto. Erro 404 do loader ausente; dois 404 de molduras permanecem. Segundo comando refreshExperimental na etapa 04 ainda não demonstrado. Não homologar E.02 integralmente antes dessa confirmação.

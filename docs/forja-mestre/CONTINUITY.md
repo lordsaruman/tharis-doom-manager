@@ -54,3 +54,6 @@ CI 48563512126 aprovado: 31 JS, 11 contratos, integração isolada e HTML integr
 
 ## E.02 — distribuição doméstica
 Manifesto V1 não incluía os seis módulos .mjs. Incluídos com commit fixo e SHA-256, preservando as 11 entradas anteriores. Agente aceita .mjs e cria diretórios. Aguardar sincronização e confirmação HTTP/console; servidor local não inspecionado.
+
+## E.02 — confirmação doméstica
+Captura do operador confirma typeof window.TharisExperimentalPower?.mountExperimentalPanel === 'function' após correção do manifesto. Erro 404 do loader ausente; dois 404 de molduras permanecem. Segundo comando refreshExperimental na etapa 04 ainda não demonstrado. Não homologar E.02 integralmente antes dessa confirmação.

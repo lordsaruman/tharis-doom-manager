@@ -821,7 +821,7 @@
         "suggestedCost": 4,
         "manualCost": 7,
         "PHInvalidation": true,
-        "moduleLoaderConfirmed": false
+        "moduleLoaderConfirmed": true
       },
       "draftAdapter": {
         "state": "success",
@@ -868,8 +868,10 @@
         "fullHtml": true
       },
       "domesticDistribution": {
-        "state": "manifest_corrected_pending_local",
-        "missingModules": 6
+        "state": "loader_confirmed_operator_screenshot",
+        "missingModulesResolved": true,
+        "mountType": "function",
+        "panelRefreshPending": true
       }
     },
     "phaseD": {
@@ -881,7 +883,7 @@
       "state": "in_progress",
       "steps": {
         "E.01": "completed",
-        "E.02": "pending_operator",
+        "E.02": "loader_confirmed_panel_refresh_pending",
         "E.03": "pending",
         "E.04": "pending",
         "E.05": "pending",
