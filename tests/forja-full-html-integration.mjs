@@ -40,12 +40,12 @@ try{
  assert.equal(await panel.count(),1);
  assert.equal(await panel.evaluate(el=>typeof el.refreshExperimental),'function');
  assert.equal(await panel.locator('select').count(),1);
- const read=async()=>JSON.parse((await panel.locator('pre').innerText()).split('\nCusto previsto:')[0]);
+ const read=async()=>JSON.parse((await panel.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
  assert.equal((await read()).PT,null);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
- assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  const synergy=forge.locator('[data-synergy-scenario]');
  assert.equal(await synergy.count(),fallback?0:1);
  if(!fallback){
@@ -71,7 +71,7 @@ try{
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
- assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
  {
  const ps=panel.locator('label').filter({hasText:'PS — avaliação manual'}).locator('input');
@@ -79,7 +79,7 @@ try{
  const residual=panel.locator('label').filter({hasText:'PE residual:'}).locator('input');
  await ps.fill('2');await pe.fill('3');
  assert.equal((await read()).PT,null);assert.equal((await read()).overlapReview,true);
- assert.match(await panel.locator('pre').innerText(),/PT bloqueado/);
+ assert.match(await panel.locator('pre').first().innerText(),/PT bloqueado/);
  await residual.check();assert.equal((await read()).PT,19);
  await steps.nth(0).click();await steps.nth(3).click();
  assert.equal(await residual.isChecked(),true);assert.equal((await read()).PT,19);
@@ -110,6 +110,12 @@ try{
  await pl.getByRole('button',{name:'Adicionar limitação PL',exact:true}).click();
  const plSecond=pl.locator('[data-pl-entry="pl-1"]');
  await plSecond.locator('label').filter({hasText:'Restrição PL'}).locator('input').fill('segunda restrição');
+ const editor=panel.locator('[data-coefficient-editor]');
+ const ef=label=>editor.locator('label').filter({hasText:label}).locator('input');
+ await ef('Perfil experimental').fill('teste-ci');await editor.getByRole('button',{name:'Abrir ou criar perfil'}).click();
+ await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('teste CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
+ assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
+ await steps.nth(0).click();await steps.nth(3).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -121,7 +127,7 @@ try{
  await dialog.locator('.td-draft-row').filter({hasText:'Teste CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
- assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
  assert.equal(await review.locator('[data-pe-entry]').count(),2);
@@ -134,6 +140,9 @@ try{
  await plSecond.getByRole('button',{name:'Excluir limitação',exact:true}).click();
  assert.match(await plStatus.innerText(),/Elegível/);
  assert.equal(await pl.locator('label').filter({hasText:'Restrição PL'}).locator('input').inputValue(),'sacrifício');
+ assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
+ assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
+ await ef('Justificativa experimental').fill('restaurar');await editor.getByRole('button',{name:'Restaurar coeficiente'}).click();assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,9);assert.equal((await read()).PT,14);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
