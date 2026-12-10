@@ -198,3 +198,6 @@ CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.
 
 04.8 CI 48610308378 [{"status":"completed","conclusion":"success"}]; A–F atendidos no escopo registrado, sem homologação formal. 04.9 cenários parametrizados, edição/exclusão por índice, cálculo com bloqueio PS/PE, testes a0207f2563a75b04f440f7dfa6c80ef52c820342. Critérios A fontes, B motor e ausência, C paridade, D cenários/sensibilidade, E rastreabilidade/persistência/exportação, F CI integrada. 04.10 testes iniciais bd01725: fronteiras, monotonicidade, invariância e consistência. Sem crédito formal.
+
+## 04.9 / 04.10 — ampliação de regressões
+Commit c0f97be5af4d644749a33d32763080083edbbbeb: grade determinística de 432 avaliações, sensibilidade PC/PL, paridade de cenários com motor, ausência/invalidez e overflow. Conteúdo publicado e relido. CI [{"id":48663870666,"status":"in_progress","conclusion":null}]. Sem alteração de coeficientes ou custo oficial; sem crédito formal. Complementação funcional e homologação final pendentes.
