@@ -75,3 +75,5 @@ CI 48568145954: 35 JS, 11 contratos, Chromium e persistência aprovados. Fontes 
 
 ## PS — integração de formulário
 Contrato unitário aprovado na execução 48568555551; HTML integral ainda em andamento na consulta. Formulário montado como irmão do painel manual, somente com loader disponível; fallback preserva avaliação anterior. Teste integral verifica preenchimento, resultado bruto 2, PS calibrado null, PT inalterado e reabertura. Manifesto será atualizado em commit separado com hashes do commit de integração. 17/132.
+
+Manifesto atualizado: 19 entradas, dois módulos PS novos antes do loader atualizado, hashes SHA-256 e commit fixo. Aguardar CI e confirmação doméstica.

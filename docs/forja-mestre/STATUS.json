@@ -918,7 +918,8 @@
           "state": "pending_ci_and_distribution"
         },
         "integration": {
-          "state": "pending_ci_and_manifest"
+          "state": "published_pending_ci_and_domestic",
+          "commit": "37973238dd57c461ea3434568405dbcdcf0f86b5"
         }
       }
     }
