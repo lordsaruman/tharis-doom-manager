@@ -116,6 +116,7 @@ try{
  await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('teste CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
  await steps.nth(0).click();await steps.nth(3).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
+ const memory=panel.locator('[data-calculation-memory]');await memory.locator('textarea').fill('memória CI');await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,14);
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -146,6 +147,7 @@ try{
  await ef('Parâmetro experimental').fill('PH.efeitos.dano');await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('PH CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).phComparison.experimental,2);
  const downloadPromise=page.waitForEvent('download');await editor.getByRole('button',{name:'Exportar perfil JSON'}).click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'perfil-experimental.json');const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(exported.values['PH.efeitos.dano'],2);assert.equal(exported.status,'experimental');
+ assert.equal(await memory.locator('textarea').inputValue(),'memória CI');const memoryDownload=page.waitForEvent('download');await memory.getByRole('button',{name:'Exportar memória JSON'}).click();assert.equal((await memoryDownload).suggestedFilename(),'memoria-calculo.json');
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
