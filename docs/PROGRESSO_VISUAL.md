@@ -72,3 +72,5 @@ Lore: commit 503c9f1636d9d43625d47e7006aadf9a5daa1392, barra equivalente às hab
 Composição: commit 90341d8f29998a11fbf85074f4d5717122315d6e. Nome com estilo integral e tamanho, posição livre de nome/habilidades/Lore/divisória, zoom 0–250% (100% original). Releitura: {"name":true,"divider":true,"zoom":true,"unlimited":true}. Nome avançado no Mestre, renderizadores Criatura/Magia/Construção. Navegador e publicação pendentes; deslocamento pode sair do canvas. Próxima ação: validação visual.
 
 Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical livre adicional ao posicionamento original vinculado ao nome, controles Mestre/Artesão, reset no Mestre. Releitura {"renderer":true,"master":true,"artisan":true}. Teste visual e publicação pendentes; próxima ação validar navegador.
+
+Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
