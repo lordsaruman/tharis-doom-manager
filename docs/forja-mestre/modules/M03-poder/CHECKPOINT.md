@@ -188,3 +188,6 @@ STATUS e CHECKPOINT confirmados semanticamente quanto a PL A–F. Catálogo ampl
 
 ## 04.7 — regressão e critérios A–F
 48607430335 falhou por seletor pre ambíguo na fixture Chromium; JS e contrato aprovados. Correção e testes catálogo, perfil, PH e exportação publicados em 0b35878b7f19fa673a79caf65d957e23981b4305. Critérios A catálogo/fontes, B perfis/histórico, C paridade, D PB/PH, E persistência/restauração/exportação, F CI final; todos aguardam confirmação integrada, sem crédito formal. 04.8 preparada em CALCULATION-MEMORY-PREPARATION.md. Próximo validar CI e corrigir falhas. 17/132.
+
+## 04.7 encerramento / 04.8 início
+CI 48607912645 success integral; editor A–F atendidos no escopo experimental, sem crédito formal. Memória inicial 4b45fc3, modular 51d1d08, legado e78acdc; snapshot de componentes, sinais, entradas, alertas, justificativa, custo manual e exportação. Perfil experimental não aplicado ao PT. Testes b3cb75cfac9022631e9382ba7b67238181b577c0, CI pendente. Próximo: validar CI, detalhar origem individual, histórico de snapshots e reprodução de agregações. 17/132.
