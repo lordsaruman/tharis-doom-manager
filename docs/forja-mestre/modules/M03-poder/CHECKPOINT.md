@@ -13,3 +13,12 @@ PB, PC, PH experimentais parciais; commit 889b9afbf6863aba9658c360e8b65078d6ff80
 - 04.10 — Testes matemáticos: pending
 
 Consultar ../../CONTINUITY.md, ../../CONTRACTS.md e ../../../balance/HANDOFF.md. Registrar intenção, commits, testes e próxima ação.
+
+## Fase D — extração técnica incremental (2026-12-10)
+- Ponte ES module `src/balance/experimental-power-loader.mjs` para `evaluate`, `basePower` e `thresholds` existentes.
+- `index.html` usa o módulo se carregado e preserva a implementação inline idêntica como fallback.
+- Conferência estática: implementações inline e módulo coincidem antes da alteração.
+- Contratos `experimentalPowerV1` e `abilityBuilderDraftV1` preservados; custo oficial intocado.
+- HTML secundário já era divergente e não foi sobrescrito.
+- Browser e DOM reais pendentes. Nenhuma nova subetapa formal homologada.
+- Próximo: separar PC/PH e validar navegador antes de remover fallback.

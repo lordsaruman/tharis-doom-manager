@@ -769,5 +769,13 @@
       ],
       "checkpoint": "modules/M10-calibracao/CHECKPOINT.md"
     }
-  ]
+  ],
+  "technicalTransition": {
+    "phase": "D",
+    "state": "in_progress",
+    "lastIncrement": "optional_experimental_power_module_bridge",
+    "browserValidated": false,
+    "legacyHtmlParity": false,
+    "formalCompletedUnchanged": true
+  }
 }
