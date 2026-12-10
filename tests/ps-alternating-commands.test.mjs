@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {runAlternating} from '../src/balance/ps-alternating.mjs';
+const c=(id,row='front',column=0)=>({id,row,column,A:1,D:0,V:5});
+const f=()=>({players:[{castle:30,creatures:[c('a'),c('b','front',1)]},{castle:30,creatures:[c('enemy')]}]});
+test('move and swap consume actions',()=>{let r=runAlternating(f(),{rounds:1,commands:[{round:1,side:0,type:'move',id:'a',row:'rear',column:0}]});assert.equal(r.events.filter(e=>e.type==='attack'&&e.side===0).length,1);r=runAlternating(f(),{rounds:1,commands:[{round:1,side:0,type:'swap',id:'a',other:'b'}]});assert.equal(r.events.filter(e=>e.type==='attack'&&e.side===0).length,0)});
+test('summon action delay and charge',()=>{for(const charge of [false,true]){const r=runAlternating(f(),{rounds:2,commands:[{round:1,side:0,type:'summon',creature:c('new','rear',2),cost:1,origin:'hand',charge}]});assert.equal(r.events.filter(e=>e.type==='attack'&&e.attacker==='new'&&e.round===1).length,charge?1:0);assert.equal(r.events.filter(e=>e.type==='attack'&&e.attacker==='new'&&e.round===2).length,1)}});
+test('occupied move rejected',()=>assert.throws(()=>runAlternating(f(),{commands:[{round:1,side:0,type:'move',id:'a',row:'front',column:1}]})));

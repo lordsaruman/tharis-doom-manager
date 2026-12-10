@@ -104,3 +104,6 @@ CI 48574355146 e 48574709082 aprovados (50 e 53 JS, respectivamente; 11 contrato
 
 ## Controlador alternado convencional
 CI 48575252632 JS, contratos e Chromium isolado aprovados; HTML integral em execução na consulta. Fontes locais 00, 02 V4.5 R02.01/02/04 e R03.01–07, 05 e 08 consultadas. ps-alternating.mjs executa turnos reais com estado compartilhado, suprimentos, ação natural, alvos de vanguarda/retaguarda protegida, retaliação letal e vitória. Política experimental first-legal prioriza criaturas legais antes do castelo; criaturas pré-posicionadas e aptas no primeiro turno; sem características, movimentos, invocação, proteção especial do castelo ou respostas. Não conectado ainda ao executor PS01–06. Três testes novos pendentes. Sem coeficientes, 17/132, doméstico pendente.
+
+## Comandos experimentais alternados
+CI 48575252632 aprovado 56 JS/11 contratos; 48575627372 JS/contratos/Chromium isolado aprovados, HTML pendente. Manual V4.5 R02.03–05, R03.01–03, R04.22, R05.01–02 e documentos 00/05/08 consultados. Comandos roteirizados antes dos ataques: movimento, troca, invocação com custo e INVESTIDA, SOMBRAS. Origem mão/criada declarada, sem inventário real; não modela recuperação, guarnição, habilidades ou CONVOCAR completo. Integração PS01–06 ainda pendente; preparar adaptadores por efeito e comparar logs. Testes novos pendentes. 17/132.
