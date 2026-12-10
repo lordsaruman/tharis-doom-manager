@@ -21,11 +21,17 @@ export function reviewResidualPower(entries){
  return {rows,power:null,requiresCalibration:true};
 }
 
+export function loadResidualEntries(values){
+ const old=values.peReviewV1;
+ const raw=Array.isArray(values.peReviewsV2)?values.peReviewsV2:old&&typeof old==='object'&&!Array.isArray(old)?[{...old,id:'draft-pe'}]:[{id:'draft-pe'}];
+ const used=new Set();let seq=0;
+ return raw.filter(e=>e&&typeof e==='object'&&!Array.isArray(e)).map(e=>{let id=e.id;if(typeof id!=='string'||!id.trim()||used.has(id)){do{id='migrated-'+(++seq)}while(used.has(id)||raw.some(x=>x?.id===id));}used.add(id);return {...e,id};});
+}
+
 export function mountResidualReview(box,values,persist){
  const section=document.createElement('fieldset');section.setAttribute('data-pe-review','');box.append(section);
  const legend=document.createElement('legend');legend.textContent='PE qualitativo — sem pontuação automática';section.append(legend);
- const old=values.peReviewV1;
- let entries=Array.isArray(values.peReviewsV2)?values.peReviewsV2.map(e=>({...e})):old&&typeof old==='object'?[{...old,id:'draft-pe'}]:[{id:'draft-pe'}];
+ let entries=loadResidualEntries(values);
  let seq=Number.isSafeInteger(values.peReviewSequence)?values.peReviewSequence:0;
  const list=document.createElement('div');section.append(list);
  const save=()=>{values.peReviewsV2=entries.map(e=>({...e}));values.peReviewSequence=seq;persist()};
@@ -36,7 +42,7 @@ export function mountResidualReview(box,values,persist){
  const row=document.createElement('fieldset');row.setAttribute('data-pe-entry',entry.id);list.append(row);
  const title=document.createElement('legend');title.textContent=entry.id;row.append(title);
  const output=document.createElement('p');output.setAttribute('data-pe-review-status','');
- const refresh=()=>{output.textContent=reviewResidualPower(entries).rows.find(r=>r.id===entry.id).eligibleForReview?'Elegível para revisão — sem poder numérico':'Evidência incompleta — sem poder numérico'};
+ const refresh=()=>{const result=reviewResidualPower(entries).rows.find(r=>r.id===entry.id);output.textContent=result.redundant?'Evidência redundante — sem poder numérico':!result.referenceValid?'Evidência incompleta: referência obrigatória — sem poder numérico':result.eligibleForReview?'Elegível para revisão — sem poder numérico':'Evidência incompleta — sem poder numérico'};
  for(const [key,label] of [['dimension','Dimensão (tempo, flexibilidade, territorio)'],['evidence','Evidência estratégica'],['context','Contexto e comparação'],['counterplay','Contrajogo ou limitação'],['source','Fonte ou referência']]){
  const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type='text';input.value=typeof entry[key]==='string'?entry[key]:'';input.oninput=()=>{entry[key]=input.value;save();refreshAll()};l.append(input);row.append(l);}
  for(const key of ['PC','PH','PS','PL']){const l=document.createElement('label');l.textContent='PE qualitativo: exclui '+key;const input=document.createElement('input');input.type='checkbox';input.checked=entry['excludes'+key]===true;input.onchange=()=>{entry['excludes'+key]=input.checked;save();refresh()};l.prepend(input);row.append(l);}
