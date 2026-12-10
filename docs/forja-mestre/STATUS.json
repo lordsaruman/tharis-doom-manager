@@ -916,6 +916,9 @@
         },
         "scenario": {
           "state": "pending_ci_and_distribution"
+        },
+        "integration": {
+          "state": "pending_ci_and_manifest"
         }
       }
     }

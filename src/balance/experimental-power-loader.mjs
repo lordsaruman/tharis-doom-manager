@@ -5,6 +5,7 @@ import { traitPower, abilityPowerRows, structuredPowerRows, abilityPower } from 
 import { evaluateDraftPower } from './draft-power-adapter.mjs';
 import { formatPowerSummary, formatPowerResult } from './power-panel-presenter.mjs';
 import { mountExperimentalPanel } from './experimental-panel.mjs';
+import { mountSynergyScenario } from './synergy-scenario.mjs';
 if (typeof window !== 'undefined') {
-  window.TharisExperimentalPower = Object.freeze({ evaluate, basePower, thresholds, traitPower, abilityPowerRows, structuredPowerRows, abilityPower, evaluateDraftPower, formatPowerSummary, formatPowerResult, mountExperimentalPanel });
+  window.TharisExperimentalPower = Object.freeze({ evaluate, basePower, thresholds, traitPower, abilityPowerRows, structuredPowerRows, abilityPower, evaluateDraftPower, formatPowerSummary, formatPowerResult, mountExperimentalPanel, mountSynergyScenario });
 }

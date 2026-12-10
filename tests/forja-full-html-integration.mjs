@@ -46,6 +46,14 @@ try{
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ const synergy=forge.locator('[data-synergy-scenario]');
+ assert.equal(await synergy.count(),fallback?0:1);
+ if(!fallback){
+ for(const [label,value] of [['Rodada','1'],['Posição','frente'],['Custo','3'],['Adversário','teste'],['Vida disponível','8'],['Efeito X','X'],['Efeito Y','Y'],['Métrica comum','dano'],['Base','2'],['X isolado','4'],['Y isolado','5'],['X + Y','9']])await synergy.locator('label').filter({hasText:label}).locator('input').fill(value);
+ assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
+ assert.equal(JSON.parse(await synergy.locator('pre').innerText()).power,null);
+ assert.equal((await read()).PT,14);
+ }
  // Rebuild the panel after navigating away: the same draft must retain its evaluations.
  await steps.nth(0).click();
  await steps.nth(3).click();
@@ -66,6 +74,7 @@ try{
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');

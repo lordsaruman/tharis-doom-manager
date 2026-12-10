@@ -72,3 +72,6 @@ Homologação técnica no escopo local validado, CI 48567107375 e confirmação 
 
 ## 04.4 PS — contrato de cenários
 CI 48568145954: 35 JS, 11 contratos, Chromium e persistência aprovados. Fontes 05 e 08 consultadas: contexto comum, métrica única, quatro observações, interação incremental sem conversão. Novo módulo synergy-scenario.mjs com formulário e contrato experimental; contexto textual obrigatório, não prova equivalência real dos cenários. PS manual e custo intactos. Integração/distribuição em próximo commit. 17/132.
+
+## PS — integração de formulário
+Contrato unitário aprovado na execução 48568555551; HTML integral ainda em andamento na consulta. Formulário montado como irmão do painel manual, somente com loader disponível; fallback preserva avaliação anterior. Teste integral verifica preenchimento, resultado bruto 2, PS calibrado null, PT inalterado e reabertura. Manifesto será atualizado em commit separado com hashes do commit de integração. 17/132.
