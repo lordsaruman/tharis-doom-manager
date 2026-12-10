@@ -1183,7 +1183,7 @@
   },
   "nextIndependent": {
     "step": "04.6",
-    "state": "multiple_limitation_pending_ci",
+    "state": "technical_scope_passed",
     "path": "modules/M03-poder/PL-PREPARATION.md",
     "commit": "aa1dca81e9aac1d1141f05229bd32260b5090036",
     "runs": [],
@@ -1191,21 +1191,31 @@
     "technicalChecklist": {
       "passed": [
         "A",
-        "B"
-      ],
-      "pending": [
+        "B",
         "C",
         "D",
         "E",
         "F"
       ],
+      "pending": [],
       "total": 6
+    },
+    "finalRun": {
+      "id": 48606779328,
+      "conclusion": "success"
     }
   },
   "coefficientPreparation": {
     "step": "04.7",
     "state": "core_pending_ci",
     "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md",
-    "commit": "13eefb1da4d16facea0d23fd8858bae09fd335cc"
+    "commit": "13eefb1da4d16facea0d23fd8858bae09fd335cc",
+    "runs": [
+      {
+        "id": 48607024914,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   }
 }
