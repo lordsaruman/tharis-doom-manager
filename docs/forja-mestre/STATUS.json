@@ -1262,7 +1262,7 @@
   },
   "uncertaintyPreparation": {
     "step": "04.9",
-    "state": "automated_regression_passed",
+    "state": "regression_pending",
     "path": "docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md",
     "commit": "a0207f2563a75b04f440f7dfa6c80ef52c820342",
     "technicalChecklist": {
@@ -1278,21 +1278,16 @@
       "total": 6
     },
     "latestRegression": {
-      "commit": "a8de9d18fc7383c859a66479edb939a6654ef4c2",
-      "runId": 48673711830,
-      "status": "completed",
-      "priorRun": {
-        "id": 48672891417,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      "formalCredit": 0,
-      "conclusion": "success"
-    }
+      "id": 48675115752,
+      "status": "in_progress",
+      "conclusion": null,
+      "commit": "23f3f2b376aa4ae5e824f2dfcb79d829e4959da1"
+    },
+    "latestImplementation": "26be62ae7c1883dce865ab8f2647ae40e0408dda"
   },
   "mathTestsPreparation": {
     "step": "04.10",
-    "state": "automated_regression_passed",
+    "state": "regression_pending",
     "path": "docs/forja-mestre/modules/M03-poder/MATH-TESTS-PREPARATION.md",
     "commit": "bd017253b383eea823eb9af5a3fa8e0fe53ea928",
     "additionalRegression": {
@@ -1307,16 +1302,10 @@
       ]
     },
     "latestRegression": {
-      "commit": "a8de9d18fc7383c859a66479edb939a6654ef4c2",
-      "runId": 48673711830,
-      "status": "completed",
-      "priorRun": {
-        "id": 48672891417,
-        "status": "completed",
-        "conclusion": "success"
-      },
-      "formalCredit": 0,
-      "conclusion": "success"
+      "id": 48675115752,
+      "status": "in_progress",
+      "conclusion": null,
+      "commit": "23f3f2b376aa4ae5e824f2dfcb79d829e4959da1"
     }
   }
 }
