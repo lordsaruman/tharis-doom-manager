@@ -342,3 +342,5 @@ Teste falhou: Error: legacy condition preserved
 03.12–03.14 intenção: texto proposto e snapshots locais independentes; baseline 120.
 
 03.12–03.14 parcial: f77387d6945c38539d684854c7d343f1ea16b4eb; testes 52081df2bf684d91776a80b6f0f94d476517b4c3; 127 asserções simuladas, sintaxe aprovada, releitura true. Texto proposto por rótulos, snapshots locais de modelos e duplicatas independentes; seleção/restauração e edição de cópias ainda pendentes. Próximo completar fluxo de modelos e prévia. Navegador/legado pendentes; 17/132.
+
+03.13–03.14 intenção: carregar snapshots com backup automático do rascunho atual; baseline 127.
