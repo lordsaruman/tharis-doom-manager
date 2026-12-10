@@ -3828,6 +3828,21 @@ constructionFrame.crossOrigin='anonymous';
 constructionFrame.onload=()=>{window.dispatchEvent(new Event('td-creature-frame-ready'));if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};
 constructionFrame.onerror=()=>{constructionFrame.onerror=null;constructionFrame.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/molduras/moldura_construcao_900x1701.png'};
 constructionFrame.src='assets/molduras/moldura_construcao_900x1701.png';
+let constructionMask=null;
+function getConstructionMask(){
+ if(constructionMask)return constructionMask;
+ if(!constructionFrame.complete||!constructionFrame.naturalWidth)return null;
+ const m=document.createElement('canvas');m.width=constructionFrame.naturalWidth;m.height=constructionFrame.naturalHeight;
+ const x=m.getContext('2d',{willReadFrequently:true}),w=m.width,h=m.height,n=w*h;
+ x.drawImage(constructionFrame,0,0);
+ const pixels=x.getImageData(0,0,w,h),d=pixels.data,seen=new Uint8Array(n),queue=new Int32Array(n);let head=0,tail=0;
+ const add=i=>{if(!seen[i]&&d[i*4+3]<128){seen[i]=1;queue[tail++]=i}};
+ for(let i=0;i<w;i++){add(i);add((h-1)*w+i)}
+ for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+ while(head<tail){const i=queue[head++],col=i%w;if(col>0)add(i-1);if(col<w-1)add(i+1);if(i>=w)add(i-w);if(i<n-w)add(i+w)}
+ for(let i=0;i<n;i++){d[i*4]=255;d[i*4+1]=255;d[i*4+2]=255;d[i*4+3]=seen[i]?0:255}
+ x.putImageData(pixels,0,0);constructionMask=m;return m;
+}
 function drawConstructionCard(canvas,c){drawMagicCard(canvas,c,true)}
 function drawMagicCard(canvas,c,construction=false){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
@@ -3867,6 +3882,11 @@ function drawMagicCard(canvas,c,construction=false){
 
   // A bandeira começa atrás da esfera de custo; o molde original permanece intacto.
   drawInsigniaFlag(ctx,c,w,h,'background');
+  if(construction){
+   const mask=getConstructionMask();
+   if(mask){ctx.save();ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,w,h);ctx.restore()}
+   else{ctx.clearRect(0,0,w,h)}
+  }
   const frame=construction?constructionFrame:magicFrame;
   if(frame.complete&&frame.naturalWidth){
    ctx.drawImage(construction?frame:getRarityFrame(frame,c.rarity),0,0,w,h);
