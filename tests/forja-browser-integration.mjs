@@ -24,11 +24,11 @@ try {
   assert.equal(await page.evaluate(()=>!!window.TharisExperimentalPower),!fallback);
   await page.evaluate(()=>window.mount());
   const panel=page.locator('[data-experimental-panel]');
-  const read=async()=>JSON.parse((await panel.locator('pre').innerText()).split('\nCusto previsto:')[0]);
+  const read=async()=>JSON.parse((await panel.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
   assert.equal((await read()).PT,null);
   for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);
   const result=await read();assert.equal(result.PT,14);assert.equal(result.suggestedCost,4);
-  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
   results.push(result);
   await page.evaluate(()=>{data['Descrição da habilidade 1']='Alterada';document.querySelector('[data-experimental-panel]').refreshExperimental()});
   assert.equal((await read()).components.PH,null);
