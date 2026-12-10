@@ -263,3 +263,5 @@ Lore: commit 503c9f1636d9d43625d47e7006aadf9a5daa1392, barra equivalente às hab
 Intenção: controles de nome, deslocamentos livres, zoom até redução integral e divisória na Forja do Mestre. Blob aaa1d58479786a61d701d973bceec791aabecb16.
 
 Composição: commit 90341d8f29998a11fbf85074f4d5717122315d6e. Nome com estilo integral e tamanho, posição livre de nome/habilidades/Lore/divisória, zoom 0–250% (100% original). Releitura: {"name":true,"divider":true,"zoom":true,"unlimited":true}. Nome avançado no Mestre, renderizadores Criatura/Magia/Construção. Navegador e publicação pendentes; deslocamento pode sair do canvas. Próxima ação: validação visual.
+
+Intenção: deslocamento vertical independente do degradê em Magias e Construção, mantendo padrão anterior quando zero. Blob 5bc12e63ab6d6b4088c2e6a7ae449de47d050bb0.
