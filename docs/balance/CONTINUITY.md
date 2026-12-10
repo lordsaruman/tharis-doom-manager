@@ -25,3 +25,6 @@ Este protocolo reduz perda de contexto, mas não garante acesso futuro ao conect
 03.10 parcial: f0ea8e4ac122025afe33d46eabdf64df2eb113f5; testes 1483c493905a0d5af51d36215dd87c8eeda28075; 98 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Efeitos adicionais com categoria, intensidade, alvos e duração independentes, texto legado preservado; sem ordem automática. Próximo aprofundar edição e parâmetros de efeitos adicionais. Navegador/legado pendentes; 17/132.
 
 03.10 parcial: 19d9be4514b90fe97beea99ae59275a815381516; testes 7dd63e58fd128227681b817298d17b7ce413dd34; 107 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Duração/frequência catalogadas por efeito, característica e condição livres, referências deduplicadas; sem execução automática. Próximo edição/remoção segura de efeitos. Navegador/legado pendentes; 17/132.
+
+## Retomada por comando curto
+Neste projeto, `siga`, `prossiga` e equivalentes autorizam a retomada operacional do próximo bloco pendente: iniciar chamada real de leitura do GitHub, recuperar HANDOFF, executar alterações e testes possíveis e registrar resultados. Não responder apenas com estado ou plano. Se houver falha, registrar a operação tentada e o erro concreto. Esta convenção documental não garante execução do conector em futuras conversas.
