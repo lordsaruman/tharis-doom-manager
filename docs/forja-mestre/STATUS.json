@@ -956,23 +956,24 @@
         "B",
         "C"
       ],
-      "pending": [
+      "passedTechnical": [
         "D",
         "E",
         "F"
       ],
+      "pending": [],
       "total": 6,
       "formalCredit": 0
     },
-    "next": "Auditar cobertura e dupla contagem PS01–06",
+    "next": "04.5 PE residual qualitativo",
     "deferredTo": "M08",
     "formalUnchanged": true
   },
   "psValidation": {
     "commit": "ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063",
-    "state": "pending_final_parity",
+    "state": "technical_scope_passed",
     "browserCoverage": "module and fallback residual PE block and persistence",
-    "fallbackParity": "implemented_pending_regression",
+    "fallbackParity": "ci_passed",
     "runs": [
       {
         "run_id": 48600679425,
@@ -1068,7 +1069,12 @@
       48600679425,
       48600797262
     ],
-    "queueFinding": "first job steps successful; later jobs queued at observation"
+    "queueFinding": "first job steps successful; later jobs queued at observation",
+    "finalRun": {
+      "id": 48600911510,
+      "conclusion": "success"
+    },
+    "formalHomologation": "pending"
   },
   "parallelDevelopment": {
     "step": "04.5",
@@ -1082,6 +1088,13 @@
       }
     ],
     "formalCredit": 0,
-    "blockedStep": "04.4"
+    "blockedStep": "04.4",
+    "latestJobs": [
+      {
+        "id": 149358663044,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   }
 }
