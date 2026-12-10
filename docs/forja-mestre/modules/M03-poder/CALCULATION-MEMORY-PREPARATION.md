@@ -1,0 +1,2 @@
+# 04.8 — Memória de cálculo (preparação)
+Fonte: 05_Manual_Balanceamento.md v0.2. Registrar PB, PC, PH, PS, PE e PL separadamente, entradas, fórmulas, fontes, versão do perfil experimental, resultados intermediários, valores ausentes, alertas de dupla contagem e justificativas. PT = PB+PC+PH+PS+PE−PL; não substituir ausência por zero. Separar avaliação manual de simulações PB/PH, preservar custos oficiais e distinguir curva experimental. Proposta de entrega: registro reproduzível, exportação JSON, testes de consistência e persistência; sem novos coeficientes.
