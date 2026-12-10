@@ -144,3 +144,6 @@ Matriz PS-REFERENCE atualizada em 3329b9683a18460de630a75ccc75bae633318851: seis
 
 ## Proteção PS/PE — 2026-12-10
 Agregador experimental-power.mjs bloqueia PT e custo sugerido quando PS e PE são positivos sem declaração peExcludesSynergy:true. Declaração é manual, não prova de independência; painel ainda não oferece declaração, portanto bloqueia conservadoramente. Teste publicado em ea71fb6be946ba241cc4aafcc3524b24017ccb74. Reconstrução PS01–06 publicada em 91365e2. Regressão nova e revisão de compatibilidade pendentes; manter critérios D/E/F sem homologação e 17/132, 3/6. Nenhum coeficiente alterado.
+
+## Regressão PS/PE — correção de compatibilidade
+Runs 48600192558 e 48600224789 falharam por deepEqual: campo overlapReview:false adicional no contrato anterior, PT14 preservado. Corrigido em 175dd545302a466a3f69825a181d4d9cfc625dbd: campo presente apenas quando bloqueio ativo. Interface publicada em 99da0e3; validação Chromium e regressão nova pendentes. Manter 17/132 e 3/6 até evidência. Próximo: validar execução do commit corretivo e testar checkbox, persistência e mensagem.
