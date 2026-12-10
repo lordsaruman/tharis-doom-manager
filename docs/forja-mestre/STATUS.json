@@ -805,8 +805,11 @@
         "domesticServerValidated": false
       },
       "fullHtmlFixture": {
-        "state": "pending_execution",
-        "scope": "full_index_static_http_offline_fixture"
+        "state": "success",
+        "runId": 48557078247,
+        "commit": "f185d49c65c05fccecf93df809af6d07468d5741",
+        "scope": "full_index_static_http_offline_fixture",
+        "domesticServerValidated": false
       }
     }
   }

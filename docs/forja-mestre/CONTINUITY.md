@@ -27,3 +27,6 @@ Execução 48556345408: Node 25/25, contrato 11/11, Chromium aprovado nos cenár
 
 ## Integração HTML completo — preparação
 Adicionado teste Chromium sobre index.html integral, HTTP estático local, nove etapas, painel experimental, módulo e fallback, custo manual. Rede externa bloqueada e rascunho sintético em contexto descartável; não valida serviços domésticos, biblioteca real ou identidade visual. Aguardar execução. Nenhuma mudança funcional; 17/132.
+
+## Integração HTML completo — aprovada
+Execução 48557078247: nove etapas, painel experimental, módulo e fallback, custo manual aprovados no HTML integral em HTTP estático isolado. Próxima validação: servidor doméstico com rascunho descartável, sem alterar biblioteca real. Manter fallback. A homologação doméstica requer acesso ao ambiente local ou confirmação do operador. 17/132.

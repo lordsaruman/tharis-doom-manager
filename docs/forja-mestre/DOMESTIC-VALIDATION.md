@@ -1,0 +1,13 @@
+# Homologação doméstica da Forja
+
+Base validada em CI: f185d49c65c05fccecf93df809af6d07468d5741. Usar versão atual da branch preview/ajustes-gerenciador. Não sobrescrever rascunhos existentes: usar perfil de navegador separado ou janela privada, sem exportar nem salvar na biblioteca.
+
+1. Iniciar o gerenciador pelo atalho habitual e abrir a Forja do Mestre.
+2. Confirmar abertura e navegação nas nove etapas.
+3. Em rascunho descartável, escolher Criatura, Ataque 3, Defesa 3, Vida 3, custo previsto 7. Cadastrar uma característica e uma habilidade textual; atribuir PC 2, PH 3, PS 0, PE 0, PL 0.
+4. Confirmar PB 9, PT 14, custo sugerido 4 e custo previsto 7 intacto.
+5. Alterar descrição da habilidade e confirmar PH pendente até reavaliação.
+6. No console do navegador, consultar `Boolean(window.TharisExperimentalPower)`; esperado true. Não executar comandos que modifiquem dados.
+7. Fechar rascunho descartável sem exportar. Informar resultados e eventuais erros. Fallback já validado em CI; não precisa bloquear recursos no ambiente doméstico.
+
+Não homologar automaticamente. Biblioteca real e Lady Jocastha continuam em validação própria.
