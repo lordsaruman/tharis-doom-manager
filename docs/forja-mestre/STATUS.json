@@ -783,11 +783,17 @@
       "engineParity": true,
       "aggregatorsParity": true,
       "localCopiedSourceAssertions": 35,
-      "fullRepositorySuiteExecuted": false,
+      "fullRepositorySuiteExecuted": true,
       "browserValidated": false,
       "ci": {
         "workflow": ".github/workflows/forja-regression.yml",
-        "state": "pending_execution"
+        "state": "success",
+        "runId": 48555387244,
+        "commit": "800904be72e8d53146970b976b7e8448ca3c170f",
+        "nodeTests": 25,
+        "nodeFailures": 0,
+        "schemaValidFixtures": 3,
+        "schemaInvalidFixtures": 8
       }
     }
   }

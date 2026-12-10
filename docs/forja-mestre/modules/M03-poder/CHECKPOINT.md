@@ -31,3 +31,6 @@ Base comparada: 453a33525f97ee4f5b91e3e06f362a0190fb90bc; versão avaliada: 0b01
 
 ## Validação automatizada — infraestrutura
 Workflow de regressão criado exclusivamente para pushes na branch preview/ajustes-gerenciador, com permissões somente leitura, Node 22 e Python 3.12. Executa os sete arquivos de testes JS e o validador de contrato Python. Aguardar resultado efetivo do GitHub Actions; não homologar nem remover fallback antes da validação. Nenhuma mudança funcional. 17/132.
+
+## Validação CI aprovada
+Execução 48555387244, commit 800904be72e8d53146970b976b7e8448ca3c170f: suíte Node 25 testes aprovados, zero falhas; contrato Python 3 casos válidos e 8 inválidos verificados. Logs e etapas conferidos. A contagem TAP não equivale ao número de asserções internas históricas. Próxima ação: validação de integração no navegador doméstico, incluindo carregamento do módulo e fallback, antes de remover duplicações. Progresso formal 17/132; sem alterações funcionais.
