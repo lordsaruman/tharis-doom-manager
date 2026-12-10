@@ -930,7 +930,7 @@
           "domesticPending": true
         },
         "calibration": {
-          "state": "reference_matrix_and_metrics_defined",
+          "state": "controlled_combat_ci_pending",
           "coefficientsApproved": false,
           "sourceVersions": [
             "05_Manual_Balanceamento.md v0.2",
@@ -938,8 +938,10 @@
           ],
           "steps": {
             "PS.C01": "completed",
-            "PS.C02": "defined_pending_fixture_completion",
-            "PS.C03": "defined_pending_measurement"
+            "PS.C02": "partial_executable_PS01_PS03",
+            "PS.C03": "partial_combat_metrics",
+            "PS.C04": "started_pending_ci",
+            "PS.C05": "started_pending_ci"
           }
         }
       }

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "status": "experimental",
+  "assumptions": [
+    "Defesa atacante 3 e Vida alvo 20 são escolhas experimentais, não valores da fonte.",
+    "Alvos distintos, legais, sem outros efeitos, turno próprio, ação disponível, horizonte de uma sequência; custo 3 apenas rótulo de controle, não preço aprovado."
+  ],
+  "context": {
+    "round": 1,
+    "position": "front",
+    "cost": 3,
+    "turnOwner": "attacker",
+    "actionAvailable": true,
+    "horizon": "one attack sequence"
+  },
+  "attacker": {
+    "A": 3,
+    "D": 3,
+    "V": 8,
+    "maxV": 8
+  },
+  "targets": [
+    {
+      "D": 2,
+      "V": 20
+    },
+    {
+      "D": 2,
+      "V": 20
+    },
+    {
+      "D": 2,
+      "V": 20
+    }
+  ],
+  "attackLimit": 3
+}

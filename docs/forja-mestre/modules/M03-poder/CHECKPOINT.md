@@ -91,3 +91,6 @@ Plano experimental registrado em docs/forja-mestre/modules/M03-poder/PS-CALIBRAT
 
 ## PS.C02 / PS.C03
 CI 48570764374 integralmente aprovada. Matriz PS-REFERENCE.json registra quatro perfis PB12, seis famílias de casos com IDs V4.5 e oito métricas operacionais propostas, unidades e direção. Campos desconhecidos null, sem resultados fabricados. C02/C03 definidos documentalmente; fixtures executáveis e coleta pendentes. Comparar quatro cenários por par e oito subconjuntos por trio; fixar contexto, horizonte e política de ação; para métricas de custo inverter interpretação, não somar unidades. Homologação doméstica pendente. 17/132.
+
+## PS.C02–C05 — combate controlado
+Fontes 00, 02 V4.5 R03.05/06, R04.02/11/14/15/24/25, 05 e 08 consultadas. Módulo puro ps-controlled-combat.mjs e fixture PS01-FIXTURE.json permitem quatro cenários PS01–03. Defesa atacante 3, Vida alvo 20, custo 3 e política de alvos distintos são escolhas experimentais explícitas. Testes verificam exemplo 15 dano, Vida 2, A9; ATIRADOR e DRENAR, letalidade e interrupção. CI pendente; PS04–06 e demais métricas não implementados. Sem coeficientes, sem integração doméstica nova. 17/132.
