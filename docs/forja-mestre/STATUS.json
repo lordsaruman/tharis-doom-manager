@@ -1237,8 +1237,32 @@
   },
   "calculationMemoryPreparation": {
     "step": "04.8",
-    "state": "initial_panel_pending_ci",
+    "state": "history_replay_pending_ci",
     "path": "docs/forja-mestre/modules/M03-poder/CALCULATION-MEMORY-PREPARATION.md",
-    "commit": "b3cb75cfac9022631e9382ba7b67238181b577c0"
+    "commit": "2ba46b2c2d5119beb80edeead6d8092fdec98d17",
+    "prior": [
+      {
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "technicalChecklist": {
+      "passed": [],
+      "pending": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "total": 6
+    },
+    "formalCredit": 0
+  },
+  "uncertaintyPreparation": {
+    "step": "04.9",
+    "state": "prepared",
+    "path": "docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md"
   }
 }
