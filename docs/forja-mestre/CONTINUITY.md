@@ -213,3 +213,6 @@ CI 48673711830 completed/success no commit a8de9d18fc7383c859a66479edb939a6654ef
 
 ## 04.9 / 04.10 — integridade e auditoria de cenários
 23f3f2b376aa4ae5e824f2dfcb79d829e4959da1: proveniência, normalização e amplitude de 200 mil cenários. CI 48675115752: JS e contrato aprovados; Chromium pendente na consulta. Indicador rejectedStoredScenarios publicado em 6ec08edf997a059935b10936ed84321f08054076 e 26be62ae7c1883dce865ab8f2647ae40e0408dda, paridade relida. Próximo: testar indicador na interface, confirmar CI integral e revisar critérios A–F. Sem crédito formal; 17/132.
+
+## 04.9 / 04.10 — regressão de integridade aprovada
+CI 48675115752 completed/success. STATUS relido semanticamente, dados anteriores presentes. Testes de proveniência e indicador zero na interface/exportação publicados em ddf5934a5a84ff0f4d0f09f8ad4398003e1bad27; CI pendente. Falta testar rejeição positiva na interface e validar CI final. Sem homologação, 17/132.
