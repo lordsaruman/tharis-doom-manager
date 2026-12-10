@@ -18,11 +18,21 @@ export function reviewResidualPower(entries){
 export function mountResidualReview(box,values,persist){
  const section=document.createElement('fieldset');section.setAttribute('data-pe-review','');box.append(section);
  const legend=document.createElement('legend');legend.textContent='PE qualitativo — sem pontuação automática';section.append(legend);
- const stored=values.peReviewV1;const entry=stored&&typeof stored==='object'&&!Array.isArray(stored)?{...stored,id:'draft-pe'}:{id:'draft-pe'};
- const fields=[['dimension','Dimensão (tempo, flexibilidade, territorio)'],['evidence','Evidência estratégica'],['context','Contexto e comparação'],['counterplay','Contrajogo ou limitação']];
+ const old=values.peReviewV1;
+ let entries=Array.isArray(values.peReviewsV2)?values.peReviewsV2.map(e=>({...e})):old&&typeof old==='object'?[{...old,id:'draft-pe'}]:[{id:'draft-pe'}];
+ let seq=Number.isSafeInteger(values.peReviewSequence)?values.peReviewSequence:0;
+ const list=document.createElement('div');section.append(list);
+ const save=()=>{values.peReviewsV2=entries.map(e=>({...e}));values.peReviewSequence=seq;persist()};
+ const add=document.createElement('button');add.type='button';add.textContent='Adicionar evidência PE';section.append(add);
+ add.onclick=()=>{let id;do{id='pe-'+(++seq)}while(entries.some(e=>e.id===id));entries.push({id});save();render()};
+ function render(){list.replaceChildren();for(const entry of entries){
+ const row=document.createElement('fieldset');row.setAttribute('data-pe-entry',entry.id);list.append(row);
+ const title=document.createElement('legend');title.textContent=entry.id;row.append(title);
  const output=document.createElement('p');output.setAttribute('data-pe-review-status','');
- const refresh=()=>{const r=reviewResidualPower([entry]);output.textContent=r.rows[0].eligibleForReview?'Elegível para revisão — sem poder numérico':'Evidência incompleta — sem poder numérico';};
- for(const [key,label] of fields){const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type='text';input.value=typeof entry[key]==='string'?entry[key]:'';input.oninput=()=>{entry[key]=input.value;values.peReviewV1={...entry};persist();refresh()};l.append(input);section.append(l);}
- for(const key of ['PC','PH','PS','PL']){const l=document.createElement('label');l.textContent='PE qualitativo: exclui '+key;const input=document.createElement('input');input.type='checkbox';input.checked=entry['excludes'+key]===true;input.onchange=()=>{entry['excludes'+key]=input.checked;values.peReviewV1={...entry};persist();refresh()};l.prepend(input);section.append(l);}
- section.append(output);refresh();
+ const refresh=()=>{output.textContent=reviewResidualPower([entry]).rows[0].eligibleForReview?'Elegível para revisão — sem poder numérico':'Evidência incompleta — sem poder numérico'};
+ for(const [key,label] of [['dimension','Dimensão (tempo, flexibilidade, territorio)'],['evidence','Evidência estratégica'],['context','Contexto e comparação'],['counterplay','Contrajogo ou limitação'],['source','Fonte ou referência']]){
+ const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type='text';input.value=typeof entry[key]==='string'?entry[key]:'';input.oninput=()=>{entry[key]=input.value;save();refresh()};l.append(input);row.append(l);}
+ for(const key of ['PC','PH','PS','PL']){const l=document.createElement('label');l.textContent='PE qualitativo: exclui '+key;const input=document.createElement('input');input.type='checkbox';input.checked=entry['excludes'+key]===true;input.onchange=()=>{entry['excludes'+key]=input.checked;save();refresh()};l.prepend(input);row.append(l);}
+ const del=document.createElement('button');del.type='button';del.textContent='Excluir evidência';del.onclick=()=>{entries=entries.filter(e=>e.id!==entry.id);save();render()};row.append(del,output);refresh();
+ }}render();
 }
