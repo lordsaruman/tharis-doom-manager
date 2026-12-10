@@ -73,7 +73,7 @@ try{
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
- if(!fallback){
+ {
  const ps=panel.locator('label').filter({hasText:'PS — avaliação manual'}).locator('input');
  const pe=panel.locator('label').filter({hasText:'PE — avaliação manual'}).locator('input');
  const residual=panel.locator('label').filter({hasText:'PE residual:'}).locator('input');
@@ -98,7 +98,8 @@ try{
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
- if(!fallback){assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);}
+ if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
+ assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
