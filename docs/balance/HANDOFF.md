@@ -255,3 +255,5 @@ Intenção: remover compressão de fonte e entrelinha de habilidades no renderer
 Commit 810dbefa673257e8d44b53b64d01896511453539: fonte escolhida preservada, entrelinha mínima 125%, linhas que excedem área não pintadas. Releitura confirmada. Aviso visual de excesso não implementado; teste navegador pendente. Flavor e demais campos preservados.
 
 Intenção: expor controle de degradê compartilhado Magias/Construção na Forja do Mestre abaixo da prévia e no Artesão, persistindo no rascunho. Blob 5d6ab82dc444f24c5d6f997ffdaa7c650f5e9904.
+
+Degradê: commit c88369bd89bd6dd359caccaaf0f6a1d60ef96465; controle integrado, teste visual pendente. Intenção: replicar barra de habilidades em Lore com ajustes independentes. Blob f82a644defdeb89ae8b25e24aa64037692d69dbb.
