@@ -52,3 +52,6 @@ Execução 48557078247: nove etapas, painel experimental, módulo e fallback, cu
 
 ## Validação doméstica — evidências funcionais aprovadas
 Capturas do operador confirmam PB 9, PC 2, PH individual 3, PS/PE/PL 0, PT 14, custo sugerido 4, custo previsto 7 preservado; edição textual invalida PH, PT e custo sugerido e exige revisão. Loader no console não confirmado; não inferir uso do módulo externo a partir de resultados equivalentes. Manter fallback e retomar extrações reversíveis. 17/132.
+
+## Fase D — incremento 3
+Extraída preparação da avaliação e memória de cálculo para src/balance/draft-power-adapter.mjs, com fallback inline equivalente e sem alteração de interface, fórmulas ou custo manual. Quatro testes unitários adicionados; integração Chromium existente cobre módulo e fallback. Aguardar CI. HTML secundário divergente preservado. 17/132.

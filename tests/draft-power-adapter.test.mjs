@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { evaluateDraftPower } from '../src/balance/draft-power-adapter.mjs';
+import { evaluate } from '../src/balance/experimental-power.mjs';
+const number=v=>typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?Number(v):null;
+const draft={'Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7};
+const base={engine:evaluate,val:k=>draft[k],number,selected:['A'],rows:[{id:'slot-1'}],phMode:'text',values:{PC:99,PH:99,PS:0,PE:0,PL:0},pc:{total:2,rows:[{name:'A',value:2}]},ph:{total:3,rows:[{name:'slot-1',value:3}]}};
+test('individual values override manual and preserve draft cost',()=>{const r=evaluateDraftPower(base);assert.equal(r.PT,14);assert.equal(r.suggestedCost,4);assert.equal(draft['Custo previsto'],7);assert.equal(r.calculationMemory.PH[0].value,3)});
+test('missing individual PH cannot fall back to manual',()=>{const r=evaluateDraftPower({...base,ph:{total:null,rows:[]}});assert.equal(r.components.PH,null);assert.equal(r.PT,null)});
+test('manual values only without individual rows',()=>{const r=evaluateDraftPower({...base,selected:[],rows:[],values:{PC:2,PH:3,PS:0,PE:0,PL:0}});assert.equal(r.PT,14)});
+test('structured empty mode retains pending PH',()=>{const r=evaluateDraftPower({...base,rows:[],phMode:'structured',ph:{total:null,rows:[]}});assert.equal(r.components.PH,null)});

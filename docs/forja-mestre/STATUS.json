@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "D",
     "state": "in_progress",
-    "lastIncrement": "optional_pc_ph_aggregators",
+    "lastIncrement": "optional_draft_power_adapter",
     "browserValidated": false,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -822,6 +822,10 @@
         "manualCost": 7,
         "PHInvalidation": true,
         "moduleLoaderConfirmed": false
+      },
+      "draftAdapter": {
+        "state": "pending_ci",
+        "fallbackPreserved": true
       }
     }
   }
