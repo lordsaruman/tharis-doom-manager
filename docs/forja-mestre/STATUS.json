@@ -1078,9 +1078,15 @@
   },
   "parallelDevelopment": {
     "step": "04.5",
-    "state": "multiple_evidence_pending_ci",
-    "commit": "bb5cc9b5e721dfa313b88ea57a0b842ce131db99",
-    "runs": [],
+    "state": "migration_and_redundancy_pending_ci",
+    "commit": "dea59f90cfadfb7e33ca8c789ee920440608fdea",
+    "runs": [
+      {
+        "id": 48605499827,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
     "formalCredit": 0,
     "blockedStep": "04.4",
     "latestJobs": [
@@ -1157,6 +1163,24 @@
           ]
         ]
       }
-    ]
+    ],
+    "technicalChecklist": {
+      "passed": [
+        "A",
+        "B"
+      ],
+      "pending": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "total": 6
+    }
+  },
+  "nextIndependent": {
+    "step": "04.6",
+    "state": "prepared",
+    "path": "modules/M03-poder/PL-PREPARATION.md"
   }
 }
