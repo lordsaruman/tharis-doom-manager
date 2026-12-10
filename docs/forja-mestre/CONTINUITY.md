@@ -1,0 +1,2 @@
+# Retomada modular
+Ler AGENTS.md, README.md, STATUS.json, CONTRACTS.md e checkpoint ativo; conferir HEAD e commits posteriores. Consultar fontes vigentes. Registrar intenção antes de editar e SHA/testes/pendências depois. Atualizar STATUS e checkpoint juntos; reconciliar divergências com ../balance/STATUS.json. Histórico integral em ../balance/HANDOFF.md. Um incremento por ciclo; não pedir confirmação salvo necessidade. Não declarar testes não executados. Se conversa encerrar, nova conversa recupera estes arquivos. Não alterar main ou produção.
