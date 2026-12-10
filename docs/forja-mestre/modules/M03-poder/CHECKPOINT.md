@@ -156,3 +156,6 @@ Fallback corrigido em 25ea251013a7d798a0c6b7e2a985aeb3bbc40e05; testes Chromium 
 
 ## Evidência de regressão
 48600679425: etapas JavaScript, contrato, Chromium e HTML completo reportaram sucesso; conclusão global ainda pendente na primeira consulta. 48600797262 e 48600911510 aguardavam runner. Não homologar D/E/F antes da paridade final. STATUS registra estados observados. Próxima atividade após validação: recuperar próxima subetapa do roteiro vigente, sem liberar PS numérico.
+
+## Desenvolvimento independente 04.5 — PE
+Fonte 05_Manual_Balanceamento.md v0.2 reaberta: PE residual de tempo, flexibilidade e território. Implementado reviewResidualPower em 5c7abd137dd99555e3a284374bc8107aaf564fc9, testes em 2f235cf38086e7c4fb63e6c09035e08438cebb19. Evidência qualitativa e declarações de exclusão PC/PH/PS; não provam independência, não geram coeficientes. Ainda sem integração UI ou calibração. CI [{"id":48604264005,"status":"in_progress","conclusion":null}]. 04.4 permanece pendente; 04.5 desenvolvimento paralelo, sem crédito formal. Próximo: critérios de evidência e integração experimental, revisar fontes de estratégia e evitar dupla contagem com PL.
