@@ -1237,9 +1237,9 @@
   },
   "calculationMemoryPreparation": {
     "step": "04.8",
-    "state": "aggregation_curve_pending_ci",
+    "state": "selector_fix_pending_ci",
     "path": "docs/forja-mestre/modules/M03-poder/CALCULATION-MEMORY-PREPARATION.md",
-    "commit": "37e71405f5d819e0813c0981caa8a85301f54be6",
+    "commit": "6ee6a252fbf117e3b298cd716499460c9d52d0e9",
     "prior": [
       {
         "status": "completed",
@@ -1262,7 +1262,13 @@
   },
   "uncertaintyPreparation": {
     "step": "04.9",
-    "state": "core_pending_ci",
-    "path": "docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md"
+    "state": "panel_pending_ci",
+    "path": "docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md",
+    "commit": "6ee6a252fbf117e3b298cd716499460c9d52d0e9"
+  },
+  "mathTestsPreparation": {
+    "step": "04.10",
+    "state": "prepared",
+    "path": "docs/forja-mestre/modules/M03-poder/MATH-TESTS-PREPARATION.md"
   }
 }
