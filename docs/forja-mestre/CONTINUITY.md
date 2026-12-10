@@ -196,3 +196,5 @@ CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd
 
 ## Governança transversal obrigatória
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.
+
+04.8 CI 48610308378 [{"status":"completed","conclusion":"success"}]; A–F atendidos no escopo registrado, sem homologação formal. 04.9 cenários parametrizados, edição/exclusão por índice, cálculo com bloqueio PS/PE, testes a0207f2563a75b04f440f7dfa6c80ef52c820342. Critérios A fontes, B motor e ausência, C paridade, D cenários/sensibilidade, E rastreabilidade/persistência/exportação, F CI integrada. 04.10 testes iniciais bd01725: fronteiras, monotonicidade, invariância e consistência. Sem crédito formal.
