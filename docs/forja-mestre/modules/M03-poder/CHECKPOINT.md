@@ -85,3 +85,6 @@ CI 48568145954: 35 JS, 11 contratos, Chromium e persistência aprovados. Fontes 
 
 ## PS — validação funcional
 CI 48568555551, 48568835159 e 48568906005 concluídas com sucesso; 37 JS, 11 contratos, Chromium isolado e HTML integral. Ampliado teste de interface para interação aditiva, negativa, observação ausente, contexto ausente e recuperação, mantendo PT e PS calibrado intactos. Aguardar CI e confirmação doméstica. Calibração não aprovada; 17/132.
+
+## PS — planejamento de calibração
+Plano experimental registrado em docs/forja-mestre/modules/M03-poder/PS-CALIBRATION.md. Fontes 05 e 08 v0.2 consultadas. CI 48570764374: JS e contratos aprovados, Chromium pendente na consulta. Homologação doméstica pendente; nenhum coeficiente aprovado. 17/132.

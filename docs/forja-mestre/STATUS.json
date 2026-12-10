@@ -927,6 +927,14 @@
         "functional": {
           "state": "expanded_ci_pending",
           "domesticPending": true
+        },
+        "calibration": {
+          "state": "planning",
+          "coefficientsApproved": false,
+          "sourceVersions": [
+            "05_Manual_Balanceamento.md v0.2",
+            "08_Mecanicas_Sinergias.md v0.2"
+          ]
         }
       }
     }

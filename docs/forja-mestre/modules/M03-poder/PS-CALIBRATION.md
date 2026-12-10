@@ -1,0 +1,9 @@
+# PS — Plano experimental de calibração
+Fontes: 05_Manual_Balanceamento.md e 08_Mecanicas_Sinergias.md, v0.2. Proposta operacional, não regra aprovada.
+1. Fixar referência por rodada, posição, custo, adversário e Vida disponível. Comparar PB igual (4/4/4, 10/1/1, 1/10/1, 1/1/10).
+2. Registrar quatro cenários por par, mantendo contexto e métrica comuns; medir dano efetivo, retaliação, sobrevivência, ações úteis, pressão sobre castelo e cartas consumidas. Não somar unidades heterogêneas.
+3. Priorizar MULT-ATAQUE + FORTALECER II, MULT-ATAQUE + ATIRADOR, MULT-ATAQUE + DRENAR (proposta de par), ESCUDO DIVINO + REGENERAÇÃO, REABASTECER + CONVOCAR, HERANÇA + SACRIFÍCIO + altar. Registrar regra ID, parâmetros, gatilho, duração, contrajogo, risco e teste. Para três efeitos, medir oito subconjuntos e separar interações de pares da interação de terceira ordem (proposta matemática).
+4. Estimar pesos de métricas por regressão, validar em partidas não usadas no ajuste, analisar sensibilidade e arquétipos. Não assumir equivalência A/D/V. Não converter interação em PS até aprovação dos pesos; não converter interação negativa automaticamente em desconto.
+5. Auditar dupla contagem PC/PH/PE/PL e PE histórico. Testar ciclos e repetição por turno. Registrar limites explícitos quando exigidos pelas regras.
+6. Liberação depende de coeficientes aprovados, curva incluindo zero, casos de teste, sensibilidade, comparação por arquétipo e justificativas de exceções. Nenhum custo oficial alterado.
+Próximo incremento: especificar registro de observações e casos de referência com IDs oficiais, sem inventar resultados. Homologação doméstica pendente. CI ampliada 48570764374 ainda em execução na consulta.
