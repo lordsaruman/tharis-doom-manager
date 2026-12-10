@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {evaluate,thresholds} from '../src/balance/experimental-power.mjs';import {calculateScenario} from '../src/balance/uncertainty-review.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {evaluate,thresholds} from '../src/balance/experimental-power.mjs';import {calculateScenario,normalizeScenario,reviewUncertainty} from '../src/balance/uncertainty-review.mjs';
 const card={type:'creature',A:0,D:0,V:0,cost:7};const zero={PC:0,PH:0,PS:0,PE:0,PL:0};
 test('all cost boundaries and monotonicity',()=>{for(const [i,n] of thresholds.entries()){assert.equal(evaluate(card,{...zero,PC:n}).suggestedCost,i+1);assert.equal(evaluate(card,{...zero,PC:n+.001}).suggestedCost,i===9?null:i+2)}let prev=0;for(let n=1;n<=68;n++){const c=evaluate(card,{...zero,PC:n}).suggestedCost;assert.ok(c>=prev);prev=c}assert.equal(card.cost,7)});
 test('missing, zero, PL and overlap invariants',()=>{assert.equal(evaluate(card).PT,null);assert.equal(evaluate(card,zero).PT,0);assert.equal(evaluate(card,{...zero,PC:4,PL:2}).PT,2);assert.equal(evaluate(card,{...zero,PS:1,PE:1}).PT,null)});
@@ -23,3 +23,6 @@ test('invalid and absent components cannot become zero',()=>{
 });
 
 test('absent scenario object is not a zero scenario',()=>{for(const v of [null,undefined]){const r=calculateScenario(v);assert.equal(r.PT,null);assert.deepEqual(r.missing,['PB','PC','PH','PS','PE','PL']);assert.equal(r.overlapReview,false)}});
+
+test('persisted scenarios preserve provenance and reject inconsistent calculations',()=>{const base={PT:3,assumption:' hypothesis ',source:' reference '};assert.deepEqual(normalizeScenario(base),{PT:3,assumption:'hypothesis',source:'reference',kind:'declared'});const components={PB:3,...zero};assert.equal(normalizeScenario({...base,components}).kind,'calculated');for(const bad of [null,{...base,source:' '},{...base,PT:4,components},{...base,kind:'calculated'},{...base,components:{...components,PS:1,PE:1}}])assert.equal(normalizeScenario(bad),null)});
+test('large scenario ranges and malformed collections remain safe',()=>{const r=reviewUncertainty({},Array.from({length:200000},(_,PT)=>({PT})));assert.equal(r.scenarioCount,200000);assert.deepEqual(r.observedRange,{min:0,max:199999});assert.equal(reviewUncertainty({},null).scenarioCount,0);assert.equal(r.confidenceInterval,null);assert.equal(r.costAdjustment,null)});
