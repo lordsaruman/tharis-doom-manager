@@ -334,3 +334,5 @@ Teste falhou: Error: legacy condition preserved
 03.10 intenção: remoção reversível por slot estável, sem apagar valores; baseline 107.
 
 03.10 parcial: 00b8d66d075fa78f343e2b84fb29a69e9fa48ebc; testes c2607ce4c7e887a4123466a512028c06ac7ad938; 113 asserções DOM simulado e sintaxe aprovadas; releitura true. Remoção reversível por slot, marcador removed, dados preservados; consumidores futuros devem excluir removidos. Próximo prévia e exportação filtradas. Navegador/legado pendentes; 17/132.
+
+03.10–03.11 intenção: filtrar prévia e exportação descritiva independente, alternativas livres; baseline 113.
