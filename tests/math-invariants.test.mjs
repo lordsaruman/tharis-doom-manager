@@ -21,3 +21,5 @@ test('invalid and absent components cannot become zero',()=>{
  }
  assert.equal(calculateScenario({PB:Number.MAX_VALUE,...zero,PC:Number.MAX_VALUE}).PT,null);
 });
+
+test('absent scenario object is not a zero scenario',()=>{for(const v of [null,undefined]){const r=calculateScenario(v);assert.equal(r.PT,null);assert.deepEqual(r.missing,['PB','PC','PH','PS','PE','PL']);assert.equal(r.overlapReview,false)}});
