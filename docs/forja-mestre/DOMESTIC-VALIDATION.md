@@ -14,3 +14,6 @@ Não homologar automaticamente. Biblioteca real e Lady Jocastha continuam em val
 
 ## Confirmação do operador — 10/12/2026
 Seis testes domésticos aprovados conforme relato do operador; sem discriminação individual ou confirmação adicional do loader.
+
+## E.02 — confirmação do loader doméstico
+Atualize a branch de desenvolvimento pelo procedimento habitual, abra a Forja do Mestre, recarregue a página e abra o console do navegador (F12). Execute `typeof window.TharisExperimentalPower?.mountExperimentalPanel`. Resultado esperado: `function`. Na etapa 04, execute `typeof document.querySelector('[data-experimental-panel]')?.refreshExperimental`. Esperado: `function`. Informe ambos os resultados; se o primeiro retornar `undefined`, não remova o fallback e investigue a entrega dos arquivos .mjs. Não é necessário fornecer token ou dados privados.

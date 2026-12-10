@@ -771,10 +771,10 @@
     }
   ],
   "technicalTransition": {
-    "phase": "D",
+    "phase": "E",
     "state": "in_progress",
-    "lastIncrement": "dependency_audit_and_contract_test",
-    "browserValidated": false,
+    "lastIncrement": "phase_E_started",
+    "browserValidated": true,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
     "validation": {
@@ -784,7 +784,7 @@
       "aggregatorsParity": true,
       "localCopiedSourceAssertions": 35,
       "fullRepositorySuiteExecuted": true,
-      "browserValidated": false,
+      "browserValidated": true,
       "ci": {
         "workflow": ".github/workflows/forja-regression.yml",
         "state": "success",
@@ -857,6 +857,31 @@
         "isolatedBrowser": true,
         "fullHtml": true,
         "fallbackPreserved": true
+      },
+      "finalD": {
+        "state": "success",
+        "runId": 48563512126,
+        "commit": "4d3239b7ef20af9285d64f21ab8e8372effb96e1",
+        "nodeTests": 31,
+        "contractFixtures": 11,
+        "isolatedBrowser": true,
+        "fullHtml": true
+      }
+    },
+    "phaseD": {
+      "state": "completed_automated_scope",
+      "domesticLoaderConfirmationDeferredToE": true,
+      "fallbackPreserved": true
+    },
+    "phaseE": {
+      "state": "in_progress",
+      "steps": {
+        "E.01": "completed",
+        "E.02": "pending_operator",
+        "E.03": "pending",
+        "E.04": "pending",
+        "E.05": "pending",
+        "E.06": "pending"
       }
     }
   }

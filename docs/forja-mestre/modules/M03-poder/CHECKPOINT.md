@@ -67,3 +67,6 @@ CI 48562078911: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados.
 
 ## Fase D — incremento 5 validado e auditoria de dependências
 CI 48562935082: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados. Auditoria: montagem experimentalPanel(f) na etapa 04; dependências getData/val/traits; dois chamadores externos de refreshExperimental (preview e construtor estruturado); chave experimentalPowerV1; seletor data-experimental-panel. O módulo não acessa diretamente armazenamento persistente. Fallback inline e HTML secundário divergente preservados. Adicionada verificação explícita de montagem modular e contingência ao teste integral. Aguardar CI antes de encerrar D; confirmação do loader doméstico permanece pendente. 17/132.
+
+## Encerramento D / início E — 10/12/2026
+CI 48563512126 aprovado: 31 JS, 11 contratos, integração isolada e HTML integral. D encerrada no escopo da extração do painel experimental; confirmação direta do loader doméstico transferida explicitamente para E.02, fallback preservado. E.01 concluída pela consolidação dos resultados; E.02–E.06 pendentes. Seis testes domésticos anteriores relatados pelo operador não comprovam loader. M02 biblioteca/Lady Jocastha permanece pendente; M03 04.4 PS é próxima atividade funcional após transição. 17/132 inalterado. Não alterar main.
