@@ -207,3 +207,6 @@ CI 48663870666 success. Motor 35f35385 e legado 3e8166b2: edição manual sem du
 
 ## 04.9 / 04.10 — testes de edição e CI (2026-12-10)
 CI anterior 48672891417: completed/success, JS, contrato e Chromium HTML integral (módulo e fallback). Regressão de edição de cenário manual, substituição sem duplicação, cancelamento, preservação de cenário e exclusão publicada em a8de9d18fc7383c859a66479edb939a6654ef4c2; CI 48673711830 queued na consulta. Não há crédito formal por teste automatizado isolado; 17/132. Homologação de 04.9/04.10 condicionada ao resultado integral da nova CI e aos requisitos de escopo experimental; coeficientes oficiais e main preservados.
+
+## 04.9 / 04.10 — regressão final
+CI 48673711830 completed/success no commit a8de9d18fc7383c859a66479edb939a6654ef4c2. Edição manual, cancelamento, exclusão e cenários parametrizados validados no escopo automatizado. Sem crédito formal ou calibração; 17/132. Próximo: revisar lacunas de validação experimental e doméstica antes da homologação.
