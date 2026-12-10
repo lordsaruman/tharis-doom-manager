@@ -908,7 +908,16 @@
     "phaseF": {
       "state": "in_progress",
       "activeStep": "04.4",
-      "scope": "experimental_raw_interaction"
+      "scope": "experimental_raw_interaction",
+      "ps": {
+        "raw": {
+          "state": "success",
+          "runId": 48568145954
+        },
+        "scenario": {
+          "state": "pending_ci_and_distribution"
+        }
+      }
     }
   }
 }
