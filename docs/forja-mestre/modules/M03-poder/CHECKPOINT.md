@@ -61,3 +61,6 @@ CI 48561487043: 29 testes JS, 11 casos de contrato, integração isolada e HTML 
 
 ## Fase D — incremento 4
 Extraída formatação dos resumos PC/PH e resultado JSON para power-panel-presenter.mjs. Primeiro passo da separação da apresentação; DOM, estilos, eventos e cálculos permanecem intactos. Fallback inline preservado. Dois testes unitários adicionados; aguardar CI. 17/132.
+
+## Fase D — incremento 4 aprovado e incremento 5 publicado
+CI 48562078911: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados. Operador confirmou seis testes domésticos aprovados; detalhes individuais não informados. Extraído painel experimental completo para experimental-panel.mjs, com acesso dinâmico ao rascunho via getData, dependências explícitas e painel legado preservado. Sem alteração intencional de DOM, estilos ou regras. Aguardar CI do incremento 5. 17/132.

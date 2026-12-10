@@ -11,3 +11,6 @@ Base validada em CI: f185d49c65c05fccecf93df809af6d07468d5741. Usar versão atua
 7. Fechar rascunho descartável sem exportar. Informar resultados e eventuais erros. Fallback já validado em CI; não precisa bloquear recursos no ambiente doméstico.
 
 Não homologar automaticamente. Biblioteca real e Lady Jocastha continuam em validação própria.
+
+## Confirmação do operador — 10/12/2026
+Seis testes domésticos aprovados conforme relato do operador; sem discriminação individual ou confirmação adicional do loader.

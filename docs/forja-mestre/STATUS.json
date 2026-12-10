@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "D",
     "state": "in_progress",
-    "lastIncrement": "optional_power_panel_presenter",
+    "lastIncrement": "optional_experimental_panel",
     "browserValidated": false,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -835,6 +835,20 @@
         "fallbackPreserved": true
       },
       "powerPresenter": {
+        "state": "success",
+        "runId": 48562078911,
+        "nodeTests": 31,
+        "contractFixtures": 11,
+        "isolatedBrowser": true,
+        "fullHtml": true
+      },
+      "domesticSixTests": {
+        "state": "passed_operator_report",
+        "count": 6,
+        "passed": 6,
+        "individualDetailsNotProvided": true
+      },
+      "experimentalPanel": {
         "state": "pending_ci",
         "fallbackPreserved": true
       }

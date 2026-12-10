@@ -6881,7 +6881,8 @@ function traitPower(...args){return (window.TharisExperimentalPower?.traitPower|
 function abilityPowerRows(...args){return (window.TharisExperimentalPower?.abilityPowerRows||abilityPowerRowsLegacy)(...args)}
 function structuredPowerRows(...args){return (window.TharisExperimentalPower?.structuredPowerRows||structuredPowerRowsLegacy)(...args)}
 function abilityPower(...args){return (window.TharisExperimentalPower?.abilityPower||abilityPowerLegacy)(...args)}
-function experimentalPanel(f){const box=document.createElement('section');box.className='wide td-ability-builder';const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e};add('h3','Balanceamento experimental');add('p','Avaliação manual provisória. Campos vazios não equivalem a zero.');const engine=window.TharisExperimentalPower?.evaluate||(()=>{// Experimental v0.2 — no official cost mutation.
+function experimentalPanel(f){const mount=window.TharisExperimentalPower?.mountExperimentalPanel;return mount?mount(f,{getData:()=>data,val,traits}):experimentalPanelLegacy(f)}
+function experimentalPanelLegacy(f){const box=document.createElement('section');box.className='wide td-ability-builder';const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;box.append(e);return e};add('h3','Balanceamento experimental');add('p','Avaliação manual provisória. Campos vazios não equivalem a zero.');const engine=window.TharisExperimentalPower?.evaluate||(()=>{// Experimental v0.2 — no official cost mutation.
 const thresholds=Object.freeze([3,7,12,17,23,30,38,47,57,68]);
 const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
 function basePower(card){
