@@ -326,3 +326,5 @@ Teste falhou: Error: legacy condition preserved
 03.10 intenção: estruturar efeitos adicionais preservando texto legado; baseline 91. Primeira fixture falhou por lista DOM desatualizada após append; corrigida com render.
 
 03.10 parcial: f0ea8e4ac122025afe33d46eabdf64df2eb113f5; testes 1483c493905a0d5af51d36215dd87c8eeda28075; 98 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Efeitos adicionais com categoria, intensidade, alvos e duração independentes, texto legado preservado; sem ordem automática. Próximo aprofundar edição e parâmetros de efeitos adicionais. Navegador/legado pendentes; 17/132.
+
+03.10 intenção: ampliar efeitos adicionais com duração/frequência catalogadas, característica, condição e referências; baseline 98.
