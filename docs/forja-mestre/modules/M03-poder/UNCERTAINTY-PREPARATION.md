@@ -1,0 +1,2 @@
+# 04.9 — Incerteza (preparação)
+Fonte: 05_Manual_Balanceamento.md v0.2, calibração e critério de liberação. Proposta experimental: distinguir ausência de dados, hipóteses, sensibilidade a parâmetros e evidência de playtest; não atribuir intervalos probabilísticos sem amostra e método. Comparar cenários explícitos, registrar fontes e premissas, não converter incerteza em desconto ou custo oficial. Testar dados ausentes, limites e estabilidade.
