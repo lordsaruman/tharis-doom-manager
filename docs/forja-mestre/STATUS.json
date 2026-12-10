@@ -1207,7 +1207,7 @@
   },
   "coefficientPreparation": {
     "step": "04.7",
-    "state": "final_tests_pending_ci",
+    "state": "technical_scope_passed",
     "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md",
     "commit": "0b35878b7f19fa673a79caf65d957e23981b4305",
     "runs": [],
@@ -1218,8 +1218,7 @@
       }
     ],
     "technicalChecklist": {
-      "passed": [],
-      "pending": [
+      "passed": [
         "A",
         "B",
         "C",
@@ -1227,13 +1226,19 @@
         "E",
         "F"
       ],
+      "pending": [],
       "total": 6
     },
-    "formalCredit": 0
+    "formalCredit": 0,
+    "finalRun": {
+      "id": 48607912645,
+      "conclusion": "success"
+    }
   },
   "calculationMemoryPreparation": {
     "step": "04.8",
-    "state": "prepared",
-    "path": "docs/forja-mestre/modules/M03-poder/CALCULATION-MEMORY-PREPARATION.md"
+    "state": "initial_panel_pending_ci",
+    "path": "docs/forja-mestre/modules/M03-poder/CALCULATION-MEMORY-PREPARATION.md",
+    "commit": "b3cb75cfac9022631e9382ba7b67238181b577c0"
   }
 }
