@@ -1078,8 +1078,8 @@
   },
   "parallelDevelopment": {
     "step": "04.5",
-    "state": "qualitative_panel_both_modes_pending_ci",
-    "commit": "5d6c8b9cf61cebb001715b3d953891d07e68cca0",
+    "state": "multiple_evidence_pending_ci",
+    "commit": "bb5cc9b5e721dfa313b88ea57a0b842ce131db99",
     "runs": [],
     "formalCredit": 0,
     "blockedStep": "04.4",
@@ -1093,7 +1093,69 @@
     "prior": [
       {
         "status": "completed",
-        "conclusion": "success"
+        "conclusion": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@v5",
+            "success"
+          ],
+          [
+            "JavaScript regression suite",
+            "success"
+          ],
+          [
+            "Install schema validator",
+            "success"
+          ],
+          [
+            "Validate evaluation contract",
+            "success"
+          ],
+          [
+            "Install browser test dependency",
+            "success"
+          ],
+          [
+            "Install Chromium",
+            "success"
+          ],
+          [
+            "Browser integration fixture",
+            "success"
+          ],
+          [
+            "Full Forge HTML integration",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@v5",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-node@v4",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
       }
     ]
   }
