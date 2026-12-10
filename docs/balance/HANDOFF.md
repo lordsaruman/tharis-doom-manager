@@ -275,3 +275,5 @@ Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–4
 Intenção: remover corte vertical de habilidades, preservar largura e entrelinha, limitar apenas ao canvas. Blob b4df0caf53dd5662997b546742a7ccfdbb7d0c75.
 
 Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical interno, mantém largura, entrelinha e centralização do bloco completo. Releitura: true. Teste visual e publicação pendentes; textos podem sobrepor outros campos. Próxima ação: validar Aveline no navegador.
+
+10/12 — intenção 03.3: HEAD 5afbfb580c4b5c0b0bcdf1e8749f49a467683eb7; integrar categorias do catálogo d7298f22b3c7008ac368b0a2499f59f17e08aeb5 ao protótipo, preservar alterações recentes e HTML legado divergente.
