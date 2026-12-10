@@ -277,3 +277,5 @@ Intenção: remover corte vertical de habilidades, preservar largura e entrelinh
 Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical interno, mantém largura, entrelinha e centralização do bloco completo. Releitura: true. Teste visual e publicação pendentes; textos podem sobrepor outros campos. Próxima ação: validar Aveline no navegador.
 
 10/12 — intenção 03.3: HEAD 5afbfb580c4b5c0b0bcdf1e8749f49a467683eb7; integrar categorias do catálogo d7298f22b3c7008ac368b0a2499f59f17e08aeb5 ao protótipo, preservar alterações recentes e HTML legado divergente.
+
+10/12 — 03.3 parcial: seletor de 20 categorias de efeitos V4.5, effectId, referências e recuperação de legado publicados em ce011e4b1b6c249a517910565ff8e05332dfc183; testes ampliados em 775031831685e66da0290681fc850687e6884e56. Dez asserções DOM simulado e sintaxe do script Forja aprovadas antes da publicação; releitura integral confirmada. Navegador real e HTML legado divergente pendentes; 17/132 formal, 03.1 aberta. Próximo intensidade e parâmetros específicos, sem coeficientes presumidos. Sem mudanças em regras, cartas, main ou banco.
