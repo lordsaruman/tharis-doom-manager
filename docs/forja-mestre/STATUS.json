@@ -946,5 +946,26 @@
         }
       }
     }
+  },
+  "scopeReview": {
+    "date": "2026-12-10",
+    "active": "04.4",
+    "technicalChecklist": {
+      "passedDocumentary": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pending": [
+        "D",
+        "E",
+        "F"
+      ],
+      "total": 6,
+      "formalCredit": 0
+    },
+    "next": "Auditar cobertura e dupla contagem PS01–06",
+    "deferredTo": "M08",
+    "formalUnchanged": true
   }
 }
