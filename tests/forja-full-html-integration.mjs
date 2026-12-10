@@ -39,7 +39,7 @@ try{
  await panel.waitFor({state:'visible'});
  assert.equal(await panel.count(),1);
  assert.equal(await panel.evaluate(el=>typeof el.refreshExperimental),'function');
- assert.equal(await panel.locator('select').count(),1);
+ assert.equal(await panel.locator('select').count(),3);
  const read=async()=>JSON.parse((await panel.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
  assert.equal((await read()).PT,null);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);
@@ -118,6 +118,10 @@ try{
  await steps.nth(0).click();await steps.nth(3).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
  const memory=panel.locator('[data-calculation-memory]');await memory.locator('textarea').fill('memória CI');await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,14);
  await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();await memory.getByRole('button',{name:'Comparar últimas avaliações'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);await memory.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).consistent,true);
+ await memory.locator('select').nth(0).selectOption('0');await memory.locator('select').nth(1).selectOption('1');await memory.getByRole('button',{name:'Comparar avaliações selecionadas'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);
+ const uncertainty=panel.locator('[data-uncertainty-review]');const uf=name=>uncertainty.locator('label').filter({hasText:name}).locator('input');
+ for(const pt of ['12','18']){await uf('PT do cenário').fill(pt);await uf('Premissa do cenário').fill('hipótese '+pt);await uf('Referência do cenário').fill('teste CI');await uncertainty.getByRole('button',{name:'Adicionar cenário'}).click()}
+ assert.deepEqual(JSON.parse(await uncertainty.locator('pre').innerText()).observedRange,{min:12,max:18});
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -149,6 +153,7 @@ try{
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).phComparison.experimental,2);
  const downloadPromise=page.waitForEvent('download');await editor.getByRole('button',{name:'Exportar perfil JSON'}).click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'perfil-experimental.json');const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(exported.values['PH.efeitos.dano'],2);assert.equal(exported.status,'experimental');
  assert.equal(await memory.locator('textarea').inputValue(),'memória CI');assert.ok((await memory.innerText()).includes('Avaliações salvas: 2'));const memoryDownload=page.waitForEvent('download');await memory.getByRole('button',{name:'Exportar memória JSON'}).click();assert.equal((await memoryDownload).suggestedFilename(),'memoria-calculo.json');
+ assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarioCount,2);const ud=page.waitForEvent('download');await uncertainty.getByRole('button',{name:'Exportar incerteza JSON'}).click();assert.equal((await ud).suggestedFilename(),'incerteza-experimental.json');assert.equal((await read()).PT,14);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
