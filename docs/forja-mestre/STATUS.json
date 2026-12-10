@@ -930,7 +930,7 @@
           "domesticPending": true
         },
         "calibration": {
-          "state": "six_families_partial_ci_pending",
+          "state": "multi_turn_partial_ci_pending",
           "coefficientsApproved": false,
           "sourceVersions": [
             "05_Manual_Balanceamento.md v0.2",
