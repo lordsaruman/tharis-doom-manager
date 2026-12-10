@@ -10,9 +10,10 @@ export function basePower(card){
 export function evaluate(card,components={}){
  const values={PB:basePower(card),PC:null,PH:null,PS:null,PE:null,PL:null};
  for(const k of ['PC','PH','PS','PE','PL'])if(valid(components[k]))values[k]=components[k];
+ const overlapReview=values.PS>0&&values.PE>0&&components.peExcludesSynergy!==true;
  const missing=Object.keys(values).filter(k=>values[k]===null);
- const sum=missing.length?null:values.PB+values.PC+values.PH+values.PS+values.PE-values.PL;
+ const sum=missing.length||overlapReview?null:values.PB+values.PC+values.PH+values.PS+values.PE-values.PL;
  const PT=Number.isFinite(sum)?sum:null;
  const index=PT!==null&&PT>0?thresholds.findIndex(x=>x>=PT):-1;
- return {version:1,status:'experimental',components:values,missing,PT,suggestedCost:card?.type==='creature'&&index>=0?index+1:null,requiresReview:PT===null||PT<=0||PT>68};
+ return {version:1,status:'experimental',components:values,missing,overlapReview,PT,suggestedCost:card?.type==='creature'&&index>=0?index+1:null,requiresReview:PT===null||PT<=0||PT>68};
 }
