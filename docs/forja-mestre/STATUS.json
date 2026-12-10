@@ -803,6 +803,10 @@
         "runner": "ubuntu-24.04",
         "fullApplicationValidated": false,
         "domesticServerValidated": false
+      },
+      "fullHtmlFixture": {
+        "state": "pending_execution",
+        "scope": "full_index_static_http_offline_fixture"
       }
     }
   }

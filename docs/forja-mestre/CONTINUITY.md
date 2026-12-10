@@ -24,3 +24,6 @@ Execução 48556117287: regressões JS e contrato aprovados; instalação Chromi
 
 ## Chromium — integração isolada aprovada
 Execução 48556345408: Node 25/25, contrato 11/11, Chromium aprovado nos cenários módulo e fallback, equivalência de resultados, custo manual preservado e invalidação PH. Não confundir com homologação da aplicação completa ou servidor doméstico. Próximo: validar a Forja completa em navegador e servidor doméstico; manter fallback até confirmação. 17/132; nenhuma alteração funcional.
+
+## Integração HTML completo — preparação
+Adicionado teste Chromium sobre index.html integral, HTTP estático local, nove etapas, painel experimental, módulo e fallback, custo manual. Rede externa bloqueada e rascunho sintético em contexto descartável; não valida serviços domésticos, biblioteca real ou identidade visual. Aguardar execução. Nenhuma mudança funcional; 17/132.

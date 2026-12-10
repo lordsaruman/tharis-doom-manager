@@ -1,0 +1,48 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+const root=process.cwd();
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'};
+const server=http.createServer((req,res)=>{
+ try{
+ const url=new URL(req.url,'http://localhost');
+ const file=path.resolve(root,'.'+decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
+ if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile()){res.writeHead(404);return res.end()}
+ res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');
+ fs.createReadStream(file).pipe(res);
+ }catch{res.writeHead(404);res.end()}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser;
+try{
+ browser=await chromium.launch({headless:true});
+ const origin='http://127.0.0.1:'+server.address().port;
+ for(const fallback of [false,true]){
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ await page.route('**/*',r=>{const url=r.request().url();return !url.startsWith(origin+'/')||(fallback&&url.endsWith('/experimental-power-loader.mjs'))?r.abort():r.continue()});
+ await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A'})));
+ await page.goto(origin+'/#tdForge',{waitUntil:'load'});
+ assert.equal(await page.evaluate(()=>!!window.TharisExperimentalPower),!fallback);
+ const forge=page.locator('#tdForge');
+ await forge.waitFor({state:'visible'});
+ const steps=forge.locator('.steps button');
+ assert.equal(await steps.count(),9);
+ for(let i=0;i<9;i++){
+ await steps.nth(i).click();
+ assert.equal(await forge.locator('.stage').innerText(),'ETAPA '+(i+1)+' / 9');
+ }
+ await steps.nth(3).click();
+ const panel=forge.locator('[data-experimental-panel]');
+ await panel.waitFor({state:'visible'});
+ const read=async()=>JSON.parse((await panel.locator('pre').innerText()).split('\nCusto previsto:')[0]);
+ assert.equal((await read()).PT,null);
+ for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);
+ assert.equal((await read()).PT,14);
+ assert.equal((await read()).suggestedCost,4);
+ assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ await page.close();
+ }
+ console.log('Full HTML: nine stages, module/fallback and experimental panel passed.');
+}finally{await browser?.close();await new Promise(r=>server.close(r))}

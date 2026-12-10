@@ -29,3 +29,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Browser integration fixture
         run: node tests/forja-browser-integration.mjs
+      - name: Full Forge HTML integration
+        run: node tests/forja-full-html-integration.mjs
