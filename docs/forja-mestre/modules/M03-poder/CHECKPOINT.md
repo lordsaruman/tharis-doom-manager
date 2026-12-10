@@ -40,3 +40,6 @@ Teste de integração em navegador real automatizado, usando painel extraído li
 
 ## Chromium — correção de infraestrutura
 Execução 48556117287: regressões JS e contrato aprovados; instalação Chromium falhou por Ubuntu 26.04 incompatível com Playwright 1.51.1. Runner fixado em Ubuntu 24.04. Teste de navegador não chegou a executar; aguardar nova execução. Nenhuma mudança funcional.
+
+## Chromium — integração isolada aprovada
+Execução 48556345408: Node 25/25, contrato 11/11, Chromium aprovado nos cenários módulo e fallback, equivalência de resultados, custo manual preservado e invalidação PH. Não confundir com homologação da aplicação completa ou servidor doméstico. Próximo: validar a Forja completa em navegador e servidor doméstico; manter fallback até confirmação. 17/132; nenhuma alteração funcional.
