@@ -297,3 +297,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 03.5 intenção HEAD 8f8ecc664e36bacd0b6464bfe933f5553f21e02d: seletor descritivo de alvos, sem permissões implícitas, preservar Alvos legado e D04/P05. Catálogo targets-v4.5.
 
 03.5 parcial: 3842c53dd134dc4ab94701c5861106edaf54236f; testes b42e1782756fe5e6f0e32b70aab50d2ea728f2b0; 34 asserções simuladas e sintaxe Forja aprovadas; releitura true. Dez campos do proposedSelector, opções descritivas provisórias, sem defaults ou permissões; quantidade inteira positiva proposta; Alvos legado preservado. D04/P05 pendentes. Próximo integrar referências de elegibilidade e resolução do catálogo. Navegador/legado pendentes; 17/132.
+
+03.5 intenção HEAD 66e432b0495132088793c6f90451ddc026c99f9a: painel consultivo com 19 referências do catálogo, agrupadas por etapa sem inferir ordem ou elegibilidade automática.
