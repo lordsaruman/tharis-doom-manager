@@ -36,11 +36,23 @@
       "id": "ERR-003",
       "category": "Execution",
       "symptom": "Resposta encerrada sem operações GitHub",
-      "cause": "Não determinada; indisponibilidade do conector não comprovada",
-      "solution": "Executar operação concreta, consultar resultados, dividir trabalho e usar caminhos alternativos; não atribuir falha sem evidência",
-      "evidence": "Commits 142b3a9 e 405a467 publicados após retomada",
+      "cause": "Não determinada. Evidência aponta interrupção do fluxo de execução antes da chamada concreta; não há resposta HTTP de falha nessas três tentativas. Autenticação, quota e indisponibilidade não comprovadas.",
+      "solution": "Iniciar com chamada concreta de leitura do checkpoint e CI, sem etapa isolada de descoberta quando schema conhecido. Agrupar leitura, transformação, escrita e conferência em lotes pequenos; emitir resultados e continuar até completar o lote. Se erro real, registrar mensagem exata e distinguir autenticação, quota, caminho e falha de execução. Não encerrar após descoberta nem declarar indisponibilidade sem tentativa. Retomar último commit verificado.",
+      "evidence": "Retomada 2026-12-10: leitura CONTINUITY.md, árvore do checkpoint, ERROR_PROTOCOL.md e ERROR_REGISTRY.json bem-sucedidas; CI 48610694784 concluída success em todas as etapas.",
       "status": "mitigated",
-      "recurrences": null
+      "recurrences": null,
+      "recurrencesObserved": [
+        {
+          "date": "2026-12-10",
+          "count": 3,
+          "symptoms": [
+            "encerramento sem chamada",
+            "descoberta de ferramentas sem chamada concreta",
+            "declaração de indisponibilidade sem erro retornado"
+          ],
+          "checkpoint": "8bb5a9495c1bc2e40ea9bdc2067e8b88543072a9"
+        }
+      ]
     },
     {
       "id": "ERR-004",
