@@ -316,3 +316,5 @@ Teste falhou: Error: legacy condition preserved
 03.7 intenção: integrar seletores de duração e frequência do catálogo V4.5, preservar valores legados, sem execução automática. Baseline 50/50.
 
 03.7 parcial: b6afee0c6a248daa6b1b4228b8dcb8bf9ef5a0e6; testes 850a7a83371b63a18015243599ecb81dcd81aa83; 57 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Sete durações e sete frequências, IDs técnicos opcionais, legado preservado. Sem execução automática. Próximo parâmetros temporais específicos. Navegador/legado pendentes; 17/132.
+
+03.7 parcial: 04794420781e482ed0c1f7cd4693b02c87930d60; testes 8ea88104b4ea792205c859df6e641e3d8da49f23; 67 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Quantidade de duração inteira não negativa (convenção técnica, zero explícito não autoriza efeito), unidade e detalhe de frequência livres e opcionais; sem limites automáticos. Próximo 03.8 custos de ativação. Navegador/legado pendentes; 17/132.
