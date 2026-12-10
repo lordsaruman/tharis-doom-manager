@@ -136,3 +136,6 @@ Protocolo de retomada: recuperar STATUS e checkpoint ativo, fontes vigentes e HE
 
 ## Auditoria PS01–06 — incremento documental e contrato de entrada
 Matriz PS-REFERENCE atualizada em 3329b9683a18460de630a75ccc75bae633318851: seis famílias disponíveis experimentalmente, duas políticas, dez IDs adicionais de métricas. Executor inspecionado: inclusão-exclusão por subconjunto e power:null/requiresCalibration:true. Testes de rejeição de entradas inválidas publicados em 497eef9fcede185ab8abcca2c8c970110e02d94a. Auditoria do agregador, testes de saída com fixtures reais, definições das dez métricas e regressão final ainda pendentes; manter 3/6 e 17/132. Sem expansão do motor ou alteração de coeficientes.
+
+## Proteção PS/PE — 2026-12-10
+Agregador experimental-power.mjs bloqueia PT e custo sugerido quando PS e PE são positivos sem declaração peExcludesSynergy:true. Declaração é manual, não prova de independência; painel ainda não oferece declaração, portanto bloqueia conservadoramente. Teste publicado em ea71fb6be946ba241cc4aafcc3524b24017ccb74. Reconstrução PS01–06 publicada em 91365e2. Regressão nova e revisão de compatibilidade pendentes; manter critérios D/E/F sem homologação e 17/132, 3/6. Nenhum coeficiente alterado.
