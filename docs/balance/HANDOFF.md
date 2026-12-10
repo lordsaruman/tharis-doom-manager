@@ -301,3 +301,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 03.5 intenção HEAD 66e432b0495132088793c6f90451ddc026c99f9a: painel consultivo com 19 referências do catálogo, agrupadas por etapa sem inferir ordem ou elegibilidade automática.
 
 03.5 parcial: 2e33070b811b0bafbe523243ad67788cbdf4f566; testes 08b8b9f5eda9995e13e0d9dc0f3f073fc82ff9b7; 40 asserções simuladas e sintaxe Forja aprovadas; releitura true. Painel recolhível consultivo com 19 entradas e seis grupos do catálogo, textos e IDs preservados; não motor de elegibilidade nem ordem global. D04/P05 preservadas. Próximo 03.6 condições. Navegador/legado pendentes; 17/132.
+
+03.6 intenção HEAD 372020513d4ea6d9c8580e3a19c6ad5db6455bd4: preservar condição livre e adicionar referência opcional às três condições oficiais, distinguir sete características relacionadas; sem lógica automática.
