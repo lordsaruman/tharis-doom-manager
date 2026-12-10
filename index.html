@@ -3823,7 +3823,13 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  }
  ctx.restore();
 }
-function drawMagicCard(canvas,c){
+const constructionFrame=new Image();
+constructionFrame.crossOrigin='anonymous';
+constructionFrame.onload=()=>{window.dispatchEvent(new Event('td-creature-frame-ready'));if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};
+constructionFrame.onerror=()=>{constructionFrame.onerror=null;constructionFrame.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/molduras/moldura_construcao_900x1701.png'};
+constructionFrame.src='assets/molduras/moldura_construcao_900x1701.png';
+function drawConstructionCard(canvas,c){drawMagicCard(canvas,c,true)}
+function drawMagicCard(canvas,c,construction=false){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const drawLayout=img=>{
   ctx.clearRect(0,0,w,h);
@@ -3861,8 +3867,9 @@ function drawMagicCard(canvas,c){
 
   // A bandeira começa atrás da esfera de custo; o molde original permanece intacto.
   drawInsigniaFlag(ctx,c,w,h,'background');
-  if(magicFrame.complete&&magicFrame.naturalWidth){
-   ctx.drawImage(getRarityFrame(magicFrame,c.rarity),0,0,w,h);
+  const frame=construction?constructionFrame:magicFrame;
+  if(frame.complete&&frame.naturalWidth){
+   ctx.drawImage(construction?frame:getRarityFrame(frame,c.rarity),0,0,w,h);
    if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
   }
   drawInsigniaFlag(ctx,c,w,h,'emblems');
@@ -3928,7 +3935,7 @@ function drawMagicCard(canvas,c){
   // Custo centralizado na esfera, com a mesma cor, sombra e escala da criatura.
   ctx.fillStyle='#29231b';ctx.shadowColor='rgba(255,244,216,.85)';ctx.shadowBlur=1;
   ctx.font='normal '+(w*.090)+'px Georgia';
-  ctx.fillText(String(c.cost??0),w*.95,h*.024);ctx.shadowBlur=0;
+  ctx.fillText(String(c.cost??0),w*(construction?.922:.95),h*(construction?.038:.024));ctx.shadowBlur=0;
  };
  if(c.image){
   const img=new Image();img.crossOrigin='anonymous';img.onload=()=>drawLayout(img);img.onerror=()=>drawLayout(null);img.src=c.image;
@@ -3942,6 +3949,7 @@ function drawCard(canvas,c){
  if(!c.image&&defaultCardArt&&canvas.id!=='preview')c={...c,image:defaultCardArt};
  if(c.type==='Criatura'){drawCreatureCard(canvas,c);return}
  if(c.type==='Magias'){drawMagicCard(canvas,c);return}
+ if(c.type==='Construção'){drawConstructionCard(canvas,c);return}
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);
  const palettes={Bronze:['#6d482d','#c18b55'],Prata:['#555d68','#c8d0d8'],Ouro:['#72551e','#e8c66d'],Dark:['#191923','#8e6ba8'],Esmeralda:['#164b3d','#70c49c'],Rubi:['#5b2029','#d66a73'],Topázio:['#674c1c','#e5b84e']};
  const [base,edge]=palettes[c.rarity]||palettes.Bronze;
