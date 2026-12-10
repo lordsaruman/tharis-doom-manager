@@ -209,6 +209,76 @@
       "unit": "cartas",
       "direction": "lower",
       "definition": "Cartas próprias gastas da mão ou outros recursos definidos no protocolo; registrar origem."
+    },
+    {
+      "id": "damageReceived",
+      "unit": "vida",
+      "direction": "lower",
+      "definition": "Dano recebido efetivo",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "damageBlocked",
+      "unit": "vida",
+      "direction": "higher",
+      "definition": "Dano evitado pela proteção",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "healing",
+      "unit": "vida",
+      "direction": "higher",
+      "definition": "Vida efetivamente recuperada",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "created",
+      "unit": "criaturas",
+      "direction": "higher",
+      "definition": "Criaturas criadas",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "occupied",
+      "unit": "slots",
+      "direction": "contextual",
+      "definition": "Slots ocupados",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "suppliesRemaining",
+      "unit": "suprimentos",
+      "direction": "contextual",
+      "definition": "Saldo de suprimentos",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "itemsToHand",
+      "unit": "itens",
+      "direction": "contextual",
+      "definition": "Itens transferidos à mão",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "itemsToGrave",
+      "unit": "itens",
+      "direction": "contextual",
+      "definition": "Itens transferidos ao cemitério",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "sacrificeTriggers",
+      "unit": "gatilhos",
+      "direction": "contextual",
+      "definition": "Ocorrências de SACRIFÍCIO",
+      "status": "experimental_sem_peso"
+    },
+    {
+      "id": "altarCharges",
+      "unit": "cargas",
+      "direction": "contextual",
+      "definition": "Saldo de cargas do altar",
+      "status": "experimental_sem_peso"
     }
   ],
   "aggregation": null,
