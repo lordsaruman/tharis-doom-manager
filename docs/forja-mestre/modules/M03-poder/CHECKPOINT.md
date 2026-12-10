@@ -191,3 +191,6 @@ STATUS e CHECKPOINT confirmados semanticamente quanto a PL A–F. Catálogo ampl
 
 ## 04.7 encerramento / 04.8 início
 CI 48607912645 success integral; editor A–F atendidos no escopo experimental, sem crédito formal. Memória inicial 4b45fc3, modular 51d1d08, legado e78acdc; snapshot de componentes, sinais, entradas, alertas, justificativa, custo manual e exportação. Perfil experimental não aplicado ao PT. Testes b3cb75cfac9022631e9382ba7b67238181b577c0, CI pendente. Próximo: validar CI, detalhar origem individual, histórico de snapshots e reprodução de agregações. 17/132.
+
+## 04.8 — histórico e reprodução
+CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd6dcc9, legado afe21f1, modular 46f06db. Histórico V2, comparação últimas duas, reprodução PB/PT a partir dos valores registrados, detalhes PC/PH. Testes 2ba46b2c2d5119beb80edeead6d8092fdec98d17. Critérios A fontes, B memória e proveniência, C paridade, D histórico/comparação, E reprodução/persistência/exportação, F regressão final; pendentes confirmação integrada. Reprodução não recalcula agregações PC/PH nem valida curva; sem crédito formal. 04.9 preparada em docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md. 17/132.
