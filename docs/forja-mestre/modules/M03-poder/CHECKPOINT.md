@@ -73,3 +73,6 @@ CI 48563512126 aprovado: 31 JS, 11 contratos, integração isolada e HTML integr
 
 ## E.02 homologada / E.03 iniciada
 Operador confirmou segundo comando refreshExperimental retornando function; loader confirmado anteriormente por captura. E.02 concluída. E.03 adiciona regressão de reconstrução do painel ao navegar entre etapas, preservando PC/PH/PS/PE/PL, PT e custo manual em modo modular e fallback. Fixture sintética sem acesso ao banco doméstico; persistência entre sessões e biblioteca real ainda não homologadas. Aguardar CI. Dois 404 de molduras permanecem fora do escopo. 17/132.
+
+## E.03–E.05 concluídas / E.06 iniciada
+CI 48567107375 concluída com sucesso (31 JS, 11 contratos, Chromium isolado e HTML integral). O teste integral inclui salvar IndexedDB, recarregar e reabrir rascunho em ambos os modos. E.03 concluída no escopo local sintético; E.04 contrato documentado e validado; E.05 consolidação documental. E.06 revisão de liberação iniciada. Próxima atividade funcional M03 04.4 PS, sem inventar coeficientes; M02 biblioteca real/Lady Jocastha e persistência remota permanecem pendentes, assim como dois 404 de molduras. Fallback mantido. 17/132 inalterado. Branch preview/ajustes-gerenciador; não alterar main.

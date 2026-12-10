@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "E",
     "state": "in_progress",
-    "lastIncrement": "E03_persistence_E04_contract",
+    "lastIncrement": "E05_continuity_E06_release_review",
     "browserValidated": true,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -877,6 +877,16 @@
       "draftNavigation": {
         "state": "success",
         "runId": 48566725978
+      },
+      "draftPersistence": {
+        "state": "success",
+        "runId": 48567107375,
+        "commit": "34c81ffb900354e6aa781a00fc6e17fc5658a861",
+        "localIndexedDB": true,
+        "remoteValidated": false,
+        "realLibraryValidated": false,
+        "nodeTests": 31,
+        "contractFixtures": 11
       }
     },
     "phaseD": {
@@ -889,10 +899,10 @@
       "steps": {
         "E.01": "completed",
         "E.02": "completed_operator_report",
-        "E.03": "navigation_passed_persistence_ci_pending",
-        "E.04": "in_progress",
-        "E.05": "pending",
-        "E.06": "pending"
+        "E.03": "completed_local_scope",
+        "E.04": "completed",
+        "E.05": "completed",
+        "E.06": "in_progress"
       }
     }
   }
