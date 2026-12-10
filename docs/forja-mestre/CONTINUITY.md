@@ -204,3 +204,6 @@ Commit c0f97be5af4d644749a33d32763080083edbbbeb: grade determinística de 432 av
 
 ## 04.9 / 04.10 — recuperação e correções
 CI 48663870666 success. Motor 35f35385 e legado 3e8166b2: edição manual sem duplicação, cancelamento, componentes ausentes e delta finito. Teste 4a9013b4; CI 48672891417 queued. Pendente validar CI e cobertura de edição na interface. Sem crédito formal; 17/132.
+
+## 04.9 / 04.10 — testes de edição e CI (2026-12-10)
+CI anterior 48672891417: completed/success, JS, contrato e Chromium HTML integral (módulo e fallback). Regressão de edição de cenário manual, substituição sem duplicação, cancelamento, preservação de cenário e exclusão publicada em a8de9d18fc7383c859a66479edb939a6654ef4c2; CI 48673711830 queued na consulta. Não há crédito formal por teste automatizado isolado; 17/132. Homologação de 04.9/04.10 condicionada ao resultado integral da nova CI e aos requisitos de escopo experimental; coeficientes oficiais e main preservados.
