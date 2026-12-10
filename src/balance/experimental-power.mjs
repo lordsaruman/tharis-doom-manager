@@ -15,5 +15,5 @@ export function evaluate(card,components={}){
  const sum=missing.length||overlapReview?null:values.PB+values.PC+values.PH+values.PS+values.PE-values.PL;
  const PT=Number.isFinite(sum)?sum:null;
  const index=PT!==null&&PT>0?thresholds.findIndex(x=>x>=PT):-1;
- return {version:1,status:'experimental',components:values,missing,overlapReview,PT,suggestedCost:card?.type==='creature'&&index>=0?index+1:null,requiresReview:PT===null||PT<=0||PT>68};
+ return {version:1,status:'experimental',components:values,missing,...(overlapReview?{overlapReview:true}:{}),PT,suggestedCost:card?.type==='creature'&&index>=0?index+1:null,requiresReview:PT===null||PT<=0||PT>68};
 }
