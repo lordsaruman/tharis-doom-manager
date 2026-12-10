@@ -311,3 +311,6 @@ Diagnóstico: duas respostas anteriores sem tentativa de ferramenta registrada; 
 Teste falhou: Error: legacy condition preserved
 
 03.6 recuperação: teste anterior falhou por fixture selecionar penúltimo input, deslocado pelo novo campo; versão anterior 46/46 confirmada. Corrigido seletor por rótulo. 66c33e50b04f45b04f8de67fc0e6843cb112dc29; testes 97e8ecae61753851ada3d9495a1c24e102c38efd; 50 asserções simuladas e sintaxe aprovadas; releitura true. Operadores e valor descritivos opcionais, sem precedência ou avaliação automática. Próximo duração/frequência; navegador/legado pendentes; 17/132. Em retomadas, executar leitura mínima e teste baseline antes de alteração; registrar erro concreto e não alegar indisponibilidade sem tentativa.
+
+
+03.7 intenção: integrar seletores de duração e frequência do catálogo V4.5, preservar valores legados, sem execução automática. Baseline 50/50.
