@@ -157,3 +157,6 @@ Fonte 05_Manual_Balanceamento.md v0.2 reaberta: PE residual de tempo, flexibilid
 
 ## Encerramento técnico delimitado 04.4
 CI 48600911510 concluída success para ca7e9cd, com testes de paridade PS/PE modular e legado. D: reconstrução dos subconjuntos PS01–06 e guarda PS/PE; E: power:null/requiresCalibration e contrato de integração; F: regressão final aprovada e limites documentados. Aceite técnico experimental delimitado 6/6; não é validação de coeficientes, independência real de PE, motor universal ou homologação formal. 17/132 permanece. 04.5 PE em desenvolvimento independente; CI 48604264005: [{"id":149358663044,"status":"in_progress","conclusion":null}].
+
+## 04.5 — evidência qualitativa e interface
+Fontes 05 e 07 v0.2 consultadas. Contexto, contrajogo e exclusão PL são critérios experimentais de revisão, não regras oficiais. Painel modular e legado com uma evidência por rascunho, armazenamento peReviewV1, sem alterar PT ou custos. Testes unitários ampliados e Chromium ambos modos em 5d6c8b9cf61cebb001715b3d953891d07e68cca0; CI []; CI inicial 48604264005 [{"status":"completed","conclusion":"success"}]. Sem homologação 04.5; 04.4 técnico 6/6, formal pendente. Próximo: validar CI, revisar evidências múltiplas e rastreabilidade sem coeficientes.
