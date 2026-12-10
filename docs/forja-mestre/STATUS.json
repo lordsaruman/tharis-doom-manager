@@ -969,10 +969,20 @@
     "formalUnchanged": true
   },
   "psValidation": {
-    "commit": "72af8e02dbea41bfe9b6c7f1c60003117d0e0f13",
-    "previousRun": 48600679425,
+    "commit": "ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063",
     "state": "pending",
-    "browserCoverage": "module residual PE block and persistence",
-    "fallbackParity": "pending"
+    "browserCoverage": "module and fallback residual PE block and persistence",
+    "fallbackParity": "implemented_pending_regression",
+    "runs": [
+      {
+        "id": 48600911510,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "previousRuns": [
+      48600679425,
+      48600797262
+    ]
   }
 }
