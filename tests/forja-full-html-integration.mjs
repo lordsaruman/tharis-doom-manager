@@ -143,6 +143,9 @@ try{
  assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
  await ef('Justificativa experimental').fill('restaurar');await editor.getByRole('button',{name:'Restaurar coeficiente'}).click();assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,9);assert.equal((await read()).PT,14);
+ await ef('Parâmetro experimental').fill('PH.efeitos.dano');await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('PH CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
+ assert.equal(JSON.parse(await editor.locator('pre').innerText()).phComparison.experimental,2);
+ const downloadPromise=page.waitForEvent('download');await editor.getByRole('button',{name:'Exportar perfil JSON'}).click();const download=await downloadPromise;assert.equal(download.suggestedFilename(),'perfil-experimental.json');const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(exported.values['PH.efeitos.dano'],2);assert.equal(exported.status,'experimental');
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
