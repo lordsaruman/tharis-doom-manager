@@ -64,3 +64,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapa 03: correção de hidratação e seis testes em DOM simulado aprovados; sintaxe script Forja: aprovada. Navegador real pendente.
 
 Construção — etapa 08: moldura aprovada aplicada ao renderer compartilhado em aae891aa039a5dfbdedcc819be900704c05f0e4b. Releitura confirmou seleção e asset. Layout textual de magia reutilizado provisoriamente; custo calibrado por referência visual. Sem alteração de regras, legado, main ou Supabase. Sintaxe integral, navegador e publicação Pages pendentes; etapa 10 aguarda validação.
+
+Construção: commit 21bb75a659424a74243a2449a8c367f6a98b02c7 aplica máscara alfa calculada por preenchimento das transparências externas conectadas às bordas, cacheada, somente para Construção. Releitura confirmou máscara e composição. Teste visual e sintaxe integral pendentes; depende de contorno fechado e PNG com alfa. Main e legado preservados.
