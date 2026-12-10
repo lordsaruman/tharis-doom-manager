@@ -332,3 +332,5 @@ Teste falhou: Error: legacy condition preserved
 03.10 parcial: 19d9be4514b90fe97beea99ae59275a815381516; testes 7dd63e58fd128227681b817298d17b7ce413dd34; 107 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Duração/frequência catalogadas por efeito, característica e condição livres, referências deduplicadas; sem execução automática. Próximo edição/remoção segura de efeitos. Navegador/legado pendentes; 17/132.
 
 03.10 intenção: remoção reversível por slot estável, sem apagar valores; baseline 107.
+
+03.10 parcial: 00b8d66d075fa78f343e2b84fb29a69e9fa48ebc; testes c2607ce4c7e887a4123466a512028c06ac7ad938; 113 asserções DOM simulado e sintaxe aprovadas; releitura true. Remoção reversível por slot, marcador removed, dados preservados; consumidores futuros devem excluir removidos. Próximo prévia e exportação filtradas. Navegador/legado pendentes; 17/132.
