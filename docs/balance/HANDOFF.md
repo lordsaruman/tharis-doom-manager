@@ -366,3 +366,5 @@ Teste falhou: Error: legacy condition preserved
 04 intenção: PH individual por slot de habilidade textual, invalidar avaliação quando texto muda; manter agregado legado sem dupla contagem.
 
 04 parcial: 2b817775dcfc3280570ee2108a436187383f9b05; releitura true; seis testes puros e sintaxe Forja aprovados. PH por dois slots textuais, assinatura invalida avaliação após edição, agregado legado só sem slots preenchidos. Construtor estruturado não mapeado automaticamente. DOM real e biblioteca pendentes. Próximo integrar testes e avaliação estruturada.
+
+Diagnóstico de continuidade: duas respostas sem chamadas registradas ao conector, causa interna não demonstrável. Leitura de index.html e HANDOFF bem-sucedida; baseline 138/138 e sintaxe Forja aprovadas. Retomar por chamada efetiva, registrar erro concreto se houver, agrupar testes e alterações sem aprovações intermediárias. Nenhuma alteração funcional neste diagnóstico.
