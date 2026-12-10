@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {reviewLimitation} from '../src/balance/limitation-review.mjs';
+import {reviewLimitation,reviewLimitations,loadLimitations} from '../src/balance/limitation-review.mjs';
 const e={restriction:'sacrifício',context:'rodada 2',comparison:'sem sacrifício',source:'playtest',burden:'perda de criatura',classification:'onerosa',excludesPH:true,excludesPE:true,benefitReviewed:true};
 test('PL requires observed burden and non-overlap declarations',()=>{assert.equal(reviewLimitation(e).eligibleForReview,true);for(const k of ['excludesPH','excludesPE','benefitReviewed'])assert.equal(reviewLimitation({...e,[k]:false}).eligibleForReview,false);assert.equal(reviewLimitation({...e,burden:''}).eligibleForReview,false)});
 test('compensated, irrelevant and indeterminate restrictions never receive automatic discount',()=>{for(const classification of ['compensada','irrelevante','indeterminada']){const r=reviewLimitation({...e,classification});assert.equal(r.eligibleForReview,false);assert.equal(r.power,null);assert.equal(r.requiresCalibration,true)}assert.equal(reviewLimitation({}).classification,'indeterminada')});
+
+test('multiple PL records block redundancy and uncertain compensation',()=>{const a={...e,id:'a',benefitAssessment:'none'};const r=reviewLimitations([a,{...a,id:'b',restriction:' SACRIFÍCIO '},{...a,id:'c',context:'rodada 3',benefitAssessment:'partial'}]);assert.deepEqual(r.map(x=>x.eligibleForReview),[true,false,false]);assert.equal(r[1].redundant,true);assert.ok(r.every(x=>x.power===null));});
+test('PL migration preserves old data and explicit empty list',()=>{const old={plReviewV1:e};assert.equal(loadLimitations(old)[0].restriction,e.restriction);assert.deepEqual(loadLimitations({...old,plReviewsV2:[]}),[]);assert.equal(new Set(loadLimitations({plReviewsV2:[{id:'x'},{id:'x'},{}]}).map(x=>x.id)).size,3);});
