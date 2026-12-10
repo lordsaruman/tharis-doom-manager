@@ -253,3 +253,5 @@ Construção: commit 21bb75a659424a74243a2449a8c367f6a98b02c7 aplica máscara al
 Intenção: remover compressão de fonte e entrelinha de habilidades no renderer compartilhado; manter recorte horizontal e vertical para proteger demais campos, indicar excesso na prévia. Blob d64b1ff8f69904efdd73e3d7048f0b91b0164441.
 
 Commit 810dbefa673257e8d44b53b64d01896511453539: fonte escolhida preservada, entrelinha mínima 125%, linhas que excedem área não pintadas. Releitura confirmada. Aviso visual de excesso não implementado; teste navegador pendente. Flavor e demais campos preservados.
+
+Intenção: expor controle de degradê compartilhado Magias/Construção na Forja do Mestre abaixo da prévia e no Artesão, persistindo no rascunho. Blob 5d6ab82dc444f24c5d6f997ffdaa7c650f5e9904.
