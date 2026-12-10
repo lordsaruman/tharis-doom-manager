@@ -271,3 +271,5 @@ Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical
 Intenção: ampliar intensidade do degradê para 400% nas duas Forjas, preservando padrão 180% e limitando alfa a 1.
 
 Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
+
+Intenção: remover corte vertical de habilidades, preservar largura e entrelinha, limitar apenas ao canvas. Blob b4df0caf53dd5662997b546742a7ccfdbb7d0c75.
