@@ -1282,6 +1282,17 @@
     "step": "04.10",
     "state": "initial_tests_pending_ci",
     "path": "docs/forja-mestre/modules/M03-poder/MATH-TESTS-PREPARATION.md",
-    "commit": "bd017253b383eea823eb9af5a3fa8e0fe53ea928"
+    "commit": "bd017253b383eea823eb9af5a3fa8e0fe53ea928",
+    "additionalRegression": {
+      "commit": "c0f97be5af4d644749a33d32763080083edbbbeb",
+      "state": "published",
+      "runs": [
+        {
+          "id": 48663870666,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
   }
 }
