@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "D",
     "state": "in_progress",
-    "lastIncrement": "optional_experimental_power_module_bridge",
+    "lastIncrement": "optional_pc_ph_aggregators",
     "browserValidated": false,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true

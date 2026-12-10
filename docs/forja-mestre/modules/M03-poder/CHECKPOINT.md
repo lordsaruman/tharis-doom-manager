@@ -22,3 +22,6 @@ Consultar ../../CONTINUITY.md, ../../CONTRACTS.md e ../../../balance/HANDOFF.md.
 - HTML secundário já era divergente e não foi sobrescrito.
 - Browser e DOM reais pendentes. Nenhuma nova subetapa formal homologada.
 - Próximo: separar PC/PH e validar navegador antes de remover fallback.
+
+## Fase D — incremento 2
+PC/PH: quatro funções puras extraídas para src/balance/power-aggregators.mjs; loader ampliado e fallback legado preservado. Testes Node adicionados (execução pendente); equivalência textual verificada. Próximo: executar regressões e validar carregamento real antes de remover fallback. HTML secundário intocado; 17/132.

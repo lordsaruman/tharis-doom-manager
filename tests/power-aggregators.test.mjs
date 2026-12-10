@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { traitPower, abilityPowerRows, structuredPowerRows, abilityPower } from '../src/balance/power-aggregators.mjs';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const src=fs.readFileSync(new URL('../src/balance/power-aggregators.mjs',import.meta.url),'utf8');
+test('fallback parity',()=>{const a=html.indexOf('function traitPowerLegacy('),b=html.indexOf('function traitPower(...args)',a);assert.ok(a>=0&&b>a);assert.equal(html.slice(a,b).replace(/(traitPower|abilityPowerRows|structuredPowerRows|abilityPower)Legacy/g,'$1').trim(),src.replace(/^export /gm,'').trim())});
+test('PC deduplicates and preserves explicit zero',()=>assert.deepEqual(traitPower(['a','a','b'],{a:'0',b:2}),{rows:[{name:'a',value:0},{name:'b',value:2}],total:2}));
+test('PC missing or invalid is not zero',()=>{for(const v of ['',null,-1,Infinity])assert.equal(traitPower(['a'],{a:v}).total,null);assert.equal(traitPower([],{}).total,null)});
+test('PH text edit invalidates evaluation',()=>{const d={'Nome da habilidade 1':'A','Descrição da habilidade 1':'B'};const rows=abilityPowerRows(d),entries={'slot-1':{signature:rows[0].signature,value:3}};assert.equal(abilityPower(rows,entries).total,3);assert.equal(abilityPower(abilityPowerRows({...d,'Descrição da habilidade 1':'C'}),entries).total,null)});
+test('structured excludes removed effects and snapshots',()=>{const state={version:1,values:{Nome:'A'},additionalEffects:[{removed:true,value:'x'}],savedModels:[]};const rows=structuredPowerRows({abilityBuilderDraftV1:state});assert.deepEqual(rows,structuredPowerRows({abilityBuilderDraftV1:{...state,savedModels:[1],additionalEffects:[]}}));assert.equal(abilityPower(rows,{structured:{signature:rows[0].signature,value:0}}).total,0)});
