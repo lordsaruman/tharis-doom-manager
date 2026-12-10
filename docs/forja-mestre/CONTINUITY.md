@@ -9,3 +9,6 @@ PC/PH: quatro funções puras extraídas para src/balance/power-aggregators.mjs;
 
 ## Validação intermediária da Fase D
 Base comparada: 453a33525f97ee4f5b91e3e06f362a0190fb90bc; versão avaliada: 0b0144f235acab50faab06fc1764fea53d4748d9. Reversão textual apenas das mudanças modulares reproduz integralmente o HTML anterior; motor e agregadores coincidem com fallback. Node 22: 25 asserções do motor e 10 dos agregadores aprovadas em cópias locais dos trechos lidos pelo conector. Não equivale à execução da suíte integral do repositório: clone direto falhou por DNS (Could not resolve host: github.com), não há workflows no tree inspecionado. 138 regressões históricas e navegador doméstico ainda precisam ser reexecutados. Não remover fallback nem avançar extrações até validar integração. Nenhuma mudança funcional neste registro; 17/132.
+
+## Validação automatizada — infraestrutura
+Workflow de regressão criado exclusivamente para pushes na branch preview/ajustes-gerenciador, com permissões somente leitura, Node 22 e Python 3.12. Executa os sete arquivos de testes JS e o validador de contrato Python. Aguardar resultado efetivo do GitHub Actions; não homologar nem remover fallback antes da validação. Nenhuma mudança funcional. 17/132.

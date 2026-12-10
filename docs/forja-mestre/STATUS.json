@@ -784,7 +784,11 @@
       "aggregatorsParity": true,
       "localCopiedSourceAssertions": 35,
       "fullRepositorySuiteExecuted": false,
-      "browserValidated": false
+      "browserValidated": false,
+      "ci": {
+        "workflow": ".github/workflows/forja-regression.yml",
+        "state": "pending_execution"
+      }
     }
   }
 }
