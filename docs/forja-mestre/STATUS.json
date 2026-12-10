@@ -1183,10 +1183,28 @@
   },
   "nextIndependent": {
     "step": "04.6",
-    "state": "initial_panel_pending_ci",
+    "state": "multiple_limitation_pending_ci",
     "path": "modules/M03-poder/PL-PREPARATION.md",
-    "commit": "21a11f05163e51d4fc4c1513594f3f036095f7ad",
+    "commit": "aa1dca81e9aac1d1141f05229bd32260b5090036",
     "runs": [],
-    "formalCredit": 0
+    "formalCredit": 0,
+    "technicalChecklist": {
+      "passed": [
+        "A",
+        "B"
+      ],
+      "pending": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "total": 6
+    }
+  },
+  "coefficientPreparation": {
+    "step": "04.7",
+    "state": "prepared",
+    "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md"
   }
 }
