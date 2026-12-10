@@ -25,6 +25,7 @@ try{
  await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A'})));
  await page.goto(origin+'/#tdForge',{waitUntil:'load'});
  assert.equal(await page.evaluate(()=>!!window.TharisExperimentalPower),!fallback);
+ if(!fallback)assert.equal(await page.evaluate(()=>typeof window.TharisExperimentalPower.mountExperimentalPanel),'function');
  const forge=page.locator('#tdForge');
  await forge.waitFor({state:'visible'});
  const steps=forge.locator('.steps button');
@@ -36,6 +37,9 @@ try{
  await steps.nth(3).click();
  const panel=forge.locator('[data-experimental-panel]');
  await panel.waitFor({state:'visible'});
+ assert.equal(await panel.count(),1);
+ assert.equal(await panel.evaluate(el=>typeof el.refreshExperimental),'function');
+ assert.equal(await panel.locator('select').count(),1);
  const read=async()=>JSON.parse((await panel.locator('pre').innerText()).split('\nCusto previsto:')[0]);
  assert.equal((await read()).PT,null);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);

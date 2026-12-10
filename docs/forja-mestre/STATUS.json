@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "D",
     "state": "in_progress",
-    "lastIncrement": "optional_experimental_panel",
+    "lastIncrement": "dependency_audit_and_contract_test",
     "browserValidated": false,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -849,7 +849,13 @@
         "individualDetailsNotProvided": true
       },
       "experimentalPanel": {
-        "state": "pending_ci",
+        "state": "success",
+        "runId": 48562935082,
+        "commit": "103c2808be0ff88b0ee284b6de9798f571b7dc40",
+        "nodeTests": 31,
+        "contractFixtures": 11,
+        "isolatedBrowser": true,
+        "fullHtml": true,
         "fallbackPreserved": true
       }
     }

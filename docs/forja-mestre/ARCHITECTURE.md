@@ -4,3 +4,6 @@ M01 fornece conhecimento; M02 produz rascunhos; M03 avalia componentes; M04 calc
 
 ## Fase D — extração gradual
 `src/balance/experimental-power-loader.mjs` importa o motor puro já existente e publica API congelada em `window.TharisExperimentalPower`. O painel de `index.html` usa a API externa quando disponível, conservando fallback inline original até validação em navegador. O loader não grava dados, não modifica custos oficiais e não acrescenta coeficientes. PC/PH e persistência continuam no HTML. HTML secundário divergente não foi sincronizado por sobrescrita.
+
+## Contrato de integração vigente — incremento 06
+O painel modular importa motor, agregadores, adaptador e presenter. A montagem recebe getData(), val() e traits(); getData resolve o rascunho corrente. A interface hospedeira monta na etapa 04 e solicita refreshExperimental() via seletor [data-experimental-panel] em preview e construtor estruturado. A chave experimentalPowerV1 mantém o formato existente; persistência permanece responsabilidade da aplicação hospedeira. O loader congelado expõe mountExperimentalPanel; fallback inline permanece disponível. Não confundir extração do painel com modularização de todo o gerenciador.

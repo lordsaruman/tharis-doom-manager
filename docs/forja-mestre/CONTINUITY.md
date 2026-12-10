@@ -45,3 +45,6 @@ Extraída formatação dos resumos PC/PH e resultado JSON para power-panel-prese
 
 ## Fase D — incremento 4 aprovado e incremento 5 publicado
 CI 48562078911: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados. Operador confirmou seis testes domésticos aprovados; detalhes individuais não informados. Extraído painel experimental completo para experimental-panel.mjs, com acesso dinâmico ao rascunho via getData, dependências explícitas e painel legado preservado. Sem alteração intencional de DOM, estilos ou regras. Aguardar CI do incremento 5. 17/132.
+
+## Fase D — incremento 5 validado e auditoria de dependências
+CI 48562935082: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados. Auditoria: montagem experimentalPanel(f) na etapa 04; dependências getData/val/traits; dois chamadores externos de refreshExperimental (preview e construtor estruturado); chave experimentalPowerV1; seletor data-experimental-panel. O módulo não acessa diretamente armazenamento persistente. Fallback inline e HTML secundário divergente preservados. Adicionada verificação explícita de montagem modular e contingência ao teste integral. Aguardar CI antes de encerrar D; confirmação do loader doméstico permanece pendente. 17/132.
