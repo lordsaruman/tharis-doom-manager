@@ -360,3 +360,5 @@ Teste falhou: Error: legacy condition preserved
 04 parcial: cf490768721be3c81c8dc66a183f4073007a2d71; releitura true; 138 asserções anteriores e quatro verificações de painel simulado aprovadas, sintaxe Forja aprovada. Motor incorporado como cópia inline para compatibilidade atual; risco de divergência, migrar para módulo compartilhado. Avaliações manuais não negativas, sem cálculo automático de características; custo oficial preservado. Navegador e biblioteca doméstica pendentes.
 
 04 intenção: PC individual manual por característica selecionada, sem coeficientes históricos automáticos; preservar PC legado sem somar duas vezes.
+
+04 parcial: 614cf1f3c12ac9d1b50dca77244a6e019c94ba81; releitura true; oito verificações do agregador puro e sintaxe Forja aprovadas. PC individual substitui manual agregado quando há características selecionadas; valores antigos preservados, zero explícito, ausência null, sem coeficientes automáticos. Teste DOM integrado e navegador pendentes. Próximo PH individual e testes integrados.
