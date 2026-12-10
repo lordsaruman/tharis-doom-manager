@@ -15,3 +15,6 @@ Workflow de regressão criado exclusivamente para pushes na branch preview/ajust
 
 ## Validação CI aprovada
 Execução 48555387244, commit 800904be72e8d53146970b976b7e8448ca3c170f: suíte Node 25 testes aprovados, zero falhas; contrato Python 3 casos válidos e 8 inválidos verificados. Logs e etapas conferidos. A contagem TAP não equivale ao número de asserções internas históricas. Próxima ação: validação de integração no navegador doméstico, incluindo carregamento do módulo e fallback, antes de remover duplicações. Progresso formal 17/132; sem alterações funcionais.
+
+## Validação em Chromium — preparação
+Teste de integração em navegador real automatizado, usando painel extraído literalmente do HTML e módulos servidos por HTTP local. Exercita carregamento normal, bloqueio do loader, PC/PH, PT, custo manual e invalidação de PH. Não substitui a validação da aplicação completa nem do servidor doméstico. Aguardar CI. Nenhuma alteração funcional; fallback preservado.

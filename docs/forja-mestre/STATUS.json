@@ -794,6 +794,10 @@
         "nodeFailures": 0,
         "schemaValidFixtures": 3,
         "schemaInvalidFixtures": 8
+      },
+      "browserFixture": {
+        "state": "pending_execution",
+        "scope": "isolated_real_dom_panel_module_and_fallback"
       }
     }
   }
