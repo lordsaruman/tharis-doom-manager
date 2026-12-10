@@ -95,6 +95,12 @@
           "evidence": "Usuário selecionou explicitamente aplicativo GitHub; operações de leitura, criação de árvores/commits e atualização de refs na Arena foram executadas com sucesso. Teste principal de motor 48673785915 aprovado 60/60; navegador 48673785760 ainda em andamento. Associação temporal, sem causalidade comprovada.",
           "classification": "C",
           "status": "mitigated"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "mitigated",
+          "checkpoint": "1066976fc58d2c2ab749a21389fd09553f8ee3d9",
+          "evidence": "Duas retomadas anteriores sem chamada (tipo A); nova leitura concreta confirmou CI 48673711830 completed/success. Causa não determinada."
         }
       ]
     },
