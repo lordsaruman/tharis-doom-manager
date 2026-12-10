@@ -3637,12 +3637,12 @@ function drawEffectRichText(ctx,text,x,y,maxWidth,maxHeight,baseSize,minSize,lin
  makeLines();
  // Preserve the selected font size and a readable baseline distance.
  const lh=Math.max(lineHeight,size*1.25);
- ctx.save();ctx.beginPath();ctx.rect(x-maxWidth/2,y-maxHeight/2,maxWidth,maxHeight);ctx.clip();
+ ctx.save();ctx.beginPath();ctx.rect(x-maxWidth/2,0,maxWidth,ctx.canvas.height);ctx.clip();
  ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=color||metallicGoldText(ctx,y,size);
  ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
- const total=Math.min(lines.length*lh,maxHeight),top=y-total/2+lh/2;
+ const total=lines.length*lh,top=y-total/2+lh/2;
  lines.forEach((ln,i)=>{
-  if(top+i*lh+size*.55>y+maxHeight/2)return;
+
   let cursor=x-ln.width/2;
   ln.runs.forEach(run=>{
    if(!run.text.trim()){cursor+=run.width;return}
