@@ -796,8 +796,11 @@
         "schemaInvalidFixtures": 8
       },
       "browserFixture": {
-        "state": "pending_execution",
-        "scope": "isolated_real_dom_panel_module_and_fallback"
+        "state": "pending_retry",
+        "scope": "isolated_real_dom_panel_module_and_fallback",
+        "failedRun": 48556117287,
+        "reason": "Playwright 1.51.1 unsupported on Ubuntu 26.04",
+        "runner": "ubuntu-24.04"
       }
     }
   }

@@ -37,3 +37,6 @@ Execução 48555387244, commit 800904be72e8d53146970b976b7e8448ca3c170f: suíte 
 
 ## Validação em Chromium — preparação
 Teste de integração em navegador real automatizado, usando painel extraído literalmente do HTML e módulos servidos por HTTP local. Exercita carregamento normal, bloqueio do loader, PC/PH, PT, custo manual e invalidação de PH. Não substitui a validação da aplicação completa nem do servidor doméstico. Aguardar CI. Nenhuma alteração funcional; fallback preservado.
+
+## Chromium — correção de infraestrutura
+Execução 48556117287: regressões JS e contrato aprovados; instalação Chromium falhou por Ubuntu 26.04 incompatível com Playwright 1.51.1. Runner fixado em Ubuntu 24.04. Teste de navegador não chegou a executar; aguardar nova execução. Nenhuma mudança funcional.
