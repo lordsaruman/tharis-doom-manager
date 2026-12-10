@@ -203,3 +203,6 @@ CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd
 
 ## 04.9 / 04.10 — ampliação de regressões
 Commit c0f97be5af4d644749a33d32763080083edbbbeb: grade determinística de 432 avaliações, sensibilidade PC/PL, paridade de cenários com motor, ausência/invalidez e overflow. Conteúdo publicado e relido. CI [{"id":48663870666,"status":"in_progress","conclusion":null}]. Sem alteração de coeficientes ou custo oficial; sem crédito formal. Complementação funcional e homologação final pendentes.
+
+## 04.9 / 04.10 — testes de edição e CI (2026-12-10)
+CI anterior 48672891417: completed/success, JS, contrato e Chromium HTML integral (módulo e fallback). Regressão de edição de cenário manual, substituição sem duplicação, cancelamento, preservação de cenário e exclusão publicada em a8de9d18fc7383c859a66479edb939a6654ef4c2; CI 48673711830 queued na consulta. Não há crédito formal por teste automatizado isolado; 17/132. Homologação de 04.9/04.10 condicionada ao resultado integral da nova CI e aos requisitos de escopo experimental; coeficientes oficiais e main preservados.
