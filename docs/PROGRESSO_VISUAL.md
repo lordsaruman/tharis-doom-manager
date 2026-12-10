@@ -76,3 +76,5 @@ Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical
 Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
 
 Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical interno, mantém largura, entrelinha e centralização do bloco completo. Releitura: true. Teste visual e publicação pendentes; textos podem sobrepor outros campos. Próxima ação: validar Aveline no navegador.
+
+10/12 — 03.3 parcial: seletor de 20 categorias de efeitos V4.5, effectId, referências e recuperação de legado publicados em ce011e4b1b6c249a517910565ff8e05332dfc183; testes ampliados em 775031831685e66da0290681fc850687e6884e56. Dez asserções DOM simulado e sintaxe do script Forja aprovadas antes da publicação; releitura integral confirmada. Navegador real e HTML legado divergente pendentes; 17/132 formal, 03.1 aberta. Próximo intensidade e parâmetros específicos, sem coeficientes presumidos. Sem mudanças em regras, cartas, main ou banco.
