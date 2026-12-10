@@ -771,9 +771,9 @@
     }
   ],
   "technicalTransition": {
-    "phase": "E",
+    "phase": "F",
     "state": "in_progress",
-    "lastIncrement": "E05_continuity_E06_release_review",
+    "lastIncrement": "PS_raw_interaction",
     "browserValidated": true,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -895,15 +895,20 @@
       "fallbackPreserved": true
     },
     "phaseE": {
-      "state": "in_progress",
+      "state": "completed_local_scope",
       "steps": {
         "E.01": "completed",
         "E.02": "completed_operator_report",
         "E.03": "completed_local_scope",
         "E.04": "completed",
         "E.05": "completed",
-        "E.06": "in_progress"
+        "E.06": "completed"
       }
+    },
+    "phaseF": {
+      "state": "in_progress",
+      "activeStep": "04.4",
+      "scope": "experimental_raw_interaction"
     }
   }
 }
