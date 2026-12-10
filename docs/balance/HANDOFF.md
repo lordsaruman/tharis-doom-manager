@@ -267,3 +267,5 @@ Composição: commit 90341d8f29998a11fbf85074f4d5717122315d6e. Nome com estilo i
 Intenção: deslocamento vertical independente do degradê em Magias e Construção, mantendo padrão anterior quando zero. Blob 5bc12e63ab6d6b4088c2e6a7ae449de47d050bb0.
 
 Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical livre adicional ao posicionamento original vinculado ao nome, controles Mestre/Artesão, reset no Mestre. Releitura {"renderer":true,"master":true,"artisan":true}. Teste visual e publicação pendentes; próxima ação validar navegador.
+
+Intenção: ampliar intensidade do degradê para 400% nas duas Forjas, preservando padrão 180% e limitando alfa a 1.
