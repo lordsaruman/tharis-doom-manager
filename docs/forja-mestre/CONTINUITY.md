@@ -145,3 +145,6 @@ Runs 48600192558 e 48600224789 falharam por deepEqual: campo overlapReview:false
 
 ## Chromium PS/PE
 Teste HTML completo ampliado em 72af8e02dbea41bfe9b6c7f1c60003117d0e0f13: bloqueio, mensagem, confirmação, navegação e reabertura do rascunho no modo modular. Fallback legado ainda precisa de revisão de paridade PS/PE. Regressão 48600679425 estava na fila; D/E/F permanecem pendentes de validação, 17/132 e 3/6.
+
+## Paridade PS/PE modular e legado
+Fallback corrigido em 25ea251013a7d798a0c6b7e2a985aeb3bbc40e05; testes Chromium nos dois modos em ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063. STATUS anterior conferido semanticamente. Runs 48600679425 e 48600797262 ainda na fila na consulta. Nova regressão: [{"id":48600911510,"status":"queued","conclusion":null}]. D/E/F aguardam evidência de aprovação; formal 17/132, técnico 3/6. Sem mudança de coeficientes.
