@@ -28,3 +28,6 @@ Este protocolo reduz perda de contexto, mas não garante acesso futuro ao conect
 
 ## Método incremental restaurado
 Por solicitação do responsável, retomar o método anterior ao agrupamento intensivo: um incremento funcional por ciclo, testes correspondentes, publicação, releitura e checkpoint; aguardar próximo comando após relatório. Preservar todos os commits existentes e o ponto atual. Solicitar intervenção apenas quando necessária.
+
+## Entrada modular autorizada
+Consultar docs/forja-mestre/README.md e STATUS.json para retomada por módulo. Histórico e roadmap originais preservados; código ainda não extraído. M03 ativo, 04.4 PS.
