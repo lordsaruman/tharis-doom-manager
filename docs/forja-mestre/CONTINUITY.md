@@ -201,3 +201,6 @@ Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.
 
 ## 04.9 / 04.10 — ampliação de regressões
 Commit c0f97be5af4d644749a33d32763080083edbbbeb: grade determinística de 432 avaliações, sensibilidade PC/PL, paridade de cenários com motor, ausência/invalidez e overflow. Conteúdo publicado e relido. CI [{"id":48663870666,"status":"in_progress","conclusion":null}]. Sem alteração de coeficientes ou custo oficial; sem crédito formal. Complementação funcional e homologação final pendentes.
+
+## 04.9 / 04.10 — recuperação e correções
+CI 48663870666 success. Motor 35f35385 e legado 3e8166b2: edição manual sem duplicação, cancelamento, componentes ausentes e delta finito. Teste 4a9013b4; CI 48672891417 queued. Pendente validar CI e cobertura de edição na interface. Sem crédito formal; 17/132.
