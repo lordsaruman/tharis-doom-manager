@@ -269,3 +269,5 @@ Intenção: deslocamento vertical independente do degradê em Magias e Construç
 Degradê: commit d190c8260d54a8627f2c6feceb59f3b10c5c5aa2, deslocamento vertical livre adicional ao posicionamento original vinculado ao nome, controles Mestre/Artesão, reset no Mestre. Releitura {"renderer":true,"master":true,"artisan":true}. Teste visual e publicação pendentes; próxima ação validar navegador.
 
 Intenção: ampliar intensidade do degradê para 400% nas duas Forjas, preservando padrão 180% e limitando alfa a 1.
+
+Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
