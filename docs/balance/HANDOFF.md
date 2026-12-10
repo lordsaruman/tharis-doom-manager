@@ -283,3 +283,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 03.4 intenção: HEAD 92905e6bb4afb76029a43bd45d74728a42d24735; matriz alternativa descartada pelo responsável, preservar identidade existente. Parametrização quantitativa provisória de dano, cura, compra e atributos; preservar texto livre legado e não calcular poder.
 
 03.4 retomada HEAD b920d60e6be0076c3a11d7940b74261862b5db1e: duas tentativas anteriores falharam em amount antes de publicar. Corrigir teste para localizar campo pelo rótulo, não índice; preservar identidade.
+
+03.4 parcial: corrigido teste que selecionava campo por índice incorreto. e5cb02ade9a9add0bc03c86498bdeca995496542; testes c805bfc2e7517416b85eb7a280f60f7b55958df8; 16 asserções simuladas e sintaxe Forja aprovadas; releitura true. Dano/cura/compra inteiros não negativos, atributos com sinal, convenção provisória; vazio null; texto original preservado. Sem alteração visual global, regras ou coeficientes. Próximo parâmetros por atributo e demais efeitos; navegador e legado pendentes; 17/132.
