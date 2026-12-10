@@ -98,3 +98,6 @@ CI 48573259908 aprovado: 46 JS, 11 contratos, Chromium integral. Fontes 00, 02 V
 
 ## PS04–06 temporal
 CI 48574355146: JS, contratos e Chromium isolado aprovados; HTML integral pendente na consulta. Fontes 00, 02 V4.5 R02.02, R04.09/12/19/26/27/28, R06.04, 05 e 08 abertas diretamente. Novo ps-temporal-events.mjs e três testes: eventos adversários roteirizados, persistência de Vida, barreira, ocupação, fonte de suprimentos, mão, estoque e altar. Não é motor de partida: remoções e dano adversário são entradas, cartas jogadas são observações externas, SACRIFÍCIO sem payload, sem simulação completa de ações adversárias ou castelo. Sem coeficientes. CI novo e homologação doméstica pendentes. 17/132.
+
+## Executor experimental unificado
+CI 48574355146 e 48574709082 aprovados (50 e 53 JS, respectivamente; 11 contratos e Chromium integral). Consultados 00, 02 V4.5 R02.01–05/R03.01–07, 05, 08 e 13. ps-executor.mjs agrega seis famílias, política scripted-v1, agenda alternada PLANEJADA (não log de execução), 18 métricas com null quando indisponíveis, quatro/oito subconjuntos e interações de pares/trio. Não implementa motor adversário autônomo nem turnos alternados efetivos para PS01–03; eventos PS04–06 continuam roteirizados. Consumo externo não é tratado como medição. Testes novos pendentes. Nenhum coeficiente; 17/132; doméstico pendente.
