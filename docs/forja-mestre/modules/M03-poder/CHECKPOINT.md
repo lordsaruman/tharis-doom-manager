@@ -159,3 +159,6 @@ Fallback corrigido em 25ea251013a7d798a0c6b7e2a985aeb3bbc40e05; testes Chromium 
 
 ## Desenvolvimento independente 04.5 — PE
 Fonte 05_Manual_Balanceamento.md v0.2 reaberta: PE residual de tempo, flexibilidade e território. Implementado reviewResidualPower em 5c7abd137dd99555e3a284374bc8107aaf564fc9, testes em 2f235cf38086e7c4fb63e6c09035e08438cebb19. Evidência qualitativa e declarações de exclusão PC/PH/PS; não provam independência, não geram coeficientes. Ainda sem integração UI ou calibração. CI [{"id":48604264005,"status":"in_progress","conclusion":null}]. 04.4 permanece pendente; 04.5 desenvolvimento paralelo, sem crédito formal. Próximo: critérios de evidência e integração experimental, revisar fontes de estratégia e evitar dupla contagem com PL.
+
+## Encerramento técnico delimitado 04.4
+CI 48600911510 concluída success para ca7e9cd, com testes de paridade PS/PE modular e legado. D: reconstrução dos subconjuntos PS01–06 e guarda PS/PE; E: power:null/requiresCalibration e contrato de integração; F: regressão final aprovada e limites documentados. Aceite técnico experimental delimitado 6/6; não é validação de coeficientes, independência real de PE, motor universal ou homologação formal. 17/132 permanece. 04.5 PE em desenvolvimento independente; CI 48604264005: [{"id":149358663044,"status":"in_progress","conclusion":null}].
