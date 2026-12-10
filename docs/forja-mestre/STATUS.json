@@ -776,6 +776,15 @@
     "lastIncrement": "optional_pc_ph_aggregators",
     "browserValidated": false,
     "legacyHtmlParity": false,
-    "formalCompletedUnchanged": true
+    "formalCompletedUnchanged": true,
+    "validation": {
+      "commit": "0b0144f235acab50faab06fc1764fea53d4748d9",
+      "htmlRestorationExact": true,
+      "engineParity": true,
+      "aggregatorsParity": true,
+      "localCopiedSourceAssertions": 35,
+      "fullRepositorySuiteExecuted": false,
+      "browserValidated": false
+    }
   }
 }
