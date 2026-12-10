@@ -103,10 +103,13 @@ try{
  assert.match(await reviewStatus.first().innerText(),/Elegível/);
  const pl=panel.locator('[data-pl-review]');
  const plStatus=pl.locator('[data-pl-review-status]');
- for(const [label,value] of [['Restrição PL','sacrifício'],['Contexto PL','rodada 2'],['Comparação sem restrição','sem sacrifício'],['Ônus observado','perda de criatura'],['Referência PL','playtest'],['Classificação PL','onerosa']])await pl.locator('label').filter({hasText:label}).locator('input').fill(value);
+ for(const [label,value] of [['Restrição PL','sacrifício'],['Contexto PL','rodada 2'],['Comparação sem restrição','sem sacrifício'],['Ônus observado','perda de criatura'],['Referência PL','playtest'],['Classificação PL','onerosa'],['Avaliação compensatória','none']])await pl.locator('label').filter({hasText:label}).locator('input').fill(value);
  for(const label of ['PL: exclui PH','PL: exclui PE','PL: benefício compensatório revisado'])await pl.locator('label').filter({hasText:label}).locator('input').check();
  assert.match(await plStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
  await steps.nth(0).click();await steps.nth(3).click();assert.match(await plStatus.innerText(),/Elegível/);
+ await pl.getByRole('button',{name:'Adicionar limitação PL',exact:true}).click();
+ const plSecond=pl.locator('[data-pl-entry="pl-1"]');
+ await plSecond.locator('label').filter({hasText:'Restrição PL'}).locator('input').fill('segunda restrição');
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -126,6 +129,9 @@ try{
  await second.getByRole('button',{name:'Excluir evidência',exact:true}).click();
  assert.equal(await review.locator('[data-pe-entry]').count(),1);
  assert.match(await reviewStatus.innerText(),/Elegível/);
+ assert.equal(await pl.locator('[data-pl-entry]').count(),2);
+ assert.equal(await plSecond.locator('label').filter({hasText:'Restrição PL'}).locator('input').inputValue(),'segunda restrição');
+ await plSecond.getByRole('button',{name:'Excluir limitação',exact:true}).click();
  assert.match(await plStatus.innerText(),/Elegível/);
  assert.equal(await pl.locator('label').filter({hasText:'Restrição PL'}).locator('input').inputValue(),'sacrifício');
  await page.close();
