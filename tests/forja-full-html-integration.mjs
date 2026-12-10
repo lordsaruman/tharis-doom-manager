@@ -54,6 +54,18 @@ try{
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
+ // Save locally, reload, and reopen through the actual draft dialog.
+ await page.on('dialog',d=>d.accept());
+ await forge.locator('[data-save]').click();
+ await page.waitForFunction(()=>document.querySelector('#tdForge [role=status]')?.textContent.includes('Cópia local salva')||document.querySelector('#tdForge [role=status]')?.textContent.includes('Rascunho salvo'));
+ await page.reload({waitUntil:'load'});
+ await forge.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();
+ const dialog=forge.locator('.td-drafts-dialog');
+ await dialog.waitFor({state:'visible'});
+ await dialog.locator('.td-draft-row').filter({hasText:'Teste CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();
+ await panel.waitFor({state:'visible'});
+ assert.equal((await read()).PT,14);
+ assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');

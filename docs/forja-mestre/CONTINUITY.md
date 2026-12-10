@@ -60,3 +60,6 @@ Captura do operador confirma typeof window.TharisExperimentalPower?.mountExperim
 
 ## E.02 homologada / E.03 iniciada
 Operador confirmou segundo comando refreshExperimental retornando function; loader confirmado anteriormente por captura. E.02 concluída. E.03 adiciona regressão de reconstrução do painel ao navegar entre etapas, preservando PC/PH/PS/PE/PL, PT e custo manual em modo modular e fallback. Fixture sintética sem acesso ao banco doméstico; persistência entre sessões e biblioteca real ainda não homologadas. Aguardar CI. Dois 404 de molduras permanecem fora do escopo. 17/132.
+
+## E.03 / E.04
+CI 48566725978 aprovado: 31 JS, 11 contratos, retenção ao navegar em ambos os modos. Adicionado teste de salvamento IndexedDB, recarga e reabertura via interface, sem servidor real. E.04 iniciada com contrato documentado de envelope v1, armazenamento e API. Biblioteca doméstica e persistência remota não testadas. Aguardar CI.

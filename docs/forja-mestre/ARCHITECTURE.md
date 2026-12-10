@@ -7,3 +7,6 @@ M01 fornece conhecimento; M02 produz rascunhos; M03 avalia componentes; M04 calc
 
 ## Contrato de integração vigente — incremento 06
 O painel modular importa motor, agregadores, adaptador e presenter. A montagem recebe getData(), val() e traits(); getData resolve o rascunho corrente. A interface hospedeira monta na etapa 04 e solicita refreshExperimental() via seletor [data-experimental-panel] em preview e construtor estruturado. A chave experimentalPowerV1 mantém o formato existente; persistência permanece responsabilidade da aplicação hospedeira. O loader congelado expõe mountExperimentalPanel; fallback inline permanece disponível. Não confundir extração do painel com modularização de todo o gerenciador.
+
+## E.04 — contrato de rascunho
+Envelope tharis-forge-card versão 1: id, step, data; updatedAt no salvamento. data é copiado via JSON; experimentalPowerV1 permanece dentro de data, sem migração. IndexedDB tdForgeDraftsDB/drafts é armazenamento local; tdForgeDraftsV1 e tdForgeDraft são fontes legadas. API /api/drafts GET/PUT/DELETE é responsabilidade do hospedeiro; painel não realiza chamadas. O teste offline verifica cópia local, não confirma servidor remoto. Preservar campos desconhecidos e custo manual.

@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "E",
     "state": "in_progress",
-    "lastIncrement": "E03_draft_compatibility",
+    "lastIncrement": "E03_persistence_E04_contract",
     "browserValidated": true,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -873,6 +873,10 @@
         "mountType": "function",
         "panelRefreshPending": false,
         "panelRefreshType": "function"
+      },
+      "draftNavigation": {
+        "state": "success",
+        "runId": 48566725978
       }
     },
     "phaseD": {
@@ -885,8 +889,8 @@
       "steps": {
         "E.01": "completed",
         "E.02": "completed_operator_report",
-        "E.03": "pending_ci",
-        "E.04": "pending",
+        "E.03": "navigation_passed_persistence_ci_pending",
+        "E.04": "in_progress",
         "E.05": "pending",
         "E.06": "pending"
       }
