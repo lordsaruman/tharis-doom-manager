@@ -20,3 +20,6 @@ Atualize a branch de desenvolvimento pelo procedimento habitual, abra a Forja do
 
 ## E.02 — confirmação doméstica
 Captura do operador confirma typeof window.TharisExperimentalPower?.mountExperimentalPanel === 'function' após correção do manifesto. Erro 404 do loader ausente; dois 404 de molduras permanecem. Segundo comando refreshExperimental na etapa 04 ainda não demonstrado. Não homologar E.02 integralmente antes dessa confirmação.
+
+## E.02 homologada / E.03 iniciada
+Operador confirmou segundo comando refreshExperimental retornando function; loader confirmado anteriormente por captura. E.02 concluída. E.03 adiciona regressão de reconstrução do painel ao navegar entre etapas, preservando PC/PH/PS/PE/PL, PT e custo manual em modo modular e fallback. Fixture sintética sem acesso ao banco doméstico; persistência entre sessões e biblioteca real ainda não homologadas. Aguardar CI. Dois 404 de molduras permanecem fora do escopo. 17/132.

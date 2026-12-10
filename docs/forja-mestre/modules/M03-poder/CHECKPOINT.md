@@ -70,3 +70,6 @@ CI 48562935082: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados.
 
 ## Encerramento D / início E — 10/12/2026
 CI 48563512126 aprovado: 31 JS, 11 contratos, integração isolada e HTML integral. D encerrada no escopo da extração do painel experimental; confirmação direta do loader doméstico transferida explicitamente para E.02, fallback preservado. E.01 concluída pela consolidação dos resultados; E.02–E.06 pendentes. Seis testes domésticos anteriores relatados pelo operador não comprovam loader. M02 biblioteca/Lady Jocastha permanece pendente; M03 04.4 PS é próxima atividade funcional após transição. 17/132 inalterado. Não alterar main.
+
+## E.02 homologada / E.03 iniciada
+Operador confirmou segundo comando refreshExperimental retornando function; loader confirmado anteriormente por captura. E.02 concluída. E.03 adiciona regressão de reconstrução do painel ao navegar entre etapas, preservando PC/PH/PS/PE/PL, PT e custo manual em modo modular e fallback. Fixture sintética sem acesso ao banco doméstico; persistência entre sessões e biblioteca real ainda não homologadas. Aguardar CI. Dois 404 de molduras permanecem fora do escopo. 17/132.

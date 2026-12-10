@@ -46,7 +46,15 @@ try{
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ // Rebuild the panel after navigating away: the same draft must retain its evaluations.
+ await steps.nth(0).click();
+ await steps.nth(3).click();
+ await panel.waitFor({state:'visible'});
+ assert.equal((await read()).PT,14);
+ assert.equal((await read()).suggestedCost,4);
+ assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
+ for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
  await page.close();
  }
- console.log('Full HTML: nine stages, module/fallback and experimental panel passed.');
+ console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

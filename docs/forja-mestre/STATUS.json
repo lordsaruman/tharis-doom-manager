@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "E",
     "state": "in_progress",
-    "lastIncrement": "phase_E_started",
+    "lastIncrement": "E03_draft_compatibility",
     "browserValidated": true,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -871,7 +871,8 @@
         "state": "loader_confirmed_operator_screenshot",
         "missingModulesResolved": true,
         "mountType": "function",
-        "panelRefreshPending": true
+        "panelRefreshPending": false,
+        "panelRefreshType": "function"
       }
     },
     "phaseD": {
@@ -883,8 +884,8 @@
       "state": "in_progress",
       "steps": {
         "E.01": "completed",
-        "E.02": "loader_confirmed_panel_refresh_pending",
-        "E.03": "pending",
+        "E.02": "completed_operator_report",
+        "E.03": "pending_ci",
         "E.04": "pending",
         "E.05": "pending",
         "E.06": "pending"
