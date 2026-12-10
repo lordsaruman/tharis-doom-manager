@@ -1,0 +1,4 @@
+# 04.6 — PL: preparação experimental
+Fonte: 05_Manual_Balanceamento.md v0.2, calibração itens 4 e 5. PL representa restrição efetivamente onerosa; sacrifício pode beneficiar o deck; não descontar a mesma condição em PH e PL. Teto histórico 30% é hipótese, não parâmetro aprovado.
+## Entrega independente proposta
+Registrar restrição, contexto, comparação sem restrição, ônus observado, possível benefício, referência e declaração de não duplicidade com PH e PE. Classificar evidência qualitativa como onerosa, compensada, irrelevante ou indeterminada, sem inferir valor numérico. Classificações são proposta operacional, não regra oficial. Preservar PL manual experimental e rascunhos. Testar ausência de ônus, benefício de sacrifício, duplicidade, persistência e paridade. PL numérico automático permanece null até calibração aprovada.
