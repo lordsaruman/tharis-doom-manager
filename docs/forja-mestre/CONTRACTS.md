@@ -1,0 +1,2 @@
+# Contratos de transição
+Preservar abilityBuilderDraftV1 e experimentalPowerV1, IDs e campos desconhecidos. PH textual ou estruturado, não ambos somados. Componentes desconhecidos null, zero explícito. PB/PT e curva experimentais, não alteram custo oficial. Biblioteca doméstica é autoridade; snapshot documental não é sincronização. Novos contratos versionados, testados e compatíveis; M05 fornece evidência incremental ao M03 sem dupla contagem. Nenhum coeficiente novo aprovado aqui.
