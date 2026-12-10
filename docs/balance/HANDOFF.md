@@ -241,3 +241,5 @@ Resultado: commit 2027a30f0639c727deeb778407d1f810770a0d87, index.html blob f91f
 09/12: usuário confirmou publicação Pages, cópia local e PUT HTTP 403 persistente. Intenção: expor mensagem sanitizada da API e permissões aceitas, sem mudar autorização. Blob atual f91f29ba6bd29beb5291630eab3fcd6e6e3354d7.
 
 Diagnóstico publicado 0fe3358a06cb653685cb2f92da3f3e3ce52b5e8f; releitura confirmou alerta sanitizado, permissões quando disponíveis. Sem teste navegador/PUT; aguardar mensagem detalhada. Nenhuma mudança de permissões, Supabase ou main.
+
+Construção: intenção de integrar moldura aprovada pelo responsável em assets/molduras/moldura_construcao_900x1701.png ao renderer compartilhado, preservando regras e demais tipos. Blob inicial cbce12149d5c83b0222900d0f6d620f8930a3889.
