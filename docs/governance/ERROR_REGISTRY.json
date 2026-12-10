@@ -88,6 +88,13 @@
           "status": "mitigated",
           "checkpoint": "a8de9d18fc7383c859a66479edb939a6654ef4c2",
           "evidence": "Leitura protocolo e checkpoints, CI 48672891417 completed/success; publicação e releitura de cobertura UI; run 48673711830 queued. Continuidade efetiva confirmada; causa ERR-003 permanece não determinada."
+        },
+        {
+          "date": "2026-12-10",
+          "checkpoint": "2c0b12f4f35bfc528a16ba31cbaffaea9907cfd3",
+          "evidence": "Usuário selecionou explicitamente aplicativo GitHub; operações de leitura, criação de árvores/commits e atualização de refs na Arena foram executadas com sucesso. Teste principal de motor 48673785915 aprovado 60/60; navegador 48673785760 ainda em andamento. Associação temporal, sem causalidade comprovada.",
+          "classification": "C",
+          "status": "mitigated"
         }
       ]
     },
