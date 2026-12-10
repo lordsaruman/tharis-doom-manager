@@ -1078,15 +1078,9 @@
   },
   "parallelDevelopment": {
     "step": "04.5",
-    "state": "implemented_initial_qualitative_review_pending_ci",
-    "commit": "2f235cf38086e7c4fb63e6c09035e08438cebb19",
-    "runs": [
-      {
-        "id": 48604264005,
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ],
+    "state": "qualitative_panel_both_modes_pending_ci",
+    "commit": "5d6c8b9cf61cebb001715b3d953891d07e68cca0",
+    "runs": [],
     "formalCredit": 0,
     "blockedStep": "04.4",
     "latestJobs": [
@@ -1094,6 +1088,12 @@
         "id": 149358663044,
         "status": "in_progress",
         "conclusion": null
+      }
+    ],
+    "prior": [
+      {
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   }
