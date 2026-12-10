@@ -293,3 +293,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 03.4 intenção HEAD 63ebb1d54eabc8bbcf8d789c640cc6d352c723d9: parâmetros específicos de convocação, itens, capacidade/geração conjunta e ataques adicionais; R04.09/01/19/26/24/25. Não inferir origem, destino ou intensidade legada.
 
 03.4 parcial: 6b130fa2c242ce903c83cb21c447ee4fcce519a3; testes 99f9f8df2d48d5d87fe5a2c1a2ec15f2caf10799; 29 asserções simuladas e sintaxe Forja aprovadas; releitura true. Quantidades específicas preservadas por categoria, inteiros não negativos provisórios; ataques adicionais 1/2 conforme R04.24/25, sem inferir exceções. Suprimentos conjunto conforme R04.26 sem teto artificial de dez. Sem mudança de regras, cartas, banco ou identidade. Navegador/legado pendentes; 17/132. Próximo 03.5 alvos e cobertura, mantendo homologação 03.1 aberta.
+
+03.5 intenção HEAD 8f8ecc664e36bacd0b6464bfe933f5553f21e02d: seletor descritivo de alvos, sem permissões implícitas, preservar Alvos legado e D04/P05. Catálogo targets-v4.5.
