@@ -37,7 +37,7 @@
       "category": "Execution",
       "symptom": "Resposta encerrada sem operações GitHub",
       "cause": "Não determinada. Evidência aponta interrupção do fluxo de execução antes da chamada concreta; não há resposta HTTP de falha nessas três tentativas. Autenticação, quota e indisponibilidade não comprovadas.",
-      "solution": "Iniciar com chamada concreta de leitura do checkpoint e CI, sem etapa isolada de descoberta quando schema conhecido. Agrupar leitura, transformação, escrita e conferência em lotes pequenos; emitir resultados e continuar até completar o lote. Se erro real, registrar mensagem exata e distinguir autenticação, quota, caminho e falha de execução. Não encerrar após descoberta nem declarar indisponibilidade sem tentativa. Retomar último commit verificado.",
+      "solution": "Iniciar com chamada concreta de leitura do checkpoint e CI, sem etapa isolada de descoberta quando schema conhecido. Agrupar leitura, transformação, escrita e conferência em lotes pequenos; emitir resultados e continuar até completar o lote. Se erro real, registrar mensagem exata e distinguir autenticação, quota, caminho e falha de execução. Não encerrar após descoberta nem declarar indisponibilidade sem tentativa. Retomar último commit verificado. Aplicar procedimento operacional v2 em ERROR_PROTOCOL.md, commit ef7bf648845c54db9a298ba646cd86e20f243cdc; classificar A/B/C, limitar saída e escalar recorrências persistentes.",
       "evidence": "Retomada 2026-12-10: leitura CONTINUITY.md, árvore do checkpoint, ERROR_PROTOCOL.md e ERROR_REGISTRY.json bem-sucedidas; CI 48610694784 concluída success em todas as etapas.",
       "status": "mitigated",
       "recurrences": null,
@@ -51,6 +51,17 @@
             "declaração de indisponibilidade sem erro retornado"
           ],
           "checkpoint": "8bb5a9495c1bc2e40ea9bdc2067e8b88543072a9"
+        },
+        {
+          "date": "2026-12-10",
+          "count": 3,
+          "checkpoint": "69cd68dfa0faf3c947d6a9ba872b078cba4b2c6a",
+          "symptoms": [
+            "retomada sem chamada",
+            "pedido de consulta e implementação sem chamada",
+            "pedido de leitura única sem chamada"
+          ],
+          "classification": "A: ausência de chamada observada; sem erro HTTP"
         }
       ],
       "recoveryObservations": [
@@ -58,6 +69,12 @@
           "date": "2026-12-10",
           "checkpoint": "c0f97be5af4d644749a33d32763080083edbbbeb",
           "evidence": "Leitura, escrita e releitura efetivas; retomada anterior terminou antes de implementar. Causa não determinada; nenhuma falha HTTP observada.",
+          "status": "mitigated"
+        },
+        {
+          "date": "2026-12-10",
+          "checkpoint": "c0f97be5af4d644749a33d32763080083edbbbeb",
+          "evidence": "Pedido idêntico de leitura única recuperou run 48663870666 completed/success; sem alteração de credenciais. Leituras posteriores da governança bem-sucedidas.",
           "status": "mitigated"
         }
       ]
