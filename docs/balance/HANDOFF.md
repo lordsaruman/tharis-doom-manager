@@ -348,3 +348,5 @@ Teste falhou: Error: legacy condition preserved
 03.13–03.14 parcial: db753371b7d47e45eca6c10f3dd8cdbe501b2cc1; testes 60d2b93ac62366451ed3ff674b28765f584e2850; 133 asserções simuladas, sintaxe aprovada, releitura true. Carregamento de modelos e cópias com backup automático; armazenamento local ao rascunho. Próximo prévia integrada e validação da biblioteca. Navegador/legado pendentes; 17/132.
 
 03.15 intenção: prévia mecânica ao vivo, invalidar exportação desatualizada, avisos descritivos; baseline 133.
+
+03.15 parcial: 0c255d4b2a17420af3e46f272dd413f0fdc6c41f; testes 4971a44f41cea3095ad876462f0d4ae99b31bb06; 138 asserções simuladas, sintaxe aprovada, releitura true. Prévia textual ao vivo, exportação antiga invalidada, avisos de categoria e alternativa sem condição. 03.16 biblioteca local e Lady Jocastha ainda não verificadas. Navegador/legado pendentes; 17/132.
