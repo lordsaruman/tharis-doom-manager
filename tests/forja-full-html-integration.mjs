@@ -22,7 +22,7 @@ try{
  for(const fallback of [false,true]){
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  await page.route('**/*',r=>{const url=r.request().url();return !url.startsWith(origin+'/')||(fallback&&url.endsWith('/experimental-power-loader.mjs'))?r.abort():r.continue()});
- await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A'})));
+ await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A',uncertaintyScenariosV1:[{PT:99,assumption:'invalid',source:'CI',components:{PB:0,PC:0,PH:0,PS:0,PE:0,PL:0}}]})));
  await page.goto(origin+'/#tdForge',{waitUntil:'load'});
  assert.equal(await page.evaluate(()=>!!window.TharisExperimentalPower),!fallback);
  if(!fallback)assert.equal(await page.evaluate(()=>typeof window.TharisExperimentalPower.mountExperimentalPanel),'function');
@@ -121,7 +121,7 @@ try{
  await memory.locator('select').nth(0).selectOption('0');await memory.locator('select').nth(1).selectOption('1');await memory.getByRole('button',{name:'Comparar avaliações selecionadas'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);
  const uncertainty=panel.locator('[data-uncertainty-review]');const uf=name=>uncertainty.locator('label').filter({hasText:name}).locator('input');
  for(const pt of ['12','18']){await uf('PT do cenário').fill(pt);await uf('Premissa do cenário').fill('hipótese '+pt);await uf('Referência do cenário').fill('teste CI');await uncertainty.getByRole('button',{name:'Adicionar cenário'}).click()}
- assert.deepEqual(JSON.parse(await uncertainty.locator('pre').innerText()).observedRange,{min:12,max:18});assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).rejectedStoredScenarios,0);assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarios[0].kind,'declared');
+ assert.deepEqual(JSON.parse(await uncertainty.locator('pre').innerText()).observedRange,{min:12,max:18});assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).rejectedStoredScenarios,1);assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarios[0].kind,'declared');
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
