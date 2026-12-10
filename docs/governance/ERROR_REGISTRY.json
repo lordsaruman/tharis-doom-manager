@@ -82,6 +82,12 @@
           "evidence": "Após novas interrupções sem chamada, leitura do motor e três publicações efetivas; CI 48672891417 queued. Causa não determinada.",
           "status": "mitigated",
           "checkpoint": "4a9013b4aeaa32d83062139ef29b054c93c3e122"
+        },
+        {
+          "date": "2026-12-10",
+          "status": "mitigated",
+          "checkpoint": "a8de9d18fc7383c859a66479edb939a6654ef4c2",
+          "evidence": "Leitura protocolo e checkpoints, CI 48672891417 completed/success; publicação e releitura de cobertura UI; run 48673711830 queued. Continuidade efetiva confirmada; causa ERR-003 permanece não determinada."
         }
       ]
     },
