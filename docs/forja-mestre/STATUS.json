@@ -930,7 +930,7 @@
           "domesticPending": true
         },
         "calibration": {
-          "state": "inventory_recovery_partial_ci_pending",
+          "state": "strict_inventory_partial_ci_pending",
           "coefficientsApproved": false,
           "sourceVersions": [
             "05_Manual_Balanceamento.md v0.2",
