@@ -243,3 +243,5 @@ Resultado: commit 2027a30f0639c727deeb778407d1f810770a0d87, index.html blob f91f
 Diagnóstico publicado 0fe3358a06cb653685cb2f92da3f3e3ce52b5e8f; releitura confirmou alerta sanitizado, permissões quando disponíveis. Sem teste navegador/PUT; aguardar mensagem detalhada. Nenhuma mudança de permissões, Supabase ou main.
 
 Construção: intenção de integrar moldura aprovada pelo responsável em assets/molduras/moldura_construcao_900x1701.png ao renderer compartilhado, preservando regras e demais tipos. Blob inicial cbce12149d5c83b0222900d0f6d620f8930a3889.
+
+Construção — etapa 08: moldura aprovada aplicada ao renderer compartilhado em aae891aa039a5dfbdedcc819be900704c05f0e4b. Releitura confirmou seleção e asset. Layout textual de magia reutilizado provisoriamente; custo calibrado por referência visual. Sem alteração de regras, legado, main ou Supabase. Sintaxe integral, navegador e publicação Pages pendentes; etapa 10 aguarda validação.
