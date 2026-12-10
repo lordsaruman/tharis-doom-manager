@@ -1,3 +1,6 @@
 # Protocolo permanente de erros e recorrências
 
 Aplica-se a todos os módulos atuais e futuros. Antes de cada retomada e ao detectar erro, consultar `docs/governance/ERROR_REGISTRY.json` e registros específicos do módulo. Buscar código, sintoma e componente; priorizar soluções validadas; não repetir tentativas ineficazes. Investigar progressivamente, registrar causa confirmada ou hipótese, tentativas, solução, evidência, recorrências observadas e estado. Atualizar o registro junto aos commits, sem autorização adicional para correções rotineiras no escopo aprovado. Continuar tarefas independentes. Não declarar indisponibilidade sem evidência nem homologação sem testes. Preservar main e restrições vigentes. Compartilhar soluções reutilizáveis entre repositórios Tharis Doom; manter registros locais sincronizados quando pertinentes.
+
+## Recuperação ERR-003
+Quando a execução encerrar sem operação concreta, não presumir falha de conexão. Na retomada, iniciar por leitura real do checkpoint e CI usando schema conhecido; agrupar operações dependentes em lotes pequenos, confirmar SHA e conteúdo após escrita. Registrar erros retornados literalmente, separar hipótese de causa confirmada. Uma leitura e escrita bem-sucedidas comprovam recuperação pontual, não eliminação definitiva da recorrência. Não alterar credenciais ou código funcional sem evidência de necessidade.
