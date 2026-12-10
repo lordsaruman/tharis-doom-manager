@@ -172,3 +172,6 @@ CI 48605499827 concluída success em todas as etapas; PE A–F atendidos no esco
 
 ## 04.6 — múltiplas limitações e critérios técnicos
 CI inicial 48606233555 success. Motor acbefb5 e legado 7e971d9: múltiplos registros, IDs, redundância textual, fonte declarada, compensação none/partial/full/unknown, elegibilidade conservadora somente none, migração V1/V2. Testes aa1dca81e9aac1d1141f05229bd32260b5090036; CI []. Critérios A fontes e B motor inicial atendidos; C paridade final, D rastreabilidade/redundância/compensação, E migração/persistência, F regressão final pendentes de CI. 04.7 preparada em COEFFICIENT-PREPARATION.md. Sem homologação ou coeficientes novos; 17/132.
+
+## 04.7 — núcleo experimental inicial
+Fonte matriz v0.2 reaberta. Perfis isolados PB pesos e PH efeitos, revisão, histórico, restauração por parâmetro, comparação e exportação em 13eefb1da4d16facea0d23fd8858bae09fd335cc. Validação finita não negativa é decisão experimental para estes parâmetros, não limite oficial. Sem PS inventado, sem integração à calculadora ou UI. PL CI [{"id":48606779328,"status":"in_progress","conclusion":null}]. Próximo: verificar CI, ampliar catálogo com metadados e interface/persistência.
