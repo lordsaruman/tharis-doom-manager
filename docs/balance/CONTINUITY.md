@@ -26,5 +26,5 @@ Este protocolo reduz perda de contexto, mas não garante acesso futuro ao conect
 
 03.10 parcial: 19d9be4514b90fe97beea99ae59275a815381516; testes 7dd63e58fd128227681b817298d17b7ce413dd34; 107 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Duração/frequência catalogadas por efeito, característica e condição livres, referências deduplicadas; sem execução automática. Próximo edição/remoção segura de efeitos. Navegador/legado pendentes; 17/132.
 
-## Retomada por comando curto
-Neste projeto, `siga`, `prossiga` e equivalentes autorizam a retomada operacional do próximo bloco pendente: iniciar chamada real de leitura do GitHub, recuperar HANDOFF, executar alterações e testes possíveis e registrar resultados. Não responder apenas com estado ou plano. Se houver falha, registrar a operação tentada e o erro concreto. Esta convenção documental não garante execução do conector em futuras conversas.
+## Método incremental restaurado
+Por solicitação do responsável, retomar o método anterior ao agrupamento intensivo: um incremento funcional por ciclo, testes correspondentes, publicação, releitura e checkpoint; aguardar próximo comando após relatório. Preservar todos os commits existentes e o ponto atual. Solicitar intervenção apenas quando necessária.
