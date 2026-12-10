@@ -309,3 +309,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 Diagnóstico: duas respostas anteriores sem tentativa de ferramenta registrada; leitura atual funcional, HEAD b75623ab3608c61ee57a80e8c43dc5d9ce79e467. Causa interna da omissão não verificável. Retomar 03.6 com operadores descritivos, sem execução automática.
 
 Teste falhou: Error: legacy condition preserved
+
+03.6 recuperação: teste anterior falhou por fixture selecionar penúltimo input, deslocado pelo novo campo; versão anterior 46/46 confirmada. Corrigido seletor por rótulo. 66c33e50b04f45b04f8de67fc0e6843cb112dc29; testes 97e8ecae61753851ada3d9495a1c24e102c38efd; 50 asserções simuladas e sintaxe aprovadas; releitura true. Operadores e valor descritivos opcionais, sem precedência ou avaliação automática. Próximo duração/frequência; navegador/legado pendentes; 17/132. Em retomadas, executar leitura mínima e teste baseline antes de alteração; registrar erro concreto e não alegar indisponibilidade sem tentativa.
