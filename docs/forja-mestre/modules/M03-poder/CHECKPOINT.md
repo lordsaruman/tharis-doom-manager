@@ -55,3 +55,6 @@ Capturas do operador confirmam PB 9, PC 2, PH individual 3, PS/PE/PL 0, PT 14, c
 
 ## Fase D — incremento 3
 Extraída preparação da avaliação e memória de cálculo para src/balance/draft-power-adapter.mjs, com fallback inline equivalente e sem alteração de interface, fórmulas ou custo manual. Quatro testes unitários adicionados; integração Chromium existente cobre módulo e fallback. Aguardar CI. HTML secundário divergente preservado. 17/132.
+
+## Fase D — incremento 3 validado
+CI 48561487043: 29 testes JS, 11 casos de contrato, integração isolada e HTML integral aprovados. Adaptador e fallback preservam cálculo e custo manual. Próximo: separar apresentação do painel experimental de sua lógica, mantendo compatibilidade e testes. Não remover fallback sem confirmação do loader doméstico. 17/132.

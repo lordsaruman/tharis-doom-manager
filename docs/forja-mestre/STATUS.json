@@ -824,7 +824,14 @@
         "moduleLoaderConfirmed": false
       },
       "draftAdapter": {
-        "state": "pending_ci",
+        "state": "success",
+        "runId": 48561487043,
+        "commit": "ab27e6dbedd75fea4c8949c3cfa330af538632b4",
+        "nodeTests": 29,
+        "nodeFailures": 0,
+        "contractFixtures": 11,
+        "isolatedBrowser": true,
+        "fullHtml": true,
         "fallbackPreserved": true
       }
     }
