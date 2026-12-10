@@ -209,3 +209,6 @@ CI anterior 48672891417: completed/success, JS, contrato e Chromium HTML integra
 
 ## 04.9 / 04.10 — regressão final
 CI 48673711830 completed/success no commit a8de9d18fc7383c859a66479edb939a6654ef4c2. Edição manual, cancelamento, exclusão e cenários parametrizados validados no escopo automatizado. Sem crédito formal ou calibração; 17/132. Próximo: revisar lacunas de validação experimental e doméstica antes da homologação.
+
+## 04.9 / 04.10 — integridade e auditoria de cenários
+23f3f2b376aa4ae5e824f2dfcb79d829e4959da1: proveniência, normalização e amplitude de 200 mil cenários. CI 48675115752: JS e contrato aprovados; Chromium pendente na consulta. Indicador rejectedStoredScenarios publicado em 6ec08edf997a059935b10936ed84321f08054076 e 26be62ae7c1883dce865ab8f2647ae40e0408dda, paridade relida. Próximo: testar indicador na interface, confirmar CI integral e revisar critérios A–F. Sem crédito formal; 17/132.
