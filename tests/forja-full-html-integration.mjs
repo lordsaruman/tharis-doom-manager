@@ -89,7 +89,7 @@ try{
  const review=panel.locator('[data-pe-review]');
  const reviewStatus=review.locator('[data-pe-review-status]');
  assert.match(await reviewStatus.innerText(),/incompleta/);
- for(const [label,value] of [['Dimensão','tempo'],['Evidência estratégica','ação antecipada'],['Contexto e comparação','rodada 2'],['Contrajogo ou limitação','remoção']])await review.locator('label').filter({hasText:label}).locator('input').fill(value);
+ for(const [label,value] of [['Dimensão','tempo'],['Evidência estratégica','ação antecipada'],['Contexto e comparação','rodada 2'],['Contrajogo ou limitação','remoção'],['Fonte ou referência','playtest inicial']])await review.locator('label').filter({hasText:label}).locator('input').fill(value);
  for(const k of ['PC','PH','PS','PL'])await review.locator('label').filter({hasText:'exclui '+k}).locator('input').check();
  assert.match(await reviewStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
  await steps.nth(0).click();await steps.nth(3).click();assert.match(await reviewStatus.innerText(),/Elegível/);
@@ -99,9 +99,8 @@ try{
  await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').fill('playtest 01');
  await steps.nth(0).click();await steps.nth(3).click();
  assert.equal(await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').inputValue(),'playtest 01');
- await second.getByRole('button',{name:'Excluir evidência',exact:true}).click();
- assert.equal(await review.locator('[data-pe-entry]').count(),1);
- assert.match(await reviewStatus.innerText(),/Elegível/);
+ assert.equal(await review.locator('[data-pe-entry]').count(),2);
+ assert.match(await reviewStatus.first().innerText(),/Elegível/);
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
@@ -116,6 +115,10 @@ try{
  assert.match(await panel.locator('pre').innerText(),/Custo previsto: 7/);
  if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
+ assert.equal(await review.locator('[data-pe-entry]').count(),2);
+ assert.equal(await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').inputValue(),'playtest 01');
+ await second.getByRole('button',{name:'Excluir evidência',exact:true}).click();
+ assert.equal(await review.locator('[data-pe-entry]').count(),1);
  assert.match(await reviewStatus.innerText(),/Elegível/);
  await page.close();
  }
