@@ -3824,8 +3824,8 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
 const constructionFrame=new Image();
 constructionFrame.crossOrigin='anonymous';
 constructionFrame.onload=()=>{window.dispatchEvent(new Event('td-creature-frame-ready'));if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};
-constructionFrame.onerror=()=>{constructionFrame.onerror=null;constructionFrame.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/molduras/a_detailed_ornate_fantasy_card_frame_same_design.png'};
-constructionFrame.src='assets/molduras/a_detailed_ornate_fantasy_card_frame_same_design.png';
+constructionFrame.onerror=()=>{constructionFrame.onerror=null;constructionFrame.src='https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/assets/molduras/moldura_construcao_ajustada_900x1701.png'};
+constructionFrame.src='assets/molduras/moldura_construcao_ajustada_900x1701.png';
 let constructionMask=null;
 function getConstructionMask(){
  if(constructionMask)return constructionMask;
