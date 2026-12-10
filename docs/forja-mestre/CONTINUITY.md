@@ -169,3 +169,6 @@ Paridade textual normalizada confirmada para c159e16. Correções 444ac32/cbb390
 
 ## 04.5 encerramento técnico / 04.6 implementação inicial
 CI 48605499827 concluída success em todas as etapas; PE A–F atendidos no escopo experimental (redundância textual, referências declaradas, sem calibração ou homologação formal). PL motor 4b4d301, painel modular 2890084, legado 8d8b5b0; classificação declarada, ônus/contexto/comparação/referência e exclusão PH/PE, revisão de benefício, power:null. Persistência plReviewV1, um registro por rascunho. Testes unitários e Chromium 21a11f05163e51d4fc4c1513594f3f036095f7ad; CI []. Próximo: validar CI, melhorar classificação e evidências múltiplas, verificar compensação e paridade. 17/132 formal inalterado.
+
+## 04.6 — múltiplas limitações e critérios técnicos
+CI inicial 48606233555 success. Motor acbefb5 e legado 7e971d9: múltiplos registros, IDs, redundância textual, fonte declarada, compensação none/partial/full/unknown, elegibilidade conservadora somente none, migração V1/V2. Testes aa1dca81e9aac1d1141f05229bd32260b5090036; CI []. Critérios A fontes e B motor inicial atendidos; C paridade final, D rastreabilidade/redundância/compensação, E migração/persistência, F regressão final pendentes de CI. 04.7 preparada em COEFFICIENT-PREPARATION.md. Sem homologação ou coeficientes novos; 17/132.
