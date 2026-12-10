@@ -1,8 +1,8 @@
 // Experimental combat subset: MULT-ATAQUE II, FORTALECER II, ATIRADOR, DRENAR.
 const nat=n=>Number.isSafeInteger(n)&&n>=0;
-const supported=new Set(['MULT-ATAQUE II','FORTALECER II','ATIRADOR','DRENAR']);
+const supported=new Set(['MULT-ATAQUE II','FORTALECER II','ATIRADOR','DRENAR','ESCUDO DIVINO','REGENERAÇÃO','REABASTECER','CONVOCAR','HERANÇA','SACRIFÍCIO']);
 const has=(c,t)=>c.traits?.includes(t)===true;
-function validTraits(c){return (c.traits===undefined||Array.isArray(c.traits)&&c.traits.every(t=>supported.has(t)))&&(!has(c,'MULT-ATAQUE II')||!has(c,'ATIRADOR')||[1,2,3].includes(c.attackLimit))&&nat(c.maxV??c.V)&&(c.maxV??c.V)>=c.V;}
+function validTraits(c){return (c.traits===undefined||Array.isArray(c.traits)&&c.traits.every(t=>supported.has(t)))&&(!has(c,'MULT-ATAQUE II')||!has(c,'ATIRADOR')||[1,2,3].includes(c.attackLimit))&&(!has(c,'REABASTECER')||nat(c.supplyBonus))&&nat(c.maxV??c.V)&&(c.maxV??c.V)>=c.V;}
 
 export function runAlternating(fixture,{rounds=3,policy='first-legal',commands=[]}={}){
  if(!Number.isSafeInteger(rounds)||rounds<1||rounds>100||policy!=='first-legal'||!Array.isArray(fixture.players)||fixture.players.length!==2)throw Error('Invalid experiment');
@@ -12,22 +12,25 @@ export function runAlternating(fixture,{rounds=3,policy='first-legal',commands=[
  const slots=new Set();
  for(const c of p.creatures){
  if(typeof c.id!=='string'||!c.id||ids.has(c.id)||!['front','rear'].includes(c.row)||!nat(c.column)||c.column>4||![c.A,c.D,c.V].every(nat)||!c.V||!validTraits(c))throw Error('Unsupported creature');
- const slot=c.row+':'+c.column;if(slots.has(slot))throw Error('Occupied slot');slots.add(slot);ids.add(c.id);c.ready=false;c.maxV=c.maxV??c.V;
+ const slot=c.row+':'+c.column;if(slots.has(slot))throw Error('Occupied slot');slots.add(slot);ids.add(c.id);c.ready=false;c.maxV=c.maxV??c.V;c.barrier=has(c,'ESCUDO DIVINO');
  }
- p.supplies=0;
+ p.supplies=0;p.hand=p.hand??[];p.grave=p.grave??[];p.items=p.items??[];p.altarCharges=p.altar? (p.altarCharges??0):0;if(!Array.isArray(p.hand)||p.hand.length>10||!Array.isArray(p.grave)||!Array.isArray(p.items)||!nat(p.altarCharges)||p.altarCharges>10)throw Error('Invalid resources');
  }
  let round=0,side=0,winner=null;
  const emit=(type,data={})=>events.push({sequence:events.length+1,round,side,type,...data});
+ const damage=(c,n,type)=>{if(n>0&&c.barrier){c.barrier=false;emit('blocked',{target:c.id,amount:n});n=0}const hit=Math.min(c.V,n);c.V-=hit;emit(type,{target:c.id,amount:hit});return hit};
+ const destroyed=(c,p)=>{emit('destroy',{target:c.id});for(const owner of players)if(owner.altar){owner.altarCharges=Math.min(10,owner.altarCharges+1);emit('altar',{owner:players.indexOf(owner),charges:owner.altarCharges})}if(has(c,'HERANÇA')){for(let i=0;i<(c.inheritQuantity??0)&&p.items.length;i++){const item=p.items.shift();const zone=p.hand.length<10?'hand':'grave';p[zone].push(item);emit('inherit',{target:c.id,zone,item})}}if(has(c,'SACRIFÍCIO'))emit('sacrifice',{target:c.id,payload:'unresolved'});};
  const legal=p=>p.creatures.filter(c=>c.V>0&&!c.shadows&&(c.row==='front'||!p.creatures.some(a=>a.V>0&&a.row==='front'&&a.column===c.column)));
  for(round=1;round<=rounds&&winner===null;round++){
  for(side=0;side<2&&winner===null;side++){
- const own=players[side],enemy=players[1-side];own.supplies=Math.min(round,10);emit('turn-start',{supplies:own.supplies});
- for(const c of own.creatures){c.ready=c.V>0;c.shadows=false;}
+ const own=players[side],enemy=players[1-side];own.supplies=Math.min(round,10)+own.creatures.filter(c=>c.V&&has(c,'REABASTECER')).reduce((n,c)=>n+c.supplyBonus,0);emit('turn-start',{supplies:own.supplies});
+ for(const c of own.creatures){c.ready=c.V>0;c.shadows=false;if(c.V&&has(c,'ESCUDO DIVINO'))c.barrier=true;}
+ for(const c of own.creatures)if(c.V&&has(c,'REGENERAÇÃO')&&!c.regenBlocked){const amount=c.maxV-c.V;c.V=c.maxV;emit('regen',{target:c.id,amount});}
  for(const cmd of commands.filter(x=>x.round===round&&x.side===side)){
  const c=own.creatures.find(x=>x.id===cmd.id&&x.V>0);const slot=x=>['front','rear'].includes(x.row)&&nat(x.column)&&x.column<5;const occupied=x=>own.creatures.some(y=>y.V>0&&y.row===x.row&&y.column===x.column);
  if(cmd.type==='move'&&c?.ready&&slot(cmd)&&!occupied(cmd)){c.row=cmd.row;c.column=cmd.column;c.ready=false;emit('move',{id:c.id,row:c.row,column:c.column});}
  else if(cmd.type==='swap'&&c?.ready){const b=own.creatures.find(x=>x.id===cmd.other&&x.V>0&&x.ready&&x!==c);if(!b)throw Error('Illegal swap');[c.row,b.row]=[b.row,c.row];[c.column,b.column]=[b.column,c.column];c.ready=b.ready=false;emit('swap',{id:c.id,other:b.id});}
- else if(cmd.type==='summon'){const n=cmd.creature;if(!n||typeof n.id!=='string'||!n.id||ids.has(n.id)||!slot(n)||occupied(n)||![n.A,n.D,n.V,cmd.cost].every(nat)||!n.V||Math.max(n.A,n.D,n.V,cmd.cost)>10||own.supplies<cmd.cost||!validTraits(n)||!['hand','created'].includes(cmd.origin)||typeof cmd.charge!=='boolean')throw Error('Illegal summon');own.supplies-=cmd.cost;ids.add(n.id);own.creatures.push({...n,maxV:n.maxV??n.V,ready:cmd.charge,shadows:n.row==='rear'});emit('summon',{id:n.id,cost:cmd.cost,origin:cmd.origin});}
+ else if(cmd.type==='summon'){if(cmd.sourceId){const source=own.creatures.find(x=>x.id===cmd.sourceId&&x.V&&has(x,'CONVOCAR'));if(!source)continue;}const n=cmd.creature;if(!n||typeof n.id!=='string'||!n.id||ids.has(n.id)||!slot(n)||occupied(n)||![n.A,n.D,n.V,cmd.cost].every(nat)||!n.V||Math.max(n.A,n.D,n.V,cmd.cost)>10||own.supplies<cmd.cost||!validTraits(n)||!['hand','created'].includes(cmd.origin)||typeof cmd.charge!=='boolean')throw Error('Illegal summon');own.supplies-=cmd.cost;ids.add(n.id);own.creatures.push({...n,maxV:n.maxV??n.V,barrier:has(n,'ESCUDO DIVINO'),ready:cmd.charge,shadows:n.row==='rear'});emit('summon',{id:n.id,cost:cmd.cost,origin:cmd.origin});}
  else throw Error('Illegal command');
  }
  for(const c of own.creatures){
@@ -37,10 +40,10 @@ export function runAlternating(fixture,{rounds=3,policy='first-legal',commands=[
  const target=legal(enemy)[0];if(!target&&attack>0&&enemy.castle===0)break;c.shadows=false;
  emit('attack',{attacker:c.id,target:target?.id??'castle'});
  if(target){
- const hit=Math.min(c.A,target.V);target.V-=hit;emit('damage',{target:target.id,amount:hit});
+ const hit=damage(target,c.A,'damage');
  if(has(c,'DRENAR')&&hit>0){const heal=Math.min(hit,c.maxV-c.V);c.V+=heal;emit('heal',{target:c.id,amount:heal});}
- const loss=has(c,'ATIRADOR')?0:Math.min(c.V,target.D);c.V-=loss;emit('retaliation',{target:c.id,amount:loss});
- if(!target.V)emit('destroy',{target:target.id});if(!c.V)emit('destroy',{target:c.id});
+ damage(c,has(c,'ATIRADOR')?0:target.D,'retaliation');
+ if(!target.V)destroyed(target,enemy);if(!c.V)destroyed(c,own);
  if(c.V&&hit>0&&has(c,'FORTALECER II')){c.A+=2;c.D+=2;emit('strengthen',{target:c.id,A:c.A,D:c.D});}
  }else{
  const hit=Math.min(c.A,enemy.castle);enemy.castle-=hit;emit('castle-damage',{amount:hit,targetSide:1-side});if(!enemy.castle){winner=side;emit('victory',{winner});}break;
