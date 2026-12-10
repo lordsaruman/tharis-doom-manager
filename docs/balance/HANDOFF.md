@@ -273,3 +273,5 @@ Intenção: ampliar intensidade do degradê para 400% nas duas Forjas, preservan
 Degradê: commit dff70b993070428123b2a6d2f5fd194e557329ac amplia intervalo 0–400% Mestre/Artesão e renderer, padrão 180%, alfa limitado a 1. Quatro verificações textuais: [true,true,true,true]. Teste visual e publicação pendentes.
 
 Intenção: remover corte vertical de habilidades, preservar largura e entrelinha, limitar apenas ao canvas. Blob b4df0caf53dd5662997b546742a7ccfdbb7d0c75.
+
+Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical interno, mantém largura, entrelinha e centralização do bloco completo. Releitura: true. Teste visual e publicação pendentes; textos podem sobrepor outros campos. Próxima ação: validar Aveline no navegador.
