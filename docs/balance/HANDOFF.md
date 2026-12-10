@@ -322,3 +322,5 @@ Teste falhou: Error: legacy condition preserved
 03.8 parcial: f4f72ba4ad355933baf6a5e102127963a5dbd559; testes 75440c90c5b11e8f5c1ff6b205a956c5cb76bec0; 79 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Custos de suprimentos inteiros não negativos provisórios, consumo de ação natural opcional e outros custos livres; legado preservado, sem débito ou autorização de pagamento por altar. R02.04/R06.05. Próximo 03.9 limites de ativação. Navegador/legado pendentes; 17/132.
 
 03.9 parcial: 62a98350f114cd1f078ad43f62c01c1d3c3bcd17; testes 67735029644bcf5cacc93790a3efaeca23081bba; 91 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Limite opcional, máximo inteiro não negativo provisório, período livre, modo sem limite explícito não autoriza ações extras; valores legados preservados. R02.04. Próximo 03.10 múltiplos efeitos. Navegador/legado pendentes; 17/132.
+
+03.10 intenção: estruturar efeitos adicionais preservando texto legado; baseline 91. Primeira fixture falhou por lista DOM desatualizada após append; corrigida com render.
