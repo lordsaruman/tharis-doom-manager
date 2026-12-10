@@ -93,6 +93,15 @@ try{
  for(const k of ['PC','PH','PS','PL'])await review.locator('label').filter({hasText:'exclui '+k}).locator('input').check();
  assert.match(await reviewStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
  await steps.nth(0).click();await steps.nth(3).click();assert.match(await reviewStatus.innerText(),/Elegível/);
+ await review.getByRole('button',{name:'Adicionar evidência PE',exact:true}).click();
+ const second=review.locator('[data-pe-entry="pe-1"]');
+ await second.locator('label').filter({hasText:'Evidência estratégica'}).locator('input').fill('segunda evidência');
+ await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').fill('playtest 01');
+ await steps.nth(0).click();await steps.nth(3).click();
+ assert.equal(await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').inputValue(),'playtest 01');
+ await second.getByRole('button',{name:'Excluir evidência',exact:true}).click();
+ assert.equal(await review.locator('[data-pe-entry]').count(),1);
+ assert.match(await reviewStatus.innerText(),/Elegível/);
  // Save locally, reload, and reopen through the actual draft dialog.
  await page.on('dialog',d=>d.accept());
  await forge.locator('[data-save]').click();
