@@ -182,3 +182,6 @@ CI inicial 48606233555 success. Motor acbefb5 e legado 7e971d9: múltiplos regis
 Fonte matriz v0.2 reaberta. Perfis isolados PB pesos e PH efeitos, revisão, histórico, restauração por parâmetro, comparação e exportação em 13eefb1da4d16facea0d23fd8858bae09fd335cc. Validação finita não negativa é decisão experimental para estes parâmetros, não limite oficial. Sem PS inventado, sem integração à calculadora ou UI. PL CI [{"id":48606779328,"status":"in_progress","conclusion":null}]. Próximo: verificar CI, ampliar catálogo com metadados e interface/persistência.
 
 CI 48606779328 concluída success: PL A–F atendidos no escopo experimental, sem homologação formal. CI editor: [{"id":48607024914,"status":"in_progress","conclusion":null}].
+
+## 04.7 — editor integrado
+STATUS e CHECKPOINT confirmados semanticamente quanto a PL A–F. Catálogo ampliado PH frequência/alcance escalares; editor modular c5954dd/7518b86 e legado d4a7f5b, perfis por rascunho, comparação PB isolada, histórico e restauração. Testes 673a7e035a3967b00502ed44b4254217912f6fbe; CI inicial 48607024914 [{"status":"completed","conclusion":"success"}]; nova CI []. Sem alteração de PT oficial. Pendentes metadados por parâmetro, exportação na UI, validação de perfil carregado e comparação PH; catálogo não inclui intervalos ou parâmetros históricos PE/FL. 17/132 formal.
