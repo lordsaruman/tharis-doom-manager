@@ -51,3 +51,6 @@ CI 48562935082: 31 JS, 11 contratos, Chromium isolado e HTML integral aprovados.
 
 ## Encerramento D / início E — 10/12/2026
 CI 48563512126 aprovado: 31 JS, 11 contratos, integração isolada e HTML integral. D encerrada no escopo da extração do painel experimental; confirmação direta do loader doméstico transferida explicitamente para E.02, fallback preservado. E.01 concluída pela consolidação dos resultados; E.02–E.06 pendentes. Seis testes domésticos anteriores relatados pelo operador não comprovam loader. M02 biblioteca/Lady Jocastha permanece pendente; M03 04.4 PS é próxima atividade funcional após transição. 17/132 inalterado. Não alterar main.
+
+## E.02 — distribuição doméstica
+Manifesto V1 não incluía os seis módulos .mjs. Incluídos com commit fixo e SHA-256, preservando as 11 entradas anteriores. Agente aceita .mjs e cria diretórios. Aguardar sincronização e confirmação HTTP/console; servidor local não inspecionado.

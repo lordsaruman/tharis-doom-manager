@@ -866,6 +866,10 @@
         "contractFixtures": 11,
         "isolatedBrowser": true,
         "fullHtml": true
+      },
+      "domesticDistribution": {
+        "state": "manifest_corrected_pending_local",
+        "missingModules": 6
       }
     },
     "phaseD": {

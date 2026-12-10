@@ -66,6 +66,42 @@
       "source": "pergaminho-principal.webp",
       "commit": "b8a81347970a9f368c107c8f1bff34812f297c57",
       "sha256": "42f1b609de40a239555e771caa8cb0b15169c184acddc88383fb6af340e77612"
+    },
+    {
+      "destination": "Gerenciador/src/balance/experimental-power.mjs",
+      "source": "src/balance/experimental-power.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "884455ba8df5adf17b0c7059f9d3eab36ef8619451f060556c2d7c187f5f10da"
+    },
+    {
+      "destination": "Gerenciador/src/balance/power-aggregators.mjs",
+      "source": "src/balance/power-aggregators.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "0441062976d06be9fef8544fa6b7617d2232f8b3cc508b706d5c0d66d980ca04"
+    },
+    {
+      "destination": "Gerenciador/src/balance/draft-power-adapter.mjs",
+      "source": "src/balance/draft-power-adapter.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "f392dea047420d0c0436f6e4eac7d911c9d3c18ab2886edec73b15138ac6e658"
+    },
+    {
+      "destination": "Gerenciador/src/balance/power-panel-presenter.mjs",
+      "source": "src/balance/power-panel-presenter.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "c2f8f267b5eafaddbed22dbf4f0815abe8f4629f58a1793605369acb6e80f457"
+    },
+    {
+      "destination": "Gerenciador/src/balance/experimental-panel.mjs",
+      "source": "src/balance/experimental-panel.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "49f6316ac07a5a7f533d8ccc8f7a036667123903d587dda652e6b256faac111f"
+    },
+    {
+      "destination": "Gerenciador/src/balance/experimental-power-loader.mjs",
+      "source": "src/balance/experimental-power-loader.mjs",
+      "commit": "d7842fbeea6301a68c8dfff124633117da834dc5",
+      "sha256": "d41e7737cd9a8ba023e4fda32cb8b63a8bbece5b66d503e348c98f2ae064a8f1"
     }
   ]
 }
