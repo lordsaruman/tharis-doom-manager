@@ -925,16 +925,22 @@
           "contractFixtures": 11
         },
         "functional": {
-          "state": "expanded_ci_pending",
+          "state": "ci_passed_domestic_pending",
+          "runId": 48570764374,
           "domesticPending": true
         },
         "calibration": {
-          "state": "planning",
+          "state": "reference_matrix_and_metrics_defined",
           "coefficientsApproved": false,
           "sourceVersions": [
             "05_Manual_Balanceamento.md v0.2",
             "08_Mecanicas_Sinergias.md v0.2"
-          ]
+          ],
+          "steps": {
+            "PS.C01": "completed",
+            "PS.C02": "defined_pending_fixture_completion",
+            "PS.C03": "defined_pending_measurement"
+          }
         }
       }
     }

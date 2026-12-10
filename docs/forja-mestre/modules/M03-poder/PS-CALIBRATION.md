@@ -7,3 +7,6 @@ Fontes: 05_Manual_Balanceamento.md e 08_Mecanicas_Sinergias.md, v0.2. Proposta o
 5. Auditar dupla contagem PC/PH/PE/PL e PE histórico. Testar ciclos e repetição por turno. Registrar limites explícitos quando exigidos pelas regras.
 6. Liberação depende de coeficientes aprovados, curva incluindo zero, casos de teste, sensibilidade, comparação por arquétipo e justificativas de exceções. Nenhum custo oficial alterado.
 Próximo incremento: especificar registro de observações e casos de referência com IDs oficiais, sem inventar resultados. Homologação doméstica pendente. CI ampliada 48570764374 ainda em execução na consulta.
+
+## PS.C02 / PS.C03
+CI 48570764374 integralmente aprovada. Matriz PS-REFERENCE.json registra quatro perfis PB12, seis famílias de casos com IDs V4.5 e oito métricas operacionais propostas, unidades e direção. Campos desconhecidos null, sem resultados fabricados. C02/C03 definidos documentalmente; fixtures executáveis e coleta pendentes. Comparar quatro cenários por par e oito subconjuntos por trio; fixar contexto, horizonte e política de ação; para métricas de custo inverter interpretação, não somar unidades. Homologação doméstica pendente. 17/132.

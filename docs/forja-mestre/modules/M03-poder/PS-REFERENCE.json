@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "status": "experimental",
+  "sources": [
+    "02_Manual_Regras_V4.5.json",
+    "05_Manual_Balanceamento.md v0.2",
+    "08_Mecanicas_Sinergias.md v0.2"
+  ],
+  "profiles": [
+    {
+      "id": "PB12-1",
+      "A": 4,
+      "D": 4,
+      "V": 4,
+      "PB": 12
+    },
+    {
+      "id": "PB12-2",
+      "A": 10,
+      "D": 1,
+      "V": 1,
+      "PB": 12
+    },
+    {
+      "id": "PB12-3",
+      "A": 1,
+      "D": 10,
+      "V": 1,
+      "PB": 12
+    },
+    {
+      "id": "PB12-4",
+      "A": 1,
+      "D": 1,
+      "V": 10,
+      "PB": 12
+    }
+  ],
+  "contexts": {
+    "round": null,
+    "position": null,
+    "cost": null,
+    "opponent": null,
+    "availableLife": null,
+    "turnOwner": null,
+    "actionAvailable": null,
+    "seed": null,
+    "horizon": null
+  },
+  "cases": [
+    {
+      "id": "PS01",
+      "effects": [
+        "MULT-ATAQUE II",
+        "FORTALECER II"
+      ],
+      "rules": [
+        "R04.25",
+        "R04.15",
+        "R03.05",
+        "R03.06"
+      ],
+      "parameters": {
+        "attacker": {
+          "A": 3,
+          "D": null,
+          "V": 8
+        },
+        "targets": [
+          {
+            "D": 2,
+            "V": null
+          },
+          {
+            "D": 2,
+            "V": null
+          },
+          {
+            "D": 2,
+            "V": null
+          }
+        ]
+      },
+      "notes": "Exemplo da fonte 08; Defesa do atacante e Vida dos alvos não especificadas; completar antes de simular.",
+      "status": "pending_fixture",
+      "observations": null
+    },
+    {
+      "id": "PS02",
+      "effects": [
+        "MULT-ATAQUE II",
+        "ATIRADOR"
+      ],
+      "rules": [
+        "R04.25",
+        "R04.02",
+        "R03.02"
+      ],
+      "notes": "Limite explícito da carta obrigatório.",
+      "status": "pending_fixture",
+      "observations": null
+    },
+    {
+      "id": "PS03",
+      "effects": [
+        "MULT-ATAQUE II",
+        "DRENAR"
+      ],
+      "rules": [
+        "R04.25",
+        "R04.11",
+        "R03.06"
+      ],
+      "status": "pending_fixture",
+      "observations": null
+    },
+    {
+      "id": "PS04",
+      "effects": [
+        "ESCUDO DIVINO",
+        "REGENERAÇÃO"
+      ],
+      "rules": [
+        "R04.12",
+        "R04.27",
+        "R04.05"
+      ],
+      "status": "pending_fixture",
+      "observations": null
+    },
+    {
+      "id": "PS05",
+      "effects": [
+        "REABASTECER",
+        "CONVOCAR"
+      ],
+      "rules": [
+        "R04.26",
+        "R04.09",
+        "R02.04"
+      ],
+      "notes": "Parâmetros e fonte da convocação pendentes.",
+      "status": "pending_fixture",
+      "observations": null
+    },
+    {
+      "id": "PS06",
+      "effects": [
+        "HERANÇA",
+        "SACRIFÍCIO",
+        "altar"
+      ],
+      "rules": [
+        "R04.19",
+        "R04.28",
+        "R06.04",
+        "R05.03"
+      ],
+      "notes": "Definir efeitos específicos; altar como condição experimental, não característica.",
+      "status": "pending_fixture",
+      "observations": null
+    }
+  ],
+  "metrics": [
+    {
+      "id": "effectiveDamage",
+      "unit": "vida",
+      "direction": "higher",
+      "definition": "Perda efetiva de Vida adversária por ataque a criaturas, sem excedente."
+    },
+    {
+      "id": "retaliationDamage",
+      "unit": "vida",
+      "direction": "lower",
+      "definition": "Vida efetivamente perdida por retaliação pelo lado avaliado."
+    },
+    {
+      "id": "remainingLife",
+      "unit": "vida",
+      "direction": "higher",
+      "definition": "Vida atual do sujeito ao fim do horizonte; zero se destruído."
+    },
+    {
+      "id": "survivalTurns",
+      "unit": "turnos próprios",
+      "direction": "higher",
+      "definition": "Turnos próprios completos sobrevividos dentro do horizonte."
+    },
+    {
+      "id": "usefulActions",
+      "unit": "ações",
+      "direction": "higher",
+      "definition": "Ações resolvidas com objetivo pré-declarado atingido; ataques extras registrados separadamente."
+    },
+    {
+      "id": "castleDamage",
+      "unit": "vida",
+      "direction": "higher",
+      "definition": "Perda efetiva de Vida do castelo adversário."
+    },
+    {
+      "id": "castleOpportunities",
+      "unit": "oportunidades",
+      "direction": "higher",
+      "definition": "Oportunidades legais de ataque ao castelo, sem duplicar ações executadas."
+    },
+    {
+      "id": "cardsConsumed",
+      "unit": "cartas",
+      "direction": "lower",
+      "definition": "Cartas próprias gastas da mão ou outros recursos definidos no protocolo; registrar origem."
+    }
+  ],
+  "aggregation": null,
+  "coefficients": null
+}

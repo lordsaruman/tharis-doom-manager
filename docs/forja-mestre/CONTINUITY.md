@@ -83,3 +83,6 @@ CI 48568555551, 48568835159 e 48568906005 concluídas com sucesso; 37 JS, 11 con
 
 ## PS — planejamento de calibração
 Plano experimental registrado em docs/forja-mestre/modules/M03-poder/PS-CALIBRATION.md. Fontes 05 e 08 v0.2 consultadas. CI 48570764374: JS e contratos aprovados, Chromium pendente na consulta. Homologação doméstica pendente; nenhum coeficiente aprovado. 17/132.
+
+## PS.C02 / PS.C03
+CI 48570764374 integralmente aprovada. Matriz PS-REFERENCE.json registra quatro perfis PB12, seis famílias de casos com IDs V4.5 e oito métricas operacionais propostas, unidades e direção. Campos desconhecidos null, sem resultados fabricados. C02/C03 definidos documentalmente; fixtures executáveis e coleta pendentes. Comparar quatro cenários por par e oito subconjuntos por trio; fixar contexto, horizonte e política de ação; para métricas de custo inverter interpretação, não somar unidades. Homologação doméstica pendente. 17/132.
