@@ -15,3 +15,5 @@ Etapa 00 parcialmente homologada. HANDOFF.md contém checkpoint inicial. Os dema
 Retome o desenvolvimento da Forja do Mestre seguindo docs/balance/CONTINUITY.md e HANDOFF.md na branch preview/ajustes-gerenciador. Confira commits e fontes vigentes, recupere o progresso e execute a próxima atividade pendente sem repetir etapas concluídas.
 ## Limite
 Este protocolo reduz perda de contexto, mas não garante acesso futuro ao conector, execução ininterrupta ou recuperação de alterações nunca gravadas. Se o acesso falhar, informar o impedimento e solicitar os registros necessários.
+
+03.7 parcial: 04794420781e482ed0c1f7cd4693b02c87930d60; testes 8ea88104b4ea792205c859df6e641e3d8da49f23; 67 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. Quantidade de duração inteira não negativa (convenção técnica, zero explícito não autoriza efeito), unidade e detalhe de frequência livres e opcionais; sem limites automáticos. Próximo 03.8 custos de ativação. Navegador/legado pendentes; 17/132.
