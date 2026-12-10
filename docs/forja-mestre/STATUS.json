@@ -810,6 +810,18 @@
         "commit": "f185d49c65c05fccecf93df809af6d07468d5741",
         "scope": "full_index_static_http_offline_fixture",
         "domesticServerValidated": false
+      },
+      "domesticFunctional": {
+        "state": "passed_observed_cases",
+        "evidence": "operator screenshots",
+        "PB": 9,
+        "PC": 2,
+        "PH": 3,
+        "PT": 14,
+        "suggestedCost": 4,
+        "manualCost": 7,
+        "PHInvalidation": true,
+        "moduleLoaderConfirmed": false
       }
     }
   }
