@@ -970,19 +970,104 @@
   },
   "psValidation": {
     "commit": "ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063",
-    "state": "pending",
+    "state": "pending_final_parity",
     "browserCoverage": "module and fallback residual PE block and persistence",
     "fallbackParity": "implemented_pending_regression",
     "runs": [
       {
-        "id": 48600911510,
-        "status": "queued",
-        "conclusion": null
+        "run_id": 48600679425,
+        "jobs": [
+          {
+            "status": "in_progress",
+            "conclusion": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/setup-node@v4",
+                "conclusion": "success"
+              },
+              {
+                "name": "Run actions/setup-python@v5",
+                "conclusion": "success"
+              },
+              {
+                "name": "JavaScript regression suite",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install schema validator",
+                "conclusion": "success"
+              },
+              {
+                "name": "Validate evaluation contract",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install browser test dependency",
+                "conclusion": "success"
+              },
+              {
+                "name": "Install Chromium",
+                "conclusion": "success"
+              },
+              {
+                "name": "Browser integration fixture",
+                "conclusion": "success"
+              },
+              {
+                "name": "Full Forge HTML integration",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/setup-python@v5",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/setup-node@v4",
+                "conclusion": "success"
+              },
+              {
+                "name": "Post Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "name": "Complete job",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "run_id": 48600797262,
+        "jobs": [
+          {
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "run_id": 48600911510,
+        "jobs": [
+          {
+            "status": "queued",
+            "conclusion": null
+          }
+        ]
       }
     ],
     "previousRuns": [
       48600679425,
       48600797262
-    ]
+    ],
+    "queueFinding": "first job steps successful; later jobs queued at observation"
   }
 }
