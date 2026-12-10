@@ -94,3 +94,6 @@ CI 48570764374 integralmente aprovada. Matriz PS-REFERENCE.json registra quatro 
 
 ## PS.C02–C05 — combate controlado
 Fontes 00, 02 V4.5 R03.05/06, R04.02/11/14/15/24/25, 05 e 08 consultadas. Módulo puro ps-controlled-combat.mjs e fixture PS01-FIXTURE.json permitem quatro cenários PS01–03. Defesa atacante 3, Vida alvo 20, custo 3 e política de alvos distintos são escolhas experimentais explícitas. Testes verificam exemplo 15 dano, Vida 2, A9; ATIRADOR e DRENAR, letalidade e interrupção. CI pendente; PS04–06 e demais métricas não implementados. Sem coeficientes, sem integração doméstica nova. 17/132.
+
+## PS04–PS06 — eventos controlados
+CI 48572719103: job aprovado, 41 JS, 11 contratos e HTML integral. Fontes 00, 02 V4.5, 05 e 08 reabertas. Novo módulo ps-controlled-events.mjs e PS04-06-FIXTURES.json: PS04 barreira e cura real; PS05 capacidade, convocação paga hipotética, slots e INVESTIDA; PS06 oito subconjuntos, HERANÇA, gatilho SACRIFÍCIO e altar, sem payload inventado. Testes novos pendentes. Não modela resolução do SACRIFÍCIO, pagamento pelo altar, múltiplas rodadas, perfis PB12 ou todas as métricas. Nenhum coeficiente. Homologação doméstica pendente. 17/132.

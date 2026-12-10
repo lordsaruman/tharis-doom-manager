@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "status": "experimental",
+  "PS04": {
+    "maxLife": 8,
+    "damageBefore": [
+      3,
+      2
+    ],
+    "damageAfter": [
+      3,
+      2
+    ]
+  },
+  "PS05": {
+    "round": 3,
+    "bonus": 2,
+    "activationCost": 4,
+    "freeSlots": 2,
+    "quantity": 3,
+    "charge": false
+  },
+  "PS06": {
+    "event": "destroy",
+    "handSize": 9,
+    "itemAvailable": 2,
+    "itemQuantity": 2,
+    "charges": 9,
+    "silenced": false
+  },
+  "assumptions": [
+    "PS04: dano positivo externo em duas janelas separadas por início do turno próprio; sem outros efeitos.",
+    "PS05: habilidade de convocação paga explicitamente por 4 suprimentos, fonte ativa, uma ativação, criaturas criadas; parâmetros hipotéticos.",
+    "PS06: HERANÇA hipotética de dois itens disponíveis; SACRIFÍCIO sem payload definido, apenas gatilho obrigatório; altar ativo quando selecionado."
+  ]
+}
