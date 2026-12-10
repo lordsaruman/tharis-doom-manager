@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareAlternating} from '../src/balance/ps-alternating-adapter.mjs';
+const fixture={players:[{castle:30,creatures:[{id:'a',A:3,D:3,V:8,row:'front',column:0}]},{castle:30,creatures:[{id:'b',A:0,D:2,V:20,row:'front',column:0}]}]};
+const run=id=>compareAlternating({id,fixture,subjectId:'a',attackLimit:3,options:{rounds:1}});
+test('PS01 successive attacks repeat legal target and strengthen after retaliation',()=>{const r=run('PS01');assert.deepEqual(r.scenarios.map(s=>s.metrics.effectiveDamage),[3,9,3,15]);assert.equal(r.interactions.effectiveDamage,6);assert.equal(r.scenarios[3].result.players[0].creatures[0].A,9);assert.equal(r.power,null)});
+test('PS02 explicit limit and no retaliation',()=>{const r=run('PS02');assert.equal(r.interactions.retaliationDamage,-4);assert.throws(()=>compareAlternating({id:'PS02',fixture,subjectId:'a'}))});
+test('PS03 drain before retaliation and actual alternating turns',()=>{const r=run('PS03');const e=r.scenarios[3].result.events;assert.equal(r.scenarios[3].metrics.healing,4);assert.ok(e.some(x=>x.type==='turn-start'&&x.side===1));assert.deepEqual(e.slice(2,5).map(x=>x.type),['damage','heal','retaliation']);assert.equal(fixture.players[0].creatures[0].V,8)});
