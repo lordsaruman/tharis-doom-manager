@@ -358,3 +358,5 @@ Teste falhou: Error: legacy condition preserved
 04 intenção: painel manual experimental na etapa habilidades, sem alterar custo; baseline 138.
 
 04 parcial: cf490768721be3c81c8dc66a183f4073007a2d71; releitura true; 138 asserções anteriores e quatro verificações de painel simulado aprovadas, sintaxe Forja aprovada. Motor incorporado como cópia inline para compatibilidade atual; risco de divergência, migrar para módulo compartilhado. Avaliações manuais não negativas, sem cálculo automático de características; custo oficial preservado. Navegador e biblioteca doméstica pendentes.
+
+04 intenção: PC individual manual por característica selecionada, sem coeficientes históricos automáticos; preservar PC legado sem somar duas vezes.
