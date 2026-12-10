@@ -773,7 +773,7 @@
   "technicalTransition": {
     "phase": "D",
     "state": "in_progress",
-    "lastIncrement": "optional_draft_power_adapter",
+    "lastIncrement": "optional_power_panel_presenter",
     "browserValidated": false,
     "legacyHtmlParity": false,
     "formalCompletedUnchanged": true,
@@ -832,6 +832,10 @@
         "contractFixtures": 11,
         "isolatedBrowser": true,
         "fullHtml": true,
+        "fallbackPreserved": true
+      },
+      "powerPresenter": {
+        "state": "pending_ci",
         "fallbackPreserved": true
       }
     }

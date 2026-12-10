@@ -58,3 +58,6 @@ Extraída preparação da avaliação e memória de cálculo para src/balance/dr
 
 ## Fase D — incremento 3 validado
 CI 48561487043: 29 testes JS, 11 casos de contrato, integração isolada e HTML integral aprovados. Adaptador e fallback preservam cálculo e custo manual. Próximo: separar apresentação do painel experimental de sua lógica, mantendo compatibilidade e testes. Não remover fallback sem confirmação do loader doméstico. 17/132.
+
+## Fase D — incremento 4
+Extraída formatação dos resumos PC/PH e resultado JSON para power-panel-presenter.mjs. Primeiro passo da separação da apresentação; DOM, estilos, eventos e cálculos permanecem intactos. Fallback inline preservado. Dois testes unitários adicionados; aguardar CI. 17/132.
