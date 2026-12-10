@@ -194,3 +194,5 @@ CI 48607912645 success integral; editor A–F atendidos no escopo experimental, 
 
 ## 04.8 — histórico e reprodução
 CI inicial 48609109989 [{"status":"completed","conclusion":"success"}]. Motor bd6dcc9, legado afe21f1, modular 46f06db. Histórico V2, comparação últimas duas, reprodução PB/PT a partir dos valores registrados, detalhes PC/PH. Testes 2ba46b2c2d5119beb80edeead6d8092fdec98d17. Critérios A fontes, B memória e proveniência, C paridade, D histórico/comparação, E reprodução/persistência/exportação, F regressão final; pendentes confirmação integrada. Reprodução não recalcula agregações PC/PH nem valida curva; sem crédito formal. 04.9 preparada em docs/forja-mestre/modules/M03-poder/UNCERTAINTY-PREPARATION.md. 17/132.
+
+04.8: reprodução de somas PC/PH registradas e curva, seleção histórica, testes 37e71405f5d819e0813c0981caa8a85301f54be6. 04.9 núcleo qualitativo 78361a52bc2408c97949178170df61d476e624ff e testes a61b876b2ea8186de72521264efa3e535808a287. CI final pendente; reprodução não reconstrói assinaturas originais. Sem crédito formal.
