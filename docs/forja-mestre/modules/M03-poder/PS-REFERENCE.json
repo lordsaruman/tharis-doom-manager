@@ -82,7 +82,7 @@
         ]
       },
       "notes": "Exemplo da fonte 08; Defesa do atacante e Vida dos alvos não especificadas; completar antes de simular.",
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     },
     {
@@ -97,7 +97,7 @@
         "R03.02"
       ],
       "notes": "Limite explícito da carta obrigatório.",
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     },
     {
@@ -111,7 +111,7 @@
         "R04.11",
         "R03.06"
       ],
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     },
     {
@@ -125,7 +125,7 @@
         "R04.27",
         "R04.05"
       ],
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     },
     {
@@ -140,7 +140,7 @@
         "R02.04"
       ],
       "notes": "Parâmetros e fonte da convocação pendentes.",
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     },
     {
@@ -157,7 +157,7 @@
         "R05.03"
       ],
       "notes": "Definir efeitos específicos; altar como condição experimental, não característica.",
-      "status": "pending_fixture",
+      "status": "experimental_executor_available",
       "observations": null
     }
   ],
@@ -212,5 +212,26 @@
     }
   ],
   "aggregation": null,
-  "coefficients": null
+  "coefficients": null,
+  "coverageAudit": {
+    "policies": [
+      "scripted-v1",
+      "alternating-v1"
+    ],
+    "numericPower": null,
+    "requiresCalibration": true,
+    "limitations": "Coverage is structural, not complete metric validation. Pair/triple interactions remain separate. No aggregation before approved calibration.",
+    "additionalMetricIds": [
+      "damageReceived",
+      "damageBlocked",
+      "healing",
+      "created",
+      "occupied",
+      "suppliesRemaining",
+      "itemsToHand",
+      "itemsToGrave",
+      "sacrificeTriggers",
+      "altarCharges"
+    ]
+  }
 }
