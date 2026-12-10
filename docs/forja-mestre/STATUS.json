@@ -1204,7 +1204,8 @@
   },
   "coefficientPreparation": {
     "step": "04.7",
-    "state": "prepared",
-    "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md"
+    "state": "core_pending_ci",
+    "path": "docs/forja-mestre/modules/M03-poder/COEFFICIENT-PREPARATION.md",
+    "commit": "13eefb1da4d16facea0d23fd8858bae09fd335cc"
   }
 }
