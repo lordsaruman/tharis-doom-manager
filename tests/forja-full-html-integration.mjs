@@ -51,6 +51,17 @@ try{
  if(!fallback){
  for(const [label,value] of [['Rodada','1'],['Posição','frente'],['Custo','3'],['Adversário','teste'],['Vida disponível','8'],['Efeito X','X'],['Efeito Y','Y'],['Métrica comum','dano'],['Base','2'],['X isolado','4'],['Y isolado','5'],['X + Y','9']])await synergy.locator('label').filter({hasText:label}).locator('input').fill(value);
  assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
+ const field=label=>synergy.locator('label').filter({hasText:label}).locator('input');
+ const scenario=async()=>JSON.parse(await synergy.locator('pre').innerText());
+ await field('X + Y').fill('7');assert.equal((await scenario()).classification,'additive');
+ await field('X + Y').fill('6');assert.equal((await scenario()).classification,'negative');
+ await field('X + Y').fill('');assert.equal((await scenario()).interaction,null);
+ await field('X + Y').fill('9');
+ await field('Adversário').fill('');assert.equal((await scenario()).interaction,null);
+ await field('Adversário').fill('teste');assert.equal((await scenario()).interaction,2);
+ assert.equal((await scenario()).power,null);
+ assert.equal((await read()).PT,14);
+
  assert.equal(JSON.parse(await synergy.locator('pre').innerText()).power,null);
  assert.equal((await read()).PT,14);
  }

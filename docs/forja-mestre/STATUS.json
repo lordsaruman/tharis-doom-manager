@@ -918,8 +918,15 @@
           "state": "pending_ci_and_distribution"
         },
         "integration": {
-          "state": "published_pending_ci_and_domestic",
-          "commit": "37973238dd57c461ea3434568405dbcdcf0f86b5"
+          "state": "ci_passed_domestic_pending",
+          "runId": 48568906005,
+          "commit": "5533e79100852886b606fc52eb498e70cea02dc8",
+          "nodeTests": 37,
+          "contractFixtures": 11
+        },
+        "functional": {
+          "state": "expanded_ci_pending",
+          "domesticPending": true
         }
       }
     }
