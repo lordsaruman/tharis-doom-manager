@@ -289,3 +289,5 @@ Habilidades: 363cebbf0fc1f6f819ed8c96d5d89b9306ea2ce4 remove corte vertical inte
 03.4 intenção HEAD 633a2eb05dec76b1445f8b712ebb2d71de35c807: adicionar A/D/V independentes no grid existente, preservar intensidade legada sem atribuir automaticamente a atributo. R03.03/R03.04.
 
 03.4 parcial: 498a724ca90e1061f69562704d74b2227ca9acd8; testes ef52db6f709245c1e44e8e056234b3c52dc01b15; 21 asserções DOM simulado e sintaxe Forja aprovadas; releitura true. A/D/V máxima independentes, inteiros com sinal, vazio null, zero explícito; texto preservado ao trocar categoria. Intensidade genérica legada não atribuída automaticamente. Sem coeficientes ou mudança global visual. Navegador e HTML legado pendentes; 17/132. Próximo expandir parâmetros quantitativos restantes.
+
+03.4 intenção HEAD 63ebb1d54eabc8bbcf8d789c640cc6d352c723d9: parâmetros específicos de convocação, itens, capacidade/geração conjunta e ataques adicionais; R04.09/01/19/26/24/25. Não inferir origem, destino ou intensidade legada.
