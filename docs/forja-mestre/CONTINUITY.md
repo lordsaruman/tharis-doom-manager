@@ -180,3 +180,6 @@ CI 48606779328 concluída success: PL A–F atendidos no escopo experimental, se
 
 ## 04.7 — editor integrado
 STATUS e CHECKPOINT confirmados semanticamente quanto a PL A–F. Catálogo ampliado PH frequência/alcance escalares; editor modular c5954dd/7518b86 e legado d4a7f5b, perfis por rascunho, comparação PB isolada, histórico e restauração. Testes 673a7e035a3967b00502ed44b4254217912f6fbe; CI inicial 48607024914 [{"status":"completed","conclusion":"success"}]; nova CI []. Sem alteração de PT oficial. Pendentes metadados por parâmetro, exportação na UI, validação de perfil carregado e comparação PH; catálogo não inclui intervalos ou parâmetros históricos PE/FL. 17/132 formal.
+
+## 04.7 — regressão e critérios A–F
+48607430335 falhou por seletor pre ambíguo na fixture Chromium; JS e contrato aprovados. Correção e testes catálogo, perfil, PH e exportação publicados em 0b35878b7f19fa673a79caf65d957e23981b4305. Critérios A catálogo/fontes, B perfis/histórico, C paridade, D PB/PH, E persistência/restauração/exportação, F CI final; todos aguardam confirmação integrada, sem crédito formal. 04.8 preparada em CALCULATION-MEMORY-PREPARATION.md. Próximo validar CI e corrigir falhas. 17/132.
