@@ -1069,5 +1069,19 @@
       48600797262
     ],
     "queueFinding": "first job steps successful; later jobs queued at observation"
+  },
+  "parallelDevelopment": {
+    "step": "04.5",
+    "state": "implemented_initial_qualitative_review_pending_ci",
+    "commit": "2f235cf38086e7c4fb63e6c09035e08438cebb19",
+    "runs": [
+      {
+        "id": 48604264005,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "formalCredit": 0,
+    "blockedStep": "04.4"
   }
 }
