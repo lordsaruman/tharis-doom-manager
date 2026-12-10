@@ -364,3 +364,5 @@ Teste falhou: Error: legacy condition preserved
 04 parcial: 614cf1f3c12ac9d1b50dca77244a6e019c94ba81; releitura true; oito verificações do agregador puro e sintaxe Forja aprovadas. PC individual substitui manual agregado quando há características selecionadas; valores antigos preservados, zero explícito, ausência null, sem coeficientes automáticos. Teste DOM integrado e navegador pendentes. Próximo PH individual e testes integrados.
 
 04 intenção: PH individual por slot de habilidade textual, invalidar avaliação quando texto muda; manter agregado legado sem dupla contagem.
+
+04 parcial: 2b817775dcfc3280570ee2108a436187383f9b05; releitura true; seis testes puros e sintaxe Forja aprovados. PH por dois slots textuais, assinatura invalida avaliação após edição, agregado legado só sem slots preenchidos. Construtor estruturado não mapeado automaticamente. DOM real e biblioteca pendentes. Próximo integrar testes e avaliação estruturada.
