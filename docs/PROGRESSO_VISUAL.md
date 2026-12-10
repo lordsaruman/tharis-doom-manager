@@ -62,3 +62,5 @@ Inventariar individualmente antes da próxima intervenção visual. Não presumi
 - Etapa 03 parcial: seletor de 20 eventos V4.5 publicado em index.html (49ac31ed64cbe6c9f6173f854e86fbdd85898748). Releitura e verificações textuais confirmadas; execução pendente.
 
 - Etapa 03: correção de hidratação e seis testes em DOM simulado aprovados; sintaxe script Forja: aprovada. Navegador real pendente.
+
+Construção — etapa 08: moldura aprovada aplicada ao renderer compartilhado em aae891aa039a5dfbdedcc819be900704c05f0e4b. Releitura confirmou seleção e asset. Layout textual de magia reutilizado provisoriamente; custo calibrado por referência visual. Sem alteração de regras, legado, main ou Supabase. Sintaxe integral, navegador e publicação Pages pendentes; etapa 10 aguarda validação.
