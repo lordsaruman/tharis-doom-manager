@@ -967,5 +967,12 @@
     "next": "Auditar cobertura e dupla contagem PS01–06",
     "deferredTo": "M08",
     "formalUnchanged": true
+  },
+  "psValidation": {
+    "commit": "72af8e02dbea41bfe9b6c7f1c60003117d0e0f13",
+    "previousRun": 48600679425,
+    "state": "pending",
+    "browserCoverage": "module residual PE block and persistence",
+    "fallbackParity": "pending"
   }
 }
