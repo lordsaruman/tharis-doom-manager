@@ -52,6 +52,14 @@
           ],
           "checkpoint": "8bb5a9495c1bc2e40ea9bdc2067e8b88543072a9"
         }
+      ],
+      "recoveryObservations": [
+        {
+          "date": "2026-12-10",
+          "checkpoint": "c0f97be5af4d644749a33d32763080083edbbbeb",
+          "evidence": "Leitura, escrita e releitura efetivas; retomada anterior terminou antes de implementar. Causa não determinada; nenhuma falha HTTP observada.",
+          "status": "mitigated"
+        }
       ]
     },
     {
