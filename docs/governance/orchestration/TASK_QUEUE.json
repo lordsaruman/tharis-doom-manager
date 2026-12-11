@@ -270,7 +270,7 @@
     },
     {
       "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
@@ -284,17 +284,24 @@
         "No scheduler registration, model dispatch, credential changes, queue activation or costs"
       ],
       "automationApproved": false,
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "evidence": {
+        "commit": "ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc",
+        "testedCommit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "ci": "not_triggered",
+        "nodePassed": 19,
+        "windowsSimulation": "passed",
+        "installerExit": 1,
+        "codexLoginExit": 0,
+        "authenticatedConnectorRead": true,
+        "authenticatedLocalRead": false,
+        "validation": "partial",
+        "blocker": "gh missing from local PATH and no existing GH CLI authentication configuration detected",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md"
+      }
     }
   ],
-  "locks": [
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/automation-pilot",
-      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
-      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/01a262ee-e8a1-7d03-bf9f-f1965df669ae"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -431,6 +438,28 @@
       "agent": "codex",
       "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0"
+    },
+    {
+      "event": "review",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc",
+        "testedCommit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "ci": "not_triggered",
+        "nodePassed": 19,
+        "windowsSimulation": "passed",
+        "installerExit": 1,
+        "codexLoginExit": 0,
+        "authenticatedConnectorRead": true,
+        "authenticatedLocalRead": false,
+        "validation": "partial",
+        "blocker": "gh missing from local PATH and no existing GH CLI authentication configuration detected",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md"
+      }
     }
   ],
   "protectedBranches": [
