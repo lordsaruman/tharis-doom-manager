@@ -842,9 +842,54 @@
         },
         "checkpoint": "docs/player-experience/arena/CONTINUITY.md"
       }
+    },
+    {
+      "id": "PE-ARENA-ENEMY-HAND-004",
+      "state": "claimed",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673",
+      "dependencies": [],
+      "scope": [
+        "Responsive raised enemy hand, symmetric fan and dynamic overlap"
+      ],
+      "criteria": [
+        "Combined Chromium and engine regressions",
+        "Existing Beta Pages publication and evidence"
+      ]
+    },
+    {
+      "id": "PE-ARENA-CARD-INSPECT-005",
+      "state": "claimed",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673",
+      "dependencies": [],
+      "scope": [
+        "Hold 350 ms, inspect only while pressed, keyboard/touch support, no follow-through actions"
+      ],
+      "criteria": [
+        "Combined Chromium and engine regressions",
+        "Existing Beta Pages publication and evidence"
+      ]
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "PE-ARENA-ENEMY-HAND-004",
+      "taskIds": [
+        "PE-ARENA-ENEMY-HAND-004",
+        "PE-ARENA-CARD-INSPECT-005"
+      ],
+      "agent": "codex",
+      "owner": "codex/arena-004-005",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1600,6 +1645,19 @@
       "commit": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673",
       "state": "accepted",
       "note": "Explicit visual homologation on 2026-12-11 following independent ChatGPT verification of successful CI and Beta publication. No main, Effekseer, automation or other reservation changes authorized."
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-ENEMY-HAND-004",
+      "taskIds": [
+        "PE-ARENA-ENEMY-HAND-004",
+        "PE-ARENA-CARD-INSPECT-005"
+      ],
+      "agent": "codex",
+      "owner": "codex/arena-004-005",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673"
     }
   ],
   "protectedBranches": [
