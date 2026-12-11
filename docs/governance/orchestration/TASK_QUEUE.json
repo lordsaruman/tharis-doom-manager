@@ -630,7 +630,23 @@
           "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap",
           "checkpointCommit": "a5592bce3096f6d35ab8f8976ff8ed2c0a6ed994",
           "review": "pending_independent_review",
-          "activationApproved": false
+          "activationApproved": false,
+          "parallelOffline": {
+            "testedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+            "command": "node --test --test-concurrency=2 --test-reporter=tap transport.test.mjs review.test.mjs",
+            "nodeVersion": "v26.14.0",
+            "platform": "win32",
+            "verifiedGitBlobs": 5,
+            "passed": 13,
+            "failed": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "exitCode": 0,
+            "durationMs": 209.8873,
+            "fixtureOnly": true,
+            "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/336553313918c1bdec03d71e0d944d7ed0746c7f/docs/governance/orchestration/TRANSPORT-001-PARALLEL-758a8ac.tap",
+            "checkpointCommit": "6f49964d48420e57a30363f73a8a581bbce4f682"
+          }
         }
       },
       "review": {
@@ -1370,6 +1386,28 @@
       "reportCommit": "7a7f07fda07b678571e281f8e4878d4163d751fc",
       "pendingParallelOfflineRun": true,
       "automationEnabled": false
+    },
+    {
+      "event": "parallel_offline_validation",
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "state": "review",
+      "evidence": {
+        "testedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+        "command": "node --test --test-concurrency=2 --test-reporter=tap transport.test.mjs review.test.mjs",
+        "nodeVersion": "v26.14.0",
+        "platform": "win32",
+        "verifiedGitBlobs": 5,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "exitCode": 0,
+        "durationMs": 209.8873,
+        "fixtureOnly": true,
+        "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/336553313918c1bdec03d71e0d944d7ed0746c7f/docs/governance/orchestration/TRANSPORT-001-PARALLEL-758a8ac.tap",
+        "checkpointCommit": "6f49964d48420e57a30363f73a8a581bbce4f682"
+      }
     }
   ],
   "protectedBranches": [
