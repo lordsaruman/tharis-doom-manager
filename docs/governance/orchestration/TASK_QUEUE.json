@@ -285,7 +285,7 @@
     },
     {
       "id": "PE-ARENA-HAND-GLOW-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -302,7 +302,56 @@
       ],
       "humanApprovalRequired": false,
       "executionPriority": "independent_unblocked",
-      "continuityNote": "May proceed while PE-LIBRARY-SYNC-001 is blocked: only existing Arena hand affordability display, no library/source change. One exclusive lock for preview/arena-pve and verify HEAD; tests and CI before Pages release."
+      "continuityNote": "May proceed while PE-LIBRARY-SYNC-001 is blocked: only existing Arena hand affordability display, no library/source change. One exclusive lock for preview/arena-pve and verify HEAD; tests and CI before Pages release.",
+      "reviewer": "chatgpt",
+      "evidence": {
+        "commit": "780dc02d583db9af1a63036c8cf10cf14008592d",
+        "implementationCommit": "c34a3ac5b83ccd3b2333b83cd462346416043c2e",
+        "testCorrectionCommit": "4889fe840844ad91f135b51237689d6a70b59697",
+        "checkpoint": {
+          "head": "780dc02d583db9af1a63036c8cf10cf14008592d",
+          "branch": "preview/arena-pve",
+          "previous": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+          "scope": "Brilho por custo e turno, inspeção preservada, hitbox estacionária e movimento reduzido; publicação depende do motor e do Chromium."
+        },
+        "ci": {
+          "engine": {
+            "run": 48816070232,
+            "pagesJob": 150091996596,
+            "passed": 61,
+            "failed": 0
+          },
+          "chromium": {
+            "run": 48816070285,
+            "pagesJob": 150091995936,
+            "passed": 24,
+            "failed": 0,
+            "specificTest": "hand glow follows supplies and the active turn"
+          }
+        },
+        "pages": {
+          "run": 48816070307,
+          "job": 150093941240,
+          "conclusion": "success",
+          "deployedCommit": "780dc02d583db9af1a63036c8cf10cf14008592d",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+          "independentHttp": "blocked in local and web tools; deployment log confirmed exact Pages build SHA"
+        },
+        "retries": [
+          {
+            "run": 48814593091,
+            "browserPassed": 23,
+            "browserFailed": 1,
+            "observation": "Playwright strict locator matched two supplies spans; use value span."
+          },
+          {
+            "run": 48815302365,
+            "browserPassed": 23,
+            "browserFailed": 1,
+            "observation": "Locator hover changed viewport coordinates; validate using direct mouse movement and stationary computed transform."
+          }
+        ]
+      }
     },
     {
       "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
@@ -424,15 +473,7 @@
       }
     }
   ],
-  "locks": [
-    {
-      "id": "PE-ARENA-HAND-GLOW-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -842,6 +883,62 @@
         "animation": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/inspection.gif",
         "skyClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/sky-200.png",
         "jointClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/joints-extremes.png"
+      }
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-HAND-GLOW-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "780dc02d583db9af1a63036c8cf10cf14008592d",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "780dc02d583db9af1a63036c8cf10cf14008592d",
+        "implementationCommit": "c34a3ac5b83ccd3b2333b83cd462346416043c2e",
+        "testCorrectionCommit": "4889fe840844ad91f135b51237689d6a70b59697",
+        "checkpoint": {
+          "head": "780dc02d583db9af1a63036c8cf10cf14008592d",
+          "branch": "preview/arena-pve",
+          "previous": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+          "scope": "Brilho por custo e turno, inspeção preservada, hitbox estacionária e movimento reduzido; publicação depende do motor e do Chromium."
+        },
+        "ci": {
+          "engine": {
+            "run": 48816070232,
+            "pagesJob": 150091996596,
+            "passed": 61,
+            "failed": 0
+          },
+          "chromium": {
+            "run": 48816070285,
+            "pagesJob": 150091995936,
+            "passed": 24,
+            "failed": 0,
+            "specificTest": "hand glow follows supplies and the active turn"
+          }
+        },
+        "pages": {
+          "run": 48816070307,
+          "job": 150093941240,
+          "conclusion": "success",
+          "deployedCommit": "780dc02d583db9af1a63036c8cf10cf14008592d",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+          "independentHttp": "blocked in local and web tools; deployment log confirmed exact Pages build SHA"
+        },
+        "retries": [
+          {
+            "run": 48814593091,
+            "browserPassed": 23,
+            "browserFailed": 1,
+            "observation": "Playwright strict locator matched two supplies spans; use value span."
+          },
+          {
+            "run": 48815302365,
+            "browserPassed": 23,
+            "browserFailed": 1,
+            "observation": "Locator hover changed viewport coordinates; validate using direct mouse movement and stationary computed transform."
+          }
+        ]
       }
     }
   ],
