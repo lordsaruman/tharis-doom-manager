@@ -337,7 +337,7 @@
     },
     {
       "id": "CIN-02",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -365,6 +365,36 @@
           "automationAuthorized": false,
           "additionalExpensesAuthorized": false
         }
+      },
+      "evidence": {
+        "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "branch": "codex/cin-02-water-review",
+        "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+        "report": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/README.md",
+        "inspection": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/inspection.png",
+        "animation": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/inspection.gif",
+        "manifest": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/manifest.json",
+        "manifestSha256": "cef88ea037d78408d4c7448a7b68633a6a1db49dcd38a6e6e5100063005ba173",
+        "ci": "not_triggered",
+        "localTests": {
+          "generatorExit": 0,
+          "browserExit": 0,
+          "existingRegressionExit": 0,
+          "artifactHashesMatched": 53,
+          "distinctFrames": 24,
+          "medianMs": 16.7,
+          "p95Ms": 16.8
+        },
+        "limitations": [
+          "Background approximation from adjacent original pixels",
+          "Separate environment replay pending within no-automation/no-cost constraints"
+        ]
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "state": "requested",
+        "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "scope": "Independent visual and technical review of CIN-02 only; no integration"
       }
     },
     {
@@ -1139,16 +1169,7 @@
       "reviewer": "chatgpt"
     }
   ],
-  "locks": [
-    {
-      "id": "CIN-02",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/abertura-cinematografica",
-      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf",
-      "agent": "codex",
-      "owner": "codex/CIN-02/water-review"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2080,6 +2101,42 @@
       "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
       "reservationReleased": true,
       "remotePngsVerified": 13
+    },
+    {
+      "id": "CIN-02",
+      "event": "review",
+      "owner": "codex/CIN-02/water-review",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "branch": "codex/cin-02-water-review",
+        "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+        "report": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/README.md",
+        "inspection": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/inspection.png",
+        "animation": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/inspection.gif",
+        "manifest": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/0cd2a6d014637367ef650c9a7efb2925fe4237a6/docs/home-cinema/cin-02/evidence/manifest.json",
+        "manifestSha256": "cef88ea037d78408d4c7448a7b68633a6a1db49dcd38a6e6e5100063005ba173",
+        "ci": "not_triggered",
+        "localTests": {
+          "generatorExit": 0,
+          "browserExit": 0,
+          "existingRegressionExit": 0,
+          "artifactHashesMatched": 53,
+          "distinctFrames": 24,
+          "medianMs": 16.7,
+          "p95Ms": 16.8
+        },
+        "limitations": [
+          "Background approximation from adjacent original pixels",
+          "Separate environment replay pending within no-automation/no-cost constraints"
+        ]
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "state": "requested",
+        "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "scope": "Independent visual and technical review of CIN-02 only; no integration"
+      }
     }
   ],
   "protectedBranches": [
