@@ -7,13 +7,15 @@ Exit code: 0
 
 Tests used fixture responses and temporary local directories. No live network, model, subprocess or scheduler calls from the module. OS-level egress and power-loss durability were not tested.
 
-SHA-256 of tested source files:
+SHA-256 of raw Git blob bytes at the tested commit (`git cat-file blob <commit>:<path>`):
 ```text
-06c537c6d9fa29d42533c6e0e5f6553ba611997ec66e84fea822c315b1c12db0  core.mjs
-572397b59d0645f167b1d2ea9ecc481d94ebac52660bac2d71575f055a1d1020  github.mjs
-a1a0d040fd60ea42087421f522699bbc4f69f3ae740d47d99a593057043126c1  transport.mjs
-f76feb290067cd675b566e69282350308a7f723672ef9aa018e116907e9f95a4  transport.test.mjs
+91b8fbed12d0ad2279089857d6283af2784533002c0cb1c6debc772c6f3e8d10  core.mjs
+d3155a3d7962ceea5d1a69f079f60d951ad51070c2bee7ed549bda9fcb2bae49  github.mjs
+5a07d720044b65852400e919086e58deba753234c0bfde7bd1e0b02dbde9e8cc  transport.mjs
+5f69f0de9c4c9cb55cc3d880ebdd9a4276f698b5f3476384f575b106dae77de8  transport.test.mjs
 ```
+
+The original report hashed the Windows working-tree files. All four had LF line endings except for a single final CRLF. Git stored LF throughout. Replacing only the final LF in each committed blob with CRLF reproduced all four previously published digests and matched the Windows files byte for byte. The table above uses committed bytes. The original test run and TAP below are preserved.
 
 Exact TAP:
 ```text
