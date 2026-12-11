@@ -1282,7 +1282,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-002",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -1328,7 +1328,16 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "PE-ARENA-B06-2-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "owner": "codex/b06-2-integration",
+      "agent": "codex"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2397,6 +2406,15 @@
       "commit": "6b7b634ab87e7f86883422c7fdeac3b5dcd067e7",
       "ci": "not_triggered",
       "reservationReleased": true
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-B06-2-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "owner": "codex/b06-2-integration",
+      "agent": "codex"
     }
   ],
   "protectedBranches": [
