@@ -296,8 +296,22 @@
         "authenticatedConnectorRead": true,
         "authenticatedLocalRead": false,
         "validation": "partial",
-        "blocker": "gh missing from local PATH and no existing GH CLI authentication configuration detected",
-        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md"
+        "blocker": "Official portable gh resolved via Node. gh auth status reports no existing GitHub login.",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md",
+        "retry": {
+          "checkpoint": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+          "freeGiB": 2.31,
+          "portableCli": "2.107.0",
+          "archiveBytes": 15381716,
+          "sha256Verified": true,
+          "nodeGhVersionExit": 0,
+          "ghAuthExit": 1,
+          "ghReportedNoLogin": true,
+          "installerExit": 1,
+          "installerError": "GitHub authentication required",
+          "authenticatedLocalRead": false,
+          "isolatedQueueConnectorBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec"
+        }
       }
     }
   ],
@@ -459,6 +473,26 @@
         "validation": "partial",
         "blocker": "gh missing from local PATH and no existing GH CLI authentication configuration detected",
         "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md"
+      }
+    },
+    {
+      "event": "validation_retry",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "evidence": {
+        "checkpoint": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "freeGiB": 2.31,
+        "portableCli": "2.107.0",
+        "archiveBytes": 15381716,
+        "sha256Verified": true,
+        "nodeGhVersionExit": 0,
+        "ghAuthExit": 1,
+        "ghReportedNoLogin": true,
+        "installerExit": 1,
+        "installerError": "GitHub authentication required",
+        "authenticatedLocalRead": false,
+        "isolatedQueueConnectorBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec"
       }
     }
   ],
