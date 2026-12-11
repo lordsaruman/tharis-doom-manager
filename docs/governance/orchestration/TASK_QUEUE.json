@@ -1421,6 +1421,25 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true
+    },
+    {
+      "id": "PE-ARENA-PORTAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
+      "state": "claimed",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "dependencies": [
+        "PE-ARENA-B06-2-002"
+      ],
+      "scope": [
+        "Eight official faction banners in a 4×2 portal grid, provisional decks, explicit arena identities, preserve existing controls and B06.2"
+      ],
+      "criteria": [
+        "61 engine and 32 baseline Chromium plus faction, input, responsiveness and screenshots",
+        "Beta deployment, checkpoint, independent review"
+      ]
     }
   ],
   "locks": [
@@ -1429,6 +1448,14 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "PE-ARENA-PORTAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
+      "agent": "codex",
+      "owner": "codex/arena-portal"
     }
   ],
   "audit": [
@@ -2567,6 +2594,15 @@
       "next": "B06.3",
       "visualAudit": "pending",
       "reservationReleased": true
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-PORTAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
+      "agent": "codex",
+      "owner": "codex/arena-portal"
     }
   ],
   "protectedBranches": [
