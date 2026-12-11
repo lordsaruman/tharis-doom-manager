@@ -10,7 +10,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
       "base": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
-      "state": "draft",
+      "state": "blocked",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [],
@@ -19,8 +19,10 @@
         "Verify local ChatGPT login mode and included quota, no paid credits or API fallback",
         "Verify no other executor running and exact local code matches current pilot HEAD",
         "Enable isolated queue only for one invocation, no watch or scheduler",
-        "Disable isolated queue after invocation; preserve ambiguous locks; publish sanitized evidence and draft PR only if no additional cost or CI spending"
-      ]
+        "Disable isolated queue after invocation; preserve ambiguous locks; publish sanitized evidence and draft PR only if no additional cost or CI spending",
+        "Require verifiable fail-closed billing safeguard preventing consumption of paid credits, not merely login, usage glance or instruction text"
+      ],
+      "blockReason": "Cannot guarantee included-plan-only execution: Codex may automatically use available paid credits after included allowance is exhausted. No demonstrated hard cost cap or zero-paid-credit guarantee."
     }
   ]
 }
