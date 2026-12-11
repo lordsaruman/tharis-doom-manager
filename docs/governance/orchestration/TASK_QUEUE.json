@@ -371,7 +371,7 @@
       ],
       "humanApprovalRequired": true,
       "evidence": {
-        "commit": "68fc4e79512046707dce5895e10121b4fe4410a2",
+        "commit": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
         "testedCommit": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
         "ci": "not_triggered",
         "nodeVersion": "v26.14.0",
@@ -379,7 +379,15 @@
         "failed": 0,
         "exitCode": 0,
         "fixtureOnly": true,
-        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/68fc4e79512046707dce5895e10121b4fe4410a2/docs/governance/orchestration/transport/EVIDENCE.md"
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/38103dc43458d98eeb6a4f97a4f8117052d24d8f/docs/governance/orchestration/transport/EVIDENCE.md",
+        "correction": {
+          "commit": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+          "previousCommit": "68fc4e79512046707dce5895e10121b4fe4410a2",
+          "verifiedBlobHashes": 4,
+          "cause": "Windows worktree had exactly one CRLF at EOF in each file; Git blobs use LF throughout",
+          "originalTapPreserved": true,
+          "ci": "not_triggered"
+        }
       },
       "review": {
         "reviewer": "chatgpt",
@@ -399,7 +407,9 @@
         "activationApproved": false,
         "report": "docs/governance/orchestration/TRANSPORT-001-INDEPENDENT-REVIEW.md",
         "reviewedImplementation": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
-        "reviewedEvidence": "68fc4e79512046707dce5895e10121b4fe4410a2"
+        "reviewedEvidence": "68fc4e79512046707dce5895e10121b4fe4410a2",
+        "status": "recheck_requested",
+        "evidenceCorrection": "38103dc43458d98eeb6a4f97a4f8117052d24d8f"
       }
     }
   ],
@@ -410,14 +420,6 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
-    },
-    {
-      "id": "TRANSPORT-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/transport-pilot",
-      "agent": "codex",
-      "owner": "codex/TRANSPORT-001/evidence-correction/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
-      "head": "68fc4e79512046707dce5895e10121b4fe4410a2"
     }
   ],
   "audit": [
@@ -762,6 +764,22 @@
       "owner": "codex/TRANSPORT-001/evidence-correction/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "68fc4e79512046707dce5895e10121b4fe4410a2",
       "note": "Documentary correction while task remains in review"
+    },
+    {
+      "event": "evidence_correction",
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/TRANSPORT-001/evidence-correction/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+        "previousCommit": "68fc4e79512046707dce5895e10121b4fe4410a2",
+        "verifiedBlobHashes": 4,
+        "cause": "Windows worktree had exactly one CRLF at EOF in each file; Git blobs use LF throughout",
+        "originalTapPreserved": true,
+        "ci": "not_triggered"
+      }
     }
   ],
   "protectedBranches": [
