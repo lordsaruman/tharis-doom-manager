@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "cards": [
+    {
+      "id": "synthetic-001",
+      "name": "Fixture sintética",
+      "status": "approved",
+      "type": "creature",
+      "cost": 1,
+      "attack": 1,
+      "defense": 1,
+      "life": 1
+    }
+  ]
+}
