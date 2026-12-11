@@ -226,6 +226,18 @@
         ],
         "latestReview": "2026-12-11: synthetic noninteractive Windows CLI write/readback passed on isolated ref. 47 diagnostic Canvas WebPs 300x420 emitted, but 4 ready/no-art are uniform and 10 normal/no-art lack artwork. No independent decode, full resolution fidelity, or scheduled identity proven. Preserve blocked state. Separate available 33 imagery from blocked 14 and avoid any public catalog until publishing contract is safe.",
         "verifiedSyntheticWriteCommit": "06d6e04a1904a93453ab198e765c345ac56c3ce8"
+      },
+      "nextLocalDiagnostic": {
+        "authorized": true,
+        "executor": "codex",
+        "environment": "D:/TharisDoom",
+        "scope": [
+          "Inventory each of 14 missing-art cards by stable ID and name; search local art, exports and backups read-only; verify candidate identity before recovery",
+          "Render 33 cards at original publication dimensions using original renderer with all image and font decoding awaited; independently decode WebP, compare against Manager preview, record dimensions and SHA256",
+          "Record per-card evidence and unresolved cases; no original data modifications or real catalog publication",
+          "Do not repeat completed SQLite comparison or synthetic CLI write; preserve all reservations, main, Effekseer, Supabase and glow"
+        ],
+        "status": "awaiting_local_executor"
       }
     },
     {
@@ -1241,6 +1253,12 @@
       "owner": "codex/TRANSPORT-001/integration-2026-12-11",
       "head": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
       "note": "Human-authorized definitive offline integration; task remains in review."
+    },
+    {
+      "event": "local_diagnostic_authorized",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "chatgpt",
+      "note": "User authorized next local diagnostic. ChatGPT has no direct Windows filesystem access; Codex local execution required. Publication gate remains blocked."
     }
   ],
   "protectedBranches": [
