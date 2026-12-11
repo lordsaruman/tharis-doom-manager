@@ -1429,12 +1429,6 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
-    },
-    {
-      "id": "PE-ARENA-B06-3-AUDIT",
-      "agent": "chatgpt",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve"
     }
   ],
   "audit": [
@@ -2564,6 +2558,15 @@
       "date": "2026-12-11",
       "classification": "C",
       "note": "Retomada após três respostas sem chamadas; leitura de controle retornou lista vazia, leituras reais de fila e checkpoint bem-sucedidas; causa não confirmada."
+    },
+    {
+      "event": "checkpoint_and_initial_audit",
+      "id": "PE-ARENA-B06-2-002",
+      "agent": "chatgpt",
+      "checkpointCommit": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
+      "next": "B06.3",
+      "visualAudit": "pending",
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
