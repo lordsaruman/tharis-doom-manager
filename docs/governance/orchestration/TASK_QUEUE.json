@@ -349,7 +349,13 @@
       "criteria": [
         "Independent checkpoint and visual tests"
       ],
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "specification": {
+        "path": "docs/governance/orchestration/CIN-02-SPECIFICATION.md",
+        "commit": "df631e1aea970aba2e10e5d5b5ca37676feb354a",
+        "blob": "f049f53c29c7fee1b1587b3f5984789eee8fbbc6",
+        "implementationAuthorized": false
+      }
     },
     {
       "id": "CIN-03",
@@ -1827,6 +1833,13 @@
       "chromiumPassed": 27,
       "visualAcceptance": "pending",
       "reservationReleased": true
+    },
+    {
+      "id": "CIN-02",
+      "event": "specification_published",
+      "by": "chatgpt",
+      "commit": "df631e1aea970aba2e10e5d5b5ca37676feb354a",
+      "note": "Recovered after HTTP 409 by rereading current queue; specification verified; draft only, no implementation or integration authorized."
     }
   ],
   "protectedBranches": [
