@@ -337,11 +337,11 @@
     },
     {
       "id": "CIN-02",
-      "state": "review",
-      "agent": "codex",
+      "state": "claimed",
+      "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/abertura-cinematografica",
-      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "branch": "codex/cin-02-water-review",
+      "base": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
       "dependencies": [],
       "scope": [
         "Waterfalls, river, foam and mist"
@@ -444,6 +444,19 @@
           "blocker": "Codex session billing pathway and separate independent validation environment have not been shown to enforce zero additional spend",
           "nextStep": "read-only verification of ChatGPT-plan authentication and billing controls; choose separate offline Node/Chromium validation on isolated local machine when demonstrably no metered services; preserve review state, no lock until gate resolved"
         }
+      },
+      "directCorrection": {
+        "authorizedBy": "Thiago",
+        "executor": "chatgpt",
+        "base": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "branch": "codex/cin-02-water-review",
+        "originalAssignment": {
+          "agent": "codex",
+          "branch": "preview/abertura-cinematografica",
+          "base": "d802c1600a2d188b309429c0ee60aa24296d41cf"
+        },
+        "status": "claimed",
+        "noIntegration": true
       }
     },
     {
@@ -1299,7 +1312,14 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "CIN-02",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/cin-02-water-review"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2354,6 +2374,12 @@
       "policyCommit": "825f88dbacefff8278467a62f16b7d84d2e29497",
       "executionApproved": true,
       "state": "ready"
+    },
+    {
+      "event": "claim",
+      "id": "CIN-02",
+      "agent": "chatgpt",
+      "head": "0cd2a6d014637367ef650c9a7efb2925fe4237a6"
     }
   ],
   "protectedBranches": [
