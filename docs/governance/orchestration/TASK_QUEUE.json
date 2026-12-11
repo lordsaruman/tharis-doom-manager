@@ -715,8 +715,8 @@
     },
     {
       "id": "PE-ARENA-HAND-GLOW-002",
-      "state": "ready",
-      "agent": "codex",
+      "state": "claimed",
+      "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "780dc02d583db9af1a63036c8cf10cf14008592d",
@@ -730,10 +730,19 @@
         "Do not rely solely on data-affordable or computed CSS; validate visible pixels and preserve existing regressions",
         "Reserve branch, test, publish Pages, record evidence; manual visual acceptance pending"
       ],
-      "humanApprovalRequired": false
+      "humanApprovalRequired": false,
+      "exception": "Explicit user authorization for this task only"
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "owner": "chatgpt/PE-ARENA-HAND-GLOW-002",
+      "head": "780dc02d583db9af1a63036c8cf10cf14008592d"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
