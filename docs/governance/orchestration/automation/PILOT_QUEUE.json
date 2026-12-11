@@ -4,5 +4,23 @@
     "main"
   ],
   "locks": [],
-  "tasks": []
+  "tasks": [
+    {
+      "id": "AUTO-PROBE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "base": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
+      "state": "draft",
+      "agent": "codex",
+      "automationApproved": false,
+      "dependencies": [],
+      "scope": "Single fixed read-only THARIS_PROBE_OK diagnostic; no functional changes",
+      "activationConditions": [
+        "Verify local ChatGPT login mode and included quota, no paid credits or API fallback",
+        "Verify no other executor running and exact local code matches current pilot HEAD",
+        "Enable isolated queue only for one invocation, no watch or scheduler",
+        "Disable isolated queue after invocation; preserve ambiguous locks; publish sanitized evidence and draft PR only if no additional cost or CI spending"
+      ]
+    }
+  ]
 }
