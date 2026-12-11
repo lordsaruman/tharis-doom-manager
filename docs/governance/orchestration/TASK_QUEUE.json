@@ -614,6 +614,22 @@
           "cause": "Windows worktree had exactly one CRLF at EOF in each file; Git blobs use LF throughout",
           "originalTapPreserved": true,
           "ci": "not_triggered"
+        },
+        "definitiveIntegration": {
+          "commit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+          "base": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+          "passed": 13,
+          "failed": 0,
+          "exitCode": 0,
+          "nodeVersion": "v26.14.0",
+          "fixtureOnly": true,
+          "ci": "not_triggered",
+          "verifiedSourceFiles": 5,
+          "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.md",
+          "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap",
+          "checkpointCommit": "a5592bce3096f6d35ab8f8976ff8ed2c0a6ed994",
+          "review": "pending_independent_review",
+          "activationApproved": false
         }
       },
       "review": {
@@ -669,15 +685,7 @@
       }
     }
   ],
-  "locks": [
-    {
-      "id": "TRANSPORT-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/transport-pilot",
-      "owner": "codex/TRANSPORT-001/integration-2026-12-11",
-      "head": "38103dc43458d98eeb6a4f97a4f8117052d24d8f"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1259,6 +1267,29 @@
       "id": "PE-LIBRARY-SYNC-001",
       "agent": "chatgpt",
       "note": "User authorized next local diagnostic. ChatGPT has no direct Windows filesystem access; Codex local execution required. Publication gate remains blocked."
+    },
+    {
+      "event": "review",
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "owner": "codex/TRANSPORT-001/integration-2026-12-11",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+        "base": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+        "passed": 13,
+        "failed": 0,
+        "exitCode": 0,
+        "nodeVersion": "v26.14.0",
+        "fixtureOnly": true,
+        "ci": "not_triggered",
+        "verifiedSourceFiles": 5,
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.md",
+        "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap",
+        "checkpointCommit": "a5592bce3096f6d35ab8f8976ff8ed2c0a6ed994",
+        "review": "pending_independent_review",
+        "activationApproved": false
+      }
     }
   ],
   "protectedBranches": [
