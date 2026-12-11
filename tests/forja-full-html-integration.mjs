@@ -22,7 +22,7 @@ try{
  for(const fallback of [false,true]){
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  await page.route('**/*',r=>{const url=r.request().url();return !url.startsWith(origin+'/')||(fallback&&url.endsWith('/experimental-power-loader.mjs'))?r.abort():r.continue()});
- await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A',uncertaintyScenariosV1:[{PT:99,assumption:'invalid',source:'CI',components:{PB:0,PC:0,PH:0,PS:0,PE:0,PL:0}}]})));
+ await page.addInitScript(()=>localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Teste CI','Tipo de Carta':'Criatura','Ataque':3,'Defesa':3,'Vida':3,'Custo previsto':7,'Nome da habilidade 1':'Teste','Características':'A',experimentalPowerV1:{uncertaintyScenariosV1:[{PT:99,assumption:'invalid',source:'CI',components:{PB:0,PC:0,PH:0,PS:0,PE:0,PL:0}}]}})));
  await page.goto(origin+'/#tdForge',{waitUntil:'load'});
  assert.equal(await page.evaluate(()=>!!window.TharisExperimentalPower),!fallback);
  if(!fallback)assert.equal(await page.evaluate(()=>typeof window.TharisExperimentalPower.mountExperimentalPanel),'function');
