@@ -632,7 +632,27 @@
           "failed": 0,
           "exitCode": 0
         },
-        "humanHomologation": false
+        "humanHomologation": false,
+        "experimentalCorrection": {
+          "status": "offline_validated_integration_pending",
+          "windows": {
+            "node": "v26.14.0",
+            "passed": 13,
+            "failed": 0,
+            "manifestVerified": true
+          },
+          "performance": {
+            "sequentialPassed": 13,
+            "parallelPassed": 13,
+            "sequentialMs": 353.4377,
+            "parallelMs": 337.9161,
+            "priorSlowdownReproduced": false,
+            "rootCause": "undetermined"
+          },
+          "checkpoint": "docs/governance/orchestration/TRANSPORT-001-PERFORMANCE-CHECKPOINT.md",
+          "checkpointCommit": "ad3dc2279fcbe478f1f3aa768cf21e3265cc039b",
+          "activationApproved": false
+        }
       }
     }
   ],
