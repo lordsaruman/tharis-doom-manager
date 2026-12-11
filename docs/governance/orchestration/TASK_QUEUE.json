@@ -337,7 +337,7 @@
     },
     {
       "id": "CIN-02",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -1110,7 +1110,16 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "CIN-02",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "agent": "codex",
+      "owner": "codex/CIN-02/water-review"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2017,6 +2026,12 @@
       "state": "draft",
       "originalTaskPreserved": true,
       "automationEnabled": false
+    },
+    {
+      "id": "CIN-02",
+      "event": "claim",
+      "owner": "codex/CIN-02/water-review",
+      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
     }
   ],
   "protectedBranches": [
