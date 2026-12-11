@@ -845,7 +845,7 @@
     },
     {
       "id": "PE-ARENA-ENEMY-HAND-004",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -857,11 +857,38 @@
       "criteria": [
         "Combined Chromium and engine regressions",
         "Existing Beta Pages publication and evidence"
-      ]
+      ],
+      "reviewer": "chatgpt",
+      "evidence": {
+        "commit": "263916559648193ff85e6d39b823990b3fecbc19",
+        "implementationCommit": "85a22727f46f55820a789ef6d6b62f0965534225",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "beta": {
+          "run": 48851970866,
+          "deployJob": 150221496720,
+          "deployedCommit": "263916559648193ff85e6d39b823990b3fecbc19",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+          "conclusion": "success"
+        },
+        "engine": {
+          "job": 150219522911,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150219523962,
+          "passed": 27,
+          "coverage": "Desktop, touch, keyboard release and no follow-through selection; enemy fan recomputation after draw and summon."
+        },
+        "publicationRecovery": {
+          "earlierRun": 48850945659,
+          "diagnosis": "Artifact metadata missing then duplicate default artifact names across attempts.",
+          "change": "Unique artifact name per attempt and bounded metadata check in the existing Pages job."
+        }
+      }
     },
     {
       "id": "PE-ARENA-CARD-INSPECT-005",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -873,22 +900,37 @@
       "criteria": [
         "Combined Chromium and engine regressions",
         "Existing Beta Pages publication and evidence"
-      ]
+      ],
+      "reviewer": "chatgpt",
+      "evidence": {
+        "commit": "263916559648193ff85e6d39b823990b3fecbc19",
+        "implementationCommit": "85a22727f46f55820a789ef6d6b62f0965534225",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "beta": {
+          "run": 48851970866,
+          "deployJob": 150221496720,
+          "deployedCommit": "263916559648193ff85e6d39b823990b3fecbc19",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+          "conclusion": "success"
+        },
+        "engine": {
+          "job": 150219522911,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150219523962,
+          "passed": 27,
+          "coverage": "Desktop, touch, keyboard release and no follow-through selection; enemy fan recomputation after draw and summon."
+        },
+        "publicationRecovery": {
+          "earlierRun": 48850945659,
+          "diagnosis": "Artifact metadata missing then duplicate default artifact names across attempts.",
+          "change": "Unique artifact name per attempt and bounded metadata check in the existing Pages job."
+        }
+      }
     }
   ],
   "locks": [
-    {
-      "id": "PE-ARENA-ENEMY-HAND-004",
-      "taskIds": [
-        "PE-ARENA-ENEMY-HAND-004",
-        "PE-ARENA-CARD-INSPECT-005"
-      ],
-      "agent": "codex",
-      "owner": "codex/arena-004-005",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673"
-    },
     {
       "id": "TRANSPORT-001",
       "repo": "lordsaruman/tharis-doom-manager",
@@ -1672,6 +1714,24 @@
       "owner": "codex/TRANSPORT-001/auth-offline-consolidation",
       "head": "758a8ac292ae98c18d550306ea57544df88e3e8d",
       "note": "Authorized offline AUTH consolidation. Prior offline homologation preserved; live use and costs remain blocked."
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-ENEMY-HAND-004",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "263916559648193ff85e6d39b823990b3fecbc19",
+      "publicationRun": 48851970866,
+      "reservationReleased": true
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-CARD-INSPECT-005",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "263916559648193ff85e6d39b823990b3fecbc19",
+      "publicationRun": 48851970866,
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
