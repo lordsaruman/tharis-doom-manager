@@ -337,7 +337,7 @@
     },
     {
       "id": "CIN-02",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -354,7 +354,17 @@
         "path": "docs/governance/orchestration/CIN-02-SPECIFICATION.md",
         "commit": "df631e1aea970aba2e10e5d5b5ca37676feb354a",
         "blob": "f049f53c29c7fee1b1587b3f5984789eee8fbbc6",
-        "implementationAuthorized": false
+        "implementationAuthorized": true,
+        "homologation": {
+          "by": "Thiago",
+          "date": "2026-12-11",
+          "scope": "manual isolated implementation only",
+          "integrationAuthorized": false,
+          "mergeAuthorized": false,
+          "deploymentAuthorized": false,
+          "automationAuthorized": false,
+          "additionalExpensesAuthorized": false
+        }
       }
     },
     {
@@ -1902,6 +1912,13 @@
       "reportCommit": "6fd110e9c8f3d5be191360b02a780e7c088b6cbe",
       "activationApproved": false,
       "note": "Explicit user approval offline only. No live requests, credentials, automation, expenses, merge or main changes authorized. All limitations and checkpoints preserved."
+    },
+    {
+      "id": "CIN-02",
+      "event": "human_specification_homologation",
+      "by": "Thiago",
+      "state": "ready",
+      "note": "Manual Codex handoff authorized for nine isolated stages. No integration, merge, deploy, automation or additional expenses. No reservation acquired or executor started by ChatGPT."
     }
   ],
   "protectedBranches": [
