@@ -204,6 +204,25 @@
       ],
       "humanApprovalRequired": true,
       "automationApproved": false
+    },
+    {
+      "id": "PE-ARENA-HAND-GLOW-001",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+      "dependencies": [],
+      "scope": [
+        "Visual affordability indicator on player hand in Arena: glow only when active player, playing phase and card cost <= remaining supplies; update on every render including summon and turn change",
+        "Keep unaffordable cards inspectable; no glow; preserve stationary hitbox, existing field ready animation and card art"
+      ],
+      "criteria": [
+        "Claim exclusive branch reservation; reconcile current HEAD and other queued task before coding",
+        "Browser tests: affordable, exact cost, unaffordable, after spending, next turn, enemy turn; preserve existing regressions",
+        "Publish approved preview Pages and record checkpoint and CI; preserve main and Effekseer"
+      ],
+      "humanApprovalRequired": false
     }
   ],
   "locks": [],
@@ -284,6 +303,12 @@
       "id": "AUTO-EXECUTOR-002",
       "agent": "chatgpt",
       "note": "Manual Codex handoff authorized by user; ERR-003 recurrence: previous turns did not complete requested regression. No authenticated dispatch or activation."
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-ARENA-HAND-GLOW-001",
+      "agent": "chatgpt",
+      "note": "User requested hand affordability glow; no gameplay rules changed."
     }
   ],
   "protectedBranches": [
