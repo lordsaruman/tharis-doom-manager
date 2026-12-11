@@ -1,0 +1,2 @@
+# Executor pilot
+Node v22.16.0: node --test *.test.mjs, 5 passed, 0 failed, exit 0. Executor tests use in-memory CAS and simulated probe; not live GitHub or Codex. Production adapters, polling, separate queue branch (avoid HEAD changes from queue writes), authenticated CLI, isolated workspace and PR event setup remain pending. Never enable central queue. Work event-triggered PR review is supported for eligible accounts: https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt .
