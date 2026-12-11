@@ -1287,10 +1287,13 @@
     "auditTestCommit": "ddf5934a5a84ff0f4d0f09f8ad4398003e1bad27",
     "positiveRejectionTest": {
       "commit": "04536dabcc609203755e5400748ea971213549d0",
-      "state": "failed_then_fix_pending",
+      "state": "fixture_corrected_pending_ci",
       "failedRun": 48675738680,
       "fixCommit": "f0f935df6deebfcd61008e825909073c62337043",
-      "fixRun": 48682208795
+      "fixRun": 48682208795,
+      "failedFixRun": 48682208795,
+      "diagnosticCommit": "77a3e72a6dbd1a81a1c76e32e219e9c30c45477d",
+      "fixtureFixCommit": "775ad661b9c03d0e2cb6a95ddde37c7b7d5b5775"
     }
   },
   "mathTestsPreparation": {
