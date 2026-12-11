@@ -1402,9 +1402,29 @@
         "scope": "B06.2 functional integration and publication",
         "note": "Revisão independente do commit de implementação e refinamento, do CSS e dos vínculos no controlador; logs confirmam regressões e deploy do SHA exato. Testes do navegador validam 13 arquivos pelo manifesto e interações. Capturas existentes não inspecionadas visualmente nesta revisão; homologação visual humana pendente. Não equivale a aceitação final."
       }
+    },
+    {
+      "id": "CIN-02-BETA",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-cinema-beta",
+      "branch": "preview/cin-02",
+      "base": "93db23980744740bdfec77f70c14f0fb3509bb2a",
+      "scope": [
+        "isolated static preview"
+      ],
+      "dependencies": [],
+      "humanApprovalRequired": true
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "CIN-02-BETA",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-cinema-beta",
+      "branch": "preview/cin-02"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2512,6 +2532,12 @@
       "run": 48872470989,
       "status": "technical_pass",
       "humanVisualAcceptance": "pending"
+    },
+    {
+      "event": "claim",
+      "id": "CIN-02-BETA",
+      "agent": "chatgpt",
+      "head": "93db23980744740bdfec77f70c14f0fb3509bb2a"
     }
   ],
   "protectedBranches": [
