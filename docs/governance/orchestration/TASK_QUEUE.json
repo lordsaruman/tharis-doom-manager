@@ -181,7 +181,7 @@
     },
     {
       "id": "AUTO-EXECUTOR-002",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
@@ -203,7 +203,30 @@
         "No activation, paid calls, credentials changes, main, Forja, Arena or Effekseer changes; human approval before authenticated pilot"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "testedCommit": "02f04182ab1d9c1291ba0020d443090fa5535d49",
+        "ci": "not_triggered",
+        "ciChecks": [
+          "push at both commits",
+          "pull_request at published head"
+        ],
+        "localTests": {
+          "nodeVersion": "v26.14.0",
+          "exitCode": 0,
+          "passed": 19,
+          "failed": 0
+        },
+        "windows": {
+          "syntax": "passed",
+          "simulatedPreflightAndRegistration": "passed",
+          "exitCode": 0,
+          "authenticatedExecution": false
+        },
+        "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/20defaeaf8c6c1e0ecccb9807339709adfb5d3a0/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-EVIDENCE.md",
+        "checkpoint": "https://github.com/lordsaruman/tharis-doom-manager/blob/20defaeaf8c6c1e0ecccb9807339709adfb5d3a0/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-CHECKPOINT.md"
+      }
     },
     {
       "id": "PE-ARENA-HAND-GLOW-001",
@@ -225,14 +248,7 @@
       "humanApprovalRequired": false
     }
   ],
-  "locks": [
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/automation-pilot",
-      "id": "AUTO-EXECUTOR-002",
-      "owner": "codex/AUTO-EXECUTOR-002/01a262ee-e8a1-7d03-bf9f-f1965df669ae"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -323,6 +339,37 @@
       "agent": "codex",
       "owner": "codex/AUTO-EXECUTOR-002/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "c6a4d0a912242e3a8e906c89fbdfaddaa7741aa4"
+    },
+    {
+      "event": "review",
+      "id": "AUTO-EXECUTOR-002",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/AUTO-EXECUTOR-002/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "testedCommit": "02f04182ab1d9c1291ba0020d443090fa5535d49",
+        "ci": "not_triggered",
+        "ciChecks": [
+          "push at both commits",
+          "pull_request at published head"
+        ],
+        "localTests": {
+          "nodeVersion": "v26.14.0",
+          "exitCode": 0,
+          "passed": 19,
+          "failed": 0
+        },
+        "windows": {
+          "syntax": "passed",
+          "simulatedPreflightAndRegistration": "passed",
+          "exitCode": 0,
+          "authenticatedExecution": false
+        },
+        "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/20defaeaf8c6c1e0ecccb9807339709adfb5d3a0/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-EVIDENCE.md",
+        "checkpoint": "https://github.com/lordsaruman/tharis-doom-manager/blob/20defaeaf8c6c1e0ecccb9807339709adfb5d3a0/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-CHECKPOINT.md"
+      }
     }
   ],
   "protectedBranches": [
