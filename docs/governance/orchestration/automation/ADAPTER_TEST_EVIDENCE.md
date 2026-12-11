@@ -1,0 +1,2 @@
+# Adapter integration tests
+Node v22.16.0, node --test adapter.test.mjs: 4 passed, 0 failed, exit 0. Reconstructed source from remote adapter/executor/selector and ran with injected command runner. Temporary directory creation/removal real; gh and codex subprocesses simulated, neither binary present in test environment. No live dispatch. Windows script is preflight only, not tested on Windows. Queue disabled. Probe currently checks process exit only, not exact model response; strengthen before enabling.
