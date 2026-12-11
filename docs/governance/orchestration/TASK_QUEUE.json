@@ -267,9 +267,34 @@
         "Publish approved preview Pages and record checkpoint and CI; preserve main and Effekseer"
       ],
       "humanApprovalRequired": false
+    },
+    {
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "state": "claimed",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "base": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+      "scope": [
+        "Isolated Windows preflight and authenticated read-only queue validation",
+        "Sanitized evidence publication only"
+      ],
+      "criteria": [
+        "Independent ChatGPT review",
+        "No scheduler registration, model dispatch, credential changes, queue activation or costs"
+      ],
+      "automationApproved": false,
+      "humanApprovalRequired": true
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/01a262ee-e8a1-7d03-bf9f-f1965df669ae"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -399,6 +424,13 @@
       "decision": "technical_pass_pending_human",
       "report": "docs/governance/orchestration/AUTO-EXECUTOR-002-INDEPENDENT-REVIEW.md",
       "note": "19/19 actual Node tests rerun on seven verified git blobs. Windows simulation reported by Codex; no independent PowerShell or authenticated deployment; CI absent. Human activation approval required."
+    },
+    {
+      "event": "claim",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "agent": "codex",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0"
     }
   ],
   "protectedBranches": [
