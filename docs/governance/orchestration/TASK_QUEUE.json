@@ -1064,7 +1064,23 @@
       "requestBudget": 0,
       "executionApproved": false,
       "credentialUseApproved": false,
-      "costVerified": false
+      "costVerified": false,
+      "blocker": {
+        "status": "awaiting_verifiable_zero_additional_cost_and_execution_approval",
+        "source": "Codex manual preflight report, 2026-12-11",
+        "verified": {
+          "branchHead": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+          "baselineOfflineExecutions": 60,
+          "liveModuleRequestBudget": 0
+        },
+        "unverified": [
+          "Provider-enforced zero incremental charge for Codex execution",
+          "All participating services accounted for",
+          "Separate explicit execution approval"
+        ],
+        "decision": "No reservation, implementation, tests, credentials, CI or automation until prerequisites independently evidenced.",
+        "noChangesToAcceptedBaseline": true
+      }
     },
     {
       "id": "PE-ARENA-B06-2-001",
@@ -1991,6 +2007,16 @@
       "agent": "codex",
       "head": "263916559648193ff85e6d39b823990b3fecbc19",
       "note": "Busca local e anexos sem pacote. Reserva da branch disponível; será solicitada no início da publicação após o pacote estar acessível."
+    },
+    {
+      "event": "operational_preflight_blocked",
+      "id": "TRANSPORT-001-OPERATIONAL",
+      "agent": "chatgpt",
+      "date": "2026-12-11",
+      "reason": "Request budget zero does not prove zero additional cost of Codex and related services. Codex stopped before reserving or editing. No execution approval or verifiable cost gate.",
+      "state": "draft",
+      "originalTaskPreserved": true,
+      "automationEnabled": false
     }
   ],
   "protectedBranches": [
