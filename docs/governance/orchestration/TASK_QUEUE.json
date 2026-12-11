@@ -1296,7 +1296,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-002",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "reviewer": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -1401,6 +1401,12 @@
         },
         "scope": "B06.2 functional integration and publication",
         "note": "Revisão independente do commit de implementação e refinamento, do CSS e dos vínculos no controlador; logs confirmam regressões e deploy do SHA exato. Testes do navegador validam 13 arquivos pelo manifesto e interações. Capturas existentes não inspecionadas visualmente nesta revisão; homologação visual humana pendente. Não equivale a aceitação final."
+      },
+      "acceptance": {
+        "actor": "Thiago",
+        "date": "2026-12-11",
+        "type": "human_visual",
+        "commit": "d88f6796ba70c85d2feeff69762710ccc9c32f13"
       }
     },
     {
@@ -1423,6 +1429,12 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "PE-ARENA-B06-3-AUDIT",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve"
     }
   ],
   "audit": [
@@ -2538,6 +2550,20 @@
       "id": "CIN-02-BETA",
       "agent": "chatgpt",
       "head": "93db23980744740bdfec77f70c14f0fb3509bb2a"
+    },
+    {
+      "event": "human_acceptance",
+      "id": "PE-ARENA-B06-2-002",
+      "actor": "Thiago",
+      "date": "2026-12-11",
+      "head": "d88f6796ba70c85d2feeff69762710ccc9c32f13"
+    },
+    {
+      "event": "ERR-003",
+      "agent": "chatgpt",
+      "date": "2026-12-11",
+      "classification": "C",
+      "note": "Retomada após três respostas sem chamadas; leitura de controle retornou lista vazia, leituras reais de fila e checkpoint bem-sucedidas; causa não confirmada."
     }
   ],
   "protectedBranches": [
