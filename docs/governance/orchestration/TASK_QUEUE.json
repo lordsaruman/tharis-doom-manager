@@ -616,7 +616,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "accepted",
+      "state": "claimed",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -888,6 +888,13 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673"
+    },
+    {
+      "id": "TRANSPORT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/transport-pilot",
+      "owner": "codex/TRANSPORT-001/auth-offline-consolidation",
+      "head": "758a8ac292ae98c18d550306ea57544df88e3e8d"
     }
   ],
   "audit": [
@@ -1658,6 +1665,13 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673"
+    },
+    {
+      "event": "claim",
+      "id": "TRANSPORT-001",
+      "owner": "codex/TRANSPORT-001/auth-offline-consolidation",
+      "head": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+      "note": "Authorized offline AUTH consolidation. Prior offline homologation preserved; live use and costs remain blocked."
     }
   ],
   "protectedBranches": [
