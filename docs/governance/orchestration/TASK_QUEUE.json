@@ -285,7 +285,7 @@
     },
     {
       "id": "PE-ARENA-HAND-GLOW-001",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -350,6 +350,23 @@
             "browserFailed": 1,
             "observation": "Locator hover changed viewport coordinates; validate using direct mouse movement and stationary computed transform."
           }
+        ]
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "decision": "accepted_automated_pending_visual_homologation",
+        "commit": "780dc02d583db9af1a63036c8cf10cf14008592d",
+        "checks": [
+          "source code affordability predicate verified",
+          "CSS static glow reduced motion verified",
+          "Chromium coverage for supplies and turn changes verified",
+          "engine 61/61 successful on 48816070307",
+          "Chromium 24/24 successful on 48816070307",
+          "Pages deployment SHA verified in 48816070307 job logs"
+        ],
+        "limitations": [
+          "No independent live page HTTP or visual manual validation",
+          "No independent local test rerun"
         ]
       }
     },
@@ -940,6 +957,13 @@
           }
         ]
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "PE-ARENA-HAND-GLOW-001",
+      "reviewer": "chatgpt",
+      "decision": "accepted_automated_pending_visual_homologation",
+      "commit": "780dc02d583db9af1a63036c8cf10cf14008592d"
     }
   ],
   "protectedBranches": [
