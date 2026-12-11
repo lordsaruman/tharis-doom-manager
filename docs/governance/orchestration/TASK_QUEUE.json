@@ -584,7 +584,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -629,7 +629,7 @@
           "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.md",
           "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap",
           "checkpointCommit": "a5592bce3096f6d35ab8f8976ff8ed2c0a6ed994",
-          "review": "independent_offline_technical_accepted",
+          "review": "human_accepted_offline_only",
           "activationApproved": false,
           "parallelOffline": {
             "testedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
@@ -678,9 +678,9 @@
           "failed": 0,
           "exitCode": 0
         },
-        "humanHomologation": false,
+        "humanHomologation": true,
         "experimentalCorrection": {
-          "status": "offline_validated_integration_pending",
+          "status": "integrated_offline_homologated",
           "windows": {
             "node": "v26.14.0",
             "passed": 13,
@@ -721,11 +721,10 @@
             "independentRerun": false
           },
           "pending": [
-            "human homologation before activation",
-            "authenticated validation requires separate authorization and safeguards"
+            "authenticated validation and operational activation require separate authorization and safeguards"
           ],
           "activationApproved": false,
-          "humanHomologation": false,
+          "humanHomologation": true,
           "parallelOfflineVerified": {
             "reportedBy": "codex",
             "tapBlob": "0b5d136c691565ddb8d316c26f91f56cfd092fd6",
@@ -733,7 +732,8 @@
             "passed": 13,
             "failed": 0,
             "durationMs": 209.8873
-          }
+          },
+          "homologationScope": "offline technical integration only"
         }
       }
     },
@@ -1425,6 +1425,20 @@
       "reportCommit": "62d97460009bf9733196868c7a3f2b18a9e671c5",
       "humanHomologation": false,
       "activationApproved": false
+    },
+    {
+      "event": "human_homologation",
+      "id": "TRANSPORT-001",
+      "agent": "user",
+      "date": "2026-12-11",
+      "commit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+      "scope": "offline technical integration only",
+      "state": "accepted",
+      "activationApproved": false,
+      "automationEnabled": false,
+      "liveModuleRequestsAuthorized": false,
+      "additionalCostsAuthorized": false,
+      "codexAuthorized": false
     }
   ],
   "protectedBranches": [
