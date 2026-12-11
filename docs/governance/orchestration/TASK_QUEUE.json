@@ -797,6 +797,16 @@
       "decision": "technical_offline_accepted",
       "correction": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
       "note": "All four corrected Git blob SHA-256 match. Single EOF LF->CRLF independently reproduces original Windows hashes; 7/7 offline tests rerun, exit 0. No live network or activation; task remains review pending human homologation."
+    },
+    {
+      "event": "independent_review",
+      "id": "CIN-01",
+      "reviewer": "chatgpt",
+      "decision": "changes_required_before_integration",
+      "reviewId": 6301562973,
+      "pr": "https://github.com/lordsaruman/tharis-doom-investor-experience/pull/1",
+      "commit": "80227d7d0833e70c357dd8374f31c079458b150f",
+      "note": "Visual reconstruction from exact original confirms 4 anatomies and 12 distinct poses; cleaned sky shows cloud texture smoothing, joints need close-up checks. CI zero runs; Vercel status success but deployment bot says Ignored. Local recut13.zip available, not found in Codex checkout. Hold review/draft, no merge; require corrective evidence."
     }
   ],
   "protectedBranches": [
