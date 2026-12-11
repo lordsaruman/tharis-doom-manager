@@ -312,6 +312,16 @@
           "authenticatedLocalRead": false,
           "isolatedQueueConnectorBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec"
         }
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "decision": "partial_windows_validation_auth_required",
+        "report": "docs/governance/orchestration/AUTO-EXECUTOR-002-WINDOWS-AUTH-REVIEW.md",
+        "blockingRequirement": "interactive local gh auth login, verify authenticated CLI GET and rerun preflight",
+        "readOnlyConnectorVerified": true,
+        "localGhAuthenticated": false,
+        "activationApproved": false,
+        "expenseApproved": false
       }
     }
   ],
@@ -494,6 +504,13 @@
         "authenticatedLocalRead": false,
         "isolatedQueueConnectorBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec"
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "reviewer": "chatgpt",
+      "decision": "partial_windows_validation_auth_required",
+      "note": "Portable gh binary works but no local CLI login. No activation, scheduled task or expenses. User must authenticate interactively, then Codex can rerun read-only preflight."
     }
   ],
   "protectedBranches": [
