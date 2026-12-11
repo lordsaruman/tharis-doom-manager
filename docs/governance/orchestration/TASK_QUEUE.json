@@ -215,16 +215,17 @@
           "no model or public permission changes"
         ],
         "nextCheckpoints": [
-          "Review card_data for embedded full-image or data URL before classifying 14 as missing",
-          "Render small representative batch using existing Canvas renderer in isolated Chromium on Windows, compare to manually verified cards; ensure asset load and output integrity",
-          "Batch render all 47 and classify unrecoverable cases explicitly; do not fabricate art or publish incomplete cards",
-          "Validate scoped GitHub noninteractive write to isolated catalog ref using synthetic non-sensitive fixture, verify readback, no main or Arena edits",
-          "Only after both validations pass, publish approved-only catalog with atomic manifest/image reference and commit pin; then authorize Player Experience integration via existing task reservation"
+          "Independently decode and visually inspect 33 source-art outputs at intended publication dimensions; test original renderer parity",
+          "Inventory 14 missing art cases individually, verify files, alternate asset references, ready-mode complete image sources and user-supplied recovery; do not synthesize art or treat blank templates as complete",
+          "Prepare an approved-only manifest schema and validation offline, with per-card image status and no unsafe publication",
+          "Validate scheduled Windows identity separately with synthetic fixture and existing least-privilege permissions; only publish real catalog after gate"
         ],
         "limitations": [
           "Domestic Windows environment was inspected by Codex; independent local reproduction not performed",
           "GitHub projection commit alone does not attest to final image output or authenticated unattended publication"
-        ]
+        ],
+        "latestReview": "2026-12-11: synthetic noninteractive Windows CLI write/readback passed on isolated ref. 47 diagnostic Canvas WebPs 300x420 emitted, but 4 ready/no-art are uniform and 10 normal/no-art lack artwork. No independent decode, full resolution fidelity, or scheduled identity proven. Preserve blocked state. Separate available 33 imagery from blocked 14 and avoid any public catalog until publishing contract is safe.",
+        "verifiedSyntheticWriteCommit": "06d6e04a1904a93453ab198e765c345ac56c3ce8"
       }
     },
     {
@@ -1218,6 +1219,13 @@
       "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
       "report": "docs/governance/orchestration/CIN-01-TECHNICAL-VALIDATION.md",
       "note": "Reviewed GitHub report and canonic queue; 23 hashes and byte-identical manifest per Codex logs. Chrome retried successfully after initial EncodingError; recurrence unresolved. No CI for exact commit; no independent runner. recut13 remote artifact provenance unresolved, hash documentary only this run. User visual homologation stands; no merge or change to main/preview."
+    },
+    {
+      "event": "diagnostic_review",
+      "id": "PE-LIBRARY-SYNC-001",
+      "reviewer": "chatgpt",
+      "decision": "source_and_synthetic_write_passed_image_gate_blocked",
+      "evidenceCommit": "4dbfa65dcac9d2d00a9d541fd467eafc307e8fb2"
     }
   ],
   "protectedBranches": [
