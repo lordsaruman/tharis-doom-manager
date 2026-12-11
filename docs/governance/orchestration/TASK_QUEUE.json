@@ -1034,6 +1034,37 @@
         "pages": "success",
         "caveat": "No direct manual browser visual inspection; no human acceptance implied."
       }
+    },
+    {
+      "id": "TRANSPORT-001-OPERATIONAL",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/transport-pilot",
+      "base": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+      "state": "draft",
+      "agent": "codex",
+      "automationApproved": false,
+      "dependencies": [
+        "TRANSPORT-001"
+      ],
+      "scope": "OP-01 through OP-04 offline preparation and implementation only; manual handoff pending explicit execution and cost clearance",
+      "specification": {
+        "path": "docs/governance/orchestration/TRANSPORT-001-OPERATIONAL-PLAN.md",
+        "commit": "e61bc0cb7d7190c4a4fce2a426f084efd53b870f"
+      },
+      "criteria": [
+        "Before execution obtain explicit authorization and verifiable zero additional cost; otherwise remain draft. Verify HEAD and reserve via canonical CAS before edits.",
+        "Preserve 60 baseline offline test executions; verify archive SHA256 and required manifest entries; correct stale README.",
+        "Native Windows ACL and ancestor/descendant checks, disposable real junction, concurrent path changes and abrupt process regressions; preserve operational marker and existing data.",
+        "Design sanitized credential and permission evidence without creating, reading or using credentials; unknown remains blocking.",
+        "Document enforceable zero additional cost criteria; no paid fallback, model calls by module, real requests, CI dispatch or scheduler.",
+        "Deliver consolidated offline Windows package, manifest, TAP, native fixture and gate reports, residual risk register; independent review and human approval."
+      ],
+      "humanApprovalRequired": true,
+      "activationApproved": false,
+      "requestBudget": 0,
+      "executionApproved": false,
+      "credentialUseApproved": false,
+      "costVerified": false
     }
   ],
   "locks": [],
@@ -1919,6 +1950,13 @@
       "by": "Thiago",
       "state": "ready",
       "note": "Manual Codex handoff authorized for nine isolated stages. No integration, merge, deploy, automation or additional expenses. No reservation acquired or executor started by ChatGPT."
+    },
+    {
+      "event": "draft_task_registered",
+      "id": "TRANSPORT-001-OPERATIONAL",
+      "agent": "chatgpt",
+      "specificationCommit": "e61bc0cb7d7190c4a4fce2a426f084efd53b870f",
+      "note": "Manual handoff preparation only; no reservation, Codex execution, credentials, expenses, live requests or automation authorized."
     }
   ],
   "protectedBranches": [
