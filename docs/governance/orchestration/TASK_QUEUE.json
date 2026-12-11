@@ -1,11 +1,38 @@
 {
   "version": 1,
   "mode": "manual_pilot",
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "ORCH-PILOT-001",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-pilot",
+      "base": "65f33df1ec7a49a2d5ab2997322188fdc72fde00",
+      "dependencies": [],
+      "scope": [
+        "docs/governance/orchestration/PILOT_ACK.md"
+      ],
+      "criteria": [
+        "Read protocol and queue",
+        "Run node --test docs/governance/orchestration/queue.test.mjs",
+        "Record actual test output and commit in acknowledgment",
+        "Do not touch development branches"
+      ],
+      "humanApprovalRequired": false
+    }
+  ],
   "locks": [],
-  "audit": [],
+  "audit": [
+    {
+      "event": "pilot_prepared",
+      "id": "ORCH-PILOT-001",
+      "agent": "chatgpt"
+    }
+  ],
   "protectedBranches": [
     "main"
   ],
-  "automationEnabled": false
+  "automationEnabled": false,
+  "approvals": []
 }
