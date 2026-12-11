@@ -404,6 +404,33 @@
           "R02-05 independent runner outstanding"
         ],
         "integrationAuthorized": false
+      },
+      "correctionHandoff": {
+        "authorizedBy": "Thiago",
+        "date": "2026-12-11",
+        "executor": "codex",
+        "mode": "manual",
+        "status": "awaiting_manual_executor_and_cost_gate",
+        "branch": "codex/cin-02-water-review",
+        "base": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+        "scope": [
+          "R02-01 compose reconstructed patches in normal mode and test residual static water",
+          "R02-02 preserve fractional alpha and protected pixels; test edges and occlusions",
+          "R02-03 localized mist outside water mask with explicit permitted mask and occlusion",
+          "R02-04 isolated background comparisons for all six regions at 100/200/400 percent",
+          "R02-05 independent replay only in verified zero-additional-cost environment"
+        ],
+        "criteria": [
+          "Reconcile local work and verify HEAD; claim exclusive reservation via CAS before edits",
+          "Preserve original source hash, deterministic loop, manifest, browser and existing regression tests; report actual exits and hashes",
+          "Publish only isolated evidence and release reservation after execution; return to review for independent review"
+        ],
+        "restrictions": [
+          "No integration, merge, deploy, automation or additional expenses",
+          "Preserve main, CIN-01, Effekseer and parallel work",
+          "Do not start model or runner until zero additional cost verified"
+        ],
+        "executionStarted": false
       }
     },
     {
