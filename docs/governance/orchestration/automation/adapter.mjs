@@ -1,0 +1,19 @@
+import {execFileSync} from 'node:child_process';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {tick} from './executor.mjs';
+const repo='lordsaruman/tharis-doom-manager', branch='governance/automation-pilot', queueBranch='governance/automation-queue';
+const path='docs/governance/orchestration/automation/PILOT_QUEUE.json';
+const api='repos/'+repo+'/contents/'+path;
+export function adapter(exec=execFileSync){
+ const call=(cmd,args,opts={})=>exec(cmd,args,{encoding:'utf8',timeout:120000,maxBuffer:1048576,windowsHide:true,...opts});
+ const gh=(args,opts)=>call('gh',['api',...args],opts);
+ return {
+ async read(){const f=JSON.parse(gh([api+'?ref='+queueBranch]));const head=JSON.parse(gh(['repos/'+repo+'/git/ref/heads/'+branch]));return {sha:f.sha,queue:JSON.parse(Buffer.from(f.content,'base64').toString('utf8')),heads:{[repo+'@'+branch]:head.object.sha}}},
+ async cas(sha,queue){try{gh(['--method','PUT',api,'--input','-'],{input:JSON.stringify({sha,branch:queueBranch,message:'Pilot queue transition',content:Buffer.from(JSON.stringify(queue,null,2)+'\n').toString('base64')})});return true}catch(e){if(/HTTP 409/.test(String(e.stderr)))return false;throw e}},
+ async runProbe(){const cwd=mkdtempSync(join(tmpdir(),'tharis-probe-'));try{call('codex',['exec','--sandbox','read-only','--skip-git-repo-check','Respond only with THARIS_PROBE_OK. Do not read files, use tools or modify anything.'],{cwd,stdio:['ignore','pipe','pipe']});return {exitCode:0,kind:'codex-read-only-probe'}}catch{return {exitCode:1,kind:'codex-read-only-probe'}}finally{rmSync(cwd,{recursive:true,force:true})}}
+ };
+}
+export async function poll(io,{once=true,interval=60000}={}){do{const status=await tick(io);if(once||status==='blocked'||status==='conflict-after-run')return status;await new Promise(r=>setTimeout(r,interval))}while(true)}
+if(process.argv.includes('--run-pilot'))poll(adapter(),{once:!process.argv.includes('--watch')}).then(console.log).catch(e=>{console.error('Pilot stopped:',e.message);process.exitCode=1});
