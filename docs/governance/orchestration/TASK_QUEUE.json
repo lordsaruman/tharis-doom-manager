@@ -1227,7 +1227,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-002",
-      "state": "ready",
+      "state": "blocked",
       "agent": "codex",
       "reviewer": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -1251,7 +1251,21 @@
         "Atualizar checkpoint e fila, liberar reserva, encaminhar revisão independente e homologação visual humana."
       ],
       "executionApproved": false,
-      "note": "Preparação autorizada; Codex não acionado. Aguardar autorização explícita de execução, conferir HEAD e adquirir reserva CAS antes de editar. O ID 002 é o sucessor funcional do ID 001 citado na especificação; não reabrir 001."
+      "note": "Autorização condicional registrada. Não executar nem reservar até comprovar condição financeira.",
+      "costVerified": false,
+      "conditionalAuthorization": {
+        "granted": true,
+        "actor": "Thiago",
+        "date": "2026-12-11",
+        "mode": "manual Codex",
+        "scope": [
+          "implementation",
+          "tests",
+          "Beta publication"
+        ],
+        "condition": "Ausência comprovada de despesas adicionais"
+      },
+      "blocker": "Custo adicional zero para Codex, CI e Beta ainda não comprovado."
     }
   ],
   "locks": [],
@@ -2262,6 +2276,17 @@
       "state": "ready",
       "executionApproved": false,
       "note": "Dependência accepted; especificação e checkpoint consultados; sem reserva ou acionamento Codex."
+    },
+    {
+      "id": "PE-ARENA-B06-2-002",
+      "event": "conditional_authorization",
+      "actor": "Thiago",
+      "recordedBy": "chatgpt",
+      "date": "2026-12-11",
+      "condition": "zero additional cost",
+      "costVerified": false,
+      "executionApproved": false,
+      "state": "blocked"
     }
   ],
   "protectedBranches": [
