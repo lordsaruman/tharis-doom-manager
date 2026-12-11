@@ -181,7 +181,7 @@
     },
     {
       "id": "AUTO-EXECUTOR-002",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
@@ -225,7 +225,14 @@
       "humanApprovalRequired": false
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "id": "AUTO-EXECUTOR-002",
+      "owner": "codex/AUTO-EXECUTOR-002/01a262ee-e8a1-7d03-bf9f-f1965df669ae"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -309,6 +316,13 @@
       "id": "PE-ARENA-HAND-GLOW-001",
       "agent": "chatgpt",
       "note": "User requested hand affordability glow; no gameplay rules changed."
+    },
+    {
+      "event": "claim",
+      "id": "AUTO-EXECUTOR-002",
+      "agent": "codex",
+      "owner": "codex/AUTO-EXECUTOR-002/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "c6a4d0a912242e3a8e906c89fbdfaddaa7741aa4"
     }
   ],
   "protectedBranches": [
