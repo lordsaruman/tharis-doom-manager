@@ -339,7 +339,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -363,6 +363,14 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
       "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
+    },
+    {
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/transport-pilot",
+      "owner": "codex/TRANSPORT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5"
     }
   ],
   "audit": [
@@ -633,6 +641,13 @@
       "agent": "chatgpt",
       "blockedSibling": "PE-LIBRARY-SYNC-001",
       "note": "Visual glow relies solely on existing Arena supplies and cost; source authentication remains unresolved. Respect exclusive branch reservation."
+    },
+    {
+      "event": "claim",
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "owner": "codex/TRANSPORT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5"
     }
   ],
   "protectedBranches": [
