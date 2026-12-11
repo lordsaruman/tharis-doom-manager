@@ -1084,7 +1084,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-001",
-      "state": "blocked",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -1099,7 +1099,6 @@
         "Verificar arquivos publicados por leitura no commit",
         "Registrar evidências e liberar reserva"
       ],
-      "blocker": "Tharis-B06.2-assets.zip não localizado nos anexos do chat nem nas buscas locais. A especificação também não está no destino remoto.",
       "evidence": {
         "checkedBranchHead": "263916559648193ff85e6d39b823990b3fecbc19",
         "arenaCheckpoint": "docs/player-experience/arena/CONTINUITY.md",
@@ -1118,6 +1117,14 @@
       "head": "d802c1600a2d188b309429c0ee60aa24296d41cf",
       "agent": "codex",
       "owner": "codex/CIN-02/water-review"
+    },
+    {
+      "id": "PE-ARENA-B06-2-001",
+      "agent": "codex",
+      "owner": "codex/b06-2-assets",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "263916559648193ff85e6d39b823990b3fecbc19"
     }
   ],
   "audit": [
@@ -2032,6 +2039,16 @@
       "event": "claim",
       "owner": "codex/CIN-02/water-review",
       "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-B06-2-001",
+      "agent": "codex",
+      "owner": "codex/b06-2-assets",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "263916559648193ff85e6d39b823990b3fecbc19",
+      "note": "Pacote original localizado no caminho informado."
     }
   ],
   "protectedBranches": [
