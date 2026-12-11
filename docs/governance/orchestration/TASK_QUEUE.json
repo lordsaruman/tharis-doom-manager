@@ -270,7 +270,7 @@
     },
     {
       "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
@@ -286,53 +286,31 @@
       "automationApproved": false,
       "humanApprovalRequired": true,
       "evidence": {
-        "commit": "ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc",
+        "commit": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
         "testedCommit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
         "ci": "not_triggered",
+        "validation": "authenticated_preflight_passed",
+        "ghVersion": "2.106.1",
+        "ghAuthExit": 0,
+        "installerExit": 0,
         "nodePassed": 19,
-        "windowsSimulation": "passed",
-        "installerExit": 1,
-        "codexLoginExit": 0,
-        "authenticatedConnectorRead": true,
-        "authenticatedLocalRead": false,
-        "validation": "partial",
-        "blocker": "Official portable gh resolved via Node. gh auth status reports no existing GitHub login.",
-        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md",
-        "retry": {
-          "checkpoint": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
-          "freeGiB": 2.31,
-          "portableCli": "2.107.0",
-          "archiveBytes": 15381716,
-          "sha256Verified": true,
-          "nodeGhVersionExit": 0,
-          "ghAuthExit": 1,
-          "ghReportedNoLogin": true,
-          "installerExit": 1,
-          "installerError": "GitHub authentication required",
-          "authenticatedLocalRead": false,
-          "isolatedQueueConnectorBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec"
-        }
+        "nodeFailed": 0,
+        "nodeSkipped": 0,
+        "windowsSimulation": "passed_previously",
+        "authenticatedLocalRead": true,
+        "isolatedQueueBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec",
+        "isolatedQueueEnabled": false,
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/e6e1817ff866d68ea4504002466ee647bcb2f9bf/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-AUTH-EVIDENCE.md",
+        "previousReport": "https://github.com/lordsaruman/tharis-doom-manager/blob/ef6c115b7a8dea0aaa7e9c6a4c86289d041338bc/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-VALIDATION.md"
       },
       "review": {
         "reviewer": "chatgpt",
-        "decision": "partial_windows_validation_auth_required",
-        "report": "docs/governance/orchestration/AUTO-EXECUTOR-002-WINDOWS-AUTH-REVIEW.md",
-        "blockingRequirement": "interactive local gh auth login, verify authenticated CLI GET and rerun preflight",
-        "readOnlyConnectorVerified": true,
-        "localGhAuthenticated": false,
-        "activationApproved": false,
-        "expenseApproved": false
+        "status": "requested",
+        "previousDecision": "partial_windows_validation_auth_required"
       }
     }
   ],
-  "locks": [
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/automation-pilot",
-      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
-      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/authenticated-resume-2026-12-11"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -526,6 +504,31 @@
       "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/authenticated-resume-2026-12-11",
       "head": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
       "note": "Resume remaining authenticated checks only"
+    },
+    {
+      "event": "review",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/authenticated-resume-2026-12-11",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
+        "testedCommit": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "ci": "not_triggered",
+        "validation": "authenticated_preflight_passed",
+        "ghVersion": "2.106.1",
+        "ghAuthExit": 0,
+        "installerExit": 0,
+        "nodePassed": 19,
+        "nodeFailed": 0,
+        "nodeSkipped": 0,
+        "windowsSimulation": "passed_previously",
+        "authenticatedLocalRead": true,
+        "isolatedQueueBlob": "d824baab4b85677e0f83270c0e96f29c65ce17ec",
+        "isolatedQueueEnabled": false,
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/e6e1817ff866d68ea4504002466ee647bcb2f9bf/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-AUTH-EVIDENCE.md"
+      }
     }
   ],
   "protectedBranches": [
