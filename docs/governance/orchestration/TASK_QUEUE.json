@@ -391,7 +391,7 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "decision": "tests_passed_evidence_correction_required",
+        "decision": "technical_offline_accepted",
         "independentlyRerun": true,
         "tests": {
           "nodeVersion": "v22.16.0",
@@ -402,14 +402,23 @@
           "durationMs": 227.132622,
           "gitBlobHashesMatched": 4
         },
-        "evidenceIntegrity": "sha256_mismatch_all_four_files",
+        "evidenceIntegrity": "sha256_all_four_matched",
         "ci": "not_triggered",
         "activationApproved": false,
         "report": "docs/governance/orchestration/TRANSPORT-001-INDEPENDENT-REVIEW.md",
         "reviewedImplementation": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
         "reviewedEvidence": "68fc4e79512046707dce5895e10121b4fe4410a2",
-        "status": "recheck_requested",
-        "evidenceCorrection": "38103dc43458d98eeb6a4f97a4f8117052d24d8f"
+        "status": "complete",
+        "evidenceCorrection": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+        "correctedEvidence": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+        "rootCause": "single terminal CRLF in Windows worktree vs LF in committed Git blobs, independently reproduced for all four sources",
+        "independentRerunAfterCorrection": {
+          "nodeVersion": "v22.16.0",
+          "passed": 7,
+          "failed": 0,
+          "exitCode": 0
+        },
+        "humanHomologation": false
       }
     }
   ],
@@ -780,6 +789,14 @@
         "originalTapPreserved": true,
         "ci": "not_triggered"
       }
+    },
+    {
+      "event": "independent_review_closed",
+      "id": "TRANSPORT-001",
+      "reviewer": "chatgpt",
+      "decision": "technical_offline_accepted",
+      "correction": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+      "note": "All four corrected Git blob SHA-256 match. Single EOF LF->CRLF independently reproduces original Windows hashes; 7/7 offline tests rerun, exit 0. No live network or activation; task remains review pending human homologation."
     }
   ],
   "protectedBranches": [
