@@ -34,7 +34,10 @@ export function validateSnapshot(queue) {
  for (const lock of queue.locks) {
   if (!record(lock) || !matches(lock.id, taskId) || !matches(lock.repo, repoName) ||
       !matches(lock.branch, branchName) || targets.has(JSON.stringify([lock.repo, lock.branch])) ||
-      !tasks.some(task => identity(task) === identity(lock) && ['claimed', 'blocked'].includes(task.state))) {
+      !queue.tasks.some(task => task.id === lock.id && task.repo === lock.repo &&
+       ((task.branch === lock.branch && ['claimed', 'blocked', 'review'].includes(task.state)) ||
+        (task.state === 'review' && task.evidence?.branch === lock.branch &&
+         matches(task.evidence?.commit, commitSha))))) {
    throw new Error('Invalid queue reservation');
   }
   targets.add(JSON.stringify([lock.repo, lock.branch]));
