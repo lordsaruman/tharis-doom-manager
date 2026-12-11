@@ -429,6 +429,14 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
+    },
+    {
+      "id": "CIN-01",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/cin-01-dragon-review",
+      "head": "80227d7d0833e70c357dd8374f31c079458b150f",
+      "owner": "codex/CIN-01/revision-1"
     }
   ],
   "audit": [
@@ -807,6 +815,15 @@
       "pr": "https://github.com/lordsaruman/tharis-doom-investor-experience/pull/1",
       "commit": "80227d7d0833e70c357dd8374f31c079458b150f",
       "note": "Visual reconstruction from exact original confirms 4 anatomies and 12 distinct poses; cleaned sky shows cloud texture smoothing, joints need close-up checks. CI zero runs; Vercel status success but deployment bot says Ignored. Local recut13.zip available, not found in Codex checkout. Hold review/draft, no merge; require corrective evidence."
+    },
+    {
+      "event": "claim",
+      "id": "CIN-01",
+      "agent": "codex",
+      "branch": "codex/cin-01-dragon-review",
+      "head": "80227d7d0833e70c357dd8374f31c079458b150f",
+      "owner": "codex/CIN-01/revision-1",
+      "note": "Corrective draft revision; task stays in review"
     }
   ],
   "protectedBranches": [
