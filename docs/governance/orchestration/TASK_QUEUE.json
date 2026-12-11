@@ -1197,6 +1197,34 @@
         "scope": "Publicação de assets e especificação somente",
         "note": "Manifesto, árvore Git e checkpoint conferidos; homologação artística anterior e encerramento condicional autorizado pelo usuário. Integração funcional não iniciada."
       }
+    },
+    {
+      "id": "PE-ARENA-B06-2-002",
+      "state": "ready",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "dependencies": [
+        "PE-ARENA-B06-2-001"
+      ],
+      "specification": "docs/player-experience/arena/B06.2-SPECIFICATION.md",
+      "scope": [
+        "Integrar os 13 PNGs homologados de assets/arena/b06-2/ conforme especificação publicada: suprimentos, rodada, turno, tutorial e oito estandartes.",
+        "Reutilizar estado, handlers e guardas existentes; CSS escopado; preservar cenário original, geometria, mãos, hitboxes, brilho, flutuação, inspeção 350 ms, seleção e alvos.",
+        "Sem alteração de regras, motor, IA, catálogo, main, Effekseer, automação ou despesas adicionais."
+      ],
+      "criteria": [
+        "Validar SHA-256, transparência, carregamento e mapeamento dos oito IDs reais de facção.",
+        "Suprimentos, rodada, turno e tutorial refletem estado real; sem números fixos não previstos nas regras.",
+        "Estandarte do jogador reutiliza passar turno com guardas, teclado, toque, foco e prevenção de clique duplo; adversário não interativo. Bloquear se cenário original impedir substituição sem duplicação.",
+        "Capturas 1697x864, 1366x768, 1920x1080 e móvel; reduced motion; sem novos cortes, sobreposição ou distorção.",
+        "Preservar baseline 61 motor e 27 Chromium, adicionar regressões, registrar logs e capturas; publicação Beta somente após autorização aplicável.",
+        "Atualizar checkpoint e fila, liberar reserva, encaminhar revisão independente e homologação visual humana."
+      ],
+      "executionApproved": false,
+      "note": "Preparação autorizada; Codex não acionado. Aguardar autorização explícita de execução, conferir HEAD e adquirir reserva CAS antes de editar. O ID 002 é o sucessor funcional do ID 001 citado na especificação; não reabrir 001."
     }
   ],
   "locks": [],
@@ -2197,6 +2225,16 @@
       "actor": "chatgpt",
       "authorization": "Usuário autorizou encerramento condicionado à aprovação dos workflows; artes previamente homologadas.",
       "scope": "asset publication only"
+    },
+    {
+      "id": "PE-ARENA-B06-2-002",
+      "event": "prepare",
+      "actor": "chatgpt",
+      "date": "2026-12-11",
+      "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "state": "ready",
+      "executionApproved": false,
+      "note": "Dependência accepted; especificação e checkpoint consultados; sem reserva ou acionamento Codex."
     }
   ],
   "protectedBranches": [
