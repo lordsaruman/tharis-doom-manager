@@ -526,7 +526,8 @@
         "limitations": [
           "No independent live page HTTP or visual manual validation",
           "No independent local test rerun"
-        ]
+        ],
+        "visualHomologation": "rejected: user reports glow visible only on hovered card; correction PE-ARENA-HAND-GLOW-002"
       }
     },
     {
@@ -683,6 +684,25 @@
           "activationApproved": false
         }
       }
+    },
+    {
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "780dc02d583db9af1a63036c8cf10cf14008592d",
+      "dependencies": [],
+      "scope": [
+        "Correct user-reported visual defect: affordable cards must visibly glow in resting fanned hand without hover, focus or selection; preserve glow when elevated and on return",
+        "Investigate clipping, overlap, stacking, animation and CSS filter composition; preserve stationary hitbox and existing hand geometry"
+      ],
+      "criteria": [
+        "Real Chromium screenshots with pointer outside hand at 3 supplies, affordable cost 2 and 3 and unaffordable cost 4+, compare visible exposed card edges; verify hover and mouse leave, spending, enemy turn, reduced motion",
+        "Do not rely solely on data-affordable or computed CSS; validate visible pixels and preserve existing regressions",
+        "Reserve branch, test, publish Pages, record evidence; manual visual acceptance pending"
+      ],
+      "humanApprovalRequired": false
     }
   ],
   "locks": [],
@@ -1290,6 +1310,12 @@
         "review": "pending_independent_review",
         "activationApproved": false
       }
+    },
+    {
+      "event": "visual_defect_reported",
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "agent": "chatgpt",
+      "note": "User screenshot at 3/3 supplies shows hovered card glow but resting affordable cards lack visible glow. Cause not confirmed."
     }
   ],
   "protectedBranches": [
