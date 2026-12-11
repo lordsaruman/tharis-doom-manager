@@ -4,7 +4,7 @@
   "tasks": [
     {
       "id": "ORCH-PILOT-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-pilot",
@@ -19,17 +19,21 @@
         "Record actual test output and commit in acknowledgment",
         "Do not touch development branches"
       ],
-      "humanApprovalRequired": false
+      "humanApprovalRequired": false,
+      "evidence": {
+        "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
+        "ci": "not_triggered",
+        "localTest": {
+          "command": "node --test docs/governance/orchestration/queue.test.mjs",
+          "exitCode": 0,
+          "passed": 2,
+          "failed": 0
+        },
+        "acknowledgment": "https://github.com/lordsaruman/tharis-doom-manager/blob/95ead64797318cd2f541cef14cb1761d993f4249/docs/governance/orchestration/PILOT_ACK.md"
+      }
     }
   ],
-  "locks": [
-    {
-      "id": "ORCH-PILOT-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-pilot"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -41,6 +45,22 @@
       "id": "ORCH-PILOT-001",
       "agent": "codex",
       "head": "65f33df1ec7a49a2d5ab2997322188fdc72fde00"
+    },
+    {
+      "event": "review",
+      "id": "ORCH-PILOT-001",
+      "agent": "codex",
+      "evidence": {
+        "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
+        "ci": "not_triggered",
+        "localTest": {
+          "command": "node --test docs/governance/orchestration/queue.test.mjs",
+          "exitCode": 0,
+          "passed": 2,
+          "failed": 0
+        },
+        "acknowledgment": "https://github.com/lordsaruman/tharis-doom-manager/blob/95ead64797318cd2f541cef14cb1761d993f4249/docs/governance/orchestration/PILOT_ACK.md"
+      }
     }
   ],
   "protectedBranches": [
