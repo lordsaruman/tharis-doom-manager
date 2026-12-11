@@ -356,7 +356,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -369,19 +369,25 @@
         "Publish actual TAP and hashes; no scheduler, no live model or network test",
         "Independent ChatGPT review; preserve blocked probe and existing reservations"
       ],
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "evidence": {
+        "commit": "68fc4e79512046707dce5895e10121b4fe4410a2",
+        "testedCommit": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
+        "ci": "not_triggered",
+        "nodeVersion": "v26.14.0",
+        "passed": 7,
+        "failed": 0,
+        "exitCode": 0,
+        "fixtureOnly": true,
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/68fc4e79512046707dce5895e10121b4fe4410a2/docs/governance/orchestration/transport/EVIDENCE.md"
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "status": "requested"
+      }
     }
   ],
-  "locks": [
-    {
-      "id": "TRANSPORT-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/transport-pilot",
-      "owner": "codex/TRANSPORT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
-      "head": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -680,6 +686,25 @@
           "node": "v26.14.0"
         },
         "pending": "Independent visual review of sky reconstruction and articulations before integration"
+      }
+    },
+    {
+      "event": "review",
+      "id": "TRANSPORT-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/TRANSPORT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "68fc4e79512046707dce5895e10121b4fe4410a2",
+        "testedCommit": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
+        "ci": "not_triggered",
+        "nodeVersion": "v26.14.0",
+        "passed": 7,
+        "failed": 0,
+        "exitCode": 0,
+        "fixtureOnly": true,
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/68fc4e79512046707dce5895e10121b4fe4410a2/docs/governance/orchestration/transport/EVIDENCE.md"
       }
     }
   ],
