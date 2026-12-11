@@ -1145,19 +1145,26 @@
       "credentialUseApproved": false,
       "costVerified": false,
       "blocker": {
-        "status": "conditional_authorization_granted_cost_gate_pending",
-        "source": "Codex manual preflight report, 2026-12-11",
+        "status": "manual_codex_preflight_stopped_cost_gate_unverified",
+        "source": "Codex session preflight report supplied by user, 2026-12-11",
         "verified": {
           "branchHead": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
           "baselineOfflineExecutions": 60,
-          "liveModuleRequestBudget": 0
+          "liveModuleRequestBudget": 0,
+          "userReportedChatGPTPlus": true,
+          "userReportedIncludedUsageFiveHourPct": 3,
+          "userReportedIncludedUsageWeeklyPct": 23,
+          "userReportedCreditsRemaining": 0,
+          "userReportedNoReservationNoImplementationNoTests": true
         },
         "unverified": [
-          "Effective session authentication independently verified",
-          "Enforceable zero additional cost across participating services"
+          "Current auto-recharge state; disabled only at prior screenshot time",
+          "Enforceable no-overage stop for active Codex turn after included quota",
+          "Billing coverage for all involved services"
         ],
-        "decision": "Manual execution conditionally authorized; remain draft until existing cost gate satisfied; stop on uncertainty or exhaustion. No paid fallback.",
-        "noChangesToAcceptedBaseline": true
+        "decision": "Remain draft with conditional approval and costVerified false. No branch reservation, implementation, CI, model invocation, real module requests, credentials, automation, or expenses. No additional authorization implied.",
+        "noChangesToAcceptedBaseline": true,
+        "note": "User-reported official Codex usage guidance permits active turn to continue after hitting limit; no enforced hard stop proven."
       },
       "executionApprovalScope": "conditional manual Codex within existing included allowance only; no additional expenses",
       "financialAudit": {
@@ -2315,6 +2322,22 @@
       "costVerified": false,
       "executionApproved": true,
       "state": "draft",
+      "automationEnabled": false
+    },
+    {
+      "event": "manual_codex_preflight_stopped",
+      "id": "TRANSPORT-001-OPERATIONAL",
+      "recordedBy": "chatgpt",
+      "date": "2026-12-11",
+      "source": "user-supplied Codex preflight report",
+      "state": "draft",
+      "executionApproved": true,
+      "costVerified": false,
+      "fiveHourConsumedPct": 3,
+      "weeklyConsumedPct": 23,
+      "creditsRemaining": 0,
+      "reservationCreated": false,
+      "testsExecuted": false,
       "automationEnabled": false
     }
   ],
