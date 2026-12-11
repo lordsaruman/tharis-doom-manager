@@ -544,6 +544,14 @@
       "reviewer": "chatgpt",
       "decision": "authenticated_read_only_preflight_passed_pending_human",
       "note": "2026-12-11: inspected authenticated Windows report and independently matched isolated queue blob. No live model dispatch, scheduler or costs authorized. Both queues disabled."
+    },
+    {
+      "event": "pilot_blocked_billing_safeguard",
+      "id": "AUTO-PROBE-001",
+      "agent": "chatgpt",
+      "isolatedQueueBranch": "governance/automation-queue",
+      "source": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
+      "note": "2026-12-11: User stopped before model call. A ChatGPT login is not a hard guarantee against paid credit consumption. Isolated task set blocked; no authorization for paid credits, no execution. Both queues remain disabled."
     }
   ],
   "protectedBranches": [
