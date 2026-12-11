@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: same-branch review reservation is valid; alternate review requires a commit SHA
+ok 1 - same-branch review reservation is valid; alternate review requires a commit SHA
+  ---
+  duration_ms: 1.0081
+  type: 'test'
+  ...
+# Subtest: review accepts an explicit alternate branch with valid evidence
+ok 2 - review accepts an explicit alternate branch with valid evidence
+  ---
+  duration_ms: 0.4191
+  type: 'test'
+  ...
+# Subtest: an unrelated branch or a non-review alternate reservation is rejected
+ok 3 - an unrelated branch or a non-review alternate reservation is rejected
+  ---
+  duration_ms: 0.1151
+  type: 'test'
+  ...
+# Subtest: an alternate review reservation for another repository is rejected
+ok 4 - an alternate review reservation for another repository is rejected
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: two individually valid reservations for the same target are rejected
+ok 5 - two individually valid reservations for the same target are rejected
+  ---
+  duration_ms: 0.1013
+  type: 'test'
+  ...
+# Subtest: offline local sync accepts review reservations and deduplicates on restart
+ok 6 - offline local sync accepts review reservations and deduplicates on restart
+  ---
+  duration_ms: 20.9389
+  type: 'test'
+  ...
+# Subtest: fixture-only end to end: changes, unchanged, evidence updates, dedup and restart
+ok 7 - fixture-only end to end: changes, unchanged, evidence updates, dedup and restart
+  ---
+  duration_ms: 49.7562
+  type: 'test'
+  ...
+# Subtest: exclusive writer and stale lock are respected
+ok 8 - exclusive writer and stale lock are respected
+  ---
+  duration_ms: 16.1327
+  type: 'test'
+  ...
+# Subtest: malformed snapshot, read failure and evidence mismatch preserve the snapshot
+ok 9 - malformed snapshot, read failure and evidence mismatch preserve the snapshot
+  ---
+  duration_ms: 17.9367
+  type: 'test'
+  ...
+# Subtest: failed state replacement preserves prior snapshot and outbox replays after interruption
+ok 10 - failed state replacement preserves prior snapshot and outbox replays after interruption
+  ---
+  duration_ms: 31.9449
+  type: 'test'
+  ...
+# Subtest: forbidden destinations, methods and evidence references never reach the sender
+ok 11 - forbidden destinations, methods and evidence references never reach the sender
+  ---
+  duration_ms: 0.3146
+  type: 'test'
+  ...
+# Subtest: redirect and response size limit fail closed
+ok 12 - redirect and response size limit fail closed
+  ---
+  duration_ms: 0.3858
+  type: 'test'
+  ...
+# Subtest: production modules have only allowlisted static dependencies and no execution hooks
+ok 13 - production modules have only allowlisted static dependencies and no execution hooks
+  ---
+  duration_ms: 1.0146
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 209.8873
