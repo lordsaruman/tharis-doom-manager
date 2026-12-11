@@ -505,7 +505,16 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "CIN-01",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/cin-01-dragon-review",
+      "head": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+      "owner": "codex/CIN-01/validation-d0b067c"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1001,6 +1010,14 @@
       "event": "recut13_independent_check",
       "id": "CIN-01",
       "note": "ZIP hash matches second review; extracted to temporary directory and ran test.py successfully. Historical remote provenance not established. Node dependencies pngjs/gifenc/playwright absent in independent container; exact generator and browser validation pending. No merge."
+    },
+    {
+      "event": "claim",
+      "id": "CIN-01",
+      "agent": "codex",
+      "head": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+      "owner": "codex/CIN-01/validation-d0b067c",
+      "note": "Isolated technical validation, no paid runs or merge"
     }
   ],
   "protectedBranches": [
