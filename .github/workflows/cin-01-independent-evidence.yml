@@ -1,0 +1,62 @@
+name: CIN-01 independent evidence
+on:
+  push:
+    branches: [governance/cin-01-independent-evidence]
+    paths: [.github/workflows/cin-01-independent-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: lordsaruman/tharis-doom-investor-experience
+          ref: d0b067c4f4a5803afb49fec5fa6425f07cee919a
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+      - name: Verify original and regenerated artifact hashes
+        run: |
+          test "$(git rev-parse HEAD)" = d0b067c4f4a5803afb49fec5fa6425f07cee919a
+          git rev-parse HEAD
+          node --version
+          npm install --no-audit --no-fund --no-save --no-package-lock pngjs@7.0.0 gifenc@1.0.3 playwright@1.66.0
+          cd docs/home-cinema/cin-01/evidence
+          sha256sum manifest.json > /tmp/cin-manifest.sha
+          node -e 'for(const [n,h] of Object.entries(require("./manifest.json").files)) console.log(h+"  "+n)' > /tmp/cin-files.sha
+          test "$(wc -l < /tmp/cin-files.sha)" = 23
+          sha256sum -c /tmp/cin-files.sha
+          cd ../../../..
+          node docs/home-cinema/cin-01/build.cjs
+          cd docs/home-cinema/cin-01/evidence
+          sha256sum -c /tmp/cin-manifest.sha
+          cat /tmp/cin-manifest.sha /tmp/cin-files.sha
+          sha256sum -c /tmp/cin-files.sha
+      - name: Run Chromium suites and record decode errors
+        run: |
+          npx playwright install --with-deps chromium
+          mkdir -p home-results
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/cin-http.log 2>&1 &
+          trap 'kill $! || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/docs/home-cinema/cin-01/evidence/frame-01.png -o /tmp/cin-frame.png
+          sha256sum /tmp/cin-frame.png
+          echo 'Historical Windows first attempt: EncodingError: The source image cannot be decoded. Retry passed.'
+          set +e
+          node docs/home-cinema/cin-01/browser-test.cjs 2>&1 | tee /tmp/cin-prototype.log
+          first=${PIPESTATUS[0]}
+          echo "prototype_first=$first"
+          retry=0
+          if [ "$first" -ne 0 ]; then
+            node docs/home-cinema/cin-01/browser-test.cjs 2>&1 | tee /tmp/cin-prototype-retry.log
+            retry=${PIPESTATUS[0]}
+            echo "prototype_retry=$retry"
+          fi
+          grep -n 'EncodingError' /tmp/cin-prototype*.log || true
+          node docs/home-cinema/browser-test.cjs
+          legacy=$?
+          echo "legacy_exit=$legacy"
+          test "$retry" -eq 0 && test "$legacy" -eq 0
