@@ -60,7 +60,7 @@
     },
     {
       "id": "PE-LIBRARY-SYNC-001",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -88,6 +88,21 @@
         "by": "Thiago",
         "status": "approved",
         "scope": "all approved creatures with image and valid basic attributes; ignore special mechanics temporarily in Arena only"
+      },
+      "blocker": "A biblioteca vigente documentada está no host doméstico. Conexão TCP a 127.0.0.1:8080 falhou neste ambiente. Falta comprovar uma fonte vigente autorizada para o Player Experience, com projeção de cartas aprovadas e acesso às imagens completas.",
+      "evidence": {
+        "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "domesticSnapshotBlob": "ca00f43c33dd748efa98c876dfe0718939460541",
+        "cloudApprovedIdsMatchingHistoricalDomesticSnapshot": 47,
+        "cloudLiveParity": "unverified",
+        "cloudAccess": "Authenticated SELECT, private card-image bucket, no approved-only public projection identified",
+        "existingPagesRun": 48691042927,
+        "existingPagesRunConclusion": "success",
+        "existingPagesCommit": "4c672d49a6512add7ed66fff799e75e15e9c8891",
+        "livePagesVerification": "URL inaccessible through web tool",
+        "implementationTests": "not_run",
+        "publication": "no_new_release"
       }
     },
     {
@@ -319,13 +334,6 @@
     }
   ],
   "locks": [
-    {
-      "id": "PE-LIBRARY-SYNC-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
-    },
     {
       "id": "CIN-01",
       "agent": "codex",
@@ -583,6 +591,13 @@
       "agent": "codex",
       "owner": "codex/CIN-01/01a2636c-a3e3-7760-b14b-195aab18fe0e",
       "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
+    },
+    {
+      "event": "blocked_and_released",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "codex",
+      "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+      "note": "Fonte e contrato de imagens precisam ser confirmados antes da integração. Brilho permanece pronto, aguardando a sincronização na sequência solicitada."
     }
   ],
   "protectedBranches": [
