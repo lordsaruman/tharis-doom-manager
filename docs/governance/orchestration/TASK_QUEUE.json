@@ -337,7 +337,7 @@
     },
     {
       "id": "CIN-02",
-      "state": "claimed",
+      "state": "review",
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/cin-02-water-review",
@@ -455,8 +455,24 @@
           "branch": "preview/abertura-cinematografica",
           "base": "d802c1600a2d188b309429c0ee60aa24296d41cf"
         },
-        "status": "claimed",
-        "noIntegration": true
+        "status": "published_pending_runtime_validation",
+        "noIntegration": true,
+        "checkpoint": {
+          "commit": "6b7b634ab87e7f86883422c7fdeac3b5dcd067e7",
+          "previous": "047b145d05207d73bcc2109e641c733d213404c0",
+          "files": [
+            "docs/home-cinema/cin-02/prototype.js"
+          ],
+          "verifiedReadback": true,
+          "staticChecks": "background, fractional coverage, haze, reduced motion and fallback markers present",
+          "ci": "not_triggered",
+          "runtimeTests": "not_executed",
+          "limitations": [
+            "Legacy generated evidence does not represent revised runtime composition",
+            "Mist color rejection is heuristic, not verified visual occlusion",
+            "Independent review and browser validation outstanding"
+          ]
+        }
       }
     },
     {
@@ -1312,14 +1328,7 @@
       }
     }
   ],
-  "locks": [
-    {
-      "id": "CIN-02",
-      "agent": "chatgpt",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/cin-02-water-review"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -2380,6 +2389,14 @@
       "id": "CIN-02",
       "agent": "chatgpt",
       "head": "0cd2a6d014637367ef650c9a7efb2925fe4237a6"
+    },
+    {
+      "event": "direct_correction_review",
+      "id": "CIN-02",
+      "agent": "chatgpt",
+      "commit": "6b7b634ab87e7f86883422c7fdeac3b5dcd067e7",
+      "ci": "not_triggered",
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
