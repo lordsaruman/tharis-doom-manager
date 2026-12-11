@@ -383,7 +383,23 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "status": "requested"
+        "decision": "tests_passed_evidence_correction_required",
+        "independentlyRerun": true,
+        "tests": {
+          "nodeVersion": "v22.16.0",
+          "command": "node --test --test-reporter=tap transport.test.mjs",
+          "passed": 7,
+          "failed": 0,
+          "exitCode": 0,
+          "durationMs": 227.132622,
+          "gitBlobHashesMatched": 4
+        },
+        "evidenceIntegrity": "sha256_mismatch_all_four_files",
+        "ci": "not_triggered",
+        "activationApproved": false,
+        "report": "docs/governance/orchestration/TRANSPORT-001-INDEPENDENT-REVIEW.md",
+        "reviewedImplementation": "c2623b1394af833f8e430d23a0f82b3586e1bb05",
+        "reviewedEvidence": "68fc4e79512046707dce5895e10121b4fe4410a2"
       }
     }
   ],
@@ -722,6 +738,14 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
+    },
+    {
+      "event": "independent_review",
+      "id": "TRANSPORT-001",
+      "reviewer": "chatgpt",
+      "decision": "tests_passed_evidence_correction_required",
+      "report": "docs/governance/orchestration/TRANSPORT-001-INDEPENDENT-REVIEW.md",
+      "note": "7/7 independent Node tests passed on exact Git blobs. All SHA-256 evidence digests mismatch committed files. Request Codex evidence correction before acceptance. No CI, live network or activation."
     }
   ],
   "protectedBranches": [
