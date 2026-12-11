@@ -242,7 +242,7 @@
     },
     {
       "id": "CIN-01",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -273,7 +273,7 @@
           "existingBrowser": "desktop/mobile/reduced passed",
           "node": "v26.14.0"
         },
-        "pending": "Human decision on task acceptance and separate integration; recut13 historical provenance unverified; no merge",
+        "pending": "Historical recut13 provenance remains unverified; integration requires separate explicit authorization",
         "animation": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/inspection.gif",
         "skyClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/sky-200.png",
         "jointClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/joints-extremes.png",
@@ -319,6 +319,19 @@
           "job": 150174709609,
           "recut13HistoricalProvenance": "unverified",
           "integrationAuthorized": false
+        },
+        "finalHomologation": {
+          "by": "Thiago",
+          "date": "2026-12-11",
+          "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+          "scope": "technical and visual completion of isolated prototype only",
+          "recut13HistoricalProvenance": "unverified; documentary caveat preserved",
+          "mergeAuthorized": false,
+          "integrationAuthorized": false,
+          "deploymentAuthorized": false,
+          "mainChangesAuthorized": false,
+          "automationAuthorized": false,
+          "additionalExpensesAuthorized": false
         }
       }
     },
@@ -1540,6 +1553,14 @@
       "decision": "passed_isolated_prototype_no_merge",
       "report": "docs/governance/orchestration/CIN-01-INDEPENDENT-REVIEW.md",
       "note": "Direct GitHub job logs inspected: 46 SHA-256 checks, manifest identical, both Chromium suites desktop/mobile/reduced passed, code 0. Historical recut13 remote provenance unresolved. Visual homologation persists, CI approved, no integration/accepted state without user decision."
+    },
+    {
+      "event": "human_acceptance",
+      "id": "CIN-01",
+      "by": "Thiago",
+      "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+      "state": "accepted",
+      "note": "Explicit user homologation of isolated technical and visual prototype only. Historical recut13 provenance caveat preserved. No merge, integration, deployment, main changes, automation or additional expenses authorized."
     }
   ],
   "protectedBranches": [
