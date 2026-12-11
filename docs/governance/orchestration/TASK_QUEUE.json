@@ -281,7 +281,9 @@
         "Browser tests: affordable, exact cost, unaffordable, after spending, next turn, enemy turn; preserve existing regressions",
         "Publish approved preview Pages and record checkpoint and CI; preserve main and Effekseer"
       ],
-      "humanApprovalRequired": false
+      "humanApprovalRequired": false,
+      "executionPriority": "independent_unblocked",
+      "continuityNote": "May proceed while PE-LIBRARY-SYNC-001 is blocked: only existing Arena hand affordability display, no library/source change. One exclusive lock for preview/arena-pve and verify HEAD; tests and CI before Pages release."
     },
     {
       "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
@@ -624,6 +626,13 @@
       "id": "TRANSPORT-001",
       "agent": "chatgpt",
       "note": "Separate deterministic transport; previous CAS HTTP 409, reread queue and preserved concurrent changes. No automatic dispatch or expenses."
+    },
+    {
+      "event": "independent_task_unblocked",
+      "id": "PE-ARENA-HAND-GLOW-001",
+      "agent": "chatgpt",
+      "blockedSibling": "PE-LIBRARY-SYNC-001",
+      "note": "Visual glow relies solely on existing Arena supplies and cost; source authentication remains unresolved. Respect exclusive branch reservation."
     }
   ],
   "protectedBranches": [
