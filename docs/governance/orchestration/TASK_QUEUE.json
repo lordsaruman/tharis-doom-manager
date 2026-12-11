@@ -964,6 +964,16 @@
       "reviewer": "chatgpt",
       "decision": "accepted_automated_pending_visual_homologation",
       "commit": "780dc02d583db9af1a63036c8cf10cf14008592d"
+    },
+    {
+      "event": "independent_rereview",
+      "id": "CIN-01",
+      "reviewer": "chatgpt",
+      "reviewId": 6301743981,
+      "decision": "prototype_technically_favorable_visual_caveat_no_merge",
+      "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+      "report": "docs/governance/orchestration/CIN-01-SECOND-REVIEW.md",
+      "note": "Independent local visual reproduction: 12 distinct frames, covered joints, unmasked sky original; smoother diagonal clouds with slight visible 200% texture variation. recut13.zip 23 entries CRC OK, remote checkpoint reconciliation pending. GitHub Actions zero runs; browser log only. Human visual decision and independent CI required. Keep review/draft; no merge."
     }
   ],
   "protectedBranches": [
