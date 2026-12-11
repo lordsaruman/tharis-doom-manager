@@ -224,3 +224,6 @@ CI 48675738680 falhou no HTML integral (0 versus 1, linha 124); JS, contrato e f
 
 ## 04.9 — correção da fixture
 CI 48682208795 falhou novamente 0 versus 1. Diagnóstico 77a3e72a; fonte index.html confirma namespace experimentalPowerV1. Fixture corrigida em 775ad661b9c03d0e2cb6a95ddde37c7b7d5b5775, relida; expectativa positiva preservada. CI final pendente. 17/132, sem homologação.
+
+## Transição técnica M03 / M04
+CI 48682978732 completed/success integral; 04.9 e 04.10 critérios técnicos atendidos no escopo experimental automatizado, sem homologação doméstica ou coeficientes. 05.1 núcleo read-only src/balance/cost-integration.mjs cb1e47f79683bc605a0b285e5fea355a9f1b0d55; testes f21113ae3389ec2fc522080c0fbce9255e5a7b61, ambos relidos. CI e integração UI pendentes. Formal 17/132, next 04.4 preservado.
