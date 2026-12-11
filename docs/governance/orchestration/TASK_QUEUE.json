@@ -771,7 +771,7 @@
     },
     {
       "id": "PE-ARENA-HAND-GLOW-002",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -805,7 +805,7 @@
     },
     {
       "id": "PE-ARENA-CARD-INSPECT-003",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -1584,6 +1584,22 @@
       "head": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673",
       "reservationReleased": true,
       "publicationRun": 48841740786
+    },
+    {
+      "event": "human_acceptance",
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "by": "Thiago",
+      "commit": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+      "state": "accepted",
+      "note": "Explicit visual homologation on 2026-12-11 following independent ChatGPT verification of successful CI and Beta publication. No main, Effekseer, automation or other reservation changes authorized."
+    },
+    {
+      "event": "human_acceptance",
+      "id": "PE-ARENA-CARD-INSPECT-003",
+      "by": "Thiago",
+      "commit": "88cc4baa6ba688d9aa44e7b8b1d6f98cf5c50673",
+      "state": "accepted",
+      "note": "Explicit visual homologation on 2026-12-11 following independent ChatGPT verification of successful CI and Beta publication. No main, Effekseer, automation or other reservation changes authorized."
     }
   ],
   "protectedBranches": [
