@@ -750,8 +750,8 @@
     },
     {
       "id": "PE-ARENA-HAND-GLOW-002",
-      "state": "claimed",
-      "agent": "chatgpt",
+      "state": "review",
+      "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "780dc02d583db9af1a63036c8cf10cf14008592d",
@@ -770,18 +770,43 @@
       "evidence": {
         "commit": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
         "syntax": "browser test parsed",
-        "ci": "pending",
-        "visual": "pending",
-        "publication": "pending"
+        "ci": {
+          "engine": 48837691419,
+          "browser": 48837691554
+        },
+        "visual": "Resting-hand screenshot captured by existing browser test; manual visual acceptance pending",
+        "publication": {
+          "run": 48837691745,
+          "commit": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+          "conclusion": "success"
+        }
       }
+    },
+    {
+      "id": "PE-ARENA-CARD-INSPECT-003",
+      "state": "claimed",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+      "dependencies": [
+        "PE-ARENA-HAND-GLOW-002"
+      ],
+      "scope": [
+        "Long press full-screen inspection, quick click actions, gold selection, elevation and valid target pulse"
+      ],
+      "criteria": [
+        "Desktop, visual and mobile Chromium regressions",
+        "Existing Beta Pages release and checkpoint"
+      ]
     }
   ],
   "locks": [
     {
-      "id": "PE-ARENA-HAND-GLOW-002",
+      "id": "PE-ARENA-CARD-INSPECT-003",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
-      "owner": "chatgpt/PE-ARENA-HAND-GLOW-002",
+      "owner": "codex/PE-ARENA-CARD-INSPECT-003",
       "head": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a"
     }
   ],
@@ -1473,6 +1498,29 @@
         "legacyExit": 0,
         "encodingError": "historical Windows occurrence, not reproduced on Linux"
       }
+    },
+    {
+      "event": "reservation_transfer",
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "from": "chatgpt/PE-ARENA-HAND-GLOW-002",
+      "to": "codex",
+      "head": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+      "authorization": "Explicit user handoff"
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-HAND-GLOW-002",
+      "agent": "codex",
+      "head": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+      "reservationReleased": true
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-CARD-INSPECT-003",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "owner": "codex/PE-ARENA-CARD-INSPECT-003",
+      "head": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a"
     }
   ],
   "protectedBranches": [
