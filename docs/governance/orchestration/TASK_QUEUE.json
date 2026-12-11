@@ -209,7 +209,7 @@
           "existingBrowser": "desktop/mobile/reduced passed",
           "node": "v26.14.0"
         },
-        "pending": "Independent runner, artifact hash comparison and recut13 checkpoint reconciliation; no merge",
+        "pending": "Independent environment runner and historical recut13 source link; no merge",
         "animation": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/inspection.gif",
         "skyClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/sky-200.png",
         "jointClose": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/d0b067c4f4a5803afb49fec5fa6425f07cee919a/docs/home-cinema/cin-01/evidence/joints-extremes.png",
@@ -227,6 +227,15 @@
           "isolatedTest": "12 distinct frames; alpha preserved; changed visible pixels: 7673",
           "historicalRemoteProvenance": "pending; base CONTINUITY and PHASE2 do not identify ZIP hash",
           "originalPreserved": true
+        },
+        "technicalValidation": {
+          "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/76ada85229964afe218b3a20c4fe98c8a67067c8/docs/governance/orchestration/CIN-01-TECHNICAL-VALIDATION.md",
+          "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+          "hashesMatched": 23,
+          "manifestIdentical": true,
+          "localBrowserRetry": "both suites exit 0; first prototype attempt EncodingError",
+          "independentHostedRunner": false,
+          "recut13HistoricalProvenance": "unverified; documented hash and prior checks reconciled"
         }
       }
     },
@@ -577,14 +586,6 @@
     }
   ],
   "locks": [
-    {
-      "id": "CIN-01",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/cin-01-dragon-review",
-      "head": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
-      "owner": "codex/CIN-01/validation-d0b067c"
-    },
     {
       "id": "PE-LIBRARY-SYNC-001",
       "agent": "codex",
@@ -1122,6 +1123,21 @@
       "head": "7a1b57c451dec9b11b872ac155441fe4d1b5030e",
       "owner": "codex/pe-library-sync-validation",
       "note": "Synthetic write probe only; no Arena or main reservation."
+    },
+    {
+      "event": "technical_validation",
+      "id": "CIN-01",
+      "owner": "codex/CIN-01/validation-d0b067c",
+      "reservationReleased": true,
+      "evidence": {
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/76ada85229964afe218b3a20c4fe98c8a67067c8/docs/governance/orchestration/CIN-01-TECHNICAL-VALIDATION.md",
+        "commit": "d0b067c4f4a5803afb49fec5fa6425f07cee919a",
+        "hashesMatched": 23,
+        "manifestIdentical": true,
+        "localBrowserRetry": "both suites exit 0; first prototype attempt EncodingError",
+        "independentHostedRunner": false,
+        "recut13HistoricalProvenance": "unverified; documented hash and prior checks reconciled"
+      }
     }
   ],
   "protectedBranches": [
