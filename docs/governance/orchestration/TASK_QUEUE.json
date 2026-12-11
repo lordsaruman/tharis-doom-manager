@@ -96,6 +96,23 @@
       "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
       "ci": "not_triggered",
       "note": "Manual pilot accepted on GitHub evidence; CI and agent authentication not claimed."
+    },
+    {
+      "event": "forja_handoff_published",
+      "id": "FORJA-05.1-HANDOFF",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "state": "review_requested",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/forja-codex-status",
+      "evidence": {
+        "path": "docs/governance/orchestration/FORJA_CODEX_STATUS.md",
+        "commit": "8c783e7db0eb276dc0a04d90e5c893e68be25362",
+        "implementationBase": "14a95c3097ce765841f79d9e3ff16aaf034f726c",
+        "implementationState": "local_uncommitted",
+        "coreRun": 48683319413
+      },
+      "note": "Documentary handoff only. Reconcile 05.1 before assigning 05.2."
     }
   ],
   "protectedBranches": [
