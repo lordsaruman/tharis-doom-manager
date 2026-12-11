@@ -10,19 +10,25 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
       "base": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
-      "state": "blocked",
+      "state": "ready",
       "agent": "codex",
-      "automationApproved": false,
+      "automationApproved": true,
       "dependencies": [],
       "scope": "Single fixed read-only THARIS_PROBE_OK diagnostic; no functional changes",
       "activationConditions": [
-        "Verify local ChatGPT login mode and included quota, no paid credits or API fallback",
-        "Verify no other executor running and exact local code matches current pilot HEAD",
-        "Enable isolated queue only for one invocation, no watch or scheduler",
-        "Disable isolated queue after invocation; preserve ambiguous locks; publish sanitized evidence and draft PR only if no additional cost or CI spending",
-        "Require verifiable fail-closed billing safeguard preventing consumption of paid credits, not merely login, usage glance or instruction text"
+        "Confirm current ChatGPT login, included quota, zero credits and auto-recharge off; no paid API or fallback",
+        "Exact local pilot HEAD and clean isolated checkout; no other executor",
+        "Enable isolated queue only immediately before one tick; no watch or scheduler",
+        "Use tick(adapter()) directly to avoid automatic draft PR and possible CI; disable isolated queue after invocation, preserve ambiguous locks",
+        "Do not retry model invocation; stop on any uncertainty or billing indication"
       ],
-      "blockReason": "Cannot guarantee included-plan-only execution: Codex may automatically use available paid credits after included allowance is exhausted. No demonstrated hard cost cap or zero-paid-credit guarantee."
+      "authorization": {
+        "date": "2026-12-11",
+        "source": "explicit user authorization for one isolated Codex invocation within existing Plus allowance",
+        "maxInvocations": 1,
+        "paidFallback": false,
+        "globalAutomation": false
+      }
     }
   ]
 }
