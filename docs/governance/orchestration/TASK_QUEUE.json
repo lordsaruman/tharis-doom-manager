@@ -89,7 +89,7 @@
         "status": "approved",
         "scope": "all approved creatures with image and valid basic attributes; ignore special mechanics temporarily in Arena only"
       },
-      "blocker": "Fonte doméstica confirmada e inspecionada em modo somente leitura. A publicação automática permanece bloqueada até validar imagens completas e o acesso de escrita não interativo no destino isolado. 14 aprovadas estão sem arte de origem no SQLite; quatro são do modo carta pronta.",
+      "blocker": "Prova sintética de escrita cumprida na CLI Windows. Gate de imagem permanece aberto: 14 aprovadas sem arte de origem ou data URI (4 cartas prontas renderizam fundo uniforme; 10 normais renderizam moldura sem arte de origem). Validar fidelidade das demais imagens em resolução de publicação e resolver ausência de arte antes de qualquer catálogo real.",
       "evidence": {
         "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
         "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
@@ -149,6 +149,57 @@
               "public-catalog/cards/<content-hash>.webp"
             ],
             "proposal": "Separate outbound Windows job. Read consistent SQLite snapshot, allowlist only approved public fields, preserve stable IDs and original card texts, render approved art through Chromium without exposing port 8080, then publish manifest and images together with fast-forward on a dedicated approved ref, skips unchanged versions, last good commit on error. Keep Player Experience integration separate. Validate existing scoped write identity and staging dry run without exposing credentials, involving paid calls or touching production."
+          }
+        },
+        "domesticValidation": {
+          "checkpoint": "7a1b57c451dec9b11b872ac155441fe4d1b5030e",
+          "canvas": {
+            "environment": "Domestic Windows, Chrome headless isolated file fixture, connect-src none, original drawCard through temporary hook, SQLite read-only",
+            "dimensions": [
+              300,
+              420
+            ],
+            "sourceApproved": 47,
+            "embeddedDataImageRows": 0,
+            "groups": {
+              "ready/no-art": {
+                "total": 4,
+                "webpEncoded": 4,
+                "uniform": 4,
+                "errors": 0
+              },
+              "normal/art": {
+                "total": 32,
+                "webpEncoded": 32,
+                "uniform": 0,
+                "errors": 0
+              },
+              "ready/art": {
+                "total": 1,
+                "webpEncoded": 1,
+                "uniform": 0,
+                "errors": 0
+              },
+              "normal/no-art": {
+                "total": 10,
+                "webpEncoded": 10,
+                "uniform": 0,
+                "errors": 0
+              }
+            },
+            "finding": "4 ready/no-art produce only uniform background; 10 normal/no-art produce a nonuniform template without source artwork. No proof of artwork recovery or full image fidelity. Whole WebP decode, source-image loading per asset, visual comparison and publication resolution remain unverified.",
+            "recovery": "Initial headless launch exited 2147483651; elevated invocation reached Chrome. Original browser drawCard ran after IIFE hook and removal of asynchronous decode from diagnostic. No edits to original files."
+          },
+          "syntheticWrite": {
+            "ref": "codex/pe-library-sync-synthetic",
+            "connectorCommit": "ee9a41a6d020109c4a9a94480c2912167dab8db9",
+            "windowsCliCommit": "06d6e04a1904a93453ab198e765c345ac56c3ce8",
+            "readbackBlob": "391476e8318286e3520c4c9d51d6c5e644ae688b",
+            "verifiedContent": true,
+            "changedPaths": [
+              "tests/fixtures/pe-catalog-synthetic.json"
+            ],
+            "cli": "gh api PUT, GH_PROMPT_DISABLED=1, exit 0; current Windows CLI identity. Scope of any future scheduled service identity not established."
           }
         }
       },
@@ -585,16 +636,7 @@
       }
     }
   ],
-  "locks": [
-    {
-      "id": "PE-LIBRARY-SYNC-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/pe-library-sync-synthetic",
-      "head": "7a1b57c451dec9b11b872ac155441fe4d1b5030e",
-      "owner": "codex/pe-library-sync-validation"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1138,6 +1180,15 @@
         "independentHostedRunner": false,
         "recut13HistoricalProvenance": "unverified; documented hash and prior checks reconciled"
       }
+    },
+    {
+      "event": "domestic_isolated_validation_recorded",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "codex",
+      "syntheticCommit": "06d6e04a1904a93453ab198e765c345ac56c3ce8",
+      "sourceCheckpoint": "7a1b57c451dec9b11b872ac155441fe4d1b5030e",
+      "reservationReleased": true,
+      "imageGate": "blocked"
     }
   ],
   "protectedBranches": [
