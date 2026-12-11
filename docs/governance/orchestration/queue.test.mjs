@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {claim,releaseForReview} from './queue.mjs';
+const task={id:'a',state:'ready',agent:'codex',base:'abc',repo:'r',branch:'preview'};
+const q={tasks:[task,{...task,id:'b'}],locks:[],audit:[],protectedBranches:['main']};
+test('exclusive claim and immutable input',()=>{const c=claim(q,'a','codex','abc');assert.equal(q.locks.length,0);assert.throws(()=>claim(c,'b','codex','abc'));assert.throws(()=>claim(q,'a','codex','stale'));assert.throws(()=>claim(q,'a','chatgpt','abc'));assert.throws(()=>claim({...q,tasks:[{...task,branch:'main'}]},'a','codex','abc'));assert.throws(()=>claim({...q,tasks:[{...task,dependencies:['b']}]},'a','codex','abc'));assert.throws(()=>releaseForReview(c,'a','codex',{}));const r=releaseForReview(c,'a','codex',{commit:'def',ci:'success'});assert.equal(r.locks.length,0);assert.equal(r.tasks[0].state,'review')});
