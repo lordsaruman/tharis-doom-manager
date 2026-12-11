@@ -60,7 +60,7 @@
     },
     {
       "id": "PE-LIBRARY-SYNC-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -318,7 +318,15 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -552,6 +560,14 @@
       "isolatedQueueBranch": "governance/automation-queue",
       "source": "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans",
       "note": "2026-12-11: User stopped before model call. A ChatGPT login is not a hard guarantee against paid credit consumption. Isolated task set blocked; no authorization for paid credits, no execution. Both queues remain disabled."
+    },
+    {
+      "event": "claim",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
     }
   ],
   "protectedBranches": [
