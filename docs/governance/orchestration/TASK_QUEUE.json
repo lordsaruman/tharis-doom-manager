@@ -151,6 +151,29 @@
             "proposal": "Separate outbound Windows job. Read consistent SQLite snapshot, allowlist only approved public fields, preserve stable IDs and original card texts, render approved art through Chromium without exposing port 8080, then publish manifest and images together with fast-forward on a dedicated approved ref, skips unchanged versions, last good commit on error. Keep Player Experience integration separate. Validate existing scoped write identity and staging dry run without exposing credentials, involving paid calls or touching production."
           }
         }
+      },
+      "diagnosticReview": {
+        "reviewer": "chatgpt",
+        "decision": "source_verified_render_and_publish_proof_pending",
+        "sourceCommit": "0152a5494d1c576dc9640a775728e2989efc6096",
+        "verified": [
+          "48 stable IDs and historical projected fields match domestic read-only SQLite according to recorded evidence",
+          "47 approved: 28 creatures, 19 spells; 1 pending",
+          "33 approved with art source files; 14 without recorded art source",
+          "server Node syntax check reported passed; no daemon start",
+          "no model or public permission changes"
+        ],
+        "nextCheckpoints": [
+          "Review card_data for embedded full-image or data URL before classifying 14 as missing",
+          "Render small representative batch using existing Canvas renderer in isolated Chromium on Windows, compare to manually verified cards; ensure asset load and output integrity",
+          "Batch render all 47 and classify unrecoverable cases explicitly; do not fabricate art or publish incomplete cards",
+          "Validate scoped GitHub noninteractive write to isolated catalog ref using synthetic non-sensitive fixture, verify readback, no main or Arena edits",
+          "Only after both validations pass, publish approved-only catalog with atomic manifest/image reference and commit pin; then authorize Player Experience integration via existing task reservation"
+        ],
+        "limitations": [
+          "Domestic Windows environment was inspected by Codex; independent local reproduction not performed",
+          "GitHub projection commit alone does not attest to final image output or authenticated unattended publication"
+        ]
       }
     },
     {
@@ -1074,6 +1097,13 @@
       "head": "780dc02d583db9af1a63036c8cf10cf14008592d",
       "date": "2026-12-11",
       "note": "Investigação somente leitura concluída. Implementação, execução do servidor e publicação de catálogo ainda não iniciadas."
+    },
+    {
+      "event": "diagnostic_review",
+      "id": "PE-LIBRARY-SYNC-001",
+      "reviewer": "chatgpt",
+      "decision": "source_verified_render_and_publish_proof_pending",
+      "sourceCommit": "0152a5494d1c576dc9640a775728e2989efc6096"
     }
   ],
   "protectedBranches": [
