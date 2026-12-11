@@ -731,7 +731,14 @@
         "Reserve branch, test, publish Pages, record evidence; manual visual acceptance pending"
       ],
       "humanApprovalRequired": false,
-      "exception": "Explicit user authorization for this task only"
+      "exception": "Explicit user authorization for this task only",
+      "evidence": {
+        "commit": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a",
+        "syntax": "browser test parsed",
+        "ci": "pending",
+        "visual": "pending",
+        "publication": "pending"
+      }
     }
   ],
   "locks": [
@@ -740,7 +747,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "owner": "chatgpt/PE-ARENA-HAND-GLOW-002",
-      "head": "780dc02d583db9af1a63036c8cf10cf14008592d"
+      "head": "a1f6121af91e87abcc22f8bbbd1606c54a4db18a"
     }
   ],
   "audit": [
