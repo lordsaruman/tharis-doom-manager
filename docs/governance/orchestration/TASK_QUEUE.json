@@ -1084,7 +1084,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -1100,13 +1100,43 @@
         "Registrar evidências e liberar reserva"
       ],
       "evidence": {
-        "checkedBranchHead": "263916559648193ff85e6d39b823990b3fecbc19",
-        "arenaCheckpoint": "docs/player-experience/arena/CONTINUITY.md",
-        "attachmentCount": 0,
-        "remoteAssetsPath": "404",
-        "remoteSpecificationPath": "404",
-        "reservation": "not_acquired_source_missing"
-      }
+        "commit": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+        "base": "263916559648193ff85e6d39b823990b3fecbc19",
+        "zipSha256": "c4c7109eed2640fe6ab9b7916298b13001a9be16454e9f4f99bb706bcbbb6561",
+        "validation": {
+          "pngLocal": 13,
+          "pngRemote": 13,
+          "dimensionsMatched": 13,
+          "remoteFilesMatched": 16,
+          "method": "SHA-256 original manifesto, PNG IHDR, and bytes read from GitHub Git Blob API at published HEAD"
+        },
+        "assetManifest": "assets/arena/b06-2/manifest.json",
+        "specification": "docs/player-experience/arena/B06.2-SPECIFICATION.md",
+        "specificationSha256": "14c1a1bc286046055fe31cce5fa1ab8166df6f38feb275f664149aebb243c1e7",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "ciAtVerification": [
+          {
+            "id": 48867173169,
+            "name": "Arena PvE tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 48867173388,
+            "name": "Player Experience Pages",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48867173212,
+            "name": "Arena browser regression",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
+        "integration": "not_started"
+      },
+      "reviewer": "chatgpt"
     }
   ],
   "locks": [
@@ -1117,14 +1147,6 @@
       "head": "d802c1600a2d188b309429c0ee60aa24296d41cf",
       "agent": "codex",
       "owner": "codex/CIN-02/water-review"
-    },
-    {
-      "id": "PE-ARENA-B06-2-001",
-      "agent": "codex",
-      "owner": "codex/b06-2-assets",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "263916559648193ff85e6d39b823990b3fecbc19"
     }
   ],
   "audit": [
@@ -2049,6 +2071,15 @@
       "branch": "preview/arena-pve",
       "head": "263916559648193ff85e6d39b823990b3fecbc19",
       "note": "Pacote original localizado no caminho informado."
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-B06-2-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "reservationReleased": true,
+      "remotePngsVerified": 13
     }
   ],
   "protectedBranches": [
