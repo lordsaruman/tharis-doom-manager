@@ -595,7 +595,14 @@
         "activationApproved": false,
         "report": "docs/governance/orchestration/AUTO-EXECUTOR-002-INDEPENDENT-REVIEW.md",
         "reviewedImplementation": "02f04182ab1d9c1291ba0020d443090fa5535d49",
-        "reviewedEvidence": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0"
+        "reviewedEvidence": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "followup": {
+          "date": "2026-12-11",
+          "decision": "existing technical evidence reviewed; sufficient for one isolated probe, not production activation",
+          "newTestsExecuted": false,
+          "independentWindowsRerun": false,
+          "probeAuthorizationCommit": "585b755821b01d14ea36018310f1205d7bea5828"
+        }
       }
     },
     {
@@ -732,7 +739,14 @@
         "independentWindowsExecution": false,
         "activationApproved": false,
         "expenseApproved": false,
-        "next": "Prepare single isolated probe with explicit human authorization of model usage and permissions; verify billing mode first; no central activation or scheduler. Review live response, CAS and draft PR evidence; disable isolated queue after run."
+        "next": "Prepare single isolated probe with explicit human authorization of model usage and permissions; verify billing mode first; no central activation or scheduler. Review live response, CAS and draft PR evidence; disable isolated queue after run.",
+        "followup": {
+          "date": "2026-12-11",
+          "decision": "existing technical evidence reviewed; sufficient for one isolated probe, not production activation",
+          "newTestsExecuted": false,
+          "independentWindowsRerun": false,
+          "probeAuthorizationCommit": "585b755821b01d14ea36018310f1205d7bea5828"
+        }
       }
     },
     {
@@ -2415,6 +2429,17 @@
       "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
       "owner": "codex/b06-2-integration",
       "agent": "codex"
+    },
+    {
+      "event": "isolated_probe_prepared",
+      "id": "AUTO-PROBE-001",
+      "date": "2026-12-11",
+      "agent": "chatgpt",
+      "commit": "585b755821b01d14ea36018310f1205d7bea5828",
+      "maxInvocations": 1,
+      "globalAutomation": false,
+      "isolatedQueueEnabled": false,
+      "decision": "Use existing adapter and tick once; no draft PR, watch or scheduler; conditional included-plan use only; human local start required."
     }
   ],
   "protectedBranches": [
