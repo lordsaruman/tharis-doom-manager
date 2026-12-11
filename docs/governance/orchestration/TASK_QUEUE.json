@@ -89,6 +89,95 @@
         "status": "approved",
         "scope": "all approved creatures with image and valid basic attributes; ignore special mechanics temporarily in Arena only"
       }
+    },
+    {
+      "id": "CIN-01",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "dependencies": [],
+      "scope": [
+        "Original dragon pixel segmentation: body, left/right wings, tail; reconstruct occluded sky; rig and animate; isolated prototype before integration"
+      ],
+      "criteria": [
+        "Claim exclusive branch reservation and reconcile local work",
+        "Inspect original PNG and existing masks; preserve original hash",
+        "Export RGBA layers, pivot manifest, clean sky, reproducible script and 12 distinct frames with inspection sheet",
+        "Verify no residual silhouette, seams or clipping; test reduced motion, mobile, navigation and existing browser suite",
+        "Record artifact links, hashes, commit and actual test results; independent visual review before integration"
+      ],
+      "humanApprovalRequired": true
+    },
+    {
+      "id": "CIN-02",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "dependencies": [],
+      "scope": [
+        "Waterfalls, river, foam and mist"
+      ],
+      "criteria": [
+        "Independent checkpoint and visual tests"
+      ],
+      "humanApprovalRequired": true
+    },
+    {
+      "id": "CIN-03",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "dependencies": [],
+      "scope": [
+        "Standby: Meredith hair and cape; preserve recut13"
+      ],
+      "criteria": [
+        "Recover and verify recut13 before resuming"
+      ],
+      "humanApprovalRequired": true
+    },
+    {
+      "id": "CIN-04",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "dependencies": [],
+      "scope": [
+        "Standby: banners and fabric; preserve recut13"
+      ],
+      "criteria": [
+        "Recover and verify recut13 before resuming"
+      ],
+      "humanApprovalRequired": true
+    },
+    {
+      "id": "CIN-05",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "base": "d802c1600a2d188b309429c0ee60aa24296d41cf",
+      "dependencies": [
+        "CIN-01",
+        "CIN-02",
+        "CIN-03",
+        "CIN-04"
+      ],
+      "scope": [
+        "Final cinematic integration"
+      ],
+      "criteria": [
+        "Human approval before production"
+      ],
+      "humanApprovalRequired": true
     }
   ],
   "locks": [],
@@ -157,6 +246,12 @@
       "id": "PE-LIBRARY-SYNC-001",
       "agent": "chatgpt",
       "note": "User approved automatic eligibility and temporary omission of special mechanics in Arena; tutorial fixed decks retained as implementation safeguard."
+    },
+    {
+      "event": "task_prepared",
+      "id": "CIN-01",
+      "agent": "chatgpt",
+      "note": "Five independent fronts registered; CIN-03/04 standby, recut13 preserved as reference, no local artifact verification claimed. ERR-003 protocol consulted; no automation or main changes."
     }
   ],
   "protectedBranches": [
