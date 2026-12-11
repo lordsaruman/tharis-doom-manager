@@ -1123,7 +1123,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-001",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -1175,7 +1175,28 @@
         ],
         "integration": "not_started"
       },
-      "reviewer": "chatgpt"
+      "reviewer": "chatgpt",
+      "review": {
+        "status": "technical_pass",
+        "reviewer": "chatgpt",
+        "date": "2026-12-11",
+        "commit": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+        "engine": {
+          "run": 48867173169,
+          "passed": 61,
+          "failed": 0
+        },
+        "browser": {
+          "run": 48867173212,
+          "conclusion": "success"
+        },
+        "pages": {
+          "run": 48867173388,
+          "conclusion": "success"
+        },
+        "scope": "Publicação de assets e especificação somente",
+        "note": "Manifesto, árvore Git e checkpoint conferidos; homologação artística anterior e encerramento condicional autorizado pelo usuário. Integração funcional não iniciada."
+      }
     }
   ],
   "locks": [],
@@ -2155,6 +2176,27 @@
       "decision": "review_completed_with_findings_no_acceptance",
       "report": "docs/governance/orchestration/CIN-02-INDEPENDENT-REVIEW.md",
       "note": "Reviewed exact source, compare, original images, local test logs and metrics; no independent runner. CIN-02 remains review; no integration, merge, deploy, expenses or automations."
+    },
+    {
+      "id": "PE-ARENA-B06-2-001",
+      "event": "independent_technical_review",
+      "reviewer": "chatgpt",
+      "date": "2026-12-11",
+      "status": "technical_pass",
+      "head": "02459a5025f94745e751f1e3ac96489d28b0a54e",
+      "workflows": [
+        48867173169,
+        48867173212,
+        48867173388
+      ]
+    },
+    {
+      "id": "PE-ARENA-B06-2-001",
+      "event": "acceptance",
+      "date": "2026-12-11",
+      "actor": "chatgpt",
+      "authorization": "Usuário autorizou encerramento condicionado à aprovação dos workflows; artes previamente homologadas.",
+      "scope": "asset publication only"
     }
   ],
   "protectedBranches": [
