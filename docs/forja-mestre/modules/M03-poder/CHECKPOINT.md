@@ -218,3 +218,6 @@ CI 48675115752 completed/success. STATUS relido semanticamente, dados anteriores
 
 ## 04.9 — rejeição positiva
 Teste HTML modular/fallback com cenário persistido inconsistente (PT 99, componentes zero), commit 04536dabcc609203755e5400748ea971213549d0, publicado e relido. CI anterior 48675435274 em andamento na primeira consulta. Validação final pendente. Sem crédito formal; 17/132.
+
+## 04.9 — persistência da auditoria
+CI 48675738680 falhou no HTML integral (0 versus 1, linha 124); JS, contrato e fixture aprovados. Correção de persistência do contador em 1eb83beb695d159a1d30f0c10d2c11857700ea28 e f0f935df6deebfcd61008e825909073c62337043, relida. CI 48682208795 em andamento, JS aprovado. Sem homologação; 17/132. Próximo: confirmar HTML integral e retenção após recarga.
