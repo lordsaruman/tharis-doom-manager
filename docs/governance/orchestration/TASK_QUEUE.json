@@ -392,9 +392,18 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "state": "requested",
+        "state": "completed_with_findings",
         "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
-        "scope": "Independent visual and technical review of CIN-02 only; no integration"
+        "report": "docs/governance/orchestration/CIN-02-INDEPENDENT-REVIEW.md",
+        "recommendation": "remain_review; address compositing/background, edge alpha, localized mist, visual evidence and independent replay before acceptance",
+        "findings": [
+          "R02-01 background patches not composed in normal mode",
+          "R02-02 water atlas opaque at fractional alpha edges",
+          "R02-03 mist confined within editable water masks",
+          "R02-04 reconstructed patches are estimations requiring isolated visual approval",
+          "R02-05 independent runner outstanding"
+        ],
+        "integrationAuthorized": false
       }
     },
     {
@@ -2137,6 +2146,15 @@
         "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
         "scope": "Independent visual and technical review of CIN-02 only; no integration"
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "CIN-02",
+      "reviewer": "chatgpt",
+      "commit": "0cd2a6d014637367ef650c9a7efb2925fe4237a6",
+      "decision": "review_completed_with_findings_no_acceptance",
+      "report": "docs/governance/orchestration/CIN-02-INDEPENDENT-REVIEW.md",
+      "note": "Reviewed exact source, compare, original images, local test logs and metrics; no independent runner. CIN-02 remains review; no integration, merge, deploy, expenses or automations."
     }
   ],
   "protectedBranches": [
