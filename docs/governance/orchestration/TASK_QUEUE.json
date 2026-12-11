@@ -1128,11 +1128,11 @@
       "humanApprovalRequired": true,
       "activationApproved": false,
       "requestBudget": 0,
-      "executionApproved": false,
+      "executionApproved": true,
       "credentialUseApproved": false,
       "costVerified": false,
       "blocker": {
-        "status": "awaiting_verifiable_zero_additional_cost_and_execution_approval",
+        "status": "conditional_authorization_granted_cost_gate_pending",
         "source": "Codex manual preflight report, 2026-12-11",
         "verified": {
           "branchHead": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
@@ -1140,12 +1140,18 @@
           "liveModuleRequestBudget": 0
         },
         "unverified": [
-          "Provider-enforced zero incremental charge for Codex execution",
-          "All participating services accounted for",
-          "Separate explicit execution approval"
+          "Effective session authentication independently verified",
+          "Enforceable zero additional cost across participating services"
         ],
-        "decision": "No reservation, implementation, tests, credentials, CI or automation until prerequisites independently evidenced.",
+        "decision": "Manual execution conditionally authorized; remain draft until existing cost gate satisfied; stop on uncertainty or exhaustion. No paid fallback.",
         "noChangesToAcceptedBaseline": true
+      },
+      "executionApprovalScope": "conditional manual Codex within existing included allowance only; no additional expenses",
+      "financialAudit": {
+        "report": "docs/governance/orchestration/TRANSPORT-001-OPERATIONAL-FINANCIAL-AUDIT.md",
+        "commit": "16320e95b3179becf7ac8e5f427acae32fa881ea",
+        "source": "user screenshots and account confirmation",
+        "absoluteZeroCostProven": false
       }
     },
     {
@@ -2287,6 +2293,16 @@
       "costVerified": false,
       "executionApproved": false,
       "state": "blocked"
+    },
+    {
+      "event": "conditional_manual_execution_authorization",
+      "id": "TRANSPORT-001-OPERATIONAL",
+      "agent": "chatgpt",
+      "reportCommit": "16320e95b3179becf7ac8e5f427acae32fa881ea",
+      "costVerified": false,
+      "executionApproved": true,
+      "state": "draft",
+      "automationEnabled": false
     }
   ],
   "protectedBranches": [
