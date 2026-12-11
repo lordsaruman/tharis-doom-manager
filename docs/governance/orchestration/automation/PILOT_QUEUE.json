@@ -1,0 +1,8 @@
+{
+  "automationEnabled": false,
+  "protectedBranches": [
+    "main"
+  ],
+  "locks": [],
+  "tasks": []
+}
