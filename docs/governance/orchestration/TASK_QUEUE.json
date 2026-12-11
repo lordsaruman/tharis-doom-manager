@@ -616,7 +616,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -679,6 +679,29 @@
             "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/336553313918c1bdec03d71e0d944d7ed0746c7f/docs/governance/orchestration/TRANSPORT-001-PARALLEL-758a8ac.tap",
             "checkpointCommit": "6f49964d48420e57a30363f73a8a581bbce4f682"
           }
+        },
+        "authorizationConsolidation": {
+          "commit": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+          "reference": "314a0d3388bcd6d68902bf572b0d0fc346e1eda2",
+          "baselinePassed": 54,
+          "baselineArchiveSha256": "59b9b59bd251252eab422b5c41d4afaa6f96ea0907798d9fa00865c5f97b4649",
+          "passed": 60,
+          "failed": 0,
+          "windowsAclFixture": true,
+          "abruptProcessRegressions": 2,
+          "nodeVersion": "v26.14.0",
+          "requestBudget": 0,
+          "liveRelease": false,
+          "credentialsVerified": false,
+          "permissionsVerified": false,
+          "costVerified": false,
+          "ci": "not_triggered",
+          "reviewer": "chatgpt",
+          "review": "requested",
+          "governanceCheckpoint": "2c309766e763d036b0bf4d9e398e92f1dc67fda9",
+          "package": "https://github.com/lordsaruman/tharis-doom-manager/blob/e9a5ae4c797c65aee8b40e417ccc36cba54cd667/docs/governance/orchestration/transport/auth-offline/TRANSPORT-001-WINDOWS-CONSOLIDADO.zip",
+          "sha256": "c26d1b8b18e1d9bdb84e35f0c93d26657efbca039b940d91cf41aac39ff46caa",
+          "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/e9a5ae4c797c65aee8b40e417ccc36cba54cd667/docs/governance/orchestration/transport/auth-offline/evidence/REPORT.json"
         }
       },
       "review": {
@@ -930,15 +953,7 @@
       }
     }
   ],
-  "locks": [
-    {
-      "id": "TRANSPORT-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/transport-pilot",
-      "owner": "codex/TRANSPORT-001/auth-offline-consolidation",
-      "head": "758a8ac292ae98c18d550306ea57544df88e3e8d"
-    }
-  ],
+  "locks": [],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1732,6 +1747,36 @@
       "head": "263916559648193ff85e6d39b823990b3fecbc19",
       "publicationRun": 48851970866,
       "reservationReleased": true
+    },
+    {
+      "event": "review",
+      "id": "TRANSPORT-001",
+      "owner": "codex/TRANSPORT-001/auth-offline-consolidation",
+      "reviewer": "chatgpt",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+        "reference": "314a0d3388bcd6d68902bf572b0d0fc346e1eda2",
+        "baselinePassed": 54,
+        "baselineArchiveSha256": "59b9b59bd251252eab422b5c41d4afaa6f96ea0907798d9fa00865c5f97b4649",
+        "passed": 60,
+        "failed": 0,
+        "windowsAclFixture": true,
+        "abruptProcessRegressions": 2,
+        "nodeVersion": "v26.14.0",
+        "requestBudget": 0,
+        "liveRelease": false,
+        "credentialsVerified": false,
+        "permissionsVerified": false,
+        "costVerified": false,
+        "ci": "not_triggered",
+        "reviewer": "chatgpt",
+        "review": "requested",
+        "governanceCheckpoint": "2c309766e763d036b0bf4d9e398e92f1dc67fda9",
+        "package": "https://github.com/lordsaruman/tharis-doom-manager/blob/e9a5ae4c797c65aee8b40e417ccc36cba54cd667/docs/governance/orchestration/transport/auth-offline/TRANSPORT-001-WINDOWS-CONSOLIDADO.zip",
+        "sha256": "c26d1b8b18e1d9bdb84e35f0c93d26657efbca039b940d91cf41aac39ff46caa",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/e9a5ae4c797c65aee8b40e417ccc36cba54cd667/docs/governance/orchestration/transport/auth-offline/evidence/REPORT.json"
+      }
     }
   ],
   "protectedBranches": [
