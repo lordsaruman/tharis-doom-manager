@@ -20,3 +20,9 @@ Implemented the reservation predicate on `governance/transport-pilot` at `758a8a
 Windows Node v26.14.0, fixture-only, sequential Node test runner: 13 passed, 0 failed, exit 0. Five source files, the report and TAP were verified by exact GitHub readback. No push or PR workflow run was returned for this SHA. The task remains in review, pending independent review of this integration. No transport activation, scheduler or model calls.
 
 [Report and hashes](https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.md) · [TAP](https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap)
+
+## Parallel offline rerun — 2026-12-11
+
+Tested commit `758a8ac292ae98c18d550306ea57544df88e3e8d` on Windows with Node v26.14.0 after verifying all five Git blobs. Command: `node --test --test-concurrency=2 --test-reporter=tap transport.test.mjs review.test.mjs`. Result: 13 passed, 0 failed, 0 cancelled or skipped, exit 0, 209.8873 ms reported by TAP. Fixture-only, with simulated readers and no live transport network calls. The functional commit remains unchanged. Task state remains `review`.
+
+[Raw TAP](https://github.com/lordsaruman/tharis-doom-manager/blob/336553313918c1bdec03d71e0d944d7ed0746c7f/docs/governance/orchestration/TRANSPORT-001-PARALLEL-758a8ac.tap)
