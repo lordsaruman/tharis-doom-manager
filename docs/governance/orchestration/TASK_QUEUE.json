@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mode": "manual_pilot",
+  "tasks": [],
+  "locks": [],
+  "audit": [],
+  "protectedBranches": [
+    "main"
+  ],
+  "automationEnabled": false
+}
