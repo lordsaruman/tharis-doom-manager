@@ -1,0 +1,27 @@
+# TRANSPORT-001 — independent review of offline authorization consolidation
+
+Review date: 2026-12-11. Reviewer: ChatGPT. Source commit: `e9a5ae4c797c65aee8b40e417ccc36cba54cd667` on `governance/transport-pilot`. Canonical task: `TRANSPORT-001`, state `review`, previous offline integration human homologation unchanged.
+
+## Decision
+**Offline technical consolidation accepted for review purposes only, with operational gates still closed.** This is not a human homologation of this new scope, not live authorization, not a Windows independent rerun, and not permission to use credentials or spend money.
+
+## Direct evidence
+- GitHub connector fetched the exact source commit, new modules and test sources, six TAP summaries, Windows report, native ACL fixture report, SHA256SUMS, package manifest, security scripts and checkpoint.
+- The source commit adds `consolidated.mjs`, `consolidated.test.mjs`, `consolidated-worker.mjs`, `Verify-PrivateStorage.ps1`, `TESTAR-ACL.ps1`, packaged Windows launcher and artifacts without changing `main`.
+- Reported Windows v26.14.0: sequential 13/13 (259.5724 ms), parallel 13/13, auth34 12/12, preflight 6/6, integrated 10/10 (177.0644 ms), consolidated 6/6 (334.3347 ms); each run exit 0, no failed/skipped/cancelled. `REPORT.json` declares `manifestVerified=true`, `requestBudget=0`, `liveRelease=false`, `credentialVerified=false`, `permissionVerified=false`, `costVerified=false`. Windows native ACL fixture report declares first simulated request success, one attempted send, recovery success and zero attempts.
+- Independent Linux reproduction: reconstructed exact GitHub text of `consolidated.mjs`, `consolidated.test.mjs`, `consolidated-worker.mjs`; source bytes matched manifest SHA-256 `59dee81f88da868ac9dd8a2e0d7f0adc22c3b812b70a1e6a84229d8f99fea57c`, `8b81a161007e6a18b538b8b255201066cba9d00dde08bc71d793ec8ea0dce348`, and `954a2a355c59d48fe88b65700da1f490c31d68f592936241cc788c66bb783e7d`. Existing exact local source hashes matched 12 retained manifest entries, including core/github/transport, guard and prior tests.
+- Independently executed Node v22.16.0 with `--require ./guard.cjs` and TAP: sequential 13/13, 274.556293 ms; parallel 13/13, 215.547117 ms; auth34 12/12, 117.630278 ms; preflight 6/6, 170.263601 ms; integrated 10/10, 156.973266 ms; consolidated 6/6, 308.710661 ms. All six processes exited 0; **60/60 successful test executions**, no reported failed/skipped/cancelled tests. Sequential and parallel duplicate 13 cases by design, not 60 unique test scenarios. No module network requests.
+- Workflow runs on source commit for `push`: none returned. Independently reading GitHub source and executing local tests is not hosted CI; Windows ACL fixture was inspected, not rerun independently.
+
+## Implementation and limits reviewed
+- `simulateAuthorized` verifies ancestor directory identities and supplied ACL fingerprint, consumes a persistent exclusive `wx` marker before the simulated GitHub GET, verifies a Git blob SHA-1 envelope, decodes UTF-8 strictly, validates task snapshot with `automationEnabled=false`, writes a verified local envelope, and stages/replaces the local projection. Recovery uses cached envelope and never sends again.
+- The Windows ACL checker examines ancestor owners/DACLs, root DACL protection, descendants and reparse point attributes; simulation invokes it before critical stages. Such pathname/ACL checks are inherently subject to filesystem race and privileged replacement threats. Ancestor junction test uses injected synthetic `lstat`; no independent physical junction attack or administrative adversary was tested.
+- Abrupt process tests terminate subprocesses before response and before final publish. They do not establish power-loss, media, directory-entry fsync, filesystem durability, or crash-consistency under every Windows filesystem condition.
+- The GitHub binary ZIP SHA-256 `c26d1b8b18e1d9bdb84e35f0c93d26657efbca039b940d91cf41aac39ff46caa` is recorded in `SHA256SUMS` but **not independently recomputed** in this review; manifest is not a cryptographic signature. The archived `LEIA-ME.txt` still describes the prior integrated package; refer to `CHECKPOINT.md` and `VALIDAR-CONSOLIDADO.ps1` for updated run instructions.
+- Fixed/live HTTPS remains blocked in the distributed code: `LIVE_RELEASED=false` in `preflight.mjs`; active consolidation uses injected fixture sender and network preload guard. No remote credential, permission, billing or cost proof exists; budget zero. Offline fixture evidence read metadata is simulated, not independently authenticated.
+- Do not claim production readiness, automatically enable a scheduler, reset consumed markers, perform authenticated requests, activate/merge or change `main` without further distinct human authorization and gates.
+
+## Governance
+This review is documentation only. Preserve the canonical task in `review` pending user's decision on the new consolidation; preserve previously homologated offline scope. Do not change locks belonging to other agents. Central and isolated automation flags must remain false and blocked `AUTO-PROBE-001` unchanged. ERR-003 internal origin remains unconfirmed.
+
+Recommendation: accept the **offline technical evidence** and keep **operational activation blocked** pending credential/access/cost evidence, independent real Windows path/race verification as appropriate, and separate human approval.
