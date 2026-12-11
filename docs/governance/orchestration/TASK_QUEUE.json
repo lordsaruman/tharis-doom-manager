@@ -682,6 +682,34 @@
           "checkpoint": "docs/governance/orchestration/TRANSPORT-001-PERFORMANCE-CHECKPOINT.md",
           "checkpointCommit": "ad3dc2279fcbe478f1f3aa768cf21e3265cc039b",
           "activationApproved": false
+        },
+        "definitiveIntegrationReview": {
+          "reviewer": "chatgpt",
+          "decision": "conditional_offline_code_accepted",
+          "reviewedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+          "report": "docs/governance/orchestration/TRANSPORT-001-DEFINITIVE-INDEPENDENT-REVIEW.md",
+          "reportCommit": "7a7f07fda07b678571e281f8e4878d4163d751fc",
+          "independentCoreTests": {
+            "nodeVersion": "v22.16.0",
+            "passed": 7,
+            "failed": 0,
+            "exitCode": 0,
+            "gitBlobVerified": true,
+            "sha256Verified": true
+          },
+          "codexIntegrationTests": {
+            "nodeVersion": "v26.14.0",
+            "passed": 13,
+            "failed": 0,
+            "mode": "sequential",
+            "independentRerun": false
+          },
+          "pending": [
+            "parallel offline 13-case run and TAP for exact integrated commit",
+            "human homologation before activation"
+          ],
+          "activationApproved": false,
+          "humanHomologation": false
         }
       }
     },
@@ -1316,6 +1344,16 @@
       "id": "PE-ARENA-HAND-GLOW-002",
       "agent": "chatgpt",
       "note": "User screenshot at 3/3 supplies shows hovered card glow but resting affordable cards lack visible glow. Cause not confirmed."
+    },
+    {
+      "event": "independent_review",
+      "id": "TRANSPORT-001",
+      "agent": "chatgpt",
+      "decision": "conditional_offline_code_accepted",
+      "commit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+      "reportCommit": "7a7f07fda07b678571e281f8e4878d4163d751fc",
+      "pendingParallelOfflineRun": true,
+      "automationEnabled": false
     }
   ],
   "protectedBranches": [
