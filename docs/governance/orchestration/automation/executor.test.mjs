@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {tick} from './executor.mjs';
+function fixture(){const repo='lordsaruman/tharis-doom-manager',branch='governance/automation-pilot';let sha=0;let queue={automationEnabled:true,protectedBranches:['main'],locks:[],tasks:[{id:'AUTO-PROBE-001',repo,branch,base:'abc',state:'ready',agent:'codex',automationApproved:true}]};let calls=0;return {read:async()=>({queue:structuredClone(queue),sha,heads:{[repo+'@'+branch]:'abc'}}),cas:async(s,q)=>{if(s!==sha)return false;queue=q;sha++;return true},runProbe:async()=>{calls++;return {exitCode:0}},calls:()=>calls}}
+test('dispatch and publish once',async()=>{const io=fixture();assert.equal(await tick(io),'review');assert.equal(await tick(io),'idle');assert.equal(io.calls(),1)});
+test('concurrent claim',async()=>{const io=fixture();assert.deepEqual((await Promise.all([tick(io),tick(io)])).sort(),['conflict','review']);assert.equal(io.calls(),1)});
+test('failed probe retains lock',async()=>{const io=fixture();io.runProbe=async()=>({exitCode:1});assert.equal(await tick(io),'blocked');assert.equal((await io.read()).queue.locks.length,1)});
