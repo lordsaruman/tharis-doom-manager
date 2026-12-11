@@ -178,6 +178,32 @@
         "Human approval before production"
       ],
       "humanApprovalRequired": true
+    },
+    {
+      "id": "AUTO-EXECUTOR-002",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "base": "c6a4d0a912242e3a8e906c89fbdfaddaa7741aa4",
+      "dependencies": [
+        "ORCH-PILOT-001"
+      ],
+      "scope": [
+        "docs/governance/orchestration/automation/ only",
+        "Fix continuous publication retry without duplicate Codex execution; validate exact response and reservation ownership",
+        "Validate Windows limited-user startup and installer; preflight must not dispatch; include all tests"
+      ],
+      "criteria": [
+        "Claim exclusive reservation using current queue SHA; verify HEAD and reconcile local work",
+        "Run all Node tests including 13 existing cases and new continuous retry cases; record actual TAP output, Node version, exit code and tested commit; prior reported tests without execution trace are not independent evidence",
+        "Test failed publication then recovery during watch, duplicate PR avoidance, disabled queue, ambiguous CAS and stale ownership; preserve evidence and locks on ambiguous failure",
+        "Validate Windows script syntax and behavior where available; distinguish simulated from real authenticated execution",
+        "Publish evidence and checkpoint; move to review with commit and CI status; ChatGPT independently reviews diff and reruns tests",
+        "No activation, paid calls, credentials changes, main, Forja, Arena or Effekseer changes; human approval before authenticated pilot"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false
     }
   ],
   "locks": [],
@@ -252,6 +278,12 @@
       "id": "CIN-01",
       "agent": "chatgpt",
       "note": "Five independent fronts registered; CIN-03/04 standby, recut13 preserved as reference, no local artifact verification claimed. ERR-003 protocol consulted; no automation or main changes."
+    },
+    {
+      "event": "task_prepared",
+      "id": "AUTO-EXECUTOR-002",
+      "agent": "chatgpt",
+      "note": "Manual Codex handoff authorized by user; ERR-003 recurrence: previous turns did not complete requested regression. No authenticated dispatch or activation."
     }
   ],
   "protectedBranches": [
