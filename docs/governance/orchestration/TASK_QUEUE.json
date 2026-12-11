@@ -57,6 +57,29 @@
         ],
         "humanApprovalRequired": false
       }
+    },
+    {
+      "id": "PE-LIBRARY-SYNC-001",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
+      "dependencies": [],
+      "scope": [
+        "Approved manager cards read-only sync into Player Experience gallery",
+        "Verify Supabase RLS and image contract before changes; no production schema or permission changes without separate approval",
+        "Stable IDs, deduplication, approved-only, revocation/deletion, last valid cache, preserve 30 during transition",
+        "Do not change arena decks, main or Effekseer"
+      ],
+      "criteria": [
+        "Claim exclusive reservation before coding",
+        "Inspect actual manager cloud and local source; do not assume local data is cloud synced",
+        "Use existing authorized public projection or authenticated read; never expose staff metadata or secrets",
+        "Test pagination, updates, removals, duplicate IDs, failure fallback, image rendering and existing Chromium regression",
+        "Publish Pages only after tests; verify live catalog and checkpoint; record evidence"
+      ],
+      "humanApprovalRequired": true
     }
   ],
   "locks": [],
@@ -113,6 +136,12 @@
         "coreRun": 48683319413
       },
       "note": "Documentary handoff only. Reconcile 05.1 before assigning 05.2."
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "chatgpt",
+      "note": "User authorized implementation and Pages publication; production database permission changes not authorized."
     }
   ],
   "protectedBranches": [
