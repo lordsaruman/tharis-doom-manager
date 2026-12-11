@@ -795,6 +795,46 @@
             "durationMs": 209.8873
           },
           "homologationScope": "offline technical integration only"
+        },
+        "authorizationConsolidation": {
+          "reviewer": "chatgpt",
+          "decision": "offline_technical_accepted_operational_blocked",
+          "sourceCommit": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+          "report": "docs/governance/orchestration/TRANSPORT-001-AUTH-CONSOLIDATION-INDEPENDENT-REVIEW.md",
+          "reportCommit": "6fd110e9c8f3d5be191360b02a780e7c088b6cbe",
+          "independentLinux": {
+            "node": "v22.16.0",
+            "passed": 60,
+            "failed": 0,
+            "skipped": 0,
+            "exitCode": 0,
+            "networkGuard": true,
+            "verifiedNewSourceHashes": 3
+          },
+          "windowsReported": {
+            "node": "v26.14.0",
+            "passed": 60,
+            "failed": 0,
+            "aclFixture": true,
+            "independentlyRerun": false
+          },
+          "activationApproved": false,
+          "credentialVerified": false,
+          "permissionVerified": false,
+          "costVerified": false,
+          "humanHomologation": false,
+          "pending": [
+            "independent Windows operational ACL and reparse/race checks",
+            "credential and remote permission evidence",
+            "enforceable zero-additional-cost proof",
+            "separate human homologation and any live-release approval"
+          ],
+          "limitations": [
+            "Windows ACL checked from recorded fixture; independent Windows rerun not performed",
+            "junction test uses synthetic lstat",
+            "power loss and directory fsync not established",
+            "ZIP SHA256 listed but not independently recomputed"
+          ]
         }
       }
     },
@@ -1840,6 +1880,18 @@
       "by": "chatgpt",
       "commit": "df631e1aea970aba2e10e5d5b5ca37676feb354a",
       "note": "Recovered after HTTP 409 by rereading current queue; specification verified; draft only, no implementation or integration authorized."
+    },
+    {
+      "event": "independent_consolidation_review",
+      "id": "TRANSPORT-001",
+      "agent": "chatgpt",
+      "decision": "offline_technical_accepted_operational_blocked",
+      "reviewedCommit": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+      "reportCommit": "6fd110e9c8f3d5be191360b02a780e7c088b6cbe",
+      "humanHomologation": false,
+      "activationApproved": false,
+      "automationEnabled": false,
+      "note": "60/60 independent offline Linux with network guard; Windows 60/60 reported, operational gates remain closed; no queue locks touched."
     }
   ],
   "protectedBranches": [
