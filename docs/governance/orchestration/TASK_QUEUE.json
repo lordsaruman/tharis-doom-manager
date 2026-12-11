@@ -270,7 +270,7 @@
     },
     {
       "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
@@ -325,7 +325,14 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/authenticated-resume-2026-12-11"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -511,6 +518,14 @@
       "reviewer": "chatgpt",
       "decision": "partial_windows_validation_auth_required",
       "note": "Portable gh binary works but no local CLI login. No activation, scheduled task or expenses. User must authenticate interactively, then Codex can rerun read-only preflight."
+    },
+    {
+      "event": "claim",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "agent": "codex",
+      "owner": "codex/AUTO-EXECUTOR-002-WINDOWS-VALIDATION/authenticated-resume-2026-12-11",
+      "head": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+      "note": "Resume remaining authenticated checks only"
     }
   ],
   "protectedBranches": [
