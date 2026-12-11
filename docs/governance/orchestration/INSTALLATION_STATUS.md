@@ -9,3 +9,6 @@ Data de verificação: 2026-12-10 (horário do projeto); issue GitHub #2 registr
 - **Proteções:** sem alterações nas branches funcionais nesta atualização; ERR-003 e regras de homologação permanecem vigentes.
 
 Próxima revisão: verificar configurações compartilhadas do ChatGPT, documentar acionamento automático efetivo com execução isolada e credenciais/permissões autorizadas, sem confundir instruções globais com despacho automático.
+
+## Atualização — configuração ChatGPT
+O usuário confirmou explicitamente o salvamento das instruções permanentes. O contexto desta conversa contém o protocolo global. Configuração considerada concluída por confirmação do usuário e presença das instruções nesta sessão; outras sessões não foram auditadas. Automação permanece desativada.
