@@ -1253,7 +1253,7 @@
     },
     {
       "id": "PE-ARENA-B06-2-002",
-      "state": "blocked",
+      "state": "ready",
       "agent": "codex",
       "reviewer": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -1276,8 +1276,8 @@
         "Preservar baseline 61 motor e 27 Chromium, adicionar regressões, registrar logs e capturas; publicação Beta somente após autorização aplicável.",
         "Atualizar checkpoint e fila, liberar reserva, encaminhar revisão independente e homologação visual humana."
       ],
-      "executionApproved": false,
-      "note": "Autorização condicional registrada. Não executar nem reservar até comprovar condição financeira.",
+      "executionApproved": true,
+      "note": "Execução manual autorizada sob política financeira permanente; costVerified false indica ausência de certificação absoluta, não gate rotineiro. Codex deve usar franquia existente, parar diante de cobrança ou limite, adquirir reserva CAS antes de editar.",
       "costVerified": false,
       "conditionalAuthorization": {
         "granted": true,
@@ -1291,7 +1291,12 @@
         ],
         "condition": "Ausência comprovada de despesas adicionais"
       },
-      "blocker": "Custo adicional zero para Codex, CI e Beta ainda não comprovado."
+      "financialPolicy": {
+        "commit": "825f88dbacefff8278467a62f16b7d84d2e29497",
+        "routineExecutionAuthorized": true,
+        "absoluteCostProofRequired": false,
+        "stopOnConcreteBillingRisk": true
+      }
     }
   ],
   "locks": [],
@@ -2339,6 +2344,16 @@
       "reservationCreated": false,
       "testsExecuted": false,
       "automationEnabled": false
+    },
+    {
+      "id": "PE-ARENA-B06-2-002",
+      "event": "release_under_permanent_financial_policy",
+      "actor": "Thiago",
+      "recordedBy": "chatgpt",
+      "date": "2026-12-11",
+      "policyCommit": "825f88dbacefff8278467a62f16b7d84d2e29497",
+      "executionApproved": true,
+      "state": "ready"
     }
   ],
   "protectedBranches": [
