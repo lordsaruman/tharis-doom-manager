@@ -1,0 +1,5 @@
+# Handoff operacional — Forja
+
+Piloto ORCH-PILOT-001 aceito; automação avançada desativada. Codex mantém propriedade da implementação em andamento. ChatGPT especifica e revisa. Antes de atribuir nova tarefa de código, Codex deve publicar inventário de seu trabalho atual: branch, SHA base e final, arquivos, testes e resultados, alterações locais não publicadas, próximos passos e bloqueios. Não trocar checkout sujo, não fazer merge nem alterar main ou preview nesta coleta. Usar branch independente para publicação do trabalho já autorizado, se necessária. Não atribuir 05.2 até reconciliar 05.1. STATUS remoto observado: 17/132 formais, próximo formal 04.4; não confundir progresso técnico com homologação. Consultar ERR-003 e checkpoints vigentes. Não alterar coeficientes oficiais.
+
+Resposta: publicar relatório em branch de governança isolada ou indicar commit existente; informar caminho e SHA na fila central. Não incluir segredos. A identidade de agente não é autenticada independentemente pelo piloto.
