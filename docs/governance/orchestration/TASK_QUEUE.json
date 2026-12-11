@@ -657,7 +657,15 @@
       }
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "TRANSPORT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/transport-pilot",
+      "owner": "codex/TRANSPORT-001/integration-2026-12-11",
+      "head": "38103dc43458d98eeb6a4f97a4f8117052d24d8f"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
@@ -1226,6 +1234,13 @@
       "reviewer": "chatgpt",
       "decision": "source_and_synthetic_write_passed_image_gate_blocked",
       "evidenceCommit": "4dbfa65dcac9d2d00a9d541fd467eafc307e8fb2"
+    },
+    {
+      "event": "claim",
+      "id": "TRANSPORT-001",
+      "owner": "codex/TRANSPORT-001/integration-2026-12-11",
+      "head": "38103dc43458d98eeb6a4f97a4f8117052d24d8f",
+      "note": "Human-authorized definitive offline integration; task remains in review."
     }
   ],
   "protectedBranches": [
