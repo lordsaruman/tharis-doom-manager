@@ -4,7 +4,7 @@
   "tasks": [
     {
       "id": "ORCH-PILOT-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-pilot",
@@ -22,12 +22,25 @@
       "humanApprovalRequired": false
     }
   ],
-  "locks": [],
+  "locks": [
+    {
+      "id": "ORCH-PILOT-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-pilot"
+    }
+  ],
   "audit": [
     {
       "event": "pilot_prepared",
       "id": "ORCH-PILOT-001",
       "agent": "chatgpt"
+    },
+    {
+      "event": "claim",
+      "id": "ORCH-PILOT-001",
+      "agent": "codex",
+      "head": "65f33df1ec7a49a2d5ab2997322188fdc72fde00"
     }
   ],
   "protectedBranches": [
