@@ -1,0 +1,23 @@
+TAP version 13
+ok 1 - same-branch review reservation is valid; alternate review requires a commit SHA
+ok 2 - review accepts an explicit alternate branch with valid evidence
+ok 3 - an unrelated branch or a non-review alternate reservation is rejected
+ok 4 - an alternate review reservation for another repository is rejected
+ok 5 - two individually valid reservations for the same target are rejected
+ok 6 - offline local sync accepts review reservations and deduplicates on restart
+ok 7 - fixture-only end to end: changes, unchanged, evidence updates, dedup and restart
+ok 8 - exclusive writer and stale lock are respected
+ok 9 - malformed snapshot, read failure and evidence mismatch preserve the snapshot
+ok 10 - failed state replacement preserves prior snapshot and outbox replays after interruption
+ok 11 - forbidden destinations, methods and evidence references never reach the sender
+ok 12 - redirect and response size limit fail closed
+ok 13 - production modules have only allowlisted static dependencies and no execution hooks
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.5724

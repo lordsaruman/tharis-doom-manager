@@ -1,0 +1,16 @@
+TAP version 13
+ok 1 - authorization and changed ACL block simulated emission
+ok 2 - an ancestor junction blocks authorization before the ACL callback
+ok 3 - one durable attempt feeds one published projection
+ok 4 - enabled automation consumes the attempt without caching the snapshot
+ok 5 - abrupt death before response consumes the attempt without replaying it
+ok 6 - abrupt death before publish is recovered from the verified local cache
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 334.3347

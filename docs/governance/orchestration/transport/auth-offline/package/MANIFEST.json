@@ -1,0 +1,30 @@
+{
+  "commit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+  "files": {
+    "auth.mjs": "6bfd75661d657e3117087dbea279b53ac455f39bbb9d9a4a5bb515df716f221f",
+    "auth.test.mjs": "3576b7301c339ba8725dbaffabaf0e577d531d0aa9ed4ae8943a0eb23705653a",
+    "CHECKPOINT.md": "e3a9906b01458cc40bae7d5ba76f404aa4b91747c920a836781a1624f79b23d1",
+    "consolidated-worker.mjs": "954a2a355c59d48fe88b65700da1f490c31d68f592936241cc788c66bb783e7d",
+    "consolidated.mjs": "59dee81f88da868ac9dd8a2e0d7f0adc22c3b812b70a1e6a84229d8f99fea57c",
+    "consolidated.test.mjs": "8b81a161007e6a18b538b8b255201066cba9d00dde08bc71d793ec8ea0dce348",
+    "consume-worker.mjs": "c6186e100596d60d3382c2f1b2896bb03bb1ce5d82393d8120adbd3d93987f25",
+    "core.mjs": "421a49a58497ea2f36f4a36a03e1f17a500b3e0fb1ba5b3b8877870cd53c20f8",
+    "github.mjs": "d3155a3d7962ceea5d1a69f079f60d951ad51070c2bee7ed549bda9fcb2bae49",
+    "guard.cjs": "8d88a427e2a7eadc81e2adb5fba4d9f6e278541f523f44ddf96cfdedd4e687f5",
+    "integrated.mjs": "89ad2889e8eb217a6156bf2be9fea403a4fb758b4f40ecee0810378f835d5d19",
+    "integrated.test.mjs": "c14073ca97575b49c31129c72fc5e7dec827615314f858b471f66358bf962ec7",
+    "LEIA-ME.txt": "000940b358894d48981ac6195d708b146d48e73227af9c8411eeea943d675b20",
+    "preflight.mjs": "208e62a500ae3c346c0857ef2bafec4fcbdce484f5f5454e9ec477e65b7f2776",
+    "preflight.test.mjs": "a127999b70cc0df7024f8825a7791447763506f9a18e94c7ea493ecaaa073f39",
+    "review.test.mjs": "c38b82e600f97081171e775afe514d28ecad41852269cb2850e2d62d5ea045b7",
+    "run.mjs": "53d3b1f5ee1edbaaf8f178d019ca8883c4f5aa19e1fe9662f4c87fdfc8c0f184",
+    "TESTAR-ACL.ps1": "6f89f6bffcbda7a39d7555c1c8b5d2ef913bddc772cc9422482d81e54b6d5def",
+    "transport.mjs": "5a07d720044b65852400e919086e58deba753234c0bfde7bd1e0b02dbde9e8cc",
+    "transport.test.mjs": "5f69f0de9c4c9cb55cc3d880ebdd9a4276f698b5f3476384f575b106dae77de8",
+    "VALIDAR-CONSOLIDADO.ps1": "05b515a2d308fde3da701379c90a6ac56ec7498562657fce1a44f8f6e1635ade",
+    "VALIDAR-INTEGRACAO.ps1": "8bd21e2b28c3416d3acdad741fc439bff168d4a5e08730274fed3148b6e21dd1",
+    "VALIDAR-PRE.ps1": "4b68b8794bad4cdc903379021feea902a06bc3aff8509c5a2f1471ee2a80e7d3",
+    "Verify-PrivateStorage.ps1": "e7f0e889c19d5f6617ee61c264d529e75ef46c66452aee57e6d731a8186d0ef6",
+    "windows-fixture.mjs": "e124949bd84b1a464832d221de9397efc3f94d9ddc2d50c54018d32c6fbdda91"
+  }
+}

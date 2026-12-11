@@ -1,0 +1,20 @@
+TAP version 13
+ok 1 - release remains blocked
+ok 2 - authorization precedes storage and sender
+ok 3 - ACL failure does not consume
+ok 4 - marker exists before sender and second call blocked
+ok 5 - diagnostic normal 403
+ok 6 - diagnostic normal 302
+ok 7 - diagnostic timeout 200
+ok 8 - diagnostic error 200
+ok 9 - diagnostic abort 200
+ok 10 - diagnostic size 200
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 177.0644

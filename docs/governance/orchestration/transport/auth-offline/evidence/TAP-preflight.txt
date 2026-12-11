@@ -1,0 +1,16 @@
+TAP version 13
+ok 1 - default and asserted approvals remain blocked
+ok 2 - live sender cannot run
+ok 3 - fixed authenticated HTTPS options
+ok 4 - concurrent processes consume only once
+ok 5 - partial marker fails closed
+ok 6 - missing storage fails closed
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 225.0345

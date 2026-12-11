@@ -1,0 +1,22 @@
+TAP version 13
+ok 1 - default denies request
+ok 2 - single budget and endpoint enforcement
+ok 3 - valid snapshot persists and deduplicates
+ok 4 - HTTP 401 stops
+ok 5 - HTTP 403 stops
+ok 6 - HTTP 404 stops
+ok 7 - HTTP 429 stops
+ok 8 - HTTP 500 stops
+ok 9 - HTTP 302 stops
+ok 10 - invalid envelope stops
+ok 11 - enabled automation stops
+ok 12 - invalid reservation stops
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.1498
