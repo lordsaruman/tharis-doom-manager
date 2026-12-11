@@ -92,7 +92,7 @@
     },
     {
       "id": "CIN-01",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -325,6 +325,14 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
+    },
+    {
+      "id": "CIN-01",
+      "agent": "codex",
+      "owner": "codex/CIN-01/01a2636c-a3e3-7760-b14b-195aab18fe0e",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/abertura-cinematografica",
+      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
     }
   ],
   "audit": [
@@ -568,6 +576,13 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e"
+    },
+    {
+      "event": "claim",
+      "id": "CIN-01",
+      "agent": "codex",
+      "owner": "codex/CIN-01/01a2636c-a3e3-7760-b14b-195aab18fe0e",
+      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
     }
   ],
   "protectedBranches": [
