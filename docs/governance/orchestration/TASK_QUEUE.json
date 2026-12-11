@@ -305,8 +305,16 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "status": "requested",
-        "previousDecision": "partial_windows_validation_auth_required"
+        "decision": "authenticated_read_only_preflight_passed_pending_human",
+        "reviewedEvidence": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
+        "localReadReported": true,
+        "remoteBlobIndependentlyMatched": true,
+        "installerExit": 0,
+        "nodePassed": 19,
+        "independentWindowsExecution": false,
+        "activationApproved": false,
+        "expenseApproved": false,
+        "next": "Prepare single isolated probe with explicit human authorization of model usage and permissions; verify billing mode first; no central activation or scheduler. Review live response, CAS and draft PR evidence; disable isolated queue after run."
       }
     }
   ],
@@ -529,6 +537,13 @@
         "isolatedQueueEnabled": false,
         "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/e6e1817ff866d68ea4504002466ee647bcb2f9bf/docs/governance/orchestration/automation/AUTO-EXECUTOR-002-WINDOWS-AUTH-EVIDENCE.md"
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "AUTO-EXECUTOR-002-WINDOWS-VALIDATION",
+      "reviewer": "chatgpt",
+      "decision": "authenticated_read_only_preflight_passed_pending_human",
+      "note": "2026-12-11: inspected authenticated Windows report and independently matched isolated queue blob. No live model dispatch, scheduler or costs authorized. Both queues disabled."
     }
   ],
   "protectedBranches": [
