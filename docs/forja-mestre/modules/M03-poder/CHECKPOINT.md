@@ -221,3 +221,6 @@ Teste HTML modular/fallback com cenário persistido inconsistente (PT 99, compon
 
 ## 04.9 — persistência da auditoria
 CI 48675738680 falhou no HTML integral (0 versus 1, linha 124); JS, contrato e fixture aprovados. Correção de persistência do contador em 1eb83beb695d159a1d30f0c10d2c11857700ea28 e f0f935df6deebfcd61008e825909073c62337043, relida. CI 48682208795 em andamento, JS aprovado. Sem homologação; 17/132. Próximo: confirmar HTML integral e retenção após recarga.
+
+## 04.9 — correção da fixture
+CI 48682208795 falhou novamente 0 versus 1. Diagnóstico 77a3e72a; fonte index.html confirma namespace experimentalPowerV1. Fixture corrigida em 775ad661b9c03d0e2cb6a95ddde37c7b7d5b5775, relida; expectativa positiva preservada. CI final pendente. 17/132, sem homologação.
