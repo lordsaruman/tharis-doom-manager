@@ -629,7 +629,7 @@
           "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.md",
           "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/758a8ac292ae98c18d550306ea57544df88e3e8d/docs/governance/orchestration/transport/INTEGRATION.tap",
           "checkpointCommit": "a5592bce3096f6d35ab8f8976ff8ed2c0a6ed994",
-          "review": "pending_independent_review",
+          "review": "independent_offline_technical_accepted",
           "activationApproved": false,
           "parallelOffline": {
             "testedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
@@ -701,10 +701,10 @@
         },
         "definitiveIntegrationReview": {
           "reviewer": "chatgpt",
-          "decision": "conditional_offline_code_accepted",
+          "decision": "offline_technical_integration_accepted",
           "reviewedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
           "report": "docs/governance/orchestration/TRANSPORT-001-DEFINITIVE-INDEPENDENT-REVIEW.md",
-          "reportCommit": "7a7f07fda07b678571e281f8e4878d4163d751fc",
+          "reportCommit": "62d97460009bf9733196868c7a3f2b18a9e671c5",
           "independentCoreTests": {
             "nodeVersion": "v22.16.0",
             "passed": 7,
@@ -721,11 +721,19 @@
             "independentRerun": false
           },
           "pending": [
-            "parallel offline 13-case run and TAP for exact integrated commit",
-            "human homologation before activation"
+            "human homologation before activation",
+            "authenticated validation requires separate authorization and safeguards"
           ],
           "activationApproved": false,
-          "humanHomologation": false
+          "humanHomologation": false,
+          "parallelOfflineVerified": {
+            "reportedBy": "codex",
+            "tapBlob": "0b5d136c691565ddb8d316c26f91f56cfd092fd6",
+            "testedCommit": "758a8ac292ae98c18d550306ea57544df88e3e8d",
+            "passed": 13,
+            "failed": 0,
+            "durationMs": 209.8873
+          }
         }
       }
     },
@@ -1408,6 +1416,15 @@
         "tap": "https://github.com/lordsaruman/tharis-doom-manager/blob/336553313918c1bdec03d71e0d944d7ed0746c7f/docs/governance/orchestration/TRANSPORT-001-PARALLEL-758a8ac.tap",
         "checkpointCommit": "6f49964d48420e57a30363f73a8a581bbce4f682"
       }
+    },
+    {
+      "event": "independent_review_parallel_gate_closed",
+      "id": "TRANSPORT-001",
+      "agent": "chatgpt",
+      "decision": "offline_technical_integration_accepted",
+      "reportCommit": "62d97460009bf9733196868c7a3f2b18a9e671c5",
+      "humanHomologation": false,
+      "activationApproved": false
     }
   ],
   "protectedBranches": [
