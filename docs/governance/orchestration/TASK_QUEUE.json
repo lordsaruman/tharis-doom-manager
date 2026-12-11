@@ -70,16 +70,25 @@
         "Approved manager cards read-only sync into Player Experience gallery",
         "Verify Supabase RLS and image contract before changes; no production schema or permission changes without separate approval",
         "Stable IDs, deduplication, approved-only, revocation/deletion, last valid cache, preserve 30 during transition",
-        "Do not change arena decks, main or Effekseer"
+        "Automatically make all approved creatures with valid full card image and basic stats eligible for Sandbox/Arena free deck selection; preserve tutorial fixed decks and existing match snapshots, main and Effekseer",
+        "Preserve original traits and unique abilities in library and card visuals; project only basic stats into current combat engine, without executing unsupported mechanics"
       ],
       "criteria": [
         "Claim exclusive reservation before coding",
         "Inspect actual manager cloud and local source; do not assume local data is cloud synced",
         "Use existing authorized public projection or authenticated read; never expose staff metadata or secrets",
         "Test pagination, updates, removals, duplicate IDs, failure fallback, image rendering and existing Chromium regression",
-        "Publish Pages only after tests; verify live catalog and checkpoint; record evidence"
+        "Publish Pages only after tests; verify live catalog and checkpoint; record evidence",
+        "Validate creature type, approved status, stable ID, name, usable full card image, integer cost/attack/defense 0–10 and life 1–10 per current arena-catalog.js; do not silently coerce or invent stats",
+        "Test eligible creatures with traits/unique abilities, invalid stats, missing images, non-creatures, unapproved cards, sync removal, and unchanged original data; keep ineligible approved cards in library",
+        "Clearly identify temporary basic-combat mode; do not use results as final balance approval"
       ],
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "eligibilityApproval": {
+        "by": "Thiago",
+        "status": "approved",
+        "scope": "all approved creatures with image and valid basic attributes; ignore special mechanics temporarily in Arena only"
+      }
     }
   ],
   "locks": [],
@@ -142,6 +151,12 @@
       "id": "PE-LIBRARY-SYNC-001",
       "agent": "chatgpt",
       "note": "User authorized implementation and Pages publication; production database permission changes not authorized."
+    },
+    {
+      "event": "scope_approved",
+      "id": "PE-LIBRARY-SYNC-001",
+      "agent": "chatgpt",
+      "note": "User approved automatic eligibility and temporary omission of special mechanics in Arena; tutorial fixed decks retained as implementation safeguard."
     }
   ],
   "protectedBranches": [
