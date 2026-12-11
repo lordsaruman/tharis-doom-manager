@@ -331,6 +331,26 @@
         "expenseApproved": false,
         "next": "Prepare single isolated probe with explicit human authorization of model usage and permissions; verify billing mode first; no central activation or scheduler. Review live response, CAS and draft PR evidence; disable isolated queue after run."
       }
+    },
+    {
+      "id": "TRANSPORT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/transport-pilot",
+      "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
+      "state": "ready",
+      "agent": "codex",
+      "automationApproved": false,
+      "dependencies": [
+        "ORCH-PILOT-001"
+      ],
+      "scope": "Implement TRANSPORT-SPEC.md only; deterministic transport, no model invocation",
+      "criteria": [
+        "Claim exclusive reservation with CAS",
+        "Implement and test all specification cases offline",
+        "Publish actual TAP and hashes; no scheduler, no live model or network test",
+        "Independent ChatGPT review; preserve blocked probe and existing reservations"
+      ],
+      "humanApprovalRequired": true
     }
   ],
   "locks": [
@@ -598,6 +618,12 @@
       "agent": "codex",
       "head": "deaa35161b8b8f5efc0748ec1cddb0d22e329f1e",
       "note": "Fonte e contrato de imagens precisam ser confirmados antes da integração. Brilho permanece pronto, aguardando a sincronização na sequência solicitada."
+    },
+    {
+      "event": "task_prepared",
+      "id": "TRANSPORT-001",
+      "agent": "chatgpt",
+      "note": "Separate deterministic transport; previous CAS HTTP 409, reread queue and preserved concurrent changes. No automatic dispatch or expenses."
     }
   ],
   "protectedBranches": [
