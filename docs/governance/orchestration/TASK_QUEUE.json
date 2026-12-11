@@ -1065,6 +1065,33 @@
       "executionApproved": false,
       "credentialUseApproved": false,
       "costVerified": false
+    },
+    {
+      "id": "PE-ARENA-B06-2-001",
+      "state": "blocked",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "263916559648193ff85e6d39b823990b3fecbc19",
+      "dependencies": [],
+      "scope": [
+        "Validação SHA-256 de 13 PNGs do pacote Tharis-B06.2-assets.zip, publicação em assets/arena/b06-2/ e especificação em docs/player-experience/arena/",
+        "Somente assets, especificação e checkpoints. Integração funcional fora do escopo."
+      ],
+      "criteria": [
+        "Extrair pacote e conferir 13 PNGs com manifesto SHA-256",
+        "Verificar arquivos publicados por leitura no commit",
+        "Registrar evidências e liberar reserva"
+      ],
+      "blocker": "Tharis-B06.2-assets.zip não localizado nos anexos do chat nem nas buscas locais. A especificação também não está no destino remoto.",
+      "evidence": {
+        "checkedBranchHead": "263916559648193ff85e6d39b823990b3fecbc19",
+        "arenaCheckpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "attachmentCount": 0,
+        "remoteAssetsPath": "404",
+        "remoteSpecificationPath": "404",
+        "reservation": "not_acquired_source_missing"
+      }
     }
   ],
   "locks": [],
@@ -1957,6 +1984,13 @@
       "agent": "chatgpt",
       "specificationCommit": "e61bc0cb7d7190c4a4fce2a426f084efd53b870f",
       "note": "Manual handoff preparation only; no reservation, Codex execution, credentials, expenses, live requests or automation authorized."
+    },
+    {
+      "event": "blocked_source_missing",
+      "id": "PE-ARENA-B06-2-001",
+      "agent": "codex",
+      "head": "263916559648193ff85e6d39b823990b3fecbc19",
+      "note": "Busca local e anexos sem pacote. Reserva da branch disponível; será solicitada no início da publicação após o pacote estar acessível."
     }
   ],
   "protectedBranches": [
