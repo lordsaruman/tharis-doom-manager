@@ -622,7 +622,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/transport-pilot",
       "base": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "automationApproved": false,
       "dependencies": [
@@ -822,7 +822,7 @@
           "credentialVerified": false,
           "permissionVerified": false,
           "costVerified": false,
-          "humanHomologation": false,
+          "humanHomologation": true,
           "pending": [
             "independent Windows operational ACL and reparse/race checks",
             "credential and remote permission evidence",
@@ -834,7 +834,8 @@
             "junction test uses synthetic lstat",
             "power loss and directory fsync not established",
             "ZIP SHA256 listed but not independently recomputed"
-          ]
+          ],
+          "homologationScope": "offline technical authorization consolidation only"
         }
       }
     },
@@ -1892,6 +1893,15 @@
       "activationApproved": false,
       "automationEnabled": false,
       "note": "60/60 independent offline Linux with network guard; Windows 60/60 reported, operational gates remain closed; no queue locks touched."
+    },
+    {
+      "event": "human_homologation",
+      "id": "TRANSPORT-001",
+      "scope": "offline technical authorization consolidation only",
+      "sourceCommit": "e9a5ae4c797c65aee8b40e417ccc36cba54cd667",
+      "reportCommit": "6fd110e9c8f3d5be191360b02a780e7c088b6cbe",
+      "activationApproved": false,
+      "note": "Explicit user approval offline only. No live requests, credentials, automation, expenses, merge or main changes authorized. All limitations and checkpoints preserved."
     }
   ],
   "protectedBranches": [
