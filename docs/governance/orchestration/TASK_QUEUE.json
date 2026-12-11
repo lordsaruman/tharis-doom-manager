@@ -4,7 +4,7 @@
   "tasks": [
     {
       "id": "ORCH-PILOT-001",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-pilot",
@@ -30,6 +30,32 @@
           "failed": 0
         },
         "acknowledgment": "https://github.com/lordsaruman/tharis-doom-manager/blob/95ead64797318cd2f541cef14cb1761d993f4249/docs/governance/orchestration/PILOT_ACK.md"
+      },
+      "review": {
+        "id": "ORCH-PILOT-001",
+        "reviewer": "chatgpt",
+        "decision": "accepted_manual_pilot",
+        "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
+        "ci": "not_triggered",
+        "localTests": {
+          "reportedPassed": 2,
+          "reportedFailed": 0,
+          "exitCode": 0,
+          "independentlyRerun": false
+        },
+        "source": "docs/governance/orchestration/PILOT_ACK.md",
+        "checks": [
+          "ack_content_verified",
+          "commit_scope_verified",
+          "queue_review_state_verified",
+          "lock_release_verified",
+          "push_workflow_absent"
+        ],
+        "limitations": [
+          "GitHub account author does not authenticate Codex identity",
+          "Local test output is a recorded execution report, not independent CI"
+        ],
+        "humanApprovalRequired": false
       }
     }
   ],
@@ -61,11 +87,47 @@
         },
         "acknowledgment": "https://github.com/lordsaruman/tharis-doom-manager/blob/95ead64797318cd2f541cef14cb1761d993f4249/docs/governance/orchestration/PILOT_ACK.md"
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "ORCH-PILOT-001",
+      "reviewer": "chatgpt",
+      "decision": "accepted_manual_pilot",
+      "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
+      "ci": "not_triggered",
+      "note": "Manual pilot accepted on GitHub evidence; CI and agent authentication not claimed."
     }
   ],
   "protectedBranches": [
     "main"
   ],
   "automationEnabled": false,
-  "approvals": []
+  "approvals": [
+    {
+      "id": "ORCH-PILOT-001",
+      "reviewer": "chatgpt",
+      "decision": "accepted_manual_pilot",
+      "commit": "95ead64797318cd2f541cef14cb1761d993f4249",
+      "ci": "not_triggered",
+      "localTests": {
+        "reportedPassed": 2,
+        "reportedFailed": 0,
+        "exitCode": 0,
+        "independentlyRerun": false
+      },
+      "source": "docs/governance/orchestration/PILOT_ACK.md",
+      "checks": [
+        "ack_content_verified",
+        "commit_scope_verified",
+        "queue_review_state_verified",
+        "lock_release_verified",
+        "push_workflow_absent"
+      ],
+      "limitations": [
+        "GitHub account author does not authenticate Codex identity",
+        "Local test output is a recorded execution report, not independent CI"
+      ],
+      "humanApprovalRequired": false
+    }
+  ]
 }
