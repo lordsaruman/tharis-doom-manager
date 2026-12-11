@@ -107,7 +107,7 @@
     },
     {
       "id": "CIN-01",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/abertura-cinematografica",
@@ -123,7 +123,24 @@
         "Verify no residual silhouette, seams or clipping; test reduced motion, mobile, navigation and existing browser suite",
         "Record artifact links, hashes, commit and actual test results; independent visual review before integration"
       ],
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "evidence": {
+        "commit": "80227d7d0833e70c357dd8374f31c079458b150f",
+        "branch": "codex/cin-01-dragon-review",
+        "pullRequest": "https://github.com/lordsaruman/tharis-doom-investor-experience/pull/1",
+        "report": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/README.md",
+        "inspection": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/evidence/inspection.png",
+        "sha256Manifest": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/evidence/manifest.json",
+        "ci": "github_actions_not_triggered",
+        "vercelPreview": "success",
+        "tests": {
+          "generator": "passed",
+          "prototypeBrowser": "desktop/mobile/reduced passed",
+          "existingBrowser": "desktop/mobile/reduced passed",
+          "node": "v26.14.0"
+        },
+        "pending": "Independent visual review of sky reconstruction and articulations before integration"
+      }
     },
     {
       "id": "CIN-02",
@@ -356,14 +373,6 @@
     }
   ],
   "locks": [
-    {
-      "id": "CIN-01",
-      "agent": "codex",
-      "owner": "codex/CIN-01/01a2636c-a3e3-7760-b14b-195aab18fe0e",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/abertura-cinematografica",
-      "head": "d802c1600a2d188b309429c0ee60aa24296d41cf"
-    },
     {
       "id": "TRANSPORT-001",
       "agent": "codex",
@@ -648,6 +657,30 @@
       "agent": "codex",
       "owner": "codex/TRANSPORT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "c91cc626b36e2e6f5ab51ad0ad73a771306a74d5"
+    },
+    {
+      "event": "review",
+      "id": "CIN-01",
+      "agent": "codex",
+      "owner": "codex/CIN-01/01a2636c-a3e3-7760-b14b-195aab18fe0e",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "80227d7d0833e70c357dd8374f31c079458b150f",
+        "branch": "codex/cin-01-dragon-review",
+        "pullRequest": "https://github.com/lordsaruman/tharis-doom-investor-experience/pull/1",
+        "report": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/README.md",
+        "inspection": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/evidence/inspection.png",
+        "sha256Manifest": "https://github.com/lordsaruman/tharis-doom-investor-experience/blob/80227d7d0833e70c357dd8374f31c079458b150f/docs/home-cinema/cin-01/evidence/manifest.json",
+        "ci": "github_actions_not_triggered",
+        "vercelPreview": "success",
+        "tests": {
+          "generator": "passed",
+          "prototypeBrowser": "desktop/mobile/reduced passed",
+          "existingBrowser": "desktop/mobile/reduced passed",
+          "node": "v26.14.0"
+        },
+        "pending": "Independent visual review of sky reconstruction and articulations before integration"
+      }
     }
   ],
   "protectedBranches": [
