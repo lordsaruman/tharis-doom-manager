@@ -3969,10 +3969,16 @@
             49023861306,
             49023865573
           ],
-          "status": "running"
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": {
+            "classify": "success",
+            "regression": "success",
+            "libraryIsolated": "success"
+          }
         },
         "formalCredit": 0,
-        "beta": "branch committed; live Pages not verified"
+        "beta": "branch committed and tested; live Pages not independently verified"
       },
       "reservation": {
         "lockActive": false,
@@ -6548,6 +6554,17 @@
       "branch": "preview/library-forge-v1",
       "owner": "codex/library-github-001",
       "head": "82db23d1f5c147167e0e51fca7dee5abffbd80e5"
+    },
+    {
+      "event": "m02_proposed_text_condition_preview_n2_approved",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "taskId": "FORJA-M02-MECHANICAL-TEXT-CONDITIONS-001",
+      "runs": [
+        49023861306,
+        49023865573
+      ],
+      "formalCredit": 0
     }
   ],
   "protectedBranches": [
