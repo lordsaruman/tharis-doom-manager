@@ -3644,6 +3644,29 @@
         "humanVisualAcceptance": "not_requested_UX_deferred",
         "currentState": "implemented_ci_passed_human_acceptance_not_requested"
       }
+    },
+    {
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-library",
+      "branch": "preview/library-v1",
+      "base": "3be5ec7086dfc2e6ea06977fed2e5e7d3e47a323",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "automationApproved": false,
+      "scope": [
+        "Versioned .tharis.json library, authenticated writes, approved-only public projection, SQLite preservation"
+      ],
+      "criteria": [
+        "Stable identities and lossless migration",
+        "No public unpublished data or secrets",
+        "N3 integration validation before Beta"
+      ],
+      "dependencies": [],
+      "evidence": {
+        "reusedTask": "PE-LIBRARY-SYNC-001",
+        "localMigration": "pending",
+        "visibility": "public"
+      }
     }
   ],
   "locks": [
@@ -3689,6 +3712,12 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "b25deac1d1b86d0ae95b3079155e64f57746a50b",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+    },
+    {
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-library",
+      "branch": "preview/library-v1",
+      "agent": "chatgpt"
     }
   ],
   "audit": [
