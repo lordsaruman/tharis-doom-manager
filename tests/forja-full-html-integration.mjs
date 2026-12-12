@@ -224,7 +224,7 @@ try{
  await synthetic.addInitScript(()=>{
  if(sessionStorage.getItem('auto-seeded'))return;
  sessionStorage.setItem('auto-seeded','1');
- const state={version:1,effectId:'damage',triggerId:'field.enter',values:{Nome:'Composto CI','Frequência':'Na entrada','Duração':'Instantâneo','Cobertura':'Individual','Quantidade de alvos':'1','Método de seleção':'determinado',Intensidade:'3'},additionalEffects:[{slot:1,effectId:'heal',intensity:'2',frequency:'Na entrada',duration:'Instantâneo'}]};
+ const state={version:1,effectId:'damage',triggerId:'field.enter',effects:1,conditions:0,values:{Nome:'Composto CI',Gatilho:'Entrada em campo',Categoria:'Dano','Categoria do efeito 1':'Cura','Intensidade do efeito 1':'2','Frequência do efeito 1':'Na entrada','Duração do efeito 1':'Instantâneo','Frequência':'Na entrada','Duração':'Instantâneo','Cobertura':'Individual','Quantidade de alvos':'1','Método de seleção':'determinado',Intensidade:'3'},additionalEffects:[{slot:1,effectId:'heal',intensity:'2',frequency:'Na entrada',duration:'Instantâneo'}]};
  localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Automática CI','Tipo de Carta':'Criatura','Ataque':4,'Defesa':3,'Vida':3,'Custo previsto':4,'Características':'ATIRADOR',abilityBuilderDraftV1:state,experimentalPowerV1:{autoPC:true,phMode:'structured',PS:1,residualNumericV1:{confirmPE:true,confirmPL:true,pe:{imediato:5,inicial:2,sinergia:0,flexibilidade:0,exploracao:0},pl:{condicao_moderada:0,condicao_dificil:0,posicionamento:0,nao_ataca:0,descarte:2,sacrificio:0,autodestruicao:0,dependencia:0}}}}));
  });
  await synthetic.goto(origin+'/#tdForge',{waitUntil:'load'});
