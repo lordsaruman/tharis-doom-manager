@@ -4323,6 +4323,14 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+    },
+    {
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/library-github-001-arena-n3",
+      "head": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
+      "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -6965,6 +6973,15 @@
         "realPublications": 0,
         "beta": "pending integrated N3"
       }
+    },
+    {
+      "event": "validation_claim",
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/library-github-001-arena-n3",
+      "head": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
+      "owner": "codex/library-github-001/arena-n3",
+      "note": "Authorized approved set of 43; isolated N3 on current Arena HEAD; preserve the Beta reservation."
     }
   ],
   "protectedBranches": [
