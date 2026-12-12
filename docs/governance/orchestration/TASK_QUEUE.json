@@ -1563,7 +1563,7 @@
     },
     {
       "id": "AUTO-DEV-PILOT-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/auto-dev-pilot-001-docs",
@@ -1592,11 +1592,12 @@
         "docs/governance/orchestration/automation/AUTO-DEV-PILOT-001-RESULT.md"
       ],
       "reservation": {
-        "status": "pending_claim",
+        "status": "claimed",
         "key": "lordsaruman/tharis-doom-manager@governance/auto-dev-pilot-001-docs",
         "mode": "exclusive",
         "claimRequires": "separate user authorization, exact HEAD check and CAS state+lock",
-        "lockActive": false
+        "lockActive": true,
+        "owner": "d3aac0a6-62d9-40b9-a052-2dafafd17b96"
       },
       "executionGuards": {
         "singleInvocationAuthorized": true,
@@ -1804,6 +1805,13 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "AUTO-DEV-PILOT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/auto-dev-pilot-001-docs",
+      "owner": "d3aac0a6-62d9-40b9-a052-2dafafd17b96",
+      "agent": "codex"
     }
   ],
   "audit": [
