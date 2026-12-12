@@ -3277,7 +3277,41 @@
           "commit": "22bb4610fac07735be81b1fa8983f14ae3ddedb3",
           "status": "success",
           "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+        },
+        "humanApproval": {
+          "status": "accepted",
+          "by": "Thiago",
+          "items": [
+            "PROTEGIDO",
+            "combat forecast",
+            "SOMBRA"
+          ]
         }
+      },
+      "forecastRefinement": {
+        "commit": "403299580ad999a6200632b6af6269a3ed8eaf22",
+        "runs": [
+          {
+            "id": 49017654682,
+            "name": "Player Experience Pages",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 49,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49017654682/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49017654682/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "status": "ci_pending",
+        "scope": [
+          "forecast CSS and attacker outcome",
+          "allied swap confirmation",
+          "official SOMBRAS description"
+        ],
+        "limitations": [
+          "Visual acceptance pending",
+          "INFILTRAR and touch forecast remain pending"
+        ]
       }
     },
     {
@@ -3834,7 +3868,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "22bb4610fac07735be81b1fa8983f14ae3ddedb3",
+      "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     },
     {
@@ -6311,6 +6345,11 @@
       "event": "combat_forecast_beta_published",
       "commit": "22bb4610fac07735be81b1fa8983f14ae3ddedb3",
       "run": 49015380108
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "forecast_human_accepted_and_refinement_integrated",
+      "commit": "403299580ad999a6200632b6af6269a3ed8eaf22"
     }
   ],
   "protectedBranches": [

@@ -80,3 +80,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Combat forecast Beta publication
 49015380108: six targeted Chromium tests passed (36.2s), engine skipped, prior 120 historical passes retained. Pages job 150764615313 succeeded for 22bb4610fac07735be81b1fa8983f14ae3ddedb3. Technical checkpoint complete; visual acceptance pending for PROTEGIDO, forecast and SOMBRA. INFILTRAR exception and touch forecast remain pending. No additional tests or Codex. Reservations preserved.
+
+### Forecast refinement
+User accepted PROTEGIDO, forecast and SOMBRA from 22bb461. 403299580ad999a6200632b6af6269a3ed8eaf22 adds forecast styling, swap confirmation with state revalidation, official SOMBRAS description. Targeted browser validation pending. Engine unchanged; prior evidence retained.
