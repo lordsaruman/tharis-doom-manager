@@ -3275,15 +3275,22 @@
           "footerFiveColumnCheck": "passed"
         },
         "ci": {
-          "id": 49003468917,
-          "status": "in_progress",
-          "conclusion": null
+          "id": 49003954281,
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": {
+            "classify": "success",
+            "regression": "success",
+            "libraryIsolated": "success"
+          }
         },
         "beta": {
-          "state": "awaiting_N2_ci"
+          "state": "not_independently_verified",
+          "branchHead": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/"
         },
         "humanVisualAcceptance": "pending",
-        "fixCommit": "d708729c3f1acc8f7a876bd4f62fe428802d0e47",
+        "fixCommit": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
         "firstCI": {
           "id": 49003167305,
           "conclusion": "failure",
@@ -5579,6 +5586,16 @@
       "event": "technical_complete_beta_published",
       "commit": "7ec897409e9171fb11e85a22577a163f39c9a097",
       "run": 49003447451
+    },
+    {
+      "event": "forja_footer_ability_stage_n2_passed",
+      "id": "FORJA-MASTER-FOOTER-ABILITY-STAGE-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "commit": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
+      "ciRun": 49003954281,
+      "conclusion": "success",
+      "beta": "live HTTP not verified"
     }
   ],
   "protectedBranches": [
