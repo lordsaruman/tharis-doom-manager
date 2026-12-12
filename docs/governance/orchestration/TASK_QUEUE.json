@@ -2697,7 +2697,12 @@
           "independent deployment risk review",
           "maintenance window and watcher process reconciliation",
           "explicit approval before service branch promotion or Windows install"
-        ]
+        ],
+        "updatePackagePrepared": true,
+        "package": "THARIS-ATUALIZAR-FINALIZADOR-SOMENTE-JANELA-SEGURA.cmd",
+        "packageBehavior": "fail_closed_on_live_watcher_or_codex_claim_no_restart",
+        "deploymentPreparationCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-DEPLOYMENT-PREPARATION.md",
+        "serviceInstalled": false
       }
     },
     {
@@ -4812,6 +4817,26 @@
       "codexInvocations": 0,
       "windowsDeployment": false,
       "locksPreserved": true
+    },
+    {
+      "event": "auto_bridge_finalization_fix_001_windows_guarded_update_prepared",
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "sourceHead": "da288cbcc916eb630ad39ddf060ec3a02028e4f4",
+      "serviceSourceHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "nativeNodeTests": {
+        "passed": 27,
+        "failed": 0,
+        "skipped": 1
+      },
+      "packagePrepared": true,
+      "packageExecuted": false,
+      "serviceRestarted": false,
+      "modelInvocations": 0,
+      "servicePromoted": false,
+      "locksPreserved": true,
+      "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-DEPLOYMENT-PREPARATION.md"
     }
   ],
   "protectedBranches": [
