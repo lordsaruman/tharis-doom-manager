@@ -8,8 +8,8 @@ test('read-only preview exposes missing values and never changes official cost',
 });
 test('complete scenario shows only experimental recommendation and PS/PE overlap blocks it',()=>{
  const c={PC:2,PH:3,PS:0,PE:0,PL:0};const result=costPreviewModel({card,components:c,manualCost:7});
- assert.equal(result.PT,14);assert.equal(result.suggestedCost,4);assert.equal(result.intendedCost,7);assert.equal(result.requiresReview,false);
- const overlap=costPreviewModel({card,components:{...c,PS:1,PE:1},manualCost:7});assert.equal(overlap.PT,null);assert.equal(overlap.suggestedCost,null);assert.match(overlap.reasons.join(' '),/Sobreposição/);
+ assert.equal(result.PT,14);assert.equal(result.suggestedCost,4);assert.equal(result.intendedCost,7);assert.equal(result.costDelta,-3);assert.equal(result.requiresReview,false);
+ const overlap=costPreviewModel({card,components:{...c,PS:1,PE:1},manualCost:7});assert.equal(overlap.PT,null);assert.equal(overlap.suggestedCost,null);assert.equal(overlap.costDelta,null);assert.match(overlap.reasons.join(' '),/Sobreposição/);
 });
 test('preview DOM refresh does not mutate draft or create inputs',()=>{
  const old=globalThis.document;
@@ -20,4 +20,13 @@ test('preview DOM refresh does not mutate draft or create inputs',()=>{
   assert.match(host.children[0].children[2].textContent,/Custo sugerido experimental: indisponível/);
   assert.ok(host.children[0].children.every(x=>x.tagName!=='input'));
  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old}
+});
+
+test('comparison handles higher, equal, missing and zero costs without mutating input',()=>{
+ const c=Object.freeze({PC:2,PH:3,PS:0,PE:0,PL:0});
+ assert.equal(costPreviewModel({card,components:c,manualCost:0}).costDelta,4);
+ assert.equal(costPreviewModel({card,components:c,manualCost:4}).costDelta,0);
+ assert.equal(costPreviewModel({card,components:c,manualCost:undefined}).costDelta,null);
+ assert.equal(costPreviewModel({card,components:{PC:2,PH:3},manualCost:7}).costDelta,null);
+ assert.equal(card.cost,7);assert.equal(c.PC,2);
 });
