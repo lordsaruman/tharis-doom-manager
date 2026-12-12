@@ -11,7 +11,7 @@ export function residualNumeric(config){
 export function mountResidualNumeric(box,values,persist){
  const c=values.residualNumericV1??{pe:{},pl:{}};const section=document.createElement('fieldset');box.append(section);const title=document.createElement('legend');title.textContent='PE / PL — matriz experimental (PS manual)';section.append(title);
  const save=()=>{values.residualNumericV1=c;persist()};
- for(const [key,label] of [['confirmPE','PE residual: confirmo exclusão de PB, PC, PH, PS e PL; sinergia fica em PS'],['confirmPL','PL: confirmo limitações distintas, onerosas, não compensadas nem contabilizadas em outros componentes']]){
+ for(const [key,label] of [['confirmPE','PE matriz experimental: confirmo exclusão de PB, PC, PH, PS e PL; sinergia fica em PS'],['confirmPL','PL: confirmo limitações distintas, onerosas, não compensadas nem contabilizadas em outros componentes']]){
  const l=document.createElement('label');l.textContent=label;const i=document.createElement('input');i.type='checkbox';i.checked=c[key]===true;i.onchange=()=>{c[key]=i.checked;save()};l.prepend(i);section.append(l);}
  for(const [kind,defs] of [['pe',peWeights],['pl',plRanges]])for(const [name,def] of Object.entries(defs)){
  const l=document.createElement('label');l.textContent=kind.toUpperCase()+' — '+name+(kind==='pe'?' (0–5)':' (0 ou '+def.join('–')+')');const i=document.createElement('input');i.type='number';i.min='0';i.max=String(kind==='pe'?5:def[1]);i.step='any';i.value=c[kind]?.[name]??'';i.oninput=()=>{c[kind]??={};c[kind][name]=i.value===''?null:Number(i.value);save()};l.append(i);section.append(l);}
