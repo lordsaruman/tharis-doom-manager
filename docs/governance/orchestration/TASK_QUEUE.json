@@ -4299,6 +4299,23 @@
           "scope": "relative CSS asset URLs"
         },
         "humanReview": "User confirmed restored artwork in private window and visible motion; individual flame geometry and banners pending"
+      },
+      "localizedMotion": {
+        "commit": "4908a414364bf20ff253b360da474d05174f5a61",
+        "run": 49033332303,
+        "status": "published_visual_review_pending",
+        "validation": "N1 success",
+        "browser": "skipped",
+        "engine": "skipped",
+        "scope": [
+          "localized flame pixels",
+          "localized cloth pixels",
+          "versioned assets"
+        ],
+        "limitations": [
+          "Clipped native pixel motion, not independently reconstructed cloth or physical deformation",
+          "Human visual evaluation pending"
+        ]
       }
     }
   ],
