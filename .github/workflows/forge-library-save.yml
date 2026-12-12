@@ -1,0 +1,46 @@
+name: Forge library save isolated
+on:
+  push:
+    branches: [preview/ajustes-gerenciador]
+    paths: ['index.html', '.github/workflows/forge-library-save.yml']
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Isolated library persistence
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html','utf8');
+          const start = html.indexOf('async function persistLibraryCard(c)');
+          const end = html.indexOf('window.tdPersistLibraryCard=',start);
+          assert(start >= 0 && end > start);
+          const cards = [], stored = new Map(), elements = new Map();
+          let fail = false;
+          const ctx = {cards, tdHomeHost:true, cloudLibraryReady:true, parseTraitNames:()=>[], render:()=>{}, updateCardInspector:()=>{}, $:id=>{if(!elements.has(id))elements.set(id,{classList:{remove(){}}});return elements.get(id)}, fetch:async(url,opts)=>{assert.equal(url,'/api/cards');const card=JSON.parse(opts.body);if(fail)return {ok:false,json:async()=>({error:'fixture failure'})};stored.set(card.id,card);return {ok:true,json:async()=>({card})}}, Date};
+          vm.createContext(ctx);
+          vm.runInContext(html.slice(start,end),ctx);
+          (async()=>{
+            const card={id:'fixture-id',name:'Fixture',image:'data:image/png;base64,AA=='};
+            await ctx.persistLibraryCard({...card});
+            assert.equal(cards.length,1);
+            assert.equal(stored.get(card.id).image,card.image);
+            await ctx.persistLibraryCard({...card,name:'Updated'});
+            assert.equal(cards.length,1);
+            assert.equal(stored.size,1);
+            assert.equal(cards[0].name,'Updated');
+            fail=true;
+            await assert.rejects(ctx.persistLibraryCard({...card,name:'Failed'}),/fixture failure/);
+            assert.equal(cards[0].name,'Updated');
+            assert.equal(stored.get(card.id).name,'Updated');
+            assert(html.includes("publish.textContent='Salvar e enviar à biblioteca'"));
+            assert(html.indexOf('await persistDraft(v);status(\'Rascunho preservado.')>=0);
+            console.log('PASS: create, update, image persistence, failed write, draft-before-publication source contract');
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
