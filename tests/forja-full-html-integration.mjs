@@ -49,8 +49,8 @@ try{
  const visual=layout.locator('[data-trait-setting="text"]');
  const catalog=forge.locator('.master-traits input');
  if(!fallback){
- const pick=forge.locator('.master-traits input[value="ATIRADOR"]');
- const legacy=forge.locator('.master-traits input[value="A"]');
+ const pick=forge.locator('.master-traits').getByRole('checkbox',{name:'ATIRADOR',exact:true});
+ const legacy=forge.locator('.master-traits').getByRole('checkbox',{name:'A',exact:true});
  if(await legacy.count())await legacy.uncheck();
  await pick.check();
  await steps.nth(4).click();

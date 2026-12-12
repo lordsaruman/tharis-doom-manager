@@ -22,3 +22,5 @@ UX-06 feedback: seletores de característica, alinhamento e método de seleção
 CI 49037465774: classificação aprovada, regressão omitida por diff documental. Teste Chromium ampliado para seleção/remoção de ATIRADOR e abertura explícita de controles recolhidos. N2 ainda pendente.
 
 CI 49037794294: paridade manual falhou exclusivamente por campo source adicional; preservado formato anterior para linhas manuais. PC vazio = 0 no módulo; testes numéricos de inclusão/remoção e ausência adicionados. N2 pendente.
+
+CI 49038012424: unitários e paridade Chromium aprovados, isolamento aprovado; HTML completo falhou por seletor input[value] inexistente. Corrigido para nome acessível exato do checkbox, mantendo asserções numéricas. Beta e N2 final pendentes.
