@@ -24,3 +24,10 @@ Data: 2026-12-12. Execução técnica: ChatGPT diretamente no GitHub, em escopo 
 
 ## Continuidade
 Próximo passo operacional mínimo: aplicar a atualização pontual no Windows existente **uma única vez**, observando quaisquer bloqueios apresentados, sem reexecutar pilotos antigos. Depois conferir fonte e estado no GitHub e preparar apenas uma nova tarefa independente, com autorização específica e sem automatizar merges. Não declarar funcionamento completo antes do ciclo GitHub → Codex → GitHub com commit real e revisão.
+
+## Execução Windows reportada por captura (2026-12-12)
+- Captura enviada pelo usuário mostra `git fetch` e `git pull --ff-only` na branch `governance/automation-service-v1`, atualizando de `59adcc4` para `2ca7d94`, com `2 files changed, 95 insertions(+), 5 deletions(-)`.
+- Mensagens locais visíveis: `Codigo atualizado e SHA verificado`, `THARIS_BRIDGE_START_REQUESTED`, `THARIS_UPDATE_REQUESTED` e caminho `C:\\Users\\User\\AppData\\Local\\TharisDoom\\bridge-status.log`.
+- Evidência **parcial**: arquivos locais atualizados e gerenciador solicitou partida; a captura não comprova processo residente de fato ativo, nova versão carregada em memória ou uma tarefa executada.
+- Releitura GitHub após captura: a fonte remota permanece em `2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a`; último `startupSeenAt` da fila ainda `2026-12-12T10:50:22.580Z`; `globalRunningVerified=false`. O código atual de `reportStartup()` não registra novo heartbeat quando `automationEnabled=true`, portanto ausência de novo startup event **não prova** que o serviço morreu.
+- Todos os locks antigos seguem preservados. Nenhuma invocação adicional foi iniciada por esta verificação. Não repetir o atualizador ou antigos pilotos.
