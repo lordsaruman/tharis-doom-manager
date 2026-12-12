@@ -2710,7 +2710,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
-      "state": "claimed",
+      "state": "review",
       "agent": "chatgpt",
       "reviewer": "human",
       "dependencies": [],
@@ -2723,7 +2723,7 @@
         "humanArtApproval": true,
         "approvedBy": "Thiago",
         "date": "2026-12-12",
-        "assetUploadPending": true
+        "assetUploadPending": false
       },
       "scope": [
         "Integrar exatamente o PNG panorâmico homologado, preservar original v5 e assets existentes. Não regenerar nem esticar a arte.",
@@ -2755,7 +2755,37 @@
           "engine": 48978215961,
           "pages": 48978215965
         },
-        "status": "ci_pending"
+        "status": "technical_pass"
+      },
+      "evidence": {
+        "testedCommit": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
+        "checkpointCommit": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
+        "engine": {
+          "passed": 61,
+          "failed": 0,
+          "job": 150644545679
+        },
+        "browser": {
+          "passed": 41,
+          "failed": 0,
+          "job": 150644546033
+        },
+        "pages": {
+          "run": 48978215965,
+          "job": 150645725663,
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/"
+        },
+        "artifacts": [
+          16618665624,
+          16618680673
+        ],
+        "assetHashIndependentRecheck": false,
+        "humanVisualApproval": "pending"
+      },
+      "reservation": {
+        "status": "released",
+        "lockActive": false
       }
     }
   ],
@@ -2793,14 +2823,6 @@
       "branch": "codex/auto-bridge-classified-smoke-001",
       "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
       "agent": "codex"
-    },
-    {
-      "id": "PE-ARENA-EXPANSION-002",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
-      "agent": "chatgpt",
-      "owner": "chatgpt/arena-expansion-002"
     },
     {
       "id": "FORJA-CARD-LIBRARY-SAVE-001",
@@ -4837,6 +4859,15 @@
       "servicePromoted": false,
       "locksPreserved": true,
       "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-DEPLOYMENT-PREPARATION.md"
+    },
+    {
+      "event": "technical_review_completed",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
+      "checkpoint": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
+      "visualApproval": "pending"
     }
   ],
   "protectedBranches": [
