@@ -234,3 +234,11 @@ CI 48682978732 completed/success integral; 04.9 e 04.10 critérios técnicos ate
 Implementação: 33c21533118209b7c61ed58aecc093a230cab217. O preview da Forja aproxima as características da divisória inferior do nome. A aba Características permite editar texto visual, fonte, posição X/Y, espaçamento e alinhamento. O rascunho e o arquivo exportado guardam a aparência separadamente da seleção usada pelas regras. Restaurar aparência recupera os padrões e mantém a seleção.
 
 Validação local: 117 testes Node, 16 scripts inline e as duas regressões em Chromium. O teste de HTML integral cobre a aparência, a faixa de desenho, a restauração, a reabertura e a exportação. A validação Python depende do runner da Beta. A publicação está vinculada ao GitHub Pages da branch preview/ajustes-gerenciador. O trabalho local 05.1 e a contagem formal 17/132 permanecem preservados.
+
+## Biblioteca e modos da carta — V4 N2 (2026-12-12)
+
+Base 3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc. Reutilizadas as evidências de salvamento isolado 48978472311 e regressão 48978472230. A Biblioteca e a inspeção continuam renderizando a ilustração pelo caminho existente. Campo possui ilustração e enquadramento independentes. A imagem renderizada de Campo e as configurações são persistidas no card_data da mesma carta. A imagem principal continua no armazenamento existente. Reabrir pela inspeção mantém o ID da biblioteca e usa um novo rascunho para preservar versões de edição já salvas.
+
+Contrato para a Arena: preferir fieldImage na representação em campo; usar a representação de carta legada quando fieldImage estiver ausente. A inspeção usa o Completo. O consumidor da Arena pertence a outro repositório e fica pendente. O HTML publicado é index.html; o arquivo legado já divergia nesta base e permanece histórico.
+
+Validação específica em tests/forja-field-mode.test.mjs e tests/forja-field-browser.mjs. Revisão independente e confirmação de Beta são registradas na fila canônica.

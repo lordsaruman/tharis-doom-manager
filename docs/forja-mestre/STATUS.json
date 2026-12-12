@@ -5,7 +5,13 @@
   "formalCompleted": 17,
   "totalSteps": 132,
   "phase00": "homologated",
-  "latestVisualChange": {"id":"FORJA-CARD-TRAITS-LAYOUT-001","implementation":"33c21533118209b7c61ed58aecc093a230cab217","scope":"visual de características na Forja","validation":"117 testes Node, 16 scripts inline e duas regressões em Chromium local aprovados","beta":"preview/ajustes-gerenciador"},
+  "latestVisualChange": {
+    "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+    "implementation": "33c21533118209b7c61ed58aecc093a230cab217",
+    "scope": "visual de características na Forja",
+    "validation": "117 testes Node, 16 scripts inline e duas regressões em Chromium local aprovados",
+    "beta": "preview/ajustes-gerenciador"
+  },
   "legacyStatus": "../balance/STATUS.json",
   "modules": [
     {
@@ -1335,5 +1341,20 @@
     "state": "core_published_pending_ci",
     "commit": "cb1e47f79683bc605a0b285e5fea355a9f1b0d55",
     "testCommit": "f21113ae3389ec2fc522080c0fbce9255e5a7b61"
+  },
+  "cardModesV4": {
+    "base": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+    "level": "N2",
+    "state": "review_requested",
+    "tasks": {
+      "librarySave": "FORJA-CARD-LIBRARY-SAVE-001",
+      "fieldMode": "FORJA-CARD-FIELD-MODE-001"
+    },
+    "reusedRuns": [
+      48978472311,
+      48978472230
+    ],
+    "target": "preview/ajustes-gerenciador",
+    "arenaConsumer": "pending_outside_manager_scope"
   }
 }
