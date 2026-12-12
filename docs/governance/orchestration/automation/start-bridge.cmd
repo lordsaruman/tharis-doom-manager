@@ -1,7 +1,8 @@
 @echo off
 setlocal
 set "SERVICE=%LOCALAPPDATA%\TharisDoom\automation-service"
-set "ENTRY=%SERVICE%\docs\governance\orchestration\automation\auto-service.mjs"
-if not exist "%ENTRY%" exit /b 1
-start "Tharis Codex Bridge" /min node.exe "%ENTRY%" --watch
-exit /b 0
+set "MANAGER=%SERVICE%\docs\governance\orchestration\automation\service-manager.mjs"
+set "LOG=%LOCALAPPDATA%\TharisDoom\bridge-manager.log"
+if not exist "%MANAGER%" exit /b 1
+node.exe "%MANAGER%" --start >>"%LOG%" 2>&1
+exit /b %errorlevel%
