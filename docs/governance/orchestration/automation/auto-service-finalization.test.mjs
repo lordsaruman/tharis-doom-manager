@@ -91,3 +91,9 @@ test('final GitHub write failure keeps lock',()=>{
   assert.equal(finalizeApproved(task,owner,evidence,h.ops),'final_write_failed_keep_lock');
   assert.equal(h.queue.locks.length,1);
 });
+
+test('invalid queue snapshot fails closed without changing ownership',()=>{
+  const h=harness();h.ops.getSnapshot=()=>({sha:'0',queue:{tasks:null,locks:[]}});
+  assert.equal(finalizeApproved(task,owner,evidence,h.ops),'final_read_failed_keep_lock');
+  assert.equal(h.writes,0);
+});
