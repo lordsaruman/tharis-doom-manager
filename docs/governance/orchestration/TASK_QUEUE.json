@@ -1427,7 +1427,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [
@@ -1498,10 +1498,10 @@
         "notes": "Independent code review: eight faction mappings in 4x2 CSS grid, official asset paths, explicit selected faction and opponent assigned next faction, verified ten-card provisional decks, saved deck selector, existing tdPassFlag handler retained. CI logs verify 61 engine/35 Chromium and exact-SHA Pages deployment. Static code review; visual screenshots not inspected, user acceptance pending. Desktop Portal lower controls may require internal scrolling."
       },
       "visualCorrection": {
-        "status": "awaiting_reference",
+        "status": "claimed",
         "base": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
-        "reason": "A matriz visual mencionada não consta nos anexos do chat; as capturas anteriores e as matrizes de outros módulos não identificam a referência solicitada.",
-        "scope": "Oito painéis ornamentados com estandarte e pilha ilustrativa, controles acima, ações abaixo, evitar rolagem desktop. Regressão 61 motor + 35 Chromium. Artes existentes apenas."
+        "scope": "Oito painéis ornamentados com estandarte e pilha ilustrativa, controles acima, ações abaixo, evitar rolagem desktop. Regressão 61 motor + 35 Chromium. Artes existentes apenas.",
+        "reference": "Portal da Arena_ Oito Facções Fantásticas.png"
       }
     }
   ],
@@ -1511,6 +1511,14 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "PE-ARENA-PORTAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "owner": "codex/arena-portal-visual",
+      "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -2683,6 +2691,15 @@
       "id": "PE-ARENA-PORTAL-001",
       "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
       "status": "awaiting_reference"
+    },
+    {
+      "event": "visual_correction_claim",
+      "id": "PE-ARENA-PORTAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "owner": "codex/arena-portal-visual",
+      "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+      "agent": "codex"
     }
   ],
   "protectedBranches": [
