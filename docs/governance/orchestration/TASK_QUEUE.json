@@ -1789,7 +1789,7 @@
     },
     {
       "id": "FORJA-CARD-TRAITS-LAYOUT-001",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -1838,7 +1838,34 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "status": "requested"
+        "status": "independent_technical_pass",
+        "commit": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+        "implementation": "33c21533118209b7c61ed58aecc093a230cab217",
+        "ci": {
+          "id": 48966384704,
+          "conclusion": "success",
+          "verifiedBy": "GitHub Actions API"
+        },
+        "pages": {
+          "id": 48966383126,
+          "conclusion": "success",
+          "verifiedBy": "GitHub Actions API"
+        },
+        "checks": [
+          "Implementation commit contains index.html and Chromium regression changes",
+          "Full Forge HTML test includes trait layout position, changed preview, export payload, reset, saved draft reopening and trait selection",
+          "Regression job completed success including JavaScript, Python contract, Chromium fixture and full Forge HTML",
+          "Beta publication workflow completed success at reviewed commit",
+          "Canonical queue reservation for target branch is absent; module checkpoints updated"
+        ],
+        "limitations": [
+          "Live Beta HTTP byte equality is documented in Codex report, not independently fetched here",
+          "Automated rendering checks do not substitute for human visual homologation",
+          "No paid-credit assertion independently verified",
+          "No new independent test run was started"
+        ],
+        "humanVisualAcceptance": "pending",
+        "productionApproval": "not_granted"
       }
     },
     {
@@ -3473,6 +3500,20 @@
           "docs/forja-mestre/STATUS.json"
         ]
       }
+    },
+    {
+      "event": "independent_technical_review",
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "status": "technical_pass",
+      "reviewedCommit": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+      "ciRun": 48966384704,
+      "pagesRun": 48966383126,
+      "humanVisualAcceptance": "pending",
+      "reservationReleased": true,
+      "mainUnchanged": "not independently checked",
+      "note": "Accepted technical scope based on GitHub implementation, regression tests and completed workflows; no visual or production approval."
     }
   ],
   "protectedBranches": [
