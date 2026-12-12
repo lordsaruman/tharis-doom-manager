@@ -3821,7 +3821,7 @@
       "repo": "lordsaruman/tharis-doom-library",
       "branch": "preview/library-v1",
       "base": "3be5ec7086dfc2e6ea06977fed2e5e7d3e47a323",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "automationApproved": false,
       "scope": [
@@ -3842,17 +3842,50 @@
         "managerBranch": "preview/library-forge-v1",
         "managerHead": "82db23d1f5c147167e0e51fca7dee5abffbd80e5",
         "pending": [
-          "Browser role access independent of legacy profiles",
-          "Real authenticated write",
-          "Migration",
-          "N3 validation"
+          "Recover 14 original artworks and verify all final art and frame outputs",
+          "End-to-end validation with an authorized Forge browser session",
+          "Arena integration after existing reservation clears",
+          "N3 and Beta promotion only after the catalog and Arena gates"
         ],
         "publication": "isolated branches only",
         "readCI": 49022909065,
         "adapterCI": 49023172297,
         "adapterCIConclusion": "success",
-        "handoff": "Manual Codex authorized by user; primary priority. Complete access, real isolated write/reopen, migration tooling and N3; no duplicate approved tests. No public unpublished data. No paid automation."
-      }
+        "handoff": "Manual Codex authorized by user; primary priority. Complete access, real isolated write/reopen, migration tooling and N3; no duplicate approved tests. No public unpublished data. No paid automation.",
+        "continuation": {
+          "managerCommit": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
+          "libraryCheckpoint": "1dcdddcb33a367dcbd45f665da4351e81f105992",
+          "synthetic": {
+            "branch": "codex/library-github-001-synthetic",
+            "sha": "f0f2a296a4abfcb3abfbf60556b18c4354418e83",
+            "writeIdentity": "authenticated GitHub connector",
+            "filesReadBack": 2,
+            "previewCatalogUnchanged": true
+          },
+          "tests": {
+            "newNodePassed": 3,
+            "newChromium": "passed",
+            "previousRunsReused": [
+              49022909065,
+              49023172297
+            ]
+          },
+          "migration": {
+            "inventory": "read-only",
+            "approved": 47,
+            "uniqueIds": 47,
+            "artAvailable": 33,
+            "missingArt": 14,
+            "published": 0
+          },
+          "arena": {
+            "state": "blocked_by_existing_reservation",
+            "reservation": "PE-ARENA-DYNAMIC-STATS-001"
+          },
+          "beta": "withheld_pending_end_to_end_N3"
+        }
+      },
+      "blocker": "Approved-only migration lacks 14 source artworks and verified frame fidelity. Arena branch has a concurrent reservation. N3 and Beta pending."
     },
     {
       "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
@@ -4109,20 +4142,6 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
-    },
-    {
-      "id": "LIBRARY-GITHUB-001",
-      "repo": "lordsaruman/tharis-doom-library",
-      "branch": "preview/library-v1",
-      "agent": "codex"
-    },
-    {
-      "id": "LIBRARY-GITHUB-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/library-forge-v1",
-      "agent": "codex",
-      "owner": "codex/library-github-001",
-      "head": "82db23d1f5c147167e0e51fca7dee5abffbd80e5"
     }
   ],
   "audit": [
@@ -6660,6 +6679,47 @@
       "taskId": "FORJA-M02-LADY-JOCASTA-0316-001",
       "ciRun": 49024498719,
       "formalCredit": 0
+    },
+    {
+      "event": "blocked_and_released",
+      "id": "LIBRARY-GITHUB-001",
+      "agent": "codex",
+      "releasedRepos": [
+        "lordsaruman/tharis-doom-manager",
+        "lordsaruman/tharis-doom-library"
+      ],
+      "evidence": {
+        "managerCommit": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
+        "libraryCheckpoint": "1dcdddcb33a367dcbd45f665da4351e81f105992",
+        "synthetic": {
+          "branch": "codex/library-github-001-synthetic",
+          "sha": "f0f2a296a4abfcb3abfbf60556b18c4354418e83",
+          "writeIdentity": "authenticated GitHub connector",
+          "filesReadBack": 2,
+          "previewCatalogUnchanged": true
+        },
+        "tests": {
+          "newNodePassed": 3,
+          "newChromium": "passed",
+          "previousRunsReused": [
+            49022909065,
+            49023172297
+          ]
+        },
+        "migration": {
+          "inventory": "read-only",
+          "approved": 47,
+          "uniqueIds": 47,
+          "artAvailable": 33,
+          "missingArt": 14,
+          "published": 0
+        },
+        "arena": {
+          "state": "blocked_by_existing_reservation",
+          "reservation": "PE-ARENA-DYNAMIC-STATS-001"
+        },
+        "beta": "withheld_pending_end_to_end_N3"
+      }
     }
   ],
   "protectedBranches": [
