@@ -3361,6 +3361,30 @@
         "date": "2026-12-12",
         "notes": "Explicit user approval of footer alignment and independent ability builder stage; live Pages byte verification remains separate."
       }
+    },
+    {
+      "id": "FORJA-CREATURE-FRAMES-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "82100c4343e2146c6eae80c97e8c5254c532657f",
+      "state": "claimed",
+      "agent": "codex",
+      "automationApproved": false,
+      "scope": [
+        "Integrar molduras homologadas Completo e Campo e centralizar atributos"
+      ]
+    },
+    {
+      "id": "PE-ARENA-CREATURE-FIELD-FRAME-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-creature-field-frame",
+      "base": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
+      "state": "claimed",
+      "agent": "codex",
+      "automationApproved": false,
+      "scope": [
+        "Consumir fieldImage no tabuleiro com fallback legado e manter imagem completa na inspeção; Beta condicionada à reserva existente"
+      ]
     }
   ],
   "locks": [
@@ -3406,6 +3430,22 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+    },
+    {
+      "id": "FORJA-CREATURE-FRAMES-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "owner": "codex/FORJA-CREATURE-FRAMES-001/01a262ee",
+      "agent": "codex",
+      "head": "82100c4343e2146c6eae80c97e8c5254c532657f"
+    },
+    {
+      "id": "PE-ARENA-CREATURE-FIELD-FRAME-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-creature-field-frame",
+      "owner": "codex/PE-ARENA-CREATURE-FIELD-FRAME-001/01a262ee",
+      "agent": "codex",
+      "head": "64ef6918cd14bb244cbf5b34085a7326d2ecf267"
     }
   ],
   "audit": [
@@ -5673,6 +5713,20 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "trait_deck_published_ui_test_pending",
       "commit": "64ef6918cd14bb244cbf5b34085a7326d2ecf267"
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-CREATURE-FRAMES-001",
+      "agent": "codex",
+      "owner": "codex/FORJA-CREATURE-FRAMES-001/01a262ee",
+      "head": "82100c4343e2146c6eae80c97e8c5254c532657f"
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-CREATURE-FIELD-FRAME-001",
+      "agent": "codex",
+      "owner": "codex/PE-ARENA-CREATURE-FIELD-FRAME-001/01a262ee",
+      "head": "64ef6918cd14bb244cbf5b34085a7326d2ecf267"
     }
   ],
   "protectedBranches": [
