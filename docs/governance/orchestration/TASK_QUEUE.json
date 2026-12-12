@@ -2971,6 +2971,24 @@
       "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
       "ci": "pending verification",
       "reservationReleased": true
+    },
+    {
+      "event": "user_reported_local_preflight",
+      "id": "AUTO-DEV-PILOT-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "source": "User reports running the supplied read-only PowerShell preflight; stdout/exit evidence not supplied",
+      "remoteBranchHead": "6c8da331ecce499141696646afc272e68b40b3d0",
+      "githubReview": {
+        "taskState": "draft",
+        "modelInvocationAuthorized": false,
+        "automationApproved": false,
+        "automationEnabled": false,
+        "reservation": "pending_claim_no_lock"
+      },
+      "localResult": "unverified_missing_stdout",
+      "authorization": "not_granted",
+      "next": "Review local output or explicit success confirmation before concluding preflight; separate user approval required before state transition to ready and any real invocation."
     }
   ],
   "protectedBranches": [
