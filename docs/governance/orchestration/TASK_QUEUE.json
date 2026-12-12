@@ -1863,7 +1863,7 @@
     },
     {
       "id": "AUTO-SERVICE-VALIDATION-002",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-service-validation-002",
@@ -1888,10 +1888,9 @@
         "docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-RESULT.md"
       ],
       "reservation": {
-        "status": "pending_claim",
-        "lockActive": false,
-        "key": "lordsaruman/tharis-doom-manager@codex/auto-service-validation-002",
-        "mode": "exclusive"
+        "status": "claimed",
+        "owner": "d7a87218-c810-4a6c-a378-c6ced6b67982",
+        "lockActive": true
       },
       "executionGuards": {
         "singleInvocationAuthorized": true,
@@ -1947,6 +1946,13 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "AUTO-SERVICE-VALIDATION-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-service-validation-002",
+      "owner": "d7a87218-c810-4a6c-a378-c6ced6b67982",
+      "agent": "codex"
     }
   ],
   "audit": [
