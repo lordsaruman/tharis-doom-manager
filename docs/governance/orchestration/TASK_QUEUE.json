@@ -2659,7 +2659,7 @@
         "windowsRestarted": false
       },
       "technicalReview": {
-        "status": "mocked_full_module_tests_passed_native_node_pending",
+        "status": "windows_native_node_tests_passed_deployment_gated",
         "date": "2026-12-12",
         "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-REVIEW-CHECKPOINT.md",
         "localUnitTests": {
@@ -2679,9 +2679,25 @@
           "failed": 0,
           "mode": "V8 integration with external Node APIs mocked"
         },
-        "nativeNodeSuiteExecuted": false,
+        "nativeNodeSuiteExecuted": true,
         "windowsDeploymentApproved": false,
-        "reason": "full checkout unavailable; native ESM Node suites and safe maintenance window pending"
+        "reason": "full checkout unavailable; native ESM Node suites and safe maintenance window pending",
+        "nativeNodeTests": {
+          "total": 28,
+          "passed": 27,
+          "failed": 0,
+          "skipped": 1,
+          "cancelled": 0,
+          "head": "da288cbcc916eb630ad39ddf060ec3a02028e4f4",
+          "source": "user_screenshots_windows_readonly_test_script",
+          "result": "PASS_NATIVE_TESTS",
+          "scope": "offline_only"
+        },
+        "remainingGates": [
+          "independent deployment risk review",
+          "maintenance window and watcher process reconciliation",
+          "explicit approval before service branch promotion or Windows install"
+        ]
       }
     },
     {
@@ -4779,6 +4795,23 @@
       "date": "2026-12-12",
       "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
       "status": "ci_pending"
+    },
+    {
+      "event": "auto_bridge_finalization_fix_001_windows_native_tests_verified",
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "evidenceSource": "user screenshots",
+      "head": "da288cbcc916eb630ad39ddf060ec3a02028e4f4",
+      "tests": {
+        "total": 28,
+        "pass": 27,
+        "fail": 0,
+        "skip": 1
+      },
+      "codexInvocations": 0,
+      "windowsDeployment": false,
+      "locksPreserved": true
     }
   ],
   "protectedBranches": [
