@@ -6,3 +6,5 @@ UX-02: configurações avançadas recolhidas inicialmente, efeitos adicionais ex
 CI 49032620295 e 49032701717: 138/140, dois testes DOM simulado sem before. Guarda de capacidade mantém montagem estrutural nos testes; navegador usa UX. Campos específicos de atributos, quantidades e limites ocultados somente quando desabilitados pela lógica existente e vazios; valores preenchidos permanecem visíveis. CI/Beta pendentes.
 
 CI 49032808972: 139/140; teste de referências selecionava primeiro details, agora montagem simulada mantém div. UX-03/04: estilo do painel, grade PH e indicadores PT/custo recomendado/previsto; relatório original preservado. CI/Beta pendentes.
+
+UX-05: CSS restrito a #tdForge, superfície escura, controles consistentes, foco visível, responsividade. Sem alteração de estado ou motor. CI 49033145974: classificação e isolamento aprovados, regressão em execução na consulta. Nova revisão e Beta pendentes de verificação.
