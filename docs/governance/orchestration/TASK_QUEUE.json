@@ -2136,6 +2136,17 @@
         "exitCode": 1,
         "verifiedOutput": false,
         "errorCode": "invalid_patch"
+      },
+      "technicalReview": {
+        "result": "dispatch_pass_patch_test_fail",
+        "date": "2026-12-12",
+        "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-PATCH-ENUM-001-REVIEW-CHECKPOINT.md",
+        "remoteHead": "353ad1410bf943066dd791e969f1958f849b515d",
+        "diffFiles": 0,
+        "publishedTests": false,
+        "rootCause": "unknown_invalid_patch",
+        "lockPreserved": true,
+        "repeatForbidden": true
       }
     },
     {
@@ -3805,6 +3816,18 @@
         },
         "historicalCauseConfirmed": false
       }
+    },
+    {
+      "event": "independent_review",
+      "id": "AUTO-BRIDGE-PATCH-ENUM-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "result": "dispatch_pass_patch_test_fail",
+      "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-PATCH-ENUM-001-REVIEW-CHECKPOINT.md",
+      "outputPublished": false,
+      "lockPreserved": true,
+      "otherTasksUnchanged": true,
+      "reviewerModelInvocations": 0
     }
   ],
   "protectedBranches": [
