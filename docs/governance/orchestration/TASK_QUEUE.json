@@ -1427,7 +1427,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [
@@ -1439,7 +1439,34 @@
       "criteria": [
         "61 engine and 32 baseline Chromium plus faction, input, responsiveness and screenshots",
         "Beta deployment, checkpoint, independent review"
-      ]
+      ],
+      "evidence": {
+        "commit": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+        "implementationCommit": "12cb051acf6b19b567e1a8dda83c10a55e817215",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "engine": {
+          "job": 150579162595,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150579162818,
+          "passed": 35,
+          "baseline": 32
+        },
+        "beta": {
+          "run": 48957608426,
+          "job": 150580188526,
+          "commit": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+          "conclusion": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+        },
+        "screenshots": {
+          "artifact": 16609503470,
+          "desktop": "1366x768",
+          "mobile": "430x900"
+        },
+        "provisionalPolicy": "Same ten verified creatures for each default; opponent assigned next faction in matrix; saved decks remain selectable."
+      }
     }
   ],
   "locks": [
@@ -1448,14 +1475,6 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
-    },
-    {
-      "id": "PE-ARENA-PORTAL-001",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
-      "agent": "codex",
-      "owner": "codex/arena-portal"
     }
   ],
   "audit": [
@@ -2603,6 +2622,15 @@
       "head": "3d403bb6809d1c022f8ef553d33a1eb9e75bc483",
       "agent": "codex",
       "owner": "codex/arena-portal"
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-PORTAL-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+      "publicationRun": 48957608426,
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
