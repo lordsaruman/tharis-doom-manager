@@ -41,3 +41,13 @@ Data: 2026-12-12. Revisão: ChatGPT. **Resultado: validação simulada aprovada;
 ## Decisão
 
 **Validação simulada: aprovada. Implantação Windows: pendente.** Nenhuma modificação na fila das tarefas, nos seus locks, na branch-fonte do serviço ou nos módulos de jogo durante os testes. Este checkpoint apenas documenta evidências e gates.
+
+## Continuidade — executor de testes nativos preparado sem implantação
+
+- Revisão adicional de 2026-12-12: o HEAD de `codex/auto-bridge-finalization-fix-001` foi reconfirmado em `da288cbcc916eb630ad39ddf060ec3a02028e4f4`; a tarefa permanece `review`, com o job automatizado desabilitado e sem lock próprio.
+- Um clone Git direto do contêiner de validação não foi possível: `github.com` não resolveu em DNS. Isso **não é falha do GitHub nem do código da ponte**; impede apenas executar `node --test` neste ambiente.
+- O GitHub revelou somente o workflow existente `.github/workflows/forja-regression.yml`; não há workflow da ponte disponível no checkout, e não foi criado nem acionado workflow de CI. Não interferir na Forja.
+- Artefato preparado e verificado estaticamente: `THARIS-VALIDAR-FINALIZADOR-NODE-UMA-VEZ.cmd`, disponível ao usuário neste chat. Ele faz **apenas clone temporário** da branch fixa, confere o SHA exato, executa `node --check` no serviço e no teste, e `node --test` das duas suítes nativas (`auto-service-finalization.test.mjs` e `auto-service-paths.test.mjs`). Apresenta `RESULTADO` e os resultados Node na janela; remove somente sua pasta temporária exclusiva. Não acessa o checkout do serviço Windows, não invoca modelo/Codex, não reinicia processos, não altera fila ou reservas e não publica commits.
+- O arquivo foi criado e inspecionado quanto aos comandos permitidos, mas **a execução no Windows ainda não foi observada**. A validação nativa permanece pendente até evidência de saída real com HEAD correto e exit code zero.
+- A fila contém tarefa Arena `PE-ARENA-EXPANSION-002` com trabalho reservado; não alterar ou reiniciar watcher por este procedimento. Preservar todos os locks, main, Cinema, Forja, Effekseer e ERR-003.
+- **Gate permanece fechado**: mesmo após eventual aprovação dos testes nativos, precisa revisão dos riscos do diário local e janela segura antes de publicar na branch de serviço e preparar/ativar um atualizador. Não confundir execução de suítes isoladas com prova E2E.
