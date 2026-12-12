@@ -46,6 +46,40 @@
         "automationEnabled": false,
         "globalAutomationEnabled": false
       }
+    },
+    {
+      "id": "AUTO-PROBE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "base": "1064a1f73e76c9e8303a97228f6d14e270c2b490",
+      "state": "ready",
+      "agent": "codex",
+      "automationApproved": true,
+      "dependencies": [],
+      "scope": "One read-only THARIS_PROBE_OK response via ChatGPT authenticated Codex CLI; no functional file modifications",
+      "authorization": {
+        "date": "2026-12-12",
+        "source": "Explicit user authorization to prepare one isolated Codex pilot via existing ChatGPT allowance",
+        "maxInvocations": 1,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "globalAutomation": false
+      },
+      "activationConditions": [
+        "Confirm current ChatGPT login, included quota, no paid credits, auto-recharge off; stop if not verifiable",
+        "Use exact local HEAD, clean checkout and no other experimental executor",
+        "Run only one invocation, with queue temporarily enabled for tick(adapter()), no watch, scheduler, or PR creation",
+        "Never re-run following error or uncertain outcome; disable experimental queue; keep ambiguous reservations for reconciliation"
+      ],
+      "preparation": {
+        "basedOn": "ae33696cdf5468643ab649a8407f3b2ff8d07fe3",
+        "executorCommit": "1064a1f73e76c9e8303a97228f6d14e270c2b490",
+        "windowsCli": "codex-cli 0.177.3 (user-reported), logged in using ChatGPT",
+        "previousProbe": "AUTO-PROBE-001 remains blocked; no retry",
+        "remoteModelInvocation": false,
+        "independentRuntimeValidation": false
+      }
     }
   ]
 }
