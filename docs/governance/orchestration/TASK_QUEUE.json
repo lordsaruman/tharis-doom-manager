@@ -2798,7 +2798,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
-      "state": "claimed",
+      "state": "review",
       "agent": "chatgpt",
       "reviewer": "human",
       "dependencies": [
@@ -2838,7 +2838,7 @@
       },
       "camera": {
         "commit": "cee2fb3d08a81aa088e3176c72a05a5667b70c4f",
-        "status": "technical_pass_pages_pending",
+        "status": "technical_pass",
         "specification": "docs/player-experience/arena/CAMERA-FIELD-MODE.md",
         "runs": [
           {
@@ -2850,8 +2850,8 @@
           {
             "id": 48987326390,
             "name": "Player Experience Pages",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48987326235,
@@ -2861,9 +2861,7 @@
           }
         ],
         "pending": [
-          "publicação Beta",
-          "homologação visual",
-          "modos de carta"
+          "homologação visual"
         ],
         "testFile": "tests/browser/arena.spec.cjs",
         "previousEvidence": {
@@ -2886,6 +2884,12 @@
           "engine": "success",
           "specificTest": "camera zoom, constant orbs, pan, pinch, banner and reset",
           "job": 150673706973
+        },
+        "publication": {
+          "run": 48987326390,
+          "job": 150674920127,
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
         }
       }
     },
