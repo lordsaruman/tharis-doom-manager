@@ -175,6 +175,21 @@ async function main(){
     if(!root || !userAuthenticated()) return 'blocked_login';
     return 'bootstrap_'+await executeOnce(makeAdapter(root));
   }
+  if(snapshot.queue.automationEnabled===false &&
+     bootstrap?.state==='review' && bootstrap.evidence?.exitCode===0 &&
+     bootstrap.evidence?.verifiedOutput===true && bootstrap.evidence?.commit &&
+     !snapshot.queue.locks.some(l=>l.repo===bootstrap.repo && l.branch===bootstrap.branch) &&
+     snapshot.queue.automationService?.autoActivateAfterPilot===true) {
+    if(remoteHead(bootstrap)!==bootstrap.evidence.commit) return 'activation_head_mismatch';
+    const updated=structuredClone(snapshot.queue);
+    updated.automationEnabled=true;
+    updated.automationService.activatedByPilot=bootstrap.evidence.commit;
+    updated.audit.push({event:'automation_service_activated_after_pilot',
+      id:bootstrap.id,agent:'local-bridge',date:new Date().toISOString(),
+      commit:bootstrap.evidence.commit,scope:'individually_approved_jobs_only'});
+    if(!cas(snapshot.sha,updated)) return 'activation_conflict';
+    return 'service_activated';
+  }
   if(snapshot.queue.automationEnabled!==true) return 'idle_disabled';
   if(!userAuthenticated())return 'blocked_login';
   for(const t of snapshot.queue.tasks){
