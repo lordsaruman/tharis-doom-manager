@@ -1692,6 +1692,30 @@
           }
         ]
       }
+    },
+    {
+      "id": "PE-ARENA-B06-3-003",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
+      "state": "ready",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "scope": [
+        "B06.3.1: corrigir alfa e máscaras dos oito estandartes, comparar assets Universo sem trocar emblemas; ondulação localizada do tecido com haste fixa no Portal e Arena.",
+        "B06.3.2: refinar cabeçalho, separador e seletores do Portal; manter plaquetas originais e matriz 4x2.",
+        "B06.3.3: ampliar moldura de suprimentos horizontalmente sem distorcer ornamentos, número disponível à esquerda e dez moedas à direita, estados disponível/gasto/bloqueado derivados do estado real. Moeda vetorial dourada com relevo, brilho CSS e transições; sem alteração do motor.",
+        "B06.3.4: inventariar versos existentes, manter original como padrão e preparar variantes cosméticas a partir de recursos autorizados; seletor com prévia e persistência local, aplicar ao deck e cartas ocultas correspondentes sem revelar identidade.",
+        "B06.3.5: pulso azul e ressonância curta original sintetizada via Web Audio na transição para turno do jogador, respeitar áudio, autoplay e reduced motion; sem Effekseer.",
+        "B06.3.6: regressões 61 motor/35 Chromium no mínimo, novas verificações de estados das moedas, recortes, animação, versos, som único por transição, responsividade e capturas; publicar Beta e atualizar checkpoints."
+      ],
+      "criteria": [
+        "Preservar bytes dos assets B06.2 originais; derivados em diretório separado.",
+        "Preservar regras, main, Effekseer, plaqueta-universal.webp e funcionalidades homologadas.",
+        "Não declarar homologação visual por CI; registrar capturas desktop e móvel, evidências e liberar reserva."
+      ],
+      "dependencies": [],
+      "notes": "Solicitação explícita de Thiago. PORTAL-001 e PLAQUE-002 permanecem review; não inferir homologação. Workflows 48961786161, 48961786176, 48961786230 concluídos success. Preparação artística especificada; novos recursos ainda não produzidos. Codex deve adquirir reserva antes de editar."
     }
   ],
   "locks": [
@@ -3023,6 +3047,13 @@
       "automationEnabled": false,
       "reservation": "pending_claim",
       "noAutoMerge": true
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-ARENA-B06-3-003",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4"
     }
   ],
   "protectedBranches": [
