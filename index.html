@@ -3612,7 +3612,8 @@ function updateCardInspector(){
   editMaster=document.createElement('button');editMaster.id='tdEditMasterCard';editMaster.type='button';
   editMaster.textContent='Editar na Forja do Mestre';$('selectedCardMeta').after(editMaster);
  }
- editMaster.hidden=!isStaff||staffPlayerPreviewMode||!c.forgeData;
+ const githubMode=location.protocol==='https:'&&location.hostname==='lordsaruman.github.io';
+ editMaster.hidden=(!githubMode&&(!isStaff||staffPlayerPreviewMode))||!c.forgeData;
  editMaster.onclick=()=>window.tdOpenMasterCard?.(c);
  $('inspectorFlip').classList.remove('is-flipped');
  if(cardBackArt)$('selectedCardBack').src=cardBackArt;else $('selectedCardBack').removeAttribute('src');
@@ -4374,6 +4375,7 @@ async function persistLibraryCard(c){
  throw Error('Conecte-se à conta do Tharis Doom para salvar cartas.');
 }
 window.tdPersistLibraryCard=persistLibraryCard;
+window.tdRefreshPublishedLibraryCard=card=>{const i=cards.findIndex(x=>x.id===card.id);if(i<0)cards.push(card);else cards[i]=card;selectedCardId=card.id;cloudLibraryReady=true;render()};
 async function save(){if($('saveBtnBottom').disabled)return;const c=collect();editingId=c.id;try{await persistLibraryCard(c)}catch(e){alert(e.message)}}
 async function exportPNG(){const c=collect();if(!c.name){alert('Informe o nome da carta antes de exportar.');return}if(c.creationMode==='ready'&&!c.image){alert('Envie a imagem completa da carta.');return}const cv=document.createElement('canvas');cv.width=816;cv.height=1542;if(c.creationMode==='ready'){const readyImg=new Image();readyImg.onload=()=>{const ctx=cv.getContext('2d');ctx.fillStyle='#09090c';ctx.fillRect(0,0,cv.width,cv.height);const scale=Math.min(cv.width/readyImg.width,cv.height/readyImg.height),dw=readyImg.width*scale,dh=readyImg.height*scale;ctx.drawImage(readyImg,(cv.width-dw)/2,(cv.height-dh)/2,dw,dh);const a=document.createElement('a');a.download=(c.name||'carta').replace(/[^\\w\\-]+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click()};readyImg.src=c.image;return}const waitForImage=src=>new Promise(resolve=>{if(!src)return resolve();const img=new Image();img.onload=resolve;img.onerror=resolve;img.src=src;if(img.complete)resolve()});await Promise.all([waitForImage(c.image),waitForImage(c.type==='Magias'?'Molde%20Magias.png':c.type==='Criatura'?'Modelo%20Carta%20Ouro.png':'')]);drawCard(cv,c);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const a=document.createElement('a');a.download=(c.name||'carta').replace(/[^\w\-]+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click()}
 $('creationMode').addEventListener('change',updateCreationMode);
@@ -4586,7 +4588,7 @@ async function loadCloudCards(){
  if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
   const {loadLibraryCards}=await import('./library-integration/read.mjs');
   const loaded=await loadLibraryCards();
-  cards=loaded;render();$('cloudStatus').textContent='GitHub · '+cards.length+' cartas aprovadas';return;
+  cards=loaded;cloudLibraryReady=true;render();$('cloudStatus').textContent='GitHub · '+cards.length+' cartas aprovadas';return;
  }
  $('cloudStatus').textContent='Online · carregando biblioteca…';
  const {data,error}=await sb.from('cards').select('*').order('updated_at',{ascending:false});
@@ -5677,6 +5679,14 @@ $('setPasswordBtn').onclick=async()=>{
 
 $('logoutBtn').onclick=async()=>{if(!sb)return;await tdAccessEnd();const {error}=await sb.auth.signOut();if(error){alert(error.message);return}$('authModal').classList.remove('open')};
 if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
+ const forgeEntry=document.createElement('button');forgeEntry.type='button';forgeEntry.textContent='Forja do Mestre · GitHub';
+ forgeEntry.onclick=async()=>{
+  forgeEntry.disabled=true;
+  try{const access=await import('./library-integration/session.mjs');await access.connectSession();location.hash='tdForge';}
+  catch(error){$('cloudStatus').textContent=error.message;}
+  finally{forgeEntry.disabled=false;}
+ };
+ $('cloudStatus').after(forgeEntry);
  cloudLibraryReady=false;
  loadCloudCards().then(()=>{cloudLibraryReady=true;render()}).catch(error=>{$('cloudStatus').textContent='Falha na biblioteca GitHub';console.error(error)});
 }else if(sb){
@@ -7305,8 +7315,9 @@ if(source){
 if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
  if(!confirm('Publicar esta carta e seus dados no repositório público GitHub?')){status('Rascunho preservado; publicação cancelada.');return;}
  const {publishForgeCard}=await import('./library-integration/session.mjs');
- const sha=await publishForgeCard(v,{...card,id:v.data.libraryCardId,...(source?{fieldImage}:{})});
- status('Carta publicada no GitHub: '+sha.slice(0,7));return;
+ const result=await publishForgeCard(v,{...card,id:v.data.libraryCardId,...(source?{fieldImage}:{})},{approved:true});
+ window.tdRefreshPublishedLibraryCard(result.card);
+ status('Carta publicada e relida no GitHub: '+result.sha.slice(0,7));return;
  }
  await window.tdPersistLibraryCard({...card,id:v.data.libraryCardId,updated:Date.now(),...(source?{fieldImage}:{}),forgeData:{...v.data,image:undefined}});try{await forgeGitSave(v);status('Carta salva na biblioteca e rascunho sincronizado.')}catch(e){status('Carta salva na biblioteca. Rascunho local preservado.')}}catch(e){status('Não foi possível confirmar o envio: '+e.message)}finally{save.disabled=publish.disabled=false}};
 const modes=q('.modes'),existing=modes.children[1],fresh=modes.children[0];existing.disabled=false;
@@ -7316,6 +7327,10 @@ existing.onclick=showDrafts;fresh.addEventListener('click',()=>{if(!confirm('Ini
 const transfer=document.createElement('div');transfer.className='td-draft-transfer';const action=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;transfer.append(b)};
 action('Exportar carta',()=>{try{const v=envelope();const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=(String(data['Nome da Carta']||'carta').replace(/[^\\p{L}\\p{N}_-]+/gu,'-'))+'.tharis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Arquivo de carta exportado.')}catch(e){status(e.message)}});
 const importer=document.createElement('input');importer.type='file';importer.accept='.json,application/json';importer.hidden=true;transfer.append(importer);action('Importar carta',()=>importer.click());importer.onchange=async()=>{const f=importer.files[0];importer.value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.format!=='tharis-forge-card'||v.version!==1||!validData(v.data))throw Error('Formato de carta incompatível');if(!confirm('Importar e substituir a edição atual?'))return;restore(v);draftId=null;delete data.libraryCardId;status('Carta importada. Salve como rascunho para manter a cópia.')}catch(e){status('Importação recusada: '+e.message)}};
+if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
+ action('Conectar ao GitHub',async()=>{try{const access=await import('./library-integration/session.mjs');status('GitHub · '+await access.connectSession());}catch(error){status(error.message)}});
+ action('Desconectar do GitHub',async()=>{const access=await import('./library-integration/session.mjs');access.clearSession();status('Sessão GitHub encerrada.');});
+}
 action('Rascunhos salvos',showDrafts);q('.layout>main.paper').prepend(transfer);window.addEventListener('hashchange',()=>{if(location.hash==='#tdForge')render()});q('#tdForgeMaster').addEventListener('click',()=>render());window.addEventListener('td-creature-frame-ready',()=>{if(!root.hidden)preview()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#tdForge')location.hash='sector-development'});render()})();</script><style id="td-forge-modes-css">#tdForge:target{grid-template-rows:auto auto auto minmax(0,1fr) auto}#tdForge>.td-forge-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#tdForge>.td-forge-mode-switch button{padding:7px}#tdForgeMasterReturn[hidden]{display:none!important}#modal.td-forge-artisan .dialog-head{gap:8px;flex-wrap:wrap}</style><style id="td-artisan-layout-v1">#modal.td-forge-artisan{padding:12px;background:#171411}#modal.td-forge-artisan>.dialog{width:100%;max-width:none;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);margin:0;padding:12px;border:1px solid #94703c;border-radius:6px;background:#211b16;display:flex;flex-direction:column;overflow:hidden}#modal.td-forge-artisan .dialog-head{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border-bottom:1px solid #94703c;padding:8px;margin:0 0 8px}#modal.td-forge-artisan .dialog-head h2{color:#e8d6ad;font-family:Georgia,serif}#modal.td-forge-artisan #tdForgeMasterReturn{background:#49205d;border:1px solid #94703c;color:#e8d6ad;padding:8px}#modal.td-forge-artisan .editor{flex:1;min-height:0;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:10px;overflow:hidden}#modal.td-forge-artisan .editor>div{min-height:0;min-width:0;overflow:auto;border:1px solid #94703c;border-radius:5px;padding:12px;margin:0}#modal.td-forge-artisan .preview-wrap{background:#171411}#modal.td-forge-artisan .preview-wrap canvas{max-height:45dvh;object-fit:contain}#modal.td-forge-artisan .dialog-head button{white-space:normal}@media(max-width:800px){#modal.td-forge-artisan .editor{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#modal.td-forge-artisan .dialog-head{grid-template-columns:1fr auto}#modal.td-forge-artisan .dialog-head h2{grid-column:1/-1}}</style><style id="td-forge-local-fit-v2">
 #tdForge:target{display:grid!important;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;overflow:hidden!important;gap:8px!important;padding:12px!important}
 #tdForge>header{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;position:relative!important;min-height:0!important;height:auto!important;padding:6px 65px!important;gap:2px!important}

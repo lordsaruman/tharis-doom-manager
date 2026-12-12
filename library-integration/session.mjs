@@ -1,9 +1,55 @@
-import {githubAdapter} from './github.mjs';
-import {publishAtomic} from './atomic.mjs';
-let token='';
-export function clearSession(){token=''}
-export async function publishForgeCard(v,card){
- if(!token){const dialog=document.createElement('dialog');const form=document.createElement('form');form.method='dialog';const label=document.createElement('label');label.textContent='Token GitHub restrito à biblioteca (somente nesta sessão)';const input=document.createElement('input');input.type='password';input.autocomplete='off';label.append(input);const ok=document.createElement('button');ok.textContent='Conectar';ok.value='ok';const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.value='cancel';form.append(label,ok,cancel);dialog.append(form);document.body.append(dialog);try{token=await new Promise(resolve=>{dialog.addEventListener('close',()=>resolve(dialog.returnValue==='ok'?input.value.trim():''),{once:true});dialog.showModal()})}finally{input.value='';dialog.remove()}}
- if(!token)throw Error('Autenticação cancelada');
- try{return await publishAtomic(githubAdapter(token),{...v,libraryCard:card},{approved:true})}catch(e){clearSession();throw e}
+import { githubAdapter } from './github.mjs';
+import { publishAtomic } from './atomic.mjs';
+import { publicForgeEnvelope } from './public-card.mjs';
+
+let session;
+let connecting;
+export function clearSession(){session=undefined}
+export function sessionLogin(){return session?.login ?? null}
+
+async function askToken(){
+ const dialog=document.createElement('dialog'), form=document.createElement('form');
+ form.method='dialog';
+ const label=document.createElement('label');label.textContent='Token GitHub restrito à biblioteca (somente nesta sessão)';
+ const input=document.createElement('input');input.type='password';input.autocomplete='off';label.append(input);
+ const ok=document.createElement('button');ok.textContent='Conectar';ok.value='ok';
+ const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.value='cancel';
+ form.append(label,ok,cancel);dialog.append(form);document.body.append(dialog);
+ try{
+  return await new Promise(resolve=>{
+   dialog.addEventListener('close',()=>resolve(dialog.returnValue==='ok'?input.value.trim():''),{once:true});
+   dialog.showModal();
+  });
+ }finally{input.value='';dialog.remove()}
+}
+
+export async function connectSession(){
+ if(session)return session.login;
+ if(!connecting)connecting=(async()=>{
+  const token=await askToken();
+  if(!token)throw Error('Autenticação cancelada.');
+  const adapter=githubAdapter(token), login=await adapter.verifyWriteAccess();
+  session={adapter,login};
+  return login;
+ })().finally(()=>{connecting=undefined});
+ return connecting;
+}
+
+export async function publishVerified(adapter,draft,card,{approved=false}={}){
+ if(approved!==true)throw Error('A publicação exige aprovação explícita.');
+ const envelope=publicForgeEnvelope(draft,card);
+ if(new TextEncoder().encode(JSON.stringify(envelope,null,2)).length>900000){
+  throw Error('O pacote da carta excede 900 kB. Preserve o rascunho e reduza o tamanho da ilustração.');
+ }
+ const sha=await publishAtomic(adapter,envelope,{approved});
+ const reopened=await adapter.readPublished(envelope.data.libraryCardId,sha);
+ if(JSON.stringify(reopened)!==JSON.stringify(envelope))throw Error('A releitura da carta publicada divergiu.');
+ return {sha,card:{...reopened.libraryCard,forgeData:reopened.data,approvalStatus:'approved'}};
+}
+
+export async function publishForgeCard(v,card,{approved=false}={}){
+ if(approved!==true)throw Error('A publicação exige aprovação explícita.');
+ await connectSession();
+ try{return await publishVerified(session.adapter,v,card,{approved})}
+ catch(error){clearSession();throw error}
 }

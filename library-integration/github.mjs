@@ -8,7 +8,20 @@ export function githubAdapter(token,fetcher=fetch){
  return r.json();
  }
  async function head(){return (await api('/git/ref/heads/'+branch)).object.sha}
- return {async snapshot(){const sha=await head();const c=await api('/contents/catalogo.json?ref='+sha);const bytes=Uint8Array.from(atob(c.content.replace(/\s/g,'')),x=>x.charCodeAt(0));return {head:sha,catalog:JSON.parse(new TextDecoder().decode(bytes))}},
+ function contents(c){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(c.content.replace(/\s/g,'')),x=>x.charCodeAt(0)))}
+ return {async snapshot(){const sha=await head();const c=await api('/contents/catalogo.json?ref='+sha);return {head:sha,catalog:JSON.parse(contents(c))}},
+ async verifyWriteAccess(){
+ const account=await fetcher('https://api.github.com/user',{redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+ if(!account.ok)throw Error('Sessão GitHub não confirmada.');
+ const user=await account.json(),repository=await api('');
+ if(typeof user.login!=='string'||!user.login||repository.full_name!=='lordsaruman/tharis-doom-library'||repository.permissions?.push!==true)throw Error('A conta GitHub não tem acesso de escrita à biblioteca.');
+ return user.login;
+ },
+ async readPublished(id,sha){
+ if(!/^[a-zA-Z0-9_-]{1,128}$/.test(id)||!/^[a-f0-9]{40}$/.test(sha))throw Error('Identidade ou revisão inválida.');
+ const entry=await api('/contents/cartas/'+id+'.tharis.json?ref='+sha);
+ return JSON.parse(contents(entry));
+ },
  async commit({expectedHead,files}){
  if(await head()!==expectedHead)throw Error('Concurrent update');
  const parent=await api('/git/commits/'+expectedHead);
