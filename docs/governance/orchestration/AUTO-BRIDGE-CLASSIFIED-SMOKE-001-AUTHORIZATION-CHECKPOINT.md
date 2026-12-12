@@ -1,0 +1,26 @@
+# AUTO-BRIDGE-CLASSIFIED-SMOKE-001 — checkpoint de autorização e leitura inicial
+
+Data: 2026-12-12. **Autorização única publicada. Resultado do executor local ainda não observado.**
+
+## Verificações antes do despacho
+- Consultados `GLOBAL_POLICY.md`, `ORCHESTRATION.md`, `TASK_QUEUE.json`, `ERROR_PROTOCOL.md`, especificação `AUTO-BRIDGE-CLASSIFIED-SMOKE-001-SPEC.md`.
+- Branch isolada `codex/auto-bridge-classified-smoke-001` verificada no HEAD `6b9c6fe9e4242141a923f685d4c98e34ceb44703`; arquivo `docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md` não existia (404).
+- Ponte instalada com diagnóstico classificado `6b9c6fe9e4242141a923f685d4c98e34ceb44703`, confirmada pelo usuário por captura Windows (13 testes aprovados, 1 ignorado, PID observado 21728), sem atestar execução contínua futura.
+- Fila habilitada, nenhuma tarefa automática concorrente `claimed` ou `ready` elegível no pré-despacho; nenhuma reserva para a branch nova.
+- Três tarefas anteriores `AUTO-SERVICE-VALIDATION-002`, `AUTO-BRIDGE-PATCH-ENUM-001`, `AUTO-BRIDGE-E2E-FINAL-001` preservadas `blocked` com locks `needs_reconciliation`. Reserva do Cinema preservada.
+
+## Autorização aplicada à fila
+- Commit de autorização `b95b26a71b1a7d5ad520814f9f696d89a7b43f96`.
+- `state=ready`, `automationApproved=true`, `modelInvocationAuthorized=true`, `authorization.maxInvocations=1`, `executionGuards.singleInvocationAuthorized=true`, `automationJob.enabled=true`.
+- Sem API paga, créditos adicionais, fallback pago, recarga, auto-retry, merge ou execução remota do Codex pelo ChatGPT.
+- O processo residente Windows é o único autorizado a reivindicar a tarefa conforme os guardrails, e somente na branch e arquivo previstos.
+
+## Observação posterior ao despacho
+- Primeiras leituras diretas da fila: tarefa permanece `ready`, reserva `pending_claim`, `lockActive=false`, sem evidência.
+- Branch permanece com HEAD-base; arquivo de resultado ausente no GitHub. **Ainda não há evidência de `claimed`, `review` ou `blocked` para esta nova tarefa**.
+- Não declarar sucesso ou falha sem prova. Não repetir a autorização nem invocar Codex manualmente; não reiniciar serviço nem liberar quaisquer locks antigos.
+
+## Revisão independente condicionada ao resultado
+- Em caso de sucesso, conferir commit `evidence.commit`, HEAD, diff de somente um novo documento, marcador `AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK`, `exitCode=0`, `verifiedOutput=true`, `state=review` e lock liberado.
+- Em caso de falha, registrar exatamente `errorCode` e `patchReason` sanitizado se presentes, com `state=blocked` e reserva mantida. Nenhuma nova execução sem autorização distinta e análise causal.
+- Preservar main, Arena, Forja, Cinema, Effekseer, ERR-003 e todos os trabalhos/reservas.
