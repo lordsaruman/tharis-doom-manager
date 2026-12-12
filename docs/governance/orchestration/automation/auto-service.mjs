@@ -225,6 +225,9 @@ function finalizeApproved(t, owner, evidence, ops, maxAttempts=3) {
     let latest;
     try { latest=ops.getSnapshot(); }
     catch { return 'final_read_failed_keep_lock'; }
+    if(!latest || !latest.queue || !Array.isArray(latest.queue.tasks) ||
+       !Array.isArray(latest.queue.locks) || typeof latest.sha!=='string')
+      return 'final_read_failed_keep_lock';
     const found=latest.queue.tasks.filter(x=>x.id===t.id);
     const locks=latest.queue.locks.filter(l=>l.repo===t.repo&&l.branch===t.branch);
     const own=found.length===1&&found[0].state==='claimed'&&
