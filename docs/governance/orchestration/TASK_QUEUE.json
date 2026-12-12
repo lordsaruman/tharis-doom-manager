@@ -2646,7 +2646,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [],
@@ -2708,6 +2708,14 @@
       "branch": "codex/auto-bridge-classified-smoke-001",
       "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
       "agent": "codex"
+    },
+    {
+      "id": "PE-ARENA-EXPANSION-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+      "agent": "codex",
+      "owner": "codex/arena-expansion-002"
     }
   ],
   "audit": [
@@ -4642,6 +4650,15 @@
       "actor": "chatgpt",
       "date": "2026-12-12",
       "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11"
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-EXPANSION-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+      "agent": "codex",
+      "owner": "codex/arena-expansion-002"
     }
   ],
   "protectedBranches": [
