@@ -22,3 +22,11 @@ Data: 2026-12-12. Status: **código preparado na branch-fonte; aplicação no Wi
 
 ## Continuidade
 O único passo local necessário é executar o arquivo uma vez no Windows, quando não houver trabalho Codex concorrente. Conferir saída completa, identidade do serviço e versão `6b9c6fe...`; se bloquear, conservar o estado e diagnosticar o bloqueio sem rerun. Para capturar a causa de `invalid_patch` será necessária **uma nova tarefa individualmente autorizada no futuro**, nunca um reenvio de tarefas antigas.
+
+## Evidência Windows fornecida após a execução
+- O usuário enviou captura da execução pontual em 2026-12-12. A janela mostrou `QUEUE_PREFLIGHT_OK`, `git fetch` da branch `governance/automation-service-v1`, e atualização fast-forward de `2ca7d94` para `6b9c6fe`, modificando exatamente os dois arquivos técnicos.
+- Saída local de testes: 14 testes, 13 aprovados, 0 falhas, 1 ignorado (permissão Windows para criar link simbólico), `duration_ms=2587.4044`.
+- Saída de versão `SOURCE_VERSION_OK=6b9c6fe9e4242141a923f685d4c98e34ceb44703`.
+- O atualizador exibiu `THARIS_BRIDGE_START_REQUESTED`, `PROCESS_VERIFIED_PID=21728`, `THARIS_DIAGNOSTICS_SERVICE_UPDATED_AND_RUNNING` e `THARIS_DIAGNOSTICS_UPDATE_COMPLETED`. Isso evidencia processo residente identificado e checkout atualizado no momento da captura, **não continuidade permanente**.
+- A captura informou que nenhum job Codex foi executado pelo atualizador e nenhum lock alterado. Leitura posterior da fila GitHub manteve `AUTO-SERVICE-VALIDATION-002`, `AUTO-BRIDGE-PATCH-ENUM-001` e `AUTO-BRIDGE-E2E-FINAL-001` bloqueados com locks próprios, e `CIN-02-BETA` preservado.
+- **Limite:** a atualização não soluciona retroativamente o motivo de `invalid_patch` nem produz commit E2E. A origem exata das falhas anteriores continua desconhecida. A nova versão possibilita registrar `patchReason` sanitizado em futura execução autorizada, sem reexecutar pilotos antigos.
