@@ -2347,6 +2347,32 @@
           "skipped": 1,
           "nodeVersion": "v26.14.0"
         }
+      },
+      "installationReconciliation": {
+        "status": "installed_source_equivalent_recognized",
+        "sourceCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+        "referenceCommit": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
+        "filesVerified": [
+          "docs/governance/orchestration/automation/auto-service.mjs",
+          "docs/governance/orchestration/automation/auto-service-paths.test.mjs"
+        ],
+        "blobShas": [
+          "e40a8d16dbd44541506def0767e3212da71b1c19",
+          "3a297b413974e5d6ad81f6e08e1067b3522a7b89"
+        ],
+        "windowsEvidence": {
+          "syntax": "passed",
+          "passed": 13,
+          "failed": 0,
+          "skipped": 1,
+          "provenance": "local Codex checkpoint, not rerun by reviewer"
+        },
+        "referenceDocs": "remain_on_codex_branch_no_local_checkout_requirement",
+        "noForcedHistoryRewrite": true,
+        "automationEndToEnd": "not_validated",
+        "otherClaimedTask": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+        "serviceStatus": "active_at_previous_capture_not_rechecked_now",
+        "date": "2026-12-12"
       }
     },
     {
@@ -4412,6 +4438,17 @@
         "serviceProcessChanged": false,
         "updated": false
       }
+    },
+    {
+      "event": "windows_installed_diagnostic_equivalence_reconciled",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "actor": "chatgpt",
+      "installedCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "referenceCommit": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
+      "automationValidated": false,
+      "claimedSmokePreserved": true,
+      "locksPreserved": true,
+      "date": "2026-12-12"
     }
   ],
   "protectedBranches": [
