@@ -2061,7 +2061,7 @@
     },
     {
       "id": "AUTO-BRIDGE-PATCH-ENUM-001",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-patch-enum-001",
@@ -2087,7 +2087,7 @@
         "docs/governance/orchestration/automation/auto-service-paths.test.mjs"
       ],
       "reservation": {
-        "status": "claimed",
+        "status": "needs_reconciliation",
         "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
         "lockActive": true
       },
@@ -2130,6 +2130,12 @@
         "authorizationDate": "2026-12-12",
         "pretrackedTestStubCommit": "353ad1410bf943066dd791e969f1958f849b515d",
         "pretrackedStubPurpose": "avoid known installed validator untracked directory collapse"
+      },
+      "evidence": {
+        "kind": "codex_isolated_patch",
+        "exitCode": 1,
+        "verifiedOutput": false,
+        "errorCode": "invalid_patch"
       }
     },
     {
