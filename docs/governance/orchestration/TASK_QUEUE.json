@@ -3024,7 +3024,29 @@
         "limitations": [
           "Cache refresh is mitigation, not proven root cause",
           "Official session test covers GENERAL II; other official triggers require real-session validation"
-        ]
+        ],
+        "validation": {
+          "run": 49002915237,
+          "enginePassed": 67,
+          "browserPassed": 42,
+          "browserFailed": 1,
+          "publish": "skipped",
+          "failure": "Versioned session URL not matched by swap fixture",
+          "correction": "7ec897409e9171fb11e85a22577a163f39c9a097",
+          "runs": [
+            {
+              "id": 49003447451,
+              "name": "Player Experience Pages",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 41,
+              "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49003447451/jobs",
+              "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49003447451/logs",
+              "workflow_id": 449194743
+            }
+          ],
+          "status": "pending"
+        }
       }
     },
     {
@@ -3298,7 +3320,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4",
+      "head": "7ec897409e9171fb11e85a22577a163f39c9a097",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5518,6 +5540,11 @@
       "date": "2026-12-12",
       "commit": "85c9f66daf54c60933770f0df0bee6a85d7b72a2",
       "ciRun": 49003167305
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "targeted_fixture_correction_pending",
+      "commit": "7ec897409e9171fb11e85a22577a163f39c9a097"
     }
   ],
   "protectedBranches": [

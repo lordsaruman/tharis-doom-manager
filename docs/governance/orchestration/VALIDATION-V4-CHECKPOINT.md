@@ -41,3 +41,6 @@ Baseline a800763: engine, Chromium and Pages success (48999626591). Catalog 65d8
 
 ### Life indicator correction — PE-ARENA-DYNAMIC-STATS-001
 26b1535 integrated by CAS. Negative priority, positive bonus, normal otherwise. User reports traits not working despite previous CI. Cache refresh mitigation; root cause not proven. Official GENERAL II session test and color priority test added; final CI and other official trigger validation pending. Preserve reservation.
+
+### Targeted validation correction
+Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to versioned session URL. Pages skipped. 7ec8974 corrects fixture and adds official trait/browser CSS test; scoped reuse of passing evidence. Final CI pending.
