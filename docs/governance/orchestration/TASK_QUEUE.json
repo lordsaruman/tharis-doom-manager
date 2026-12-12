@@ -2061,7 +2061,7 @@
     },
     {
       "id": "AUTO-BRIDGE-PATCH-ENUM-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-patch-enum-001",
@@ -2087,10 +2087,9 @@
         "docs/governance/orchestration/automation/auto-service-paths.test.mjs"
       ],
       "reservation": {
-        "status": "pending_claim",
-        "lockActive": false,
-        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-patch-enum-001",
-        "mode": "exclusive"
+        "status": "claimed",
+        "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
+        "lockActive": true
       },
       "executionGuards": {
         "singleInvocationAuthorized": true,
@@ -2146,6 +2145,13 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-service-validation-002",
       "owner": "d7a87218-c810-4a6c-a378-c6ced6b67982",
+      "agent": "codex"
+    },
+    {
+      "id": "AUTO-BRIDGE-PATCH-ENUM-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-patch-enum-001",
+      "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
       "agent": "codex"
     }
   ],
