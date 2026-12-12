@@ -4243,7 +4243,7 @@
         "evidence": "Local experimental native-perspective crops and luminance alpha cleanup; static reference pixel equality verified; independent recomposition not validated; hidden sword geometry and edge cleanup pending; no animation or publication"
       },
       "staticEntrance": {
-        "status": "publication_pending",
+        "status": "beta_published_navigation_accepted",
         "commit": "745ed8bcbd385394fd33cf40cce349a5b07abf97",
         "run": 49029436144,
         "testsPassed": 3,
@@ -4252,9 +4252,14 @@
           "branch": "preview/arena-pve",
           "commit": "5517c00d802c7155ceafeb311aea61638ed27fc1",
           "run": 49029832309,
-          "status": "in_progress",
+          "status": "success",
           "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena",
           "reusedN2": 49029436144
+        },
+        "humanNavigation": {
+          "status": "accepted",
+          "by": "Thiago",
+          "scope": "New static entrance opens in Player Experience; animation pending"
         }
       }
     }
