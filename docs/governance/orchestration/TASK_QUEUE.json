@@ -2422,6 +2422,72 @@
         "rootCause": "unknown_invalid_patch",
         "serviceFullyValidated": false
       }
+    },
+    {
+      "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-classified-smoke-001",
+      "base": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "dependencies": [],
+      "scope": [
+        "Single isolated generic bridge proof after Windows deployment of classified invalid_patch diagnostics",
+        "Create only one nonfunctional Markdown proof file after individual approval",
+        "No service update, other branches or module modifications"
+      ],
+      "criteria": [
+        "One local Codex invocation maximum via existing ChatGPT subscription after task-specific approval",
+        "Success must show one-file diff, exact marker, GitHub commit/HEAD, review state and released reservation",
+        "Failure must contain sanitized patchReason when invalid_patch, preserve task lock and forbid retry",
+        "No API paid, extra credits, fallback, recharge, merge or global unattended authorizations"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "specification": "docs/governance/orchestration/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-SPEC.md",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md"
+      ],
+      "reservation": {
+        "status": "unclaimed",
+        "lockActive": false,
+        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-classified-smoke-001",
+        "mode": "exclusive"
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      },
+      "authorization": {
+        "maxInvocations": 0,
+        "status": "awaiting_explicit_user_approval",
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "autoRetry": false,
+        "autoMerge": false
+      },
+      "automationJob": {
+        "type": "isolated_patch",
+        "enabled": false,
+        "prompt": "Create exactly one Markdown file docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md with title # AUTO-BRIDGE-CLASSIFIED-SMOKE-001, sections ## Objetivo and ## Evidência, and marker AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK. Do not modify any other file, commit, push or use network.",
+        "expectedMarker": "AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK"
+      },
+      "preparation": {
+        "date": "2026-12-12",
+        "stage": "draft_awaiting_specific_approval",
+        "windowsDiagnosticsHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+        "previousLocksPreserved": true,
+        "modelInvocationPerformed": false
+      }
     }
   ],
   "locks": [
@@ -4270,6 +4336,17 @@
       "windowsActiveAtCapture": true,
       "endToEndValidated": false,
       "modelInvocationsByReviewer": 0,
+      "locksPreserved": true
+    },
+    {
+      "event": "auto_bridge_classified_smoke_001_prepared",
+      "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "branch": "codex/auto-bridge-classified-smoke-001",
+      "base": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "authorization": false,
+      "modelInvocations": 0,
       "locksPreserved": true
     }
   ],
