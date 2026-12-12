@@ -3209,6 +3209,52 @@
           "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330"
         }
       }
+    },
+    {
+      "id": "FORJA-MASTER-FOOTER-ABILITY-STAGE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "ebfeb8d1cb66517f1d12c0d4de4bcd7244894d63",
+      "state": "review",
+      "agent": "chatgpt",
+      "dependencies": [
+        "FORJA-CARD-FIELD-MODE-001"
+      ],
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "scope": [
+        "Align all five footer action buttons in one row",
+        "Separate structured ability builder and related experimental panel from Habilidades 1/2 into independent stage"
+      ],
+      "criteria": [
+        "Preserve existing handler functionality, all draft data, master/artisan variants, card IDs, legacy draft navigation and controls",
+        "N1/N2 syntax and impacted navigation/regression; Beta release after proportional gates"
+      ],
+      "evidence": {
+        "commit": "85c9f66daf54c60933770f0df0bee6a85d7b72a2",
+        "level": "N2",
+        "static": {
+          "inlineScriptsParsed": 16,
+          "failed": 0,
+          "stageNavigationAndLegacyDraftChecks": "passed",
+          "footerFiveColumnCheck": "passed"
+        },
+        "ci": {
+          "id": 49003167305,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        "beta": {
+          "state": "pending_ci"
+        },
+        "humanVisualAcceptance": "pending"
+      },
+      "reservation": {
+        "owner": "chatgpt/forja-master-footer-ability-stage-001",
+        "lockActive": false,
+        "status": "no_concurrent_branch_reservation_observed"
+      }
     }
   ],
   "locks": [
@@ -5464,6 +5510,14 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "life_color_and_trait_cache_correction_integrated",
       "commit": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4"
+    },
+    {
+      "event": "forja_footer_and_ability_stage_submitted_for_review",
+      "id": "FORJA-MASTER-FOOTER-ABILITY-STAGE-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "commit": "85c9f66daf54c60933770f0df0bee6a85d7b72a2",
+      "ciRun": 49003167305
     }
   ],
   "protectedBranches": [
