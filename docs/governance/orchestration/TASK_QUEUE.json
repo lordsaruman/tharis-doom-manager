@@ -4353,6 +4353,15 @@
         "scope": "Corrected static visual reference; independent alpha assets and recomposition pending",
         "previousV3": "visual rejected",
         "publication": "preserve current Beta"
+      },
+      "matrixAnimationDecision": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "authorized",
+        "supersedes": "independent PNG reconstruction requirement",
+        "scope": "Use approved full visual matrix unchanged; animate localized regions with soft masks and deformation; preserve functional navigation and Beta until validation",
+        "v4": "visual rejected",
+        "next": "Matrix-based animation preview"
       }
     }
   ],
