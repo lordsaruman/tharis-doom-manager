@@ -3950,6 +3950,23 @@
           "offlineReruns": 0,
           "arenaHandoff": "prepared; external reservation preserved",
           "beta": "pending N3"
+        },
+        "privateArenaProjection": {
+          "checkpoint": "c7cae314e511b55f722a59b5d8a33551a38a64bb",
+          "privateOnly": true,
+          "manifestSha256": "f4fcae52c12be7baaf58170c0ed4a73ca74c257c7e221939e47bd7d5c9be4882",
+          "gallery": 43,
+          "knownGalleryKeys": 30,
+          "creaturesResolved": 27,
+          "completeHashesMatched": 43,
+          "fieldHashesMatched": 27,
+          "boardInspectionFallbackPassed": 27,
+          "spellsGalleryOnly": 16,
+          "deferredMissingArt": 4,
+          "arenaRef": "403299580ad999a6200632b6af6269a3ed8eaf22",
+          "arenaWrites": 0,
+          "realPublications": 0,
+          "beta": "pending integrated N3"
         }
       },
       "blocker": "Real browser P1 fixture approved; 43-card migration requires explicit publication approval; Arena reservation active and full-shell N3/Beta remain pending."
@@ -6905,6 +6922,27 @@
         "offlineReruns": 0,
         "arenaHandoff": "prepared; external reservation preserved",
         "beta": "pending N3"
+      }
+    },
+    {
+      "event": "private_arena_projection_verified",
+      "id": "LIBRARY-GITHUB-001",
+      "evidence": {
+        "checkpoint": "c7cae314e511b55f722a59b5d8a33551a38a64bb",
+        "privateOnly": true,
+        "manifestSha256": "f4fcae52c12be7baaf58170c0ed4a73ca74c257c7e221939e47bd7d5c9be4882",
+        "gallery": 43,
+        "knownGalleryKeys": 30,
+        "creaturesResolved": 27,
+        "completeHashesMatched": 43,
+        "fieldHashesMatched": 27,
+        "boardInspectionFallbackPassed": 27,
+        "spellsGalleryOnly": 16,
+        "deferredMissingArt": 4,
+        "arenaRef": "403299580ad999a6200632b6af6269a3ed8eaf22",
+        "arenaWrites": 0,
+        "realPublications": 0,
+        "beta": "pending integrated N3"
       }
     }
   ],
