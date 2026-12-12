@@ -2425,7 +2425,7 @@
     },
     {
       "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-classified-smoke-001",
@@ -2443,20 +2443,20 @@
         "No API paid, extra credits, fallback, recharge, merge or global unattended authorizations"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false,
-      "modelInvocationAuthorized": false,
+      "automationApproved": true,
+      "modelInvocationAuthorized": true,
       "specification": "docs/governance/orchestration/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-SPEC.md",
       "allowedPaths": [
         "docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md"
       ],
       "reservation": {
-        "status": "unclaimed",
+        "status": "pending_claim",
         "lockActive": false,
         "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-classified-smoke-001",
         "mode": "exclusive"
       },
       "executionGuards": {
-        "singleInvocationAuthorized": false,
+        "singleInvocationAuthorized": true,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
@@ -2466,27 +2466,31 @@
         "allowOtherPaths": false
       },
       "authorization": {
-        "maxInvocations": 0,
-        "status": "awaiting_explicit_user_approval",
+        "maxInvocations": 1,
+        "status": "approved_one_local_invocation_existing_chatgpt_subscription",
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
         "autoRecharge": false,
         "autoRetry": false,
-        "autoMerge": false
+        "autoMerge": false,
+        "date": "2026-12-12",
+        "source": "Explicit user authorization in current conversation",
+        "validOnlyForBase": "6b9c6fe9e4242141a923f685d4c98e34ceb44703"
       },
       "automationJob": {
         "type": "isolated_patch",
-        "enabled": false,
+        "enabled": true,
         "prompt": "Create exactly one Markdown file docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md with title # AUTO-BRIDGE-CLASSIFIED-SMOKE-001, sections ## Objetivo and ## Evidência, and marker AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK. Do not modify any other file, commit, push or use network.",
         "expectedMarker": "AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK"
       },
       "preparation": {
         "date": "2026-12-12",
-        "stage": "draft_awaiting_specific_approval",
+        "stage": "ready_for_local_service_pickup",
         "windowsDiagnosticsHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
         "previousLocksPreserved": true,
-        "modelInvocationPerformed": false
+        "modelInvocationPerformed": false,
+        "authorizationDate": "2026-12-12"
       }
     }
   ],
@@ -4348,6 +4352,23 @@
       "authorization": false,
       "modelInvocations": 0,
       "locksPreserved": true
+    },
+    {
+      "event": "auto_bridge_classified_smoke_001_authorized",
+      "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "branch": "codex/auto-bridge-classified-smoke-001",
+      "base": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "modelInvocationsAuthorized": 1,
+      "paidApi": false,
+      "paidCredits": false,
+      "paidFallback": false,
+      "autoRecharge": false,
+      "autoRetry": false,
+      "autoMerge": false,
+      "locksPreserved": true,
+      "remoteCodexExecution": false
     }
   ],
   "protectedBranches": [
