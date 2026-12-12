@@ -4345,6 +4345,14 @@
         "publicVersionVerified": false,
         "blocker": "Earlier Pages run 49037605998 still running; preserve concurrent work",
         "next": "Verify Pages and public version, then human visual review; no redundant tests"
+      },
+      "correctedArtApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "scope": "Corrected static visual reference; independent alpha assets and recomposition pending",
+        "previousV3": "visual rejected",
+        "publication": "preserve current Beta"
       }
     }
   ],
