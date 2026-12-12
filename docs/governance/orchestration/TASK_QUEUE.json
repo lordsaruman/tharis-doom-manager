@@ -3822,7 +3822,7 @@
       "branch": "preview/library-v1",
       "base": "3be5ec7086dfc2e6ea06977fed2e5e7d3e47a323",
       "state": "claimed",
-      "agent": "chatgpt",
+      "agent": "codex",
       "automationApproved": false,
       "scope": [
         "Versioned .tharis.json library, authenticated writes, approved-only public projection, SQLite preservation"
@@ -3850,7 +3850,8 @@
         "publication": "isolated branches only",
         "readCI": 49022909065,
         "adapterCI": 49023172297,
-        "adapterCIConclusion": "success"
+        "adapterCIConclusion": "success",
+        "handoff": "Manual Codex authorized by user; primary priority. Complete access, real isolated write/reopen, migration tooling and N3; no duplicate approved tests. No public unpublished data. No paid automation."
       }
     },
     {
@@ -3989,7 +3990,7 @@
       "id": "LIBRARY-GITHUB-001",
       "repo": "lordsaruman/tharis-doom-library",
       "branch": "preview/library-v1",
-      "agent": "chatgpt"
+      "agent": "codex"
     }
   ],
   "audit": [
