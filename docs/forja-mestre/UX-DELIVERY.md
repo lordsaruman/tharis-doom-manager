@@ -20,3 +20,5 @@ CI 49034831888: unitários e integração Chromium do painel aprovados; HTML com
 UX-06 feedback: seletores de característica, alinhamento e método de seleção; campos numéricos preservam legado textual; PC experimental padrão ativo no módulo (opt-out explícito preservado); resumo lateral e controles avançados recolhidos. Sem coeficientes novos. N2 pendente; CI anterior 49035092329 aprovado. Fallback legado não recebe cálculo PC automático nesta revisão.
 
 CI 49037465774: classificação aprovada, regressão omitida por diff documental. Teste Chromium ampliado para seleção/remoção de ATIRADOR e abertura explícita de controles recolhidos. N2 ainda pendente.
+
+CI 49037794294: paridade manual falhou exclusivamente por campo source adicional; preservado formato anterior para linhas manuais. PC vazio = 0 no módulo; testes numéricos de inclusão/remoção e ausência adicionados. N2 pendente.

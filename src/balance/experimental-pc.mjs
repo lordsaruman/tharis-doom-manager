@@ -2,9 +2,10 @@ import {traitPower} from './power-aggregators.mjs';
 // Historical examples only, explicit opt-in; no official coefficients.
 export function experimentalPC(selected,entries,attack,enabled=false){
  const manual=traitPower(selected,entries);
+ if(!selected.length)return {rows:[],total:0};
  if(!enabled)return manual;
  const rows=manual.rows.map(r=>{
- if(r.value!==null)return {...r,source:'manual'};
+ if(r.value!==null)return r;
  if(Object.hasOwn(entries,r.name)&&String(entries[r.name]??'').trim()!=='')return r;
  const fixed={'REGENERAÇÃO':3,'INVESTIDA':3,'MULT-ATAQUE I':5};
  if(Object.hasOwn(fixed,r.name))return {...r,value:fixed[r.name],source:'experimental-matrix',reference:r.name==='INVESTIDA'?'ataque_imediato':r.name==='MULT-ATAQUE I'?'ataque_duplo':'regeneracao'};

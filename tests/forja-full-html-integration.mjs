@@ -49,20 +49,22 @@ try{
  const visual=layout.locator('[data-trait-setting="text"]');
  const catalog=forge.locator('.master-traits input');
  if(!fallback){
- const shooter=catalog.filter({hasText:'ATIRADOR'}); // checkbox labels are the stable user-facing locator
- const pick=forge.locator('.master-traits').getByLabel('ATIRADOR',{exact:true});
+ const pick=forge.locator('.master-traits input[value="ATIRADOR"]');
+ const legacy=forge.locator('.master-traits input[value="A"]');
+ if(await legacy.count())await legacy.uncheck();
  await pick.check();
  await steps.nth(4).click();
  assert.equal(await forge.locator('.td-forge-advanced').evaluate(e=>e.open),false);
  assert.equal(await forge.locator('.td-forge-overview').isVisible(),true);
- await forge.locator('.td-forge-advanced').evaluate(e=>e.open=true);
  const pcPanel=forge.locator('[data-experimental-panel]');
- assert.match(await pcPanel.locator('pre').first().textContent(),/ATIRADOR/);
+ const pcRead=async()=>JSON.parse((await pcPanel.locator('pre').first().textContent()).split('\nCusto previsto:')[0]).components.PC;
+ assert.ok(Math.abs((await pcRead())-1.8)<1e-9);
  await steps.nth(2).click();
  await pick.uncheck();
  await steps.nth(4).click();
- assert.equal(await forge.locator('.td-forge-advanced').evaluate(e=>e.open),false);
+ assert.equal(await pcRead(),0);
  await steps.nth(2).click();
+ if(await legacy.count())await legacy.check();
  }
  const picks=await catalog.count();
  assert.ok(picks>2);
