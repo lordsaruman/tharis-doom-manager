@@ -51,3 +51,8 @@ Data: 2026-12-12. **Autorização única publicada. Resultado do executor local 
 - Releitura da fila após a captura: `state=claimed`, owner `af7918e6-da90-4db9-a405-1d005f2ec1f5`, `lockActive=true`, sem `evidence` nem `patchReason`. Todos os demais locks preservados.
 - Inspeção da rotina `runApproved` revelou que, após reivindicar a tarefa, erros em `getSnapshot`, `remoteHead`, verificação de titularidade ou CAS final podem emergir sem registrar conclusão, levando o loop a `tick_error_no_retry` e a manter o lock. **Isso é uma explicação possível, não a exceção comprovada**, pois o log deliberadamente omite a causa.
 - Decisão de segurança: não reiniciar watcher, não chamar Codex, não reexecutar, não alterar estado de tarefa ou locks antes de conciliação com evidência local adicional. Não declarar E2E homologado.
+
+## Plano de reconciliação aprovado somente como documentação
+- Referência durável: `docs/governance/orchestration/AUTO-BRIDGE-CLAIM-RECOVERY-PLAN-001.md`, commit `af8c953d5a767d45b9b5e5d054578c961b82235c`.
+- A investigação identificou caminhos concretos sem fechamento: erro de `getSnapshot`/HEAD após o claim, resultado ambíguo após push, e CAS final sem recuperação diante de atualização concorrente. O commit de manutenção `10a61beafc751199d96aa498cd5feef084d21c4a` entrou 49 segundos após a reserva, mas não comprova colisão efetiva.
+- A ação segura é **preservar a task claimed e os locks**, coletar evidência de fase local read-only, preparar correção de finalizador em branch separada sob nova autorização e reconciliar apenas após prova de encerramento sem invocar novamente Codex. Nenhum recurso funcional alterado.
