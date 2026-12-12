@@ -3217,12 +3217,20 @@
       "agent": "local-bridge",
       "date": "2026-12-12T10:50:22.580Z",
       "verification": "GitHub CAS startup heartbeat, no Codex invocation"
+    },
+    {
+      "event": "automation_service_activated_after_pilot",
+      "id": "AUTO-DEV-PILOT-001",
+      "agent": "local-bridge",
+      "date": "2026-12-12T10:53:40.561Z",
+      "commit": "59bcfff24ffb905a0a195e76a0fc50f8c8049450",
+      "scope": "individually_approved_jobs_only"
     }
   ],
   "protectedBranches": [
     "main"
   ],
-  "automationEnabled": false,
+  "automationEnabled": true,
   "approvals": [
     {
       "id": "ORCH-PILOT-001",
@@ -3293,6 +3301,7 @@
       ],
       "codexInvocationsByChatGPT": 0
     },
-    "startupSeenAt": "2026-12-12T10:50:22.580Z"
+    "startupSeenAt": "2026-12-12T10:50:22.580Z",
+    "activatedByPilot": "59bcfff24ffb905a0a195e76a0fc50f8c8049450"
   }
 }
