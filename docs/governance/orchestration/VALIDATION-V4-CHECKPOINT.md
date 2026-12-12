@@ -62,3 +62,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Impact feedback targeted validation
 49010561026: one Chromium test passed (2.8s), 113 previous passes reused. Publication in_progress. Human visual acceptance pending; regeneration deferred.
+
+### Impact feedback publication
+49010561026 Pages job 150748671585 succeeded for b25deac1d1b86d0ae95b3079155e64f57746a50b. 114 checks approved across two runs; no additional tests. Technical checkpoint complete; visual acceptance pending and regeneration deferred. Reservations preserved.
