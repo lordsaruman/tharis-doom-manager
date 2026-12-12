@@ -265,11 +265,12 @@ function runApproved(t,initial) {
     if(!exclusiveOwner(latest.queue,t,owner) ||
       latest.queue.automationEnabled!==true || remoteHead(t)!==t.base)
       throw new Error('PRE_INVOCATION_CONFLICT');
-    phase='model_started';
-    logEvent('task_model_started');
+    // This marks entry into the job runner, not proof of a Codex invocation.
+    phase='job_attempted';
+    logEvent('task_job_attempted');
     const result=runModel(t);
-    phase='model_finished';
-    logEvent('task_model_finished');
+    phase='job_returned';
+    logEvent('task_job_returned');
     evidence={kind:'codex_isolated_patch',exitCode:result.exitCode,
       verifiedOutput:result.verifiedOutput===true,
       ...(result.commit?{commit:result.commit}:{}),
@@ -278,7 +279,7 @@ function runApproved(t,initial) {
       ...patchEvidence(result)};
   }catch {
     // Do not report model_failed when no model was invoked.
-    evidence.errorCode=phase==='preflight'?'pre_invocation_conflict':'model_failed';
+    evidence.errorCode=phase==='preflight'?'pre_invocation_conflict':'executor_step_failed';
   }
   logEvent('task_final_verification');
   const result=finalizeApproved(t,owner,evidence,{getSnapshot,remoteHead,cas});
