@@ -4103,6 +4103,12 @@
         "date": "2026-12-12",
         "status": "accepted",
         "scope": "Reconstructed static background visual preview; binary asset publication and recomposition not verified"
+      },
+      "bannerApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "scope": "Banner asset sheet visual design only; independent PNG extraction, alpha and pole separation not verified"
       }
     }
   ],
