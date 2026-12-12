@@ -2830,7 +2830,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
-      "state": "review",
+      "state": "claimed",
       "agent": "chatgpt",
       "reviewer": "human",
       "dependencies": [
@@ -2922,6 +2922,32 @@
           "job": 150674920127,
           "status": "success",
           "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+        },
+        "visualRevision": {
+          "commit": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5",
+          "status": "ci_pending",
+          "runs": [
+            {
+              "id": 48991554701,
+              "name": "Arena PvE tests",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48991554797,
+              "name": "Player Experience Pages",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 48991554741,
+              "name": "Arena browser regression",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "scope": "100–150%, bounded pan, shared effects and banners camera transform, hide legacy flag overlays",
+          "visualApproval": "pending"
         }
       }
     },
@@ -2987,7 +3013,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "cee2fb3d08a81aa088e3176c72a05a5667b70c4f"
+      "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
     }
   ],
   "audit": [
