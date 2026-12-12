@@ -6,6 +6,8 @@ export function experimentalPC(selected,entries,attack,enabled=false){
  const rows=manual.rows.map(r=>{
  if(r.value!==null)return {...r,source:'manual'};
  if(Object.hasOwn(entries,r.name)&&String(entries[r.name]??'').trim()!=='')return r;
+ const fixed={'REGENERAÇÃO':3,'INVESTIDA':3,'MULT-ATAQUE I':5};
+ if(Object.hasOwn(fixed,r.name))return {...r,value:fixed[r.name],source:'experimental-matrix',reference:r.name==='INVESTIDA'?'ataque_imediato':r.name==='MULT-ATAQUE I'?'ataque_duplo':'regeneracao'};
  if(r.name!=='ATIRADOR'||typeof attack!=='number'||!Number.isFinite(attack)||attack<0)return r;
  return {...r,value:1.2+0.2*attack,source:'experimental-matrix',formula:'1.2+0.2*A',attack};
  });
