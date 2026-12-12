@@ -32,6 +32,34 @@ function logEvent(status) {
     appendFileSync(LOG_PATH,new Date().toISOString()+' '+item+'\n','utf8');
   }catch{/* Logging must not alter queue or restart Codex. */}
 }
+// Append-only local reconciliation journal: metadata only, no patch, prompt or secrets.
+const JOB_JOURNAL_PATH=process.env.LOCALAPPDATA
+  ? join(process.env.LOCALAPPDATA,'TharisDoom','bridge-job-phases.jsonl'):null;
+const JOURNAL_PHASES=new Set([
+  'claimed','preflight','model_invocation_requested','model_returned',
+  'commit_created','push_attempted','push_confirmed','push_ambiguous',
+  'final_verification','review','blocked','final_ambiguous'
+]);
+function jobJournalEntry(t,owner,phase,commit) {
+  if(!JOURNAL_PHASES.has(phase) || !/^[0-9a-f-]{36}$/.test(owner) ||
+     !/^[0-9a-f]{40}$/.test(t.base??'') ||
+     !/^[a-zA-Z0-9_-]{1,90}$/.test(t.id??''))
+    return null;
+  const item={time:new Date().toISOString(),taskId:t.id,owner,
+    repo:t.repo,branch:t.branch,baseSha:t.base,phase};
+  if(typeof commit==='string' && /^[0-9a-f]{40}$/.test(commit)) item.commit=commit;
+  return item;
+}
+function recordJobPhase(t,owner,phase,commit) {
+  if(!JOB_JOURNAL_PATH)return false;
+  const item=jobJournalEntry(t,owner,phase,commit);
+  if(!item)return false;
+  try {
+    mkdirSync(join(process.env.LOCALAPPDATA,'TharisDoom'),{recursive:true});
+    appendFileSync(JOB_JOURNAL_PATH,JSON.stringify(item)+'\n',{encoding:'utf8',mode:0o600});
+    return true;
+  }catch { logEvent('job_journal_write_failed'); return false; }
+}
 function reportStartup() {
   // One GitHub heartbeat proves that Windows actually started the runner.
   // This is NOT proof of a successful Codex invocation.
@@ -156,7 +184,7 @@ function patchEvidence(result) {
       ? {patchReason:result.patchReason}: {})};
 }
 
-function runModel(t) {
+function runModel(t,onPhase=()=>{}) {
   const dir=mkdtempSync(join(tmpdir(),'tharis-auto-'));
   try {
     if(ENV_BLOCK.some(k=>process.env[k]))
@@ -174,10 +202,12 @@ function runModel(t) {
       '\nDo not use network, secrets or modify any other files. No commits or git push.';
     try {
       const args=['exec','--sandbox','workspace-write','--skip-git-repo-check',prompt];
+      if(!onPhase('model_invocation_requested')) return {exitCode:1,errorCode:'journal_unavailable'};
       if(process.platform==='win32')
         call('cmd.exe',['/d','/c','codex.cmd',...args],{cwd:dir,env});
       else call('codex',args,{cwd:dir,env});
     }catch {return {exitCode:1,errorCode:'model_failed'};}
+    if(!onPhase('model_returned')) return {exitCode:1,errorCode:'journal_unavailable'};
     if(git(dir,'rev-parse','HEAD').trim()!==t.base)
       return {exitCode:1,errorCode:'head_changed'};
     let changed;
@@ -201,13 +231,16 @@ function runModel(t) {
       'commit','-m','Codex isolated task '+t.id);
     const commit=git(dir,'rev-parse','HEAD').trim();
     logEvent('task_commit_created');
+    if(!onPhase('commit_created',commit)) return {exitCode:1,errorCode:'journal_unavailable',commit,paths:changed};
+    if(!onPhase('push_attempted',commit)) return {exitCode:1,errorCode:'journal_unavailable',commit,paths:changed};
     logEvent('task_push_attempted');
     try {git(dir,'push','origin','HEAD:refs/heads/'+t.branch);}
     catch {
-      // The remote may have accepted the push before the response was lost.
-      // Keep the exact commit SHA for manual reconciliation; do not retry.
+      // Remote may have accepted the push; never repeat it after lost response.
+      onPhase('push_ambiguous',commit);
       return {exitCode:1,errorCode:'push_failed',commit,paths:changed,pushUncertain:true};
     }
+    onPhase('push_confirmed',commit);
     return {exitCode:0,verifiedOutput:true,commit,paths:changed};
   } finally {rmSync(dir,{recursive:true,force:true});}
 }
@@ -262,6 +295,11 @@ function runApproved(t,initial) {
   if(!cas(initial.sha,next)) return 'conflict';
   logEvent('task_claimed');
   let evidence={kind:'codex_isolated_patch',exitCode:1,verifiedOutput:false};
+  if(!recordJobPhase(t,owner,'claimed')) {
+    evidence.errorCode='journal_unavailable';
+    return finalizeApproved(t,owner,evidence,{getSnapshot,remoteHead,cas});
+  }
+  recordJobPhase(t,owner,'preflight');
   let phase='preflight';
   try {
     const latest=getSnapshot();
@@ -271,7 +309,7 @@ function runApproved(t,initial) {
     // This marks entry into the job runner, not proof of a Codex invocation.
     phase='job_attempted';
     logEvent('task_job_attempted');
-    const result=runModel(t);
+    const result=runModel(t,(step,sha)=>recordJobPhase(t,owner,step,sha));
     phase='job_returned';
     logEvent('task_job_returned');
     evidence={kind:'codex_isolated_patch',exitCode:result.exitCode,
@@ -285,7 +323,9 @@ function runApproved(t,initial) {
     evidence.errorCode=phase==='preflight'?'pre_invocation_conflict':'executor_step_failed';
   }
   logEvent('task_final_verification');
+  recordJobPhase(t,owner,'final_verification',evidence.commit);
   const result=finalizeApproved(t,owner,evidence,{getSnapshot,remoteHead,cas});
+  recordJobPhase(t,owner,result==='review'?'review':result==='blocked'?'blocked':'final_ambiguous',evidence.commit);
   logEvent(result);
   return result;
 }
@@ -375,4 +415,4 @@ if(process.argv.includes('--watch')){
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
 }
 
-export { getChangedFiles, parseChangedFiles, patchEvidence, assertRegularPatchFile, finalizeApproved };
+export { getChangedFiles, parseChangedFiles, patchEvidence, assertRegularPatchFile, finalizeApproved, jobJournalEntry };
