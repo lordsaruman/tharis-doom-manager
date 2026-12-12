@@ -30,3 +30,8 @@ Comportamento em execução **somente mediante nova autorização específica**:
 
 ## Próximo passo
 Após aprovação específica de uma janela de manutenção, entregar o comando único de execução do arquivo preparado e conferir a captura. Não repetir testes de desenvolvimento já aprovados nem iniciar novo piloto.
+
+## Verificação final do artefato local
+- Arquivo final: `THARIS-MANUTENCAO-UNICA-PONTE-PROTEGIDA.cmd`, **10.869 bytes**, SHA-256 `3b04e3f5cbf02c5c88565748e10e68ecf87dd7649fcb6d289e029a9933ba28d6`.
+- Verificação estática final: marcador de PowerShell embutido localizado pela **última** ocorrência (evita correspondência com a própria linha de lançamento), CRLF Windows, preflight de fila/PID/HEAD/testes antes do encerramento do watcher; restart somente após fast-forward e nova leitura; bloqueio de Codex ativo ou elegível em `ready`, HEAD remoto incerto alterado ou fila divergente. Comandos de Codex, `git push`, `taskkill`, `git reset` e `--repair` ausentes.
+- **Limite:** não houve execução do CMD no Windows nem validação sintática nativa do PowerShell; confirmação operacional exige a execução futura mediante autorização, com captura de resultado. Em falha pós-encerramento, poderá ser necessária recuperação manual; não afirmar garantia atômica absoluta.
