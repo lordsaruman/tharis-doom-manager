@@ -5676,7 +5676,10 @@ $('setPasswordBtn').onclick=async()=>{
 
 
 $('logoutBtn').onclick=async()=>{if(!sb)return;await tdAccessEnd();const {error}=await sb.auth.signOut();if(error){alert(error.message);return}$('authModal').classList.remove('open')};
-if(sb){
+if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
+ cloudLibraryReady=false;
+ loadCloudCards().then(()=>{cloudLibraryReady=true;render()}).catch(error=>{$('cloudStatus').textContent='Falha na biblioteca GitHub';console.error(error)});
+}else if(sb){
  // A biblioteca online é a única fonte exibida neste modo.
  cards=[];cloudLibraryReady=false;
  $('library').innerHTML='<div class="empty" style="grid-column:1/-1">Carregando biblioteca online…</div>';

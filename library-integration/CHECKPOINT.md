@@ -1,0 +1,2 @@
+# LIBRARY-GITHUB-001
+Independent public catalog startup on GitHub Pages; local SQLite startup unchanged. Read fixture CI added. Existing role-dependent modules and actual authenticated write/browser validation remain pending. No Beta promotion.

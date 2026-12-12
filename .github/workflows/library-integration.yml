@@ -1,0 +1,12 @@
+name: Library integration
+on:
+  push:
+    branches: [preview/library-forge-v1]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node library-integration/read.test.mjs
