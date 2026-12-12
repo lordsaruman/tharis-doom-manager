@@ -49,7 +49,7 @@ export async function poll(io, { once = true, interval = 60000 } = {}) {
   if (io.publishReview && (status === 'review' || status === 'idle')) {
    const { queue } = await io.read();
    if (queue.automationEnabled === true && queue.tasks.some(task =>
-    task.id === 'AUTO-PROBE-001' && task.state === 'review' &&
+    task.id === 'AUTO-PROBE-002' && task.state === 'review' &&
     task.evidence?.exitCode === 0 && task.evidence.verifiedResponse === true)) {
     try {
      await io.publishReview();
