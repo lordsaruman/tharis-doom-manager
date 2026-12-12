@@ -3822,7 +3822,7 @@
       "branch": "preview/library-v1",
       "base": "3be5ec7086dfc2e6ea06977fed2e5e7d3e47a323",
       "state": "blocked",
-      "agent": "codex",
+      "agent": "chatgpt",
       "automationApproved": false,
       "scope": [
         "Versioned .tharis.json library, authenticated writes, approved-only public projection, SQLite preservation"
@@ -3967,9 +3967,24 @@
           "arenaWrites": 0,
           "realPublications": 0,
           "beta": "pending integrated N3"
+        },
+        "arenaIntegration": {
+          "revision": "7d314fda6c966eff54db05897e2b4beb13d788e2",
+          "promotion": "b4d6365a5f7b9f344c2bef0657f81f69a05151c7",
+          "enginePassed": 69,
+          "approvedRuns": [
+            49035421436,
+            49037433750,
+            49037511328,
+            49037812247
+          ],
+          "note": "49035421436 eight passed, one corrected by 49037433750; V3 build passed; 43-card Arena projection only, editable migration not verified",
+          "pagesRun": 49037878084,
+          "pagesStatus": "pending",
+          "publicVersionVerified": false
         }
       },
-      "blocker": "Real browser P1 fixture approved; 43-card migration requires explicit publication approval; Arena reservation active and full-shell N3/Beta remain pending."
+      "blocker": "Await Pages deployment and public version verification; editable Library migration not verified."
     },
     {
       "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
