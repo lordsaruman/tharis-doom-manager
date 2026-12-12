@@ -4142,7 +4142,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/portal-cinematic-assets",
       "base": "403299580ad999a6200632b6af6269a3ed8eaf22",
-      "state": "ready",
+      "state": "review",
       "agent": "chatgpt",
       "scope": [
         "Preserve approved portal matrix; extract 22 independent layers, reconstruct background, verify static recomposition before animation",
@@ -4226,12 +4226,19 @@
         "evidence": "Local experimental native-perspective crops and luminance alpha cleanup; static reference pixel equality verified; independent recomposition not validated; hidden sword geometry and edge cleanup pending; no animation or publication"
       },
       "staticEntrance": {
-        "status": "n2_passed_beta_pending",
+        "status": "publication_pending",
         "commit": "745ed8bcbd385394fd33cf40cce349a5b07abf97",
         "run": 49029436144,
         "testsPassed": 3,
         "asset": "assets/arena-portal-cinematic.png",
-        "publication": "pending isolated hosting; do not replace Arena Pages"
+        "publication": {
+          "branch": "preview/arena-pve",
+          "commit": "5517c00d802c7155ceafeb311aea61638ed27fc1",
+          "run": 49029832309,
+          "status": "in_progress",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena",
+          "reusedN2": 49029436144
+        }
       }
     }
   ],
