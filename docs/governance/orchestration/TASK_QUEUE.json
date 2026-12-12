@@ -2425,7 +2425,7 @@
     },
     {
       "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-classified-smoke-001",
@@ -2450,10 +2450,9 @@
         "docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md"
       ],
       "reservation": {
-        "status": "pending_claim",
-        "lockActive": false,
-        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-classified-smoke-001",
-        "mode": "exclusive"
+        "status": "claimed",
+        "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
+        "lockActive": true
       },
       "executionGuards": {
         "singleInvocationAuthorized": true,
@@ -2520,6 +2519,13 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-e2e-final-001",
       "owner": "e6506450-a761-46de-bbe1-2f88b5b9ff22",
+      "agent": "codex"
+    },
+    {
+      "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-classified-smoke-001",
+      "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
       "agent": "codex"
     }
   ],
