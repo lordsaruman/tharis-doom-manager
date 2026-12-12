@@ -18,3 +18,5 @@ CI 49034619701: 138/140; referência q ausente no construtor isolado. Corrigida 
 CI 49034831888: unitários e integração Chromium do painel aprovados; HTML completo falhou na leitura innerText do JSON recolhido. Teste passa a ler textContent, mantendo as asserções numéricas. Publicação Pages ainda não verificada.
 
 UX-06 feedback: seletores de característica, alinhamento e método de seleção; campos numéricos preservam legado textual; PC experimental padrão ativo no módulo (opt-out explícito preservado); resumo lateral e controles avançados recolhidos. Sem coeficientes novos. N2 pendente; CI anterior 49035092329 aprovado. Fallback legado não recebe cálculo PC automático nesta revisão.
+
+CI 49037465774: classificação aprovada, regressão omitida por diff documental. Teste Chromium ampliado para seleção/remoção de ATIRADOR e abertura explícita de controles recolhidos. N2 ainda pendente.
