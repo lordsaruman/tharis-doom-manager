@@ -15,3 +15,10 @@ Manter um workflow coordenador por branch de entrega. Chamar suítes reutilizáv
 - Cinema Beta. O ref de trabalho permanece reservado a CIN-02-BETA. O workflow listado no repositório não estava presente no ref consultado. Nenhuma mudança aplicada.
 - Agent. A branch autorizada de governança não contém workflow a adaptar. Nenhum gatilho foi criado.
 - Conector GitHub nesta sessão retornou -32001 Unknown tool; acesso e escritas confirmados pela CLI existente. ERR-003 preservado. Sem alteração de executores, credenciais, automações ativas ou cobrança.
+
+## Revisão independente ChatGPT — 2026-12-12
+
+- GOV-V4-TECHNICAL-001: revisão documental e CI concluída; `accepted` para implementação técnica do escopo da Forja. Fonte: commit `3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc`, workflows `48993144650` (classify, regression, isolated: success) e `48993143876` (Pages: success). Sem repetir testes.
+- Arena commit `62d83c1f1af010f8121e7770fe2d4af2bb48718e`, run `48992210371`: browser direcionado e publish success; engine skipped por escopo. Classificação da Arena ainda restrita a SHA, sem homologação visual implícita.
+- Limites mantidos: Cinema reservado; Agent sem workflow no ref consultado. Não há validação global dos demais módulos nem mudança em main, executores ou ERR-003.
+- Próxima atividade após esta revisão: PE-ARENA-INDICATORS-LAYOUT-001. Pedido expresso de adiamento; não implementar até retomada. Prioridade: apenas custo à direita na mão; no campo vida à esquerda, custo à direita, demais atributos abaixo; vincular os orbes à transformação visual de flutuação e testar riscos direcionados.

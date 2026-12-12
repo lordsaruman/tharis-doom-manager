@@ -2981,7 +2981,7 @@
         "Validação proporcional e deduplicação de disparos na Forja; sem alteração de regras ou executor"
       ],
       "reviewer": "chatgpt",
-      "state": "review",
+      "state": "accepted",
       "repo": "lordsaruman/tharis-doom-manager",
       "evidence": {
         "arenaCommit": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
@@ -2996,7 +2996,49 @@
           "N3 missing base"
         ],
         "forjaCi": 48993144650
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "date": "2026-12-12",
+        "result": "independent_review_pass",
+        "evidence": {
+          "forjaCommit": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+          "forjaWorkflow": 48993144650,
+          "forjaPages": 48993143876,
+          "arenaCommit": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+          "arenaWorkflow": 48992210371
+        },
+        "limitations": [
+          "Arena selector based on a specific SHA; generic N1-N3 classification not yet implemented",
+          "Cinema ref reserved; no modifications",
+          "Agent no CI workflow in consulted authorized ref",
+          "Application-level visual and functional homologation remains independent of CI"
+        ]
       }
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "state": "ready",
+      "agent": "chatgpt",
+      "reviewer": "human",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "dependencies": [
+        "PE-ARENA-DYNAMIC-STATS-001"
+      ],
+      "scope": [
+        "Remove life, attack and defense indicators from hand cards, leaving only cost at top right",
+        "On board cards show life top left, cost top right, attack bottom left, defense bottom right",
+        "Indicators follow floating, movement, attack and card transforms; maintain constant orb sizing under camera zoom",
+        "Check card click hitboxes, layering, hidden opponent hand information, dynamic state modifiers, damage/healing, and zone transitions"
+      ],
+      "criteria": [
+        "Implement only after user requests resumption; no code changes for this task in this checkpoint",
+        "Check HEAD, queue and active Arena reservations before writing; isolate branch if necessary",
+        "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
+      ],
+      "priority": "next_after_governance_v4_review",
+      "statusNote": "Deferred by user on 2026-12-12; remind at next development sequence. No reminder schedule was provided."
     }
   ],
   "locks": [
