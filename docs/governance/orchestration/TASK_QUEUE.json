@@ -3204,6 +3204,12 @@
       "status": "technical_pass",
       "humanVisualAudioAcceptance": "pending",
       "run": 48964608370
+    },
+    {
+      "event": "automation_service_windows_startup",
+      "agent": "local-bridge",
+      "date": "2026-12-12T10:50:22.580Z",
+      "verification": "GitHub CAS startup heartbeat, no Codex invocation"
     }
   ],
   "protectedBranches": [
@@ -3240,7 +3246,7 @@
   ],
   "automationService": {
     "version": "1",
-    "status": "repair_published_pending_windows_evidence",
+    "status": "windows_started_pending_pilot",
     "sourceBranch": "governance/automation-service-v1",
     "sourceCommit": "d000ee5181df31263d4fbc07840e1a97a593a111",
     "entrypoint": "docs/governance/orchestration/automation/auto-service.mjs",
@@ -3254,7 +3260,7 @@
       "No paid API/credits/recharge/fallback; only individually approved tasks may be selected"
     ],
     "executionPolicy": "task-by-task approvals; no main, no auto-merge, no retry; preserve ERR-003",
-    "installationVerified": false,
+    "installationVerified": true,
     "globalRunningVerified": false,
     "installer": "docs/governance/orchestration/automation/install-bridge.cmd",
     "windowsStartupLauncher": "docs/governance/orchestration/automation/start-bridge.cmd",
@@ -3279,6 +3285,7 @@
         "guarded restart of bridge process"
       ],
       "codexInvocationsByChatGPT": 0
-    }
+    },
+    "startupSeenAt": "2026-12-12T10:50:22.580Z"
   }
 }
