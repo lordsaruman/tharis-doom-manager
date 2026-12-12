@@ -1,0 +1,43 @@
+# AUTO-BRIDGE-FINALIZATION-FIX-001 — validação de integração e gate de implantação
+
+Data: 2026-12-12. Revisão: ChatGPT. **Resultado: validação simulada aprovada; implantação não autorizada por falta de testes Node nativos e janela segura.**
+
+## Fontes e integridade
+
+- Governança consultada diretamente: `GLOBAL_POLICY.md`, `ORCHESTRATION.md`, `TASK_QUEUE.json`, `ERROR_PROTOCOL.md`, especificação e revisão da correção.
+- Branch de correção: `codex/auto-bridge-finalization-fix-001`; HEAD conferido `da288cbcc916eb630ad39ddf060ec3a02028e4f4`; base `6b9c6fe9e4242141a923f685d4c98e34ceb44703`.
+- Blob do serviço revisado: `8e191cff942bad6b2ccc124a145cce343838ed0a`; blob da suíte do finalizador: `0af5521c246e6873015a1f88f56c4d404446a7a1`.
+- Comparação GitHub base...HEAD previamente confirmada: apenas `auto-service.mjs` modificado e `auto-service-finalization.test.mjs` adicionado. Sem alteração em main ou versão Windows.
+- A fila canônica contém AUTO-BRIDGE-FINALIZATION-FIX-001 em `review`, `modelInvocationAuthorized=false`, `automationJob.enabled=false` e sem lock próprio.
+- `AUTO-BRIDGE-CLASSIFIED-SMOKE-001` permanece `blocked`, `needs_reconciliation`, com lock ativo. Outras reservas, inclusive CIN-02-BETA, Arena e Forja, preservadas.
+
+## Evidência da execução nesta revisão
+
+- Tentativa de `git clone` isolado para executar `node --test` falhou por resolução DNS de `github.com` no ambiente de teste, sem escrita no GitHub. Não foi criado um checkout Node completo.
+- Por conector GitHub, foram lidos os blobs exatos publicados dos dois arquivos técnicos. A íntegra de `auto-service.mjs` foi carregada em ambiente JavaScript V8 sem iniciar `--watch` ou `--once`; os imports nativos foram substituídos por stubs que proíbem chamadas de filesystem, rede e modelo. O polyfill `structuredClone` foi habilitado. Os **14 corpos reais de testes publicados** foram executados com runner leve e asserts compatíveis: `14 passed / 0 failed`.
+- O teste alcançou `finalizeApproved` importado da íntegra do código lido, verificando CAS concorrente, preservação de tarefas alheias, reler SHA, locks e owner, HEAD inesperado, erro de leitura e escrita, push ambíguo e sanitização do journal. Nenhum Codex, GH real, rede ou Windows foi invocado.
+- **Limitação explícita:** esta evidência não é `node --test` nativo, não executa o módulo ESM real com dependências Node nem a suíte `auto-service-paths.test.mjs`. Nenhuma CI de integração, teste real de `gh api` ou implantação Windows foi realizada.
+
+## Riscos de implantação e critérios de bloqueio
+
+1. **Concorrência:** a fila exibiu `PE-ARENA-EXPANSION-002` em `claimed`, além de tarefas ChatGPT ativas. Não reiniciar ponte quando Codex estiver `claimed`; preservar todas as reservas de outras branches.
+2. **Resultado antigo desconhecido:** AUTO-BRIDGE-CLASSIFIED-SMOKE-001 não tem prova de invocação não consumida. Não reinvocar, não liberar lock e não tentar recuperação automática retroativa.
+3. **GitHub CAS e execução real:** o código simulado não valida o tratamento de respostas reais 409/422 e perdas de conexão. Testes Node completos devem passar antes de promover.
+4. **Journal local:** o novo arquivo `bridge-job-phases.jsonl` coleta apenas metadados sanitizados. Rever permissões e rotação em Windows, disponibilidade de `LOCALAPPDATA` e resposta em falha de escrita; não persistir prompts, patches ou credenciais.
+5. **Falha pós-push:** o código mantém commit SHA e estado incerto, sem novo push. A homologação de eventual saída ambígua requer avaliação manual do HEAD/arquivo.
+6. **Proveniência:** revisão técnica por ChatGPT do próprio patch implementado excepcionalmente por ChatGPT não substitui segundo revisor ou testes executados pelo Windows.
+
+## Gate para um único atualizador Windows
+
+**NÃO criar nem executar um atualizador que reinicie o serviço enquanto este gate não for satisfeito.**
+
+- Conferir HEAD e SHA dos blobs em branch isolada e aplicar somente os dois arquivos técnicos em `governance/automation-service-v1` depois de validação Node completa e autorização específica.
+- Executar `node --check`, `node --test` das suítes `auto-service-finalization.test.mjs` e `auto-service-paths.test.mjs` em checkout completo, sem Codex; registrar quantidades, plataforma e commits.
+- Revisar manualmente os fluxos de `runApproved`/journal contra cenários de exceção não simulados.
+- Antes de qualquer reinício, conferir a fila canônica sem tarefas Codex `claimed`, locks intactos, identidade do PID Windows, checkout limpo e `git merge-base --is-ancestor` com HEAD esperado. Divergência ou tarefa ativa deve bloquear.
+- Qualquer procedimento posterior: um único `.cmd`, préflight fail-closed, fast-forward sem merge, testes offline antes de solicitar restart pelo gerenciador já existente, verificação de PID e código instalado; jamais reiniciar automaticamente em caso de ambiguidade.
+- Não permitir novos pilotos Codex ou cobranças adicionais como parte desta revisão.
+
+## Decisão
+
+**Validação simulada: aprovada. Implantação Windows: pendente.** Nenhuma modificação na fila das tarefas, nos seus locks, na branch-fonte do serviço ou nos módulos de jogo durante os testes. Este checkpoint apenas documenta evidências e gates.
