@@ -64,7 +64,9 @@ try{
  await steps.nth(4).click();
  assert.equal(await pcRead(),0);
  await steps.nth(2).click();
- if(await legacy.count())await legacy.check();
+ await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('tdForgeDraft'));d['Características']='A';localStorage.setItem('tdForgeDraft',JSON.stringify(d))});
+ await page.reload({waitUntil:'load'});
+ await steps.nth(2).click();
  }
  const picks=await catalog.count();
  assert.ok(picks>2);
