@@ -1789,7 +1789,7 @@
     },
     {
       "id": "FORJA-CARD-TRAITS-LAYOUT-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -1808,7 +1808,38 @@
       "humanApprovalRequired": false,
       "executionApproved": true,
       "executionMode": "manual_codex_existing_subscription",
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+        "implementation": "33c21533118209b7c61ed58aecc093a230cab217",
+        "ci": {
+          "id": 48966384704,
+          "conclusion": "success"
+        },
+        "beta": {
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/",
+          "workflow": 48966383126,
+          "conclusion": "success",
+          "http": 200,
+          "htmlSha256": "30e72974981a366d7528d11f459829699546d4131e87ed97a63aa79ab32be0b9",
+          "matchedCommitBytes": true
+        },
+        "localTests": {
+          "nodeVersion": "v26.14.0",
+          "passed": 117,
+          "failed": 0,
+          "inlineScripts": 16,
+          "chromium": "two integration suites passed"
+        },
+        "checkpoints": [
+          "docs/forja-mestre/CONTINUITY.md",
+          "docs/forja-mestre/STATUS.json"
+        ]
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "status": "requested"
+      }
     },
     {
       "id": "PE-ARENA-B06-3-004",
@@ -1916,14 +1947,6 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
-    },
-    {
-      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex",
-      "owner": "codex/FORJA-CARD-TRAITS-LAYOUT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
-      "head": "14a95c3097ce765841f79d9e3ff16aaf034f726c"
     }
   ],
   "audit": [
@@ -3403,6 +3426,41 @@
       "remoteCodexExecution": false,
       "queueEnabled": true,
       "locksPreserved": true
+    },
+    {
+      "event": "review",
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/FORJA-CARD-TRAITS-LAYOUT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+        "implementation": "33c21533118209b7c61ed58aecc093a230cab217",
+        "ci": {
+          "id": 48966384704,
+          "conclusion": "success"
+        },
+        "beta": {
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/",
+          "workflow": 48966383126,
+          "conclusion": "success",
+          "http": 200,
+          "htmlSha256": "30e72974981a366d7528d11f459829699546d4131e87ed97a63aa79ab32be0b9",
+          "matchedCommitBytes": true
+        },
+        "localTests": {
+          "nodeVersion": "v26.14.0",
+          "passed": 117,
+          "failed": 0,
+          "inlineScripts": 16,
+          "chromium": "two integration suites passed"
+        },
+        "checkpoints": [
+          "docs/forja-mestre/CONTINUITY.md",
+          "docs/forja-mestre/STATUS.json"
+        ]
+      }
     }
   ],
   "protectedBranches": [
