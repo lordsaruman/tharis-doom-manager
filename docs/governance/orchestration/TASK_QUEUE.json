@@ -2974,6 +2974,35 @@
           "scope": "100–150%, bounded pan, shared effects and banners camera transform, hide legacy flag overlays",
           "visualApproval": "pending"
         }
+      },
+      "modifierProgress": {
+        "baseline": {
+          "commit": "a800763bdd1d42941660b7af15210b1896ee8817",
+          "run": 48999626591,
+          "engine": "success",
+          "browser": "success",
+          "pages": "success"
+        },
+        "catalogCommit": "65d8817a59a9ce0b3fb86cf409c70e65d7b64073",
+        "commit": "50fef319510f9c232cc29a80c1198eca8d7112da",
+        "level": "N2",
+        "status": "ci_pending",
+        "runs": [
+          {
+            "id": 49000701001,
+            "name": "Player Experience Pages",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 39,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49000701001/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49000701001/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "limitations": [
+          "Temporary modifier API requires card-specific effect resolver; no new card-specific triggers inferred",
+          "Final CI and visual acceptance pending"
+        ]
       }
     },
     {
@@ -3201,7 +3230,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
+      "head": "50fef319510f9c232cc29a80c1198eca8d7112da",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5403,6 +5432,11 @@
           "Arena fieldImage consumer outside manager scope"
         ]
       }
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "modifier_block_integrated_ci_pending",
+      "commit": "50fef319510f9c232cc29a80c1198eca8d7112da"
     }
   ],
   "protectedBranches": [
