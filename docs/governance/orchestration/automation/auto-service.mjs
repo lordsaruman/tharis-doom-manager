@@ -2,7 +2,7 @@
 // The bootstrap only routes the already authorized AUTO-DEV-PILOT-001.
 // Generic tasks must be individually approved and the canonical queue globally enabled.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync, lstatSync, readdirSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, lstatSync, readdirSync, mkdirSync, openSync, closeSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -191,15 +191,49 @@ async function main(){
     return 'service_activated';
   }
   if(snapshot.queue.automationEnabled!==true) return 'idle_disabled';
-  if(!userAuthenticated())return 'blocked_login';
   for(const t of snapshot.queue.tasks){
     if(!allowed(t,snapshot.queue))continue;
     if(remoteHead(t)!==t.base)continue;
+    if(!userAuthenticated())return 'blocked_login';
     return runApproved(t,snapshot);
   }
   return 'idle';
 }
-if(process.argv.includes('--once')){
+async function loop() {
+  const home=process.env.LOCALAPPDATA;
+  if(!home) throw new Error('LOCALAPPDATA_REQUIRED');
+  const folder=join(home,'TharisDoom');
+  mkdirSync(folder,{recursive:true});
+  const lock=join(folder,'codex-bridge.pid');
+  if(existsSync(lock)) {
+    const pid=Number(readFileSync(lock,'utf8'));
+    try {
+      if(Number.isSafeInteger(pid) && pid>0) {
+        process.kill(pid,0);
+        console.log('THARIS_BRIDGE_ALREADY_RUNNING');
+        return;
+      }
+    } catch { /* stale pid */ }
+    unlinkSync(lock);
+  }
+  const fd=openSync(lock,'wx');
+  writeFileSync(fd,String(process.pid));
+  closeSync(fd);
+  process.on('exit',()=>{try{unlinkSync(lock);}catch{}});
+  // Only a user-approved ready task is eligible; idle ticks never call the model.
+  for(;;) {
+    try {
+      const result=await main();
+      if(result!=='idle'&&result!=='idle_disabled') console.log('THARIS_BRIDGE:',result);
+    } catch {
+      console.error('THARIS_BRIDGE_CHECK_GITHUB_NO_RETRY');
+    }
+    await new Promise(resolve=>setTimeout(resolve,60000));
+  }
+}
+if(process.argv.includes('--watch')){
+  loop().catch(()=>{console.error('THARIS_BRIDGE_START_FAILED');process.exitCode=1;});
+}else if(process.argv.includes('--once')){
   main().then(result=>console.log('THARIS_BRIDGE:',result))
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
 }
