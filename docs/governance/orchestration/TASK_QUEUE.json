@@ -4266,7 +4266,7 @@
         "commit": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
         "level": "N1",
         "run": 49030444308,
-        "status": "validation_pending",
+        "status": "published_visual_review_pending",
         "scope": [
           "pulsating fire illumination",
           "36 SVG embers",
@@ -4276,7 +4276,22 @@
           "No independent flame geometry or banner animation",
           "Visual review pending"
         ],
-        "reusedN2": 49029436144
+        "reusedN2": 49029436144,
+        "publication": {
+          "commit": "12544a7f34f85d48df388ad1f77caaa5d47d5eb9",
+          "run": 49032398792,
+          "status": "completed",
+          "conclusion": "success",
+          "engine": "skipped",
+          "browser": "skipped",
+          "deploy": "success"
+        },
+        "previousFailure": {
+          "run": 49030444308,
+          "browserFailures": 9,
+          "classification": "HTML byte comparison mismatch",
+          "followup": "Browser failures retained for functional regression review; not resolved by N1 classification correction"
+        }
       }
     }
   ],
