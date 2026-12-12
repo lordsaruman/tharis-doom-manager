@@ -1496,6 +1496,12 @@
           "review": "human visual pending"
         },
         "notes": "Independent code review: eight faction mappings in 4x2 CSS grid, official asset paths, explicit selected faction and opponent assigned next faction, verified ten-card provisional decks, saved deck selector, existing tdPassFlag handler retained. CI logs verify 61 engine/35 Chromium and exact-SHA Pages deployment. Static code review; visual screenshots not inspected, user acceptance pending. Desktop Portal lower controls may require internal scrolling."
+      },
+      "visualCorrection": {
+        "status": "awaiting_reference",
+        "base": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+        "reason": "A matriz visual mencionada não consta nos anexos do chat; as capturas anteriores e as matrizes de outros módulos não identificam a referência solicitada.",
+        "scope": "Oito painéis ornamentados com estandarte e pilha ilustrativa, controles acima, ações abaixo, evitar rolagem desktop. Regressão 61 motor + 35 Chromium. Artes existentes apenas."
       }
     }
   ],
@@ -2671,6 +2677,12 @@
       "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
       "run": 48957608426,
       "humanVisualAcceptance": "pending"
+    },
+    {
+      "event": "visual_correction_requested",
+      "id": "PE-ARENA-PORTAL-001",
+      "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+      "status": "awaiting_reference"
     }
   ],
   "protectedBranches": [
