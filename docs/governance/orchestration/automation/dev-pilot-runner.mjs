@@ -1,9 +1,9 @@
 // Isolated documentation pilot, NOT an automatic scheduler. No model call without a separately approved queue transition.
 // AUTO-DEV-PILOT-001 only. Do not reuse for main, production or functional changes.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, lstatSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, mkdirSync, copyFileSync, lstatSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
@@ -13,8 +13,14 @@ export const BRANCH = 'governance/auto-dev-pilot-001-docs';
 export const QUEUE_BRANCH = 'governance/multiagent-v1';
 export const QUEUE_PATH = 'docs/governance/orchestration/TASK_QUEUE.json';
 export const OUTPUT_PATH = 'docs/governance/orchestration/automation/AUTO-DEV-PILOT-001-RESULT.md';
-const allowedErrors = new Set(['codex_failed', 'missing_output', 'unexpected_changes', 'invalid_output', 'git_conflict', 'publication_failed', 'head_changed']);
+const allowedErrors = new Set(['codex_failed', 'missing_output', 'unexpected_changes', 'invalid_output', 'unauthorized_credentials', 'publication_failed', 'head_changed']);
 
+function listGeneratedFiles(root, subdir = '') {
+  return readdirSync(join(root, subdir), { withFileTypes: true }).flatMap(entry => {
+    const rel = subdir ? subdir + '/' + entry.name : entry.name;
+    return entry.isDirectory() ? listGeneratedFiles(root, rel) : [rel];
+  });
+}
 function run(bin, args, opts = {}) {
   return execFileSync(bin, args, {
     encoding: 'utf8', windowsHide: true, timeout: 120000,
@@ -121,38 +127,56 @@ export function makeAdapter(root) {
       }
     },
     async perform(task) {
-      const dir = mkdtempSync(join(tmpdir(), 'tharis-doc-pilot-'));
+      const dir = mkdtempSync(join(tmpdir(), 'tharis-doc-worktree-'));
+      const sandbox = mkdtempSync(join(tmpdir(), 'tharis-doc-sandbox-'));
       let attached = false;
       try {
-        // FETCH_HEAD is verified, then detached worktree; ordinary push rejects non-fast-forward.
+        const denied = ['OPENAI_API_KEY', 'CODEX_API_KEY', 'CODEX_ACCESS_TOKEN', 'OPENAI_BASE_URL'];
+        if (denied.some(name => process.env[name]))
+          return { exitCode: 1, verifiedOutput: false, errorCode: 'unauthorized_credentials' };
+        if (git('status', '--porcelain').trim())
+          return { exitCode: 1, verifiedOutput: false, errorCode: 'unexpected_changes' };
         git('fetch', 'origin', 'refs/heads/' + BRANCH);
         if (git('rev-parse', 'FETCH_HEAD').trim() !== task.base)
           return { exitCode: 1, verifiedOutput: false, errorCode: 'head_changed' };
-        git('worktree', 'add', '--detach', dir, task.base);
-        attached = true;
-        const rel = OUTPUT_PATH;
-        const prompt = 'Create exactly one Markdown file at ' + rel +
+
+        // Codex runs in an empty folder and cannot see this repository through its workspace.
+        const prompt = 'Create exactly one Markdown file at ' + OUTPUT_PATH +
           ' with a heading, a section named ## Objetivo and a section named ## Evidência ' +
-          'that contains AUTO_DEV_PILOT_001_OK. Do not edit any other file. No tools or secrets outside this workspace.';
+          'that contains AUTO_DEV_PILOT_001_OK. Do not edit any other file.';
         const args = ['exec', '--sandbox', 'workspace-write', '--skip-git-repo-check', prompt];
+        const environment = { ...process.env };
+        for (const key of [...denied, 'GH_TOKEN', 'GITHUB_TOKEN', 'GIT_ASKPASS', 'SSH_ASKPASS'])
+          delete environment[key];
         try {
           if (process.platform === 'win32')
-            run('cmd.exe', ['/d', '/c', 'codex.cmd', ...args], { cwd: dir });
-          else run('codex', args, { cwd: dir });
+            run('cmd.exe', ['/d', '/c', 'codex.cmd', ...args], { cwd: sandbox, env: environment });
+          else run('codex', args, { cwd: sandbox, env: environment });
         } catch { return { exitCode: 1, verifiedOutput: false, errorCode: 'codex_failed' }; }
-        const status = run('git', ['-C', dir, 'status', '--porcelain', '-z']);
-        if (status !== '?? ' + rel + '\0')
+
+        const generated = listGeneratedFiles(sandbox);
+        if (generated.length !== 1 || generated[0] !== OUTPUT_PATH)
           return { exitCode: 1, verifiedOutput: false, errorCode: 'unexpected_changes' };
-        const output = resolve(dir, rel);
+        const output = resolve(sandbox, OUTPUT_PATH);
         let body;
         try {
-          if (!lstatSync(output).isFile()) throw new Error('not file');
+          if (!lstatSync(output).isFile()) throw new Error('not regular file');
           body = readFileSync(output, 'utf8');
         } catch { return { exitCode: 1, verifiedOutput: false, errorCode: 'missing_output' }; }
         if (body.length > 4096 || !body.includes('## Objetivo') ||
             !body.includes('## Evidência') || !body.includes('AUTO_DEV_PILOT_001_OK'))
           return { exitCode: 1, verifiedOutput: false, errorCode: 'invalid_output' };
-        run('git', ['-C', dir, 'add', '--', rel]);
+
+        // Only a verified allowlisted document may enter the isolated git worktree.
+        git('worktree', 'add', '--detach', dir, task.base);
+        attached = true;
+        const target = join(dir, OUTPUT_PATH);
+        mkdirSync(dirname(target), { recursive: true });
+        copyFileSync(output, target);
+        const status = run('git', ['-C', dir, 'status', '--porcelain', '-z']);
+        if (status !== '?? ' + OUTPUT_PATH + '\0')
+          return { exitCode: 1, verifiedOutput: false, errorCode: 'unexpected_changes' };
+        run('git', ['-C', dir, 'add', '--', OUTPUT_PATH]);
         run('git', ['-C', dir, '-c', 'user.name=Tharis Automation Pilot',
           '-c', 'user.email=tharis-pilot@users.noreply.github.com',
           'commit', '-m', 'Add isolated AUTO-DEV-PILOT-001 documentation result']);
@@ -162,9 +186,10 @@ export function makeAdapter(root) {
         return { exitCode: 0, verifiedOutput: true, commit };
       } finally {
         if (attached) {
-          try { git('worktree', 'remove', '--force', dir); } catch { /* explicit reconciliation if needed */ }
+          try { git('worktree', 'remove', '--force', dir); } catch { /* no automatic retry */ }
         }
         rmSync(dir, { recursive: true, force: true });
+        rmSync(sandbox, { recursive: true, force: true });
       }
     }
   };
