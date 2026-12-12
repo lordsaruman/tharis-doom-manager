@@ -4036,6 +4036,34 @@
         "lockActive": false,
         "status": "review"
       }
+    },
+    {
+      "id": "PE-ARENA-PORTAL-CINEMATIC-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/portal-cinematic-assets",
+      "base": "403299580ad999a6200632b6af6269a3ed8eaf22",
+      "state": "ready",
+      "agent": "chatgpt",
+      "scope": [
+        "Preserve approved portal matrix; extract 22 independent layers, reconstruct background, verify static recomposition before animation",
+        "No changes to functional Arena or existing reservations"
+      ],
+      "humanApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "scope": "Visual matrix and 22-layer concept approved; actual assets and recomposition not yet approved"
+      },
+      "progress": {
+        "approvedStages": 2,
+        "totalStages": 12,
+        "assets": "pending",
+        "branchCreated": false
+      },
+      "criteria": [
+        "Actual transparent PNG layers",
+        "Faithful static recomposition",
+        "Human visual approval before animation"
+      ]
     }
   ],
   "locks": [
