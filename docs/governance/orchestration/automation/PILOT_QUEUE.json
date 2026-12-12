@@ -3,14 +3,7 @@
   "protectedBranches": [
     "main"
   ],
-  "locks": [
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/automation-pilot",
-      "id": "AUTO-PROBE-001",
-      "owner": "a1d97f12-dad8-4948-9e4c-eddb17fd55c1"
-    }
-  ],
+  "locks": [],
   "tasks": [
     {
       "id": "AUTO-PROBE-001",
@@ -40,6 +33,18 @@
         "exitCode": 1,
         "kind": "codex-read-only-probe",
         "verifiedResponse": false
+      },
+      "reconciliation": {
+        "date": "2026-12-12",
+        "status": "failed_attempt_closed_no_retry_authorized",
+        "reason": "User-shared PowerShell transcript showed PILOT_RESULT: blocked and ISOLATED_QUEUE_DISABLED followed by idle PS prompt; GitHub records exitCode 1 and verifiedResponse false. The reserved one-shot process returned. Release orphaned lock for this completed attempt; does not prove Codex invoked or authorize another invocation.",
+        "recoveredOwner": "a1d97f12-dad8-4948-9e4c-eddb17fd55c1",
+        "localCheckout": "20defaeaf8c6c1e0ecccb9807339709adfb5d3a0",
+        "requiredCheckout": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
+        "observedFailure": "RunProbe suppressed underlying error, exact cause unverified. Exact-output equality may reject a trailing newline, unconfirmed.",
+        "invocationCount": "unknown; treat single authorization as spent pending explicit new authorization",
+        "automationEnabled": false,
+        "globalAutomationEnabled": false
       }
     }
   ]
