@@ -4237,6 +4237,14 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+    },
+    {
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/library-forge-v1",
+      "head": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
+      "owner": "codex/library-github-001/large-ready",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -6815,6 +6823,15 @@
         },
         "beta": "withheld_pending_end_to_end_N3"
       }
+    },
+    {
+      "event": "validation_claim",
+      "id": "LIBRARY-GITHUB-001",
+      "owner": "codex/library-github-001/large-ready",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/library-forge-v1",
+      "head": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
+      "note": "Only Manager large file and Carta Pronta work; original task stays blocked for other gates."
     }
   ],
   "protectedBranches": [
