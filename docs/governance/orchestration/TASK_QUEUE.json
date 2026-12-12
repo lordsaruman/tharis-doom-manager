@@ -4109,6 +4109,19 @@
         "date": "2026-12-12",
         "status": "accepted",
         "scope": "Banner asset sheet visual design only; independent PNG extraction, alpha and pole separation not verified"
+      },
+      "brandDecision": {
+        "date": "2026-12-12",
+        "by": "Thiago",
+        "official": "assets/tharis-doom-logo-oficial.png",
+        "ref": "preview/ajustes-gerenciador",
+        "blob": "118e68c444ac982c558b51e655ff8a2f18f7fb2d",
+        "deprecated": [
+          "main:assets/logotipo.png",
+          "previous generated shield symbols"
+        ],
+        "scope": "Institutional symbol; preserve legacy files and faction identities",
+        "shield": "pending visual application"
       }
     }
   ],
