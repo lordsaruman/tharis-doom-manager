@@ -2837,24 +2837,24 @@
         }
       },
       "camera": {
-        "commit": "63d53d386b54ed244b4a41aa45bb662f564ffa00",
+        "commit": "cee2fb3d08a81aa088e3176c72a05a5667b70c4f",
         "status": "ci_pending",
         "specification": "docs/player-experience/arena/CAMERA-FIELD-MODE.md",
         "runs": [
           {
-            "id": 48985103067,
-            "name": "Player Experience Pages",
-            "status": "pending",
-            "conclusion": null
-          },
-          {
-            "id": 48985103087,
+            "id": 48987326219,
             "name": "Arena browser regression",
-            "status": "pending",
+            "status": "in_progress",
             "conclusion": null
           },
           {
-            "id": 48985103134,
+            "id": 48987326390,
+            "name": "Player Experience Pages",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 48987326235,
             "name": "Arena PvE tests",
             "status": "in_progress",
             "conclusion": null
@@ -2866,17 +2866,19 @@
         ],
         "testFile": "tests/browser/arena.spec.cjs",
         "previousEvidence": {
-          "commit": "23dfd354b54e5bfabffa9867a93370c9750d650b",
-          "browserRun": 48985103087,
-          "passed": 39,
-          "failed": 3,
-          "engine": "success"
+          "commit": "63d53d386b54ed244b4a41aa45bb662f564ffa00",
+          "browserRun": 48985958121,
+          "passed": 41,
+          "failed": 1,
+          "engine": "success",
+          "pages": "failure"
         },
         "fixes": [
           "board pointer-events auto",
           "mobile camera controls moved above hand",
           "ignore unrelated pointer release",
-          "explicit touch emulation in pinch test"
+          "explicit touch emulation in pinch test",
+          "Correct later CSS rule overriding board pointer-events:auto"
         ]
       }
     },
@@ -2948,7 +2950,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "63d53d386b54ed244b4a41aa45bb662f564ffa00"
+      "head": "cee2fb3d08a81aa088e3176c72a05a5667b70c4f"
     }
   ],
   "audit": [
