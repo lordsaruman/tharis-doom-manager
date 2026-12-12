@@ -3018,8 +3018,8 @@
     },
     {
       "id": "PE-ARENA-INDICATORS-LAYOUT-001",
-      "state": "ready",
-      "agent": "chatgpt",
+      "state": "claimed",
+      "agent": "codex",
       "reviewer": "human",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
@@ -3038,7 +3038,9 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Deferred by user on 2026-12-12; remind at next development sequence. No reminder schedule was provided."
+      "statusNote": "Deferred by user on 2026-12-12; remind at next development sequence. No reminder schedule was provided.",
+      "executionBranch": "codex/arena-indicators-layout",
+      "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e"
     }
   ],
   "locks": [
@@ -3083,6 +3085,14 @@
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "owner": "codex/arena-indicators-layout",
+      "agent": "codex",
+      "head": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+      "branch": "codex/arena-indicators-layout"
     }
   ],
   "audit": [
@@ -5176,6 +5186,13 @@
       "reservationReleased": true,
       "event": "review",
       "agent": "codex"
+    },
+    {
+      "head": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+      "note": "Preserva reserva da tarefa de atributos dinâmicos na branch Beta.",
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "event": "claim_isolated",
+      "branch": "codex/arena-indicators-layout"
     }
   ],
   "protectedBranches": [
