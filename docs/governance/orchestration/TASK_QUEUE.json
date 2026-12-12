@@ -2710,7 +2710,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
-      "state": "review",
+      "state": "accepted",
       "agent": "chatgpt",
       "reviewer": "human",
       "dependencies": [],
@@ -2781,11 +2781,16 @@
           16618680673
         ],
         "assetHashIndependentRecheck": false,
-        "humanVisualApproval": "pending"
+        "humanVisualApproval": "accepted"
       },
       "reservation": {
         "status": "released",
         "lockActive": false
+      },
+      "humanApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "scope": "expansão panorâmica da Arena"
       }
     }
   ],
@@ -4868,6 +4873,13 @@
       "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
       "checkpoint": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
       "visualApproval": "pending"
+    },
+    {
+      "event": "human_visual_acceptance",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "Thiago",
+      "date": "2026-12-12",
+      "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2"
     }
   ],
   "protectedBranches": [
