@@ -2,3 +2,5 @@
 Reorganização dos controles existentes em seções e navegação por âncoras; preserva eventos, estado e identificadores. Sem alterar motor ou Biblioteca. Campos avançados continuam acessíveis, sem recolhimento automático nesta primeira entrega. CI e Beta pendentes.
 
 UX-02: configurações avançadas recolhidas inicialmente, efeitos adicionais expansíveis, atalho abre seção avançada. Controles e eventos preservados. Validação pendente; não declarar Beta confirmada.
+
+CI 49032620295 e 49032701717: 138/140, dois testes DOM simulado sem before. Guarda de capacidade mantém montagem estrutural nos testes; navegador usa UX. Campos específicos de atributos, quantidades e limites ocultados somente quando desabilitados pela lógica existente e vazios; valores preenchidos permanecem visíveis. CI/Beta pendentes.
