@@ -2837,24 +2837,24 @@
         }
       },
       "camera": {
-        "commit": "428abb07008d07a7853b4f8ce797beda1eaeeb9d",
+        "commit": "23dfd354b54e5bfabffa9867a93370c9750d650b",
         "status": "ci_pending",
         "specification": "docs/player-experience/arena/CAMERA-FIELD-MODE.md",
         "runs": [
           {
-            "id": 48984771876,
-            "name": "Arena browser regression",
-            "status": "pending",
-            "conclusion": null
-          },
-          {
-            "id": 48984771838,
+            "id": 48985103067,
             "name": "Player Experience Pages",
             "status": "pending",
             "conclusion": null
           },
           {
-            "id": 48984771860,
+            "id": 48985103087,
+            "name": "Arena browser regression",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "id": 48985103134,
             "name": "Arena PvE tests",
             "status": "in_progress",
             "conclusion": null
@@ -2863,7 +2863,8 @@
         "pending": [
           "validação específica pinça, escala e estandartes",
           "modos de carta"
-        ]
+        ],
+        "testFile": "tests/browser/arena.spec.cjs"
       }
     },
     {
@@ -2934,7 +2935,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "428abb07008d07a7853b4f8ce797beda1eaeeb9d"
+      "head": "23dfd354b54e5bfabffa9867a93370c9750d650b"
     }
   ],
   "audit": [
