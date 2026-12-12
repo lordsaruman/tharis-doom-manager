@@ -1742,6 +1742,29 @@
         },
         "notes": "Recorte por camadas CSS com haste fixa, PNGs originais mantidos. Moeda SVG nova; variantes reaproveitam o verso e a pilha com filtros. Áudio Web Audio vinculado ao evento turn.started, opção persistida, sem declaração de homologação visual."
       }
+    },
+    {
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "14a95c3097ce765841f79d9e3ff16aaf034f726c",
+      "dependencies": [],
+      "scope": [
+        "Forja de Cartas: aproximar linha de características da divisória inferior do nome; controles de edição visual na aba Características equivalentes a Habilidades/Lore",
+        "Reutilizar renderer e persistência existentes, preservar IDs e semântica do Glossário; texto visual separado de regras; não alterar molduras ou outros campos"
+      ],
+      "criteria": [
+        "Reconciliar trabalho local e HEAD, identificar renderer ativo e reservar branch antes de editar",
+        "Controles de texto visual, fonte, posição X/Y, espaçamento e alinhamento com preview imediato; defaults compatíveis com cartas antigas",
+        "Testar salvar/reabrir, reset, múltiplas características, exportação e regressões existentes; verificar ausência de sobreposição no padrão",
+        "Publicar somente Beta existente após testes, verificar URL/commit e atualizar checkpoints; preservar main, Effekseer e regras"
+      ],
+      "humanApprovalRequired": false,
+      "executionApproved": true,
+      "executionMode": "manual_codex_existing_subscription",
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -3132,6 +3155,14 @@
       "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
       "publicationRun": 48964608370,
       "reservationReleased": true
+    },
+    {
+      "event": "task_prepared",
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "14a95c3097ce765841f79d9e3ff16aaf034f726c",
+      "note": "User authorized implementation and Beta validation; manual dispatch only until automation validated."
     }
   ],
   "protectedBranches": [
