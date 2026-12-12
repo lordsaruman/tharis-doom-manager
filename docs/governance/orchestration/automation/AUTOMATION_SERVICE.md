@@ -29,3 +29,10 @@ Uma única instalação na sessão Windows do usuário é necessária, porque o 
 
 ## Continuidade
 Consultar GLOBAL_POLICY.md, ORCHESTRATION.md, TASK_QUEUE.json, esta documentação e as filas antes de alterar estado. As conversas do ChatGPT podem registrar pedidos futuros diretamente na fila pelo conector GitHub; o usuário homologa resultados sem copiar respostas entre interfaces.
+
+## Correção operacional da inicialização — 2026-12-12
+O instalador original exibia `INSTALACAO_CONCLUIDA` após solicitar a abertura de um processo minimizado, mas não comprovava que o processo permanecia ativo. A primeira tentativa não gerou evento de reivindicação do AUTO-DEV-PILOT-001 na fila. **Causa da interrupção do processo no Windows ainda não comprovada**, pois a versão original não registrava logs locais nem heartbeat no GitHub.
+
+Correção isolada: `auto-service.mjs` grava eventos sanitizados em `%LOCALAPPDATA%\\TharisDoom\\bridge-status.log` e registra no GitHub um heartbeat de inicialização antes de tentar qualquer Codex; `service-manager.mjs` gerencia o processo destacado e interrompe reinícios quando a reserva documental estiver ativa; `start-bridge.cmd` chama o gerenciador, registrando falhas locais em `bridge-manager.log`. O heartbeat comprova apenas inicialização, não desenvolvimento concluído. O procedimento de reparo atualiza por fast-forward a cópia existente na branch isolada, sem reinstalar Codex, Node ou GitHub CLI e sem alterar main.
+
+A execução local e o comportamento do Windows **não foram testados remotamente**; o serviço só poderá ser declarado operacional após o heartbeat remoto e validação do piloto documental. A tentativa experimental anterior não reivindicou reserva nem escreveu resultado, conforme fila canônica verificada. Não criar task retries nem consumir autorizações extras.
