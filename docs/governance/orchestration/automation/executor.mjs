@@ -13,7 +13,7 @@ function ownsReservation(snapshot, task, owner) {
 
 export async function tick(io) {
  const { queue, sha, heads } = await io.read();
- const task = select(queue, allowed, heads).find(item => item.id === 'AUTO-PROBE-001');
+ const task = select(queue, allowed, heads).find(item => item.id === 'AUTO-PROBE-002');
  if (!task) return 'idle';
 
  const owner = randomUUID();
