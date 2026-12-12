@@ -2318,10 +2318,10 @@
         "newPilotAuthorized": false
       },
       "installationCheckpoint": {
-        "status": "blocked_active_windows_watcher",
+        "status": "blocked_divergent_history",
         "reviewCommit": "d4384d35dbb138b56fb7cde7c472e485bb7e7994",
         "previousHead": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
-        "installedHead": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+        "installedHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
         "targetHead": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
         "checkoutClean": true,
         "activeWatcherCount": 1,
@@ -2330,11 +2330,23 @@
         "claimedCodexTasks": [],
         "eligibleTasks": [],
         "updated": false,
-        "ancestryChecked": false,
-        "syntax": "not_run",
-        "offlineTests": "not_run",
+        "ancestryChecked": true,
+        "syntax": "passed_on_installed_head",
+        "offlineTests": "passed_on_installed_head",
         "serviceProcessChanged": false,
-        "rollback": "not_needed"
+        "rollback": "not_needed",
+        "priorCheckpoint": "747bdccd09fcacd83664ff24a65131e4663442ff",
+        "mergeBase": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+        "fastForwardPossible": false,
+        "treeDifference": "target adds only two Markdown evidence/runbook files; service and test sources match",
+        "offlineInstalledFiles": {
+          "syntaxExit": 0,
+          "testExit": 0,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 1,
+          "nodeVersion": "v26.14.0"
+        }
       }
     },
     {
@@ -4375,6 +4387,31 @@
       "autoMerge": false,
       "locksPreserved": true,
       "remoteCodexExecution": false
+    },
+    {
+      "event": "windows_installation_preflight_blocked_divergent_history",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "agent": "codex",
+      "evidence": {
+        "status": "blocked_divergent_history",
+        "priorCheckpoint": "747bdccd09fcacd83664ff24a65131e4663442ff",
+        "installedHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+        "targetHead": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
+        "mergeBase": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+        "fastForwardPossible": false,
+        "checkoutClean": true,
+        "treeDifference": "target adds only two Markdown evidence/runbook files; service and test sources match",
+        "offlineInstalledFiles": {
+          "syntaxExit": 0,
+          "testExit": 0,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 1,
+          "nodeVersion": "v26.14.0"
+        },
+        "serviceProcessChanged": false,
+        "updated": false
+      }
     }
   ],
   "protectedBranches": [
