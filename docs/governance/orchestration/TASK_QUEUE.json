@@ -2199,13 +2199,32 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-service-patch-diagnostics",
       "base": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "automationApproved": false,
       "modelInvocationAuthorized": false,
       "scope": [
         "Direct offline patch diagnostics and Windows update runbook; no installed service activation"
-      ]
+      ],
+      "evidence": {
+        "commit": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
+        "testedCommit": "477d07302f2cdb9b5da58a9d02b987bc582a21ee",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e/docs/governance/orchestration/automation/PATCH-DIAGNOSTICS-EVIDENCE.md",
+        "checkpoint": "https://github.com/lordsaruman/tharis-doom-manager/blob/c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e/docs/governance/orchestration/automation/PATCH-DIAGNOSTICS-WINDOWS.md",
+        "offlineTests": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 1,
+          "exitCode": 0
+        },
+        "ci": "not_triggered",
+        "windowsUpdate": "not_applied",
+        "endToEnd": "not_validated"
+      },
+      "review": {
+        "reviewer": "chatgpt",
+        "status": "requested"
+      }
     }
   ],
   "locks": [
@@ -2228,14 +2247,6 @@
       "branch": "codex/auto-bridge-patch-enum-001",
       "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
       "agent": "codex"
-    },
-    {
-      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/auto-service-patch-diagnostics",
-      "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
-      "agent": "codex",
-      "head": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
     },
     {
       "id": "PE-ARENA-EXPANSION-001",
@@ -3918,6 +3929,29 @@
       "head": "f500461789955ed2bb7630404405c74d50bddce2",
       "agent": "codex",
       "owner": "codex/arena-expansion"
+    },
+    {
+      "event": "review",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e",
+        "testedCommit": "477d07302f2cdb9b5da58a9d02b987bc582a21ee",
+        "report": "https://github.com/lordsaruman/tharis-doom-manager/blob/c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e/docs/governance/orchestration/automation/PATCH-DIAGNOSTICS-EVIDENCE.md",
+        "checkpoint": "https://github.com/lordsaruman/tharis-doom-manager/blob/c2b01ad246ac09fd5765cfa32c5dc02a150d9b7e/docs/governance/orchestration/automation/PATCH-DIAGNOSTICS-WINDOWS.md",
+        "offlineTests": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 1,
+          "exitCode": 0
+        },
+        "ci": "not_triggered",
+        "windowsUpdate": "not_applied",
+        "endToEnd": "not_validated"
+      }
     }
   ],
   "protectedBranches": [
