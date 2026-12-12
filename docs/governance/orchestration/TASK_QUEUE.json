@@ -4239,6 +4239,24 @@
         "serviceProcessChanged": false,
         "rollback": "not_needed"
       }
+    },
+    {
+      "event": "auto_service_patch_diagnostics_source_staged",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "sourceBranch": "governance/automation-service-v1",
+      "commit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "files": 2,
+      "reviewedTests": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 1
+      },
+      "windowsDeploymentVerified": false,
+      "modelInvocations": 0,
+      "otherTasksUntouched": true,
+      "locksPreserved": true
     }
   ],
   "protectedBranches": [
@@ -4317,9 +4335,12 @@
     },
     "startupSeenAt": "2026-12-12T10:50:22.580Z",
     "activatedByPilot": "59bcfff24ffb905a0a195e76a0fc50f8c8049450",
-    "stagedSourceCommit": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+    "stagedSourceCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
     "stagedHotfix": "AUTO-BRIDGE-HOTFIX-001",
     "windowsHotfixAppliedVerified": false,
-    "stagedCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-HOTFIX-001-CHECKPOINT.md"
+    "stagedCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-HOTFIX-001-CHECKPOINT.md",
+    "stagedDiagnosticTask": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+    "stagedDiagnosticCheckpoint": "docs/governance/orchestration/AUTO-SERVICE-PATCH-DIAGNOSTICS-001-DEPLOYMENT-CHECKPOINT.md",
+    "windowsDiagnosticsAppliedVerified": false
   }
 }
