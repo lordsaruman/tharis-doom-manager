@@ -2073,7 +2073,7 @@
         "noConcurrentConversationConfirmedByUser": true
       },
       "progress": {
-        "status": "implementation_and_isolated_ci_verified_pending_functional_review",
+        "status": "existing_library_flow_reconciled_beta_verified_pending_independent_review",
         "implementationCommit": "c6a793d1a8d18972b65f6d3a7be8eab1dd779e9b",
         "testCommit": "85d315eb09842549778c743f715f9229a8792f2b",
         "ci": [
@@ -2089,10 +2089,24 @@
           }
         ],
         "pending": [
-          "Reconfirm existing gallery integration and Beta publication, preserve existing evidence",
-          "Functional checkpoint and final closure of save task before using completed status"
+          "Independent functional review"
         ],
-        "reservationReleasedUnder": "V3"
+        "reservationReleasedUnder": "V3",
+        "v4Block": {
+          "commit": "ebfeb8d1cb66517f1d12c0d4de4bcd7244894d63",
+          "beta": {
+            "run": 49000014999,
+            "status": "success",
+            "url": "https://lordsaruman.github.io/tharis-doom-manager/",
+            "http": 200,
+            "matchedGitBlob": "31b5cfc8588888ced1986ab7b211e3c6e3a9b0d2"
+          },
+          "reusedCI": [
+            48978472311,
+            48978472230
+          ],
+          "gallery": "Existing card grid and inspector render the persisted primary illustration; no new storage."
+        }
       }
     },
     {
@@ -2966,7 +2980,7 @@
       "id": "FORJA-CARD-FIELD-MODE-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "dependencies": [
         "FORJA-CARD-LIBRARY-SAVE-001"
@@ -2981,7 +2995,40 @@
       "executionApproved": true,
       "automationApproved": false,
       "gate": "technical_dependency_only; no administrative reservation block",
-      "base": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc"
+      "base": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+      "evidence": {
+        "commit": "ebfeb8d1cb66517f1d12c0d4de4bcd7244894d63",
+        "level": "N2",
+        "node": {
+          "passed": 4,
+          "failed": 0
+        },
+        "chromium": "passed isolated mode and canvas fixture on exact published HTML blob",
+        "reusedCI": [
+          48978472311,
+          48978472230
+        ],
+        "ci": {
+          "id": 49000016468,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        "beta": {
+          "run": 49000014999,
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/",
+          "http": 200,
+          "matchedGitBlob": "31b5cfc8588888ced1986ab7b211e3c6e3a9b0d2"
+        },
+        "checkpoints": [
+          "docs/forja-mestre/CONTINUITY.md",
+          "docs/forja-mestre/STATUS.json"
+        ],
+        "pending": [
+          "Independent review",
+          "Arena fieldImage consumer outside manager scope"
+        ]
+      }
     },
     {
       "agent": "codex",
@@ -3156,14 +3203,6 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
-    },
-    {
-      "id": "FORJA-CARD-FIELD-MODE-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "head": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
-      "owner": "codex/forja-card-field-mode-001/v4",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -5324,6 +5363,46 @@
       "id": "FORJA-CARD-FIELD-MODE-001",
       "owner": "codex/forja-card-field-mode-001/v4",
       "head": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc"
+    },
+    {
+      "event": "review",
+      "id": "FORJA-CARD-FIELD-MODE-001",
+      "owner": "codex/forja-card-field-mode-001/v4",
+      "reservationReleased": true,
+      "reviewer": "chatgpt",
+      "evidence": {
+        "commit": "ebfeb8d1cb66517f1d12c0d4de4bcd7244894d63",
+        "level": "N2",
+        "node": {
+          "passed": 4,
+          "failed": 0
+        },
+        "chromium": "passed isolated mode and canvas fixture on exact published HTML blob",
+        "reusedCI": [
+          48978472311,
+          48978472230
+        ],
+        "ci": {
+          "id": 49000016468,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        "beta": {
+          "run": 49000014999,
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/",
+          "http": 200,
+          "matchedGitBlob": "31b5cfc8588888ced1986ab7b211e3c6e3a9b0d2"
+        },
+        "checkpoints": [
+          "docs/forja-mestre/CONTINUITY.md",
+          "docs/forja-mestre/STATUS.json"
+        ],
+        "pending": [
+          "Independent review",
+          "Arena fieldImage consumer outside manager scope"
+        ]
+      }
     }
   ],
   "protectedBranches": [
