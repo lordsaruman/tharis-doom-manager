@@ -2320,7 +2320,7 @@
     },
     {
       "id": "AUTO-BRIDGE-E2E-FINAL-001",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-e2e-final-001",
@@ -2345,7 +2345,7 @@
         "docs/governance/orchestration/automation/AUTO-BRIDGE-E2E-FINAL-001-RESULT.md"
       ],
       "reservation": {
-        "status": "claimed",
+        "status": "needs_reconciliation",
         "owner": "e6506450-a761-46de-bbe1-2f88b5b9ff22",
         "lockActive": true
       },
@@ -2385,6 +2385,12 @@
         "previousBlockedTasksPreserved": true,
         "codexInvocation": "authorized_not_observed",
         "authorizationDate": "2026-12-12"
+      },
+      "evidence": {
+        "kind": "codex_isolated_patch",
+        "exitCode": 1,
+        "verifiedOutput": false,
+        "errorCode": "invalid_patch"
       }
     }
   ],
