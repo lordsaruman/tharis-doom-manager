@@ -217,6 +217,30 @@ try{
  await uf('Índice do cenário').fill('3');await uncertainty.getByRole('button',{name:'Excluir cenário',exact:true}).click();
  assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarioCount,2);
  for(const [k,v] of Object.entries({PB:9,PC:2,PH:3,PS:0,PE:0,PL:1}))await uncertainty.getByText('Cenário '+k,{exact:true}).locator('input').fill(String(v));await uf('Premissa do cenário').fill('parametrizado');await uf('Referência do cenário').fill('CI');await uncertainty.getByRole('button',{name:'Salvar cenário parametrizado'}).click();assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarios[2].PT,13);assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarios[2].kind,'calculated');await uf('Índice do cenário').fill('3');await uncertainty.getByRole('button',{name:'Editar cenário',exact:true}).click();await uncertainty.getByText('Cenário PL',{exact:true}).locator('input').fill('2');await uncertainty.getByRole('button',{name:'Salvar cenário parametrizado'}).click();assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarios[2].PT,12);await uncertainty.getByRole('button',{name:'Excluir cenário',exact:true}).click();assert.equal(JSON.parse(await uncertainty.locator('pre').innerText()).scenarioCount,2);const ud=page.waitForEvent('download');await uncertainty.getByRole('button',{name:'Exportar incerteza JSON'}).click();const uncertaintyDownload=await ud;assert.equal(uncertaintyDownload.suggestedFilename(),'incerteza-experimental.json');assert.equal(JSON.parse(fs.readFileSync(await uncertaintyDownload.path(),'utf8')).rejectedStoredScenarios,1);assert.equal((await read()).PT,14);
+ if(!fallback){
+ // Complementary automatic scenario in the real panel, isolated from previous manual fixture.
+ const synthetic=await browser.newPage();
+ await synthetic.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+ await synthetic.addInitScript(()=>{
+ if(sessionStorage.getItem('auto-seeded'))return;
+ sessionStorage.setItem('auto-seeded','1');
+ const state={version:1,effectId:'damage',triggerId:'field.enter',values:{Nome:'Composto CI','Frequência':'Na entrada','Duração':'Instantâneo','Cobertura':'Individual','Quantidade de alvos':'1','Método de seleção':'determinado',Intensidade:'3'},additionalEffects:[{slot:1,effectId:'heal',intensity:'2',frequency:'Na entrada',duration:'Instantâneo'}]};
+ localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Automática CI','Tipo de Carta':'Criatura','Ataque':4,'Defesa':3,'Vida':3,'Custo previsto':4,'Características':'ATIRADOR',abilityBuilderDraftV1:state,experimentalPowerV1:{autoPC:true,phMode:'structured',PS:1,residualNumericV1:{confirmPE:true,confirmPL:true,pe:{imediato:5,inicial:2,sinergia:0,flexibilidade:0,exploracao:0},pl:{condicao_moderada:0,condicao_dificil:0,posicionamento:0,nao_ataca:0,descarte:2,sacrificio:0,autodestruicao:0,dependencia:0}}}}));
+ });
+ await synthetic.goto(origin+'/#tdForge',{waitUntil:'load'});
+ const sf=synthetic.locator('#tdForge');await sf.locator('.steps button').nth(4).click();
+ const sp=sf.locator('[data-experimental-panel]');
+ const field=name=>sp.locator('label').filter({hasText:name}).locator('input');
+ await field('PH composto: confirmo').check();
+ for(const id of ['primary','1']){await field('PH '+id+' — Grupo').fill('a');await field('PH '+id+' — Modo').fill('cumulative');await field('PH '+id+' — Probabilidade').fill(id==='primary'?'1':'0.5');}
+ const sr=async()=>JSON.parse((await sp.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
+ assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.equal((await sr()).suggestedCost,5);
+ const preview=sp.locator('[data-cost-preview-result]');assert.match(await preview.innerText(),/Eficiência PT\/custo:/);assert.match(await preview.innerText(),/Sensibilidade/);assert.match(await preview.innerText(),/Reduzir PT/);
+ const sm=sp.locator('[data-calculation-memory]');await sm.locator('textarea').fill('auto CI');await sm.getByRole('button',{name:'Salvar memória',exact:true}).click();await sm.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await sm.locator('pre').innerText()).consistent,true);
+ await synthetic.on('dialog',d=>d.accept());await sf.locator('[data-save]').click();await synthetic.waitForFunction(()=>/Cópia local salva|Rascunho salvo/.test(document.querySelector('#tdForge [role=status]')?.textContent??''));
+ await synthetic.reload({waitUntil:'load'});await sf.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();await sf.locator('.td-draft-row').filter({hasText:'Automática CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();await sf.locator('.steps button').nth(4).click();assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.match(await sp.locator('pre').first().innerText(),/Custo previsto: 4/);
+ await synthetic.close();
+ }
  await page.close();
  }
  console.log('Full HTML: nine stages, module/fallback and experimental panel passed. Draft navigation retention passed.');
