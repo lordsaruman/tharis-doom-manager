@@ -1468,7 +1468,7 @@
         "notes": "Baator uses neutral illustrative cover. Desktop lower action verified within viewport, mobile capture, eight existing covers decoded; no change to deck composition or B06.2."
       },
       "visualCorrection": {
-        "status": "review",
+        "status": "technical_pass",
         "base": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
         "scope": "Oito painéis ornamentados com estandarte e pilha ilustrativa, controles acima, ações abaixo, evitar rolagem desktop. Regressão 61 motor + 35 Chromium. Artes existentes apenas.",
         "reference": "Portal da Arena_ Oito Facções Fantásticas.png",
@@ -1530,6 +1530,35 @@
           "review": "human visual pending"
         },
         "notes": "Independent code review: eight faction mappings in 4x2 CSS grid, official asset paths, explicit selected faction and opponent assigned next faction, verified ten-card provisional decks, saved deck selector, existing tdPassFlag handler retained. CI logs verify 61 engine/35 Chromium and exact-SHA Pages deployment. Static code review; visual screenshots not inspected, user acceptance pending. Desktop Portal lower controls may require internal scrolling."
+      },
+      "review": {
+        "status": "technical_pass",
+        "reviewer": "chatgpt",
+        "date": "2026-12-12",
+        "commit": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a",
+        "engine": {
+          "job": 150589793661,
+          "passed": 61,
+          "failed": 0,
+          "conclusion": "success"
+        },
+        "browser": {
+          "job": 150589793340,
+          "passed": 35,
+          "conclusion": "success"
+        },
+        "pages": {
+          "run": 48960956890,
+          "job": 150590851833,
+          "conclusion": "success",
+          "deployedCommit": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a"
+        },
+        "screenshots": {
+          "artifact": 16611422308,
+          "files": 2,
+          "visualReview": "human pending"
+        },
+        "notes": "Conferência independente do código e CSS: oito painéis 4x2, PNG oficial à esquerda, quatro camadas ilustrativas com imagens existentes da galeria à direita, placas e controles. Teste Chromium verifica decodificação das oito capas e botões em viewport desktop 1366x768; motor 61/61, browser 35/35, Pages no SHA exato. Capturas não inspecionadas visualmente por esta revisão; aguarda homologação humana. Código funcional da Arena e B06.2 preservados."
       }
     },
     {
@@ -2843,6 +2872,16 @@
       "head": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a",
       "publicationRun": 48960956890,
       "reservationReleased": true
+    },
+    {
+      "event": "independent_technical_review",
+      "id": "PE-ARENA-PORTAL-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "head": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a",
+      "technical": "pass",
+      "visual": "pending",
+      "run": 48960956890
     }
   ],
   "protectedBranches": [
