@@ -1,7 +1,7 @@
 {
   "version": 1,
   "activeModule": "M04",
-  "next": "M02-M04 integrated automatic scenario and Beta",
+  "next": "V1 Beta publication verification and grouped homologation",
   "formalCompleted": 17,
   "totalSteps": 132,
   "phase00": "homologated",
@@ -261,7 +261,8 @@
           "title": "Validar biblioteca e Lady Jocastha",
           "status": "pending",
           "functional": "partial",
-          "technical": "partial"
+          "technical": "partial",
+          "releaseScope": "deferred_external_library"
         }
       ],
       "checkpoint": "modules/M02-construtor/CHECKPOINT.md"
@@ -285,14 +286,14 @@
           "title": "PC",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "04.3",
           "title": "PH",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "04.4",
@@ -306,14 +307,14 @@
           "title": "PE",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "04.6",
           "title": "PL",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "04.7",
@@ -386,7 +387,7 @@
           "title": "Eficiência",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "05.6",
@@ -400,28 +401,28 @@
           "title": "Sensibilidade",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "05.8",
           "title": "Sugestões de ajuste",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "05.9",
           "title": "Acima do teto",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         },
         {
           "id": "05.10",
           "title": "Custo zero",
           "status": "pending",
           "functional": "implemented",
-          "technical": "integration_pending"
+          "technical": "passed_scope"
         }
       ],
       "checkpoint": "modules/M04-custo/CHECKPOINT.md"
@@ -1624,11 +1625,21 @@
   "functionalProgress": {
     "total": 132,
     "implemented": 52,
-    "technicalPassed": 43,
+    "technicalPassed": 52,
     "formalCompleted": 17,
     "unreconciled": 79,
-    "evidenceCommit": "85400ba4d081e0efc8eb01d94aa060f5887269f8",
-    "workflow": 49027753236,
-    "scope": "conservative documented scope; not full end-to-end approval"
+    "evidenceCommit": "5542abf0f96393d41edfc87c3403666797fc5828",
+    "workflow": 49029196448,
+    "scope": "V1 local experimental scope; external library 03.16 deferred; calibration excluded"
+  },
+  "releaseV1": {
+    "scopeSteps": 52,
+    "implemented": 52,
+    "technicalPassed": 52,
+    "formalApproved": 17,
+    "deferred": [
+      "03.16"
+    ],
+    "beta": "pending_publication_verification"
   }
 }

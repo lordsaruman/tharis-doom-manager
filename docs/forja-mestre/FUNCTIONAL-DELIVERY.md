@@ -7,3 +7,5 @@ CI 49027753236: classify, regression e library/isolated success no SHA 85400ba4d
 Marco V1.0 prioritário: cenário Chromium complementar publicado, PC/PH composto/PS manual/PE/PL, PT, custo, memória e reabertura local. CI pendente; 03.16 integração externa permanece dependente. Sem crédito antecipado.
 
 CI 49028920868: classify/library isolada e Chromium isolado aprovados; cenário novo falhou por ausência do controle composto. Fixture sem effects:1 e sem campos canônicos values; builder reconstrói additionalEffects a partir deles e recalcula IDs. Corrigida a fixture, sem alterar motor. CI pendente.
+
+V1 local: usuário autorizou separar 03.16 (Biblioteca externa). CI 49029196448 aprovado nos três jobs; 52/52 implementadas e tecnicamente validadas no escopo experimental, 17/132 formal. 03.16 continua pendente no roadmap; Beta navegável ainda não confirmada. Não iniciar M05 nem calibração.
