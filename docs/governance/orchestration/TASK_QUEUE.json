@@ -2838,14 +2838,14 @@
       },
       "camera": {
         "commit": "cee2fb3d08a81aa088e3176c72a05a5667b70c4f",
-        "status": "ci_pending",
+        "status": "technical_pass_pages_pending",
         "specification": "docs/player-experience/arena/CAMERA-FIELD-MODE.md",
         "runs": [
           {
             "id": 48987326219,
             "name": "Arena browser regression",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 48987326390,
@@ -2856,12 +2856,13 @@
           {
             "id": 48987326235,
             "name": "Arena PvE tests",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
         "pending": [
-          "validação específica pinça, escala e estandartes",
+          "publicação Beta",
+          "homologação visual",
           "modos de carta"
         ],
         "testFile": "tests/browser/arena.spec.cjs",
@@ -2879,7 +2880,13 @@
           "ignore unrelated pointer release",
           "explicit touch emulation in pinch test",
           "Correct later CSS rule overriding board pointer-events:auto"
-        ]
+        ],
+        "validation": {
+          "browserPassed": 42,
+          "engine": "success",
+          "specificTest": "camera zoom, constant orbs, pan, pinch, banner and reset",
+          "job": 150673706973
+        }
       }
     },
     {
