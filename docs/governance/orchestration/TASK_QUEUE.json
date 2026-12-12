@@ -3029,7 +3029,7 @@
     },
     {
       "id": "PE-ARENA-INDICATORS-LAYOUT-001",
-      "state": "review",
+      "state": "accepted",
       "agent": "codex",
       "reviewer": "human",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -3049,7 +3049,7 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Finalização técnica concluída; homologação visual humana pendente.",
+      "statusNote": "Homologação visual explícita dos seis itens por Thiago; tarefa encerrada.",
       "executionBranch": "codex/arena-indicators-layout",
       "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
       "evidence": {
@@ -3102,7 +3102,13 @@
           "status": "success",
           "targetedPassed": 4
         },
-        "technicalStatus": "complete"
+        "technicalStatus": "complete",
+        "visualApproval": {
+          "status": "accepted",
+          "by": "Thiago",
+          "items": 6,
+          "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330"
+        }
       }
     }
   ],
@@ -5297,6 +5303,12 @@
       "run": 48996766620,
       "targetedPassed": 4,
       "visualApproval": "pending"
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "event": "human_visual_accepted",
+      "items": 6,
+      "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330"
     }
   ],
   "protectedBranches": [

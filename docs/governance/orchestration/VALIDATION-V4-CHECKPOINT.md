@@ -33,3 +33,5 @@ Manter um workflow coordenador por branch de entrega. Chamar suítes reutilizáv
 
 ## Indicadores Arena — conclusão técnica
 Run 48996132368: motor aprovado, Chromium 42/43, Pages não executado. Correção 84223c8 do seletor de brilho; integração ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330. Run 48996766620: classificação V4 aprovada, Chromium 4/4, motor omitido com evidência anterior, Pages aprovado (job 150704018032, pages_build_version igual ao SHA integrado). Tarefa tecnicamente concluída, review humano visual pendente. Reservas preservadas.
+
+Homologação humana: Thiago aprovou explicitamente os seis itens dos indicadores em 2026-12-12. PE-ARENA-INDICATORS-LAYOUT-001 accepted; reservas externas preservadas.
