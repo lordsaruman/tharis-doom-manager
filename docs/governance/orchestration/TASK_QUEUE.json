@@ -1503,6 +1503,32 @@
         "scope": "Oito painéis ornamentados com estandarte e pilha ilustrativa, controles acima, ações abaixo, evitar rolagem desktop. Regressão 61 motor + 35 Chromium. Artes existentes apenas.",
         "reference": "Portal da Arena_ Oito Facções Fantásticas.png"
       }
+    },
+    {
+      "id": "AUTO-DEV-PILOT-001",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "pending/isolated-documentation-pilot",
+      "base": "pending_uncreated_branch",
+      "dependencies": [],
+      "scope": [
+        "One non-functional documentation-only change on a new isolated branch, subject to separate specification and authorization",
+        "No main, Arena, Forja, Effekseer, Cinema, production, or secrets changes",
+        "Isolated patch and tests followed by sanitized evidence, ChatGPT review and human approval"
+      ],
+      "criteria": [
+        "Explicit task-specific approval and included-plan-only model authorization before any run",
+        "Reconcile HEAD and all repo/branch reservations before creating executable task",
+        "Fail closed on insufficient allowance, billing uncertainty, queue conflict or credential mismatch",
+        "No auto merge, auto PR, global queue enable, watch or scheduler",
+        "Single controlled trial with verifiable GitHub evidence and reservation release"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "checkpoint": "docs/governance/orchestration/AUTO-PROBE-002-REVIEW-CHECKPOINT.md",
+      "notes": "Proposal only; branch not created, no running executor, no programming task launched"
     }
   ],
   "locks": [
@@ -2700,6 +2726,30 @@
       "owner": "codex/arena-portal-visual",
       "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
       "agent": "codex"
+    },
+    {
+      "event": "isolated_automation_pilot_verified",
+      "id": "AUTO-PROBE-002",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "review": "technical_pass_isolated_only",
+      "source": "docs/governance/orchestration/AUTO-PROBE-002-REVIEW-CHECKPOINT.md",
+      "queueBranch": "governance/automation-queue",
+      "queueHead": "cfe5aa5c9ef5205379bcc7174d1d1841d6589cdb",
+      "executorHead": "1064a1f73e76c9e8303a97228f6d14e270c2b490",
+      "evidence": {
+        "exitCode": 0,
+        "verifiedResponse": true,
+        "taskState": "review",
+        "automationEnabled": false,
+        "locks": 0
+      },
+      "limitations": [
+        "No independent raw Codex transcript",
+        "No autonomous software-development proof",
+        "No paid-credit exclusion attestation"
+      ],
+      "next": "AUTO-DEV-PILOT-001 remains draft and requires specific authorization"
     }
   ],
   "protectedBranches": [
