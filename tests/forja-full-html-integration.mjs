@@ -116,7 +116,7 @@ try{
  await steps.nth(0).click();
  await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
- assert.equal((await read()).PT,fallback?14:17);
+ assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
@@ -183,7 +183,7 @@ try{
  assert.equal(await forge.locator('.master-traits input:checked').count(),1);
  await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
- assert.equal((await read()).PT,14);
+ assert.equal((await read()).PT,fallback?14:17);
  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
