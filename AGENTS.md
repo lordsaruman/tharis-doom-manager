@@ -5,7 +5,7 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 
 ## Git e segurança
 - Repositório: lordsaruman/tharis-doom-manager.
-- Base de trabalho: preview/ajustes-gerenciador. Nunca alterar, mesclar ou publicar main sem autorização explícita.
+- Base padrão somente para atividades do Gerenciador: preview/ajustes-gerenciador; prevalece a branch autorizada na tarefa. Nunca alterar, mesclar ou publicar main sem autorização explícita.
 - Inspecionar o estado atual antes de editar. Não sobrescrever trabalho existente.
 - Não solicitar nem expor segredos, tokens ou credenciais. Não alterar produção, dados ou políticas Supabase sem autorização específica.
 - Preservar autenticação, permissões, economia, coleção e regras existentes.
@@ -25,10 +25,9 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 - Modularizar gradualmente, sem migração destrutiva. Auditar dependências e contratos antes de mudanças estruturais.
 
 ## Fluxo de trabalho direto
-- Executar solicitações autorizadas diretamente pelo GitHub e Supabase, sem exigir Codex, cópia local, transferência de prompts ou relatórios manuais.
-- A auditoria inicial somente leitura está encerrada; não constitui restrição para novas tarefas autorizadas.
-- A autorização explícita do ajuste solicitado é suficiente para executar seu escopo, inclusive alterações necessárias de permissões especificamente solicitadas. Preservar demais controles de segurança.
-- Prosseguir até publicar e verificar, ou informar o impedimento concreto retornado pela ferramenta. Não encerrar apenas com plano quando a execução foi solicitada.
+- Seguir a política canônica V2 em governance/multiagent-v1: docs/governance/orchestration/GLOBAL_POLICY.md e ORCHESTRATION.md. ChatGPT pode executar diretamente ajustes autorizados; Codex não é obrigatório.
+- Leituras imediatas; escritas respeitam escopo, HEAD e reservas. Supabase, produção e permissões sensíveis exigem autorização específica.
+- Prosseguir até verificar a alteração ou informar impedimento concreto.
 
 ## Protocolo visual obrigatório — v1.1
 - Antes de qualquer alteração visual, ler [docs/PROCESSO_VISUAL.md](docs/PROCESSO_VISUAL.md) e [docs/PROGRESSO_VISUAL.md](docs/PROGRESSO_VISUAL.md).
@@ -37,4 +36,4 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 - Atualizar o registro por interface após cada intervenção e comunicar etapa atual, próxima ação e limitações.
 
 ## Governança transversal obrigatória
-Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.
+Aplicar o ERR-003 canônico na branch governance/multiagent-v1 diante de erro concreto; consultar registros pertinentes e atualizar evidências junto aos commits. Leituras não dependem de consultas preparatórias.

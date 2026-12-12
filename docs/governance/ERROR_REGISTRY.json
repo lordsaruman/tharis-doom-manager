@@ -102,7 +102,19 @@
           "checkpoint": "1066976fc58d2c2ab749a21389fd09553f8ee3d9",
           "evidence": "Duas retomadas anteriores sem chamada (tipo A); nova leitura concreta confirmou CI 48673711830 completed/success. Causa não determinada."
         }
-      ]
+      ],
+      "operationalRevision": {
+        "version": 3,
+        "date": "2026-12-12",
+        "protocol": "docs/governance/ERROR_PROTOCOL.md",
+        "causeConfirmed": false,
+        "findings": [
+          "Primeiro registro localizado 3c6bdb3 antecede orquestração 56fe802 e política 72212c0.",
+          "AGENTS.md 3aa1baf autoriza execução direta; política V1 atribui implementação ao Codex. Contradição documental corrigida na fonte canônica, causalidade não comprovada.",
+          "Relatos openai/codex#35658 e #50897 análogos, não confirmação de causa."
+        ],
+        "classificationD": "Chamada iniciada sem resultado conclusivo; readback antes de repetir escrita."
+      }
     },
     {
       "id": "ERR-004",

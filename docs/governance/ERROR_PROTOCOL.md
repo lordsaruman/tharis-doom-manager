@@ -1,3 +1,14 @@
+# ERR-003 — procedimento operacional V3 (2026-12-12)
+Este resumo operacional prevalece sobre requisitos preparatórios redundantes do histórico abaixo. Fonte canônica para todos os módulos.
+1. Iniciar pela leitura concreta pertinente, sem reserva ou auditoria preparatória. Se necessário descobrir a ação e invocá-la. Consultar registros de erro quando houver erro concreto ou dúvida pertinente.
+2. Classificar: A = nenhuma chamada observada; B = erro explícito (registrar código/mensagem); C = sucesso confirmado; D = chamada iniciada sem resultado conclusivo. Distinguir ferramenta ausente, disponível mas não invocada e erro retornado. Não presumir falha de autenticação. Registrar contagem de ferramentas somente se observada.
+3. Antes de repetir escrita de resultado incerto, ler HEAD, conteúdo, operação/tarefa e fila pertinentes. Classificar resultado como concluído, não executado, parcial ou desconhecido; reconciliar somente efeitos faltantes. Se desconhecido, preservar reserva e suspender escritas conflitantes. Nunca repetir invocação de modelo sem autorização válida.
+4. Retomar a tarefa real após leitura bem-sucedida, com verificações proporcionais e checkpoint. Não repetir auditorias, controles ou autorizações válidas. Se falha persistir após duas retomadas pequenas, escalar ao suporte com evidências; seleção explícita do GitHub ou nova conversa são contingências, não correções comprovadas.
+A causa original permanece indeterminada. O registro de 10/12 antecede a orquestração de 11/12; conflitos de governança podem agravar, não explicam a origem exclusiva. Issues openai/codex#35658 e #50897 são relatos análogos, não diagnóstico confirmado. Não alterar credenciais, main ou reservas como tentativa de recuperação.
+
+---
+
+## Histórico preservado (V2 e anteriores)
 # Protocolo permanente de erros e recorrências
 
 Aplica-se a todos os módulos atuais e futuros. Antes de cada retomada e ao detectar erro, consultar `docs/governance/ERROR_REGISTRY.json` e registros específicos do módulo. Buscar código, sintoma e componente; priorizar soluções validadas; não repetir tentativas ineficazes. Investigar progressivamente, registrar causa confirmada ou hipótese, tentativas, solução, evidência, recorrências observadas e estado. Atualizar o registro junto aos commits, sem autorização adicional para correções rotineiras no escopo aprovado. Continuar tarefas independentes. Não declarar indisponibilidade sem evidência nem homologação sem testes. Preservar main e restrições vigentes. Compartilhar soluções reutilizáveis entre repositórios Tharis Doom; manter registros locais sincronizados quando pertinentes.
