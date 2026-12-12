@@ -1815,7 +1815,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [],
@@ -1832,6 +1832,7 @@
     }
   ],
   "locks": [
+    {"id":"PE-ARENA-B06-3-004","repo":"lordsaruman/tharis-doom-investor-experience","branch":"preview/arena-pve","head":"e3daa1f40ee1ed40cd347e17b842ef9e7e22405d","agent":"codex","owner":"codex/b06-3-004"},
     {
       "id": "CIN-02-BETA",
       "agent": "chatgpt",
@@ -1848,6 +1849,7 @@
     }
   ],
   "audit": [
+    {"event":"claim","id":"PE-ARENA-B06-3-004","head":"e3daa1f40ee1ed40cd347e17b842ef9e7e22405d","agent":"codex","note":"Manual task authorized by user; pre-existing automation settings untouched, as recorded in prior activation event for 59bcfff."},
     {
       "event": "pilot_prepared",
       "id": "ORCH-PILOT-001",
