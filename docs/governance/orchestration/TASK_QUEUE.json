@@ -3734,7 +3734,20 @@
       "evidence": {
         "reusedTask": "PE-LIBRARY-SYNC-001",
         "localMigration": "pending",
-        "visibility": "public"
+        "visibility": "public",
+        "libraryHead": "8f531f452c331a17b786382c984b9c627bd821c2",
+        "priorCI": 49015132774,
+        "managerBranch": "preview/library-forge-v1",
+        "managerHead": "1789dcece811f8830d371a75ef2d5522767d092b",
+        "pending": [
+          "Adapter fixtures",
+          "Browser integration",
+          "Authenticated write proof",
+          "Online catalog loading",
+          "Migration",
+          "N3 validation"
+        ],
+        "publication": "isolated branches only"
       }
     }
   ],
