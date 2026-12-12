@@ -3303,14 +3303,13 @@
             "completed_at": "2026-12-12T19:42:29Z"
           }
         ],
-        "status": "n2_success_beta_published_visual_review_pending",
+        "status": "accepted",
         "scope": [
           "forecast CSS and attacker outcome",
           "allied swap confirmation",
           "official SOMBRAS description"
         ],
         "limitations": [
-          "Visual acceptance pending",
           "INFILTRAR and touch forecast remain pending"
         ],
         "validation": {
@@ -3325,8 +3324,19 @@
           "publishJob": 150771698868,
           "pagesDeployStep": "success",
           "beta": "published",
-          "humanVisualAcceptance": "pending",
+          "humanVisualAcceptance": "accepted",
           "noRepeatTests": true
+        },
+        "humanApproval": {
+          "by": "Thiago",
+          "date": "2026-12-12",
+          "commit": "403299580ad999a6200632b6af6269a3ed8eaf22",
+          "scope": [
+            "forecast CSS and attacker outcome",
+            "allied swap confirmation",
+            "official SOMBRAS description"
+          ],
+          "status": "accepted"
         }
       }
     },
