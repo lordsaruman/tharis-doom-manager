@@ -3442,11 +3442,23 @@
             "220cecb94791827711470c81e34afc235cbe021b"
           ]
         },
-        "checkpoint": "docs/forja-mestre/CONTINUITY.md"
+        "checkpoint": "docs/forja-mestre/CONTINUITY.md",
+        "renderCorrection": {
+          "commit": "9fda680c01c0866cacd68d26435738c8b6a7f367",
+          "regressionRun": 49010323219,
+          "conclusion": "success",
+          "pages": {
+            "run": 49010478455,
+            "commit": "a71402f1511cc5c0e17f8d73bd88167c56f6e03e",
+            "conclusion": "success"
+          },
+          "realNewCardBrowser": "pending",
+          "userReportedFailure": "Complete legacy frame and blank Field before correction"
+        }
       },
       "review": {
         "reviewer": "chatgpt",
-        "status": "requested"
+        "status": "real_interface_validation_pending"
       }
     },
     {
@@ -5900,6 +5912,14 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "impact_feedback_113_passed_fixture_corrected",
       "commit": "b25deac1d1b86d0ae95b3079155e64f57746a50b"
+    },
+    {
+      "event": "forja_frame_correction_ci_pages_verified",
+      "id": "FORJA-CREATURE-FRAMES-001",
+      "commit": "9fda680c01c0866cacd68d26435738c8b6a7f367",
+      "run": 49010323219,
+      "pagesRun": 49010478455,
+      "realInterface": "pending"
     }
   ],
   "protectedBranches": [
