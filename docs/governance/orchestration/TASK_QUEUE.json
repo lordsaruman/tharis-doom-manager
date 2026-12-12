@@ -3018,7 +3018,7 @@
     },
     {
       "id": "PE-ARENA-INDICATORS-LAYOUT-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "reviewer": "human",
       "repo": "lordsaruman/tharis-doom-investor-experience",
@@ -3038,9 +3038,31 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Deferred by user on 2026-12-12; remind at next development sequence. No reminder schedule was provided.",
+      "statusNote": "Implementação e N2 confirmados em ref isolado. A promoção Beta permanece pendente por reserva existente ou HEAD divergente.",
       "executionBranch": "codex/arena-indicators-layout",
-      "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e"
+      "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+      "evidence": {
+        "browserPassed": 9,
+        "findings": [
+          "Indicadores como irmãos da imagem ficavam estáticos durante a flutuação; contêiner compartilhado preserva sincronismo e o alvo de clique.",
+          "O clone de ataque não incluía indicadores; agora acompanha a imagem principal."
+        ],
+        "run": 48995781776,
+        "publication": {
+          "reservations": [
+            "PE-ARENA-DYNAMIC-STATS-001"
+          ],
+          "status": "pending",
+          "observedHead": "62d83c1f1af010f8121e7770fe2d4af2bb48718e"
+        },
+        "coverage": [
+          "mão, campo, câmera, ataque e dano, troca, inspeção por teclado, mouse e toque"
+        ],
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "engine": "not_run_no_rules_changed",
+        "commit": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+        "level": "N2"
+      }
     }
   ],
   "locks": [
@@ -3085,14 +3107,6 @@
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
-    },
-    {
-      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "owner": "codex/arena-indicators-layout",
-      "agent": "codex",
-      "head": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
-      "branch": "codex/arena-indicators-layout"
     }
   ],
   "audit": [
@@ -5193,6 +5207,15 @@
       "id": "PE-ARENA-INDICATORS-LAYOUT-001",
       "event": "claim_isolated",
       "branch": "codex/arena-indicators-layout"
+    },
+    {
+      "event": "isolated_validation_review",
+      "betaPending": true,
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "run": 48995781776,
+      "reservationReleased": true,
+      "commit": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+      "agent": "codex"
     }
   ],
   "protectedBranches": [
