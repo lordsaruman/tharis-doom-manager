@@ -17,7 +17,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
       "base": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "automationApproved": true,
       "dependencies": [],
@@ -35,6 +35,11 @@
         "maxInvocations": 1,
         "paidFallback": false,
         "globalAutomation": false
+      },
+      "evidence": {
+        "exitCode": 1,
+        "kind": "codex-read-only-probe",
+        "verifiedResponse": false
       }
     }
   ]
