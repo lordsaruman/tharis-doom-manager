@@ -38,3 +38,6 @@ Homologação humana: Thiago aprovou explicitamente os seis itens dos indicadore
 
 ### PE-ARENA-DYNAMIC-STATS-001
 Baseline a800763: engine, Chromium and Pages success (48999626591). Catalog 65d8817 and expiry/cost 50fef31 integrated by CAS; final CI pending. Card-specific temporary effect resolution not inferred. Preserve lock and visual acceptance.
+
+### Life indicator correction — PE-ARENA-DYNAMIC-STATS-001
+26b1535 integrated by CAS. Negative priority, positive bonus, normal otherwise. User reports traits not working despite previous CI. Cache refresh mitigation; root cause not proven. Official GENERAL II session test and color priority test added; final CI and other official trigger validation pending. Preserve reservation.

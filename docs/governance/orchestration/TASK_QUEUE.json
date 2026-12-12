@@ -3003,6 +3003,28 @@
           "Temporary modifier API requires card-specific effect resolver; no new card-specific triggers inferred",
           "Final CI and visual acceptance pending"
         ]
+      },
+      "lifeColorCorrection": {
+        "commit": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4",
+        "level": "N2",
+        "status": "ci_pending",
+        "runs": [
+          {
+            "id": 49002915237,
+            "name": "Player Experience Pages",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 40,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49002915237/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49002915237/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "reportedFailure": "User reports traits not working in real match despite previous CI success",
+        "limitations": [
+          "Cache refresh is mitigation, not proven root cause",
+          "Official session test covers GENERAL II; other official triggers require real-session validation"
+        ]
       }
     },
     {
@@ -3230,7 +3252,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "50fef319510f9c232cc29a80c1198eca8d7112da",
+      "head": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5437,6 +5459,11 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "modifier_block_integrated_ci_pending",
       "commit": "50fef319510f9c232cc29a80c1198eca8d7112da"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "life_color_and_trait_cache_correction_integrated",
+      "commit": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4"
     }
   ],
   "protectedBranches": [
