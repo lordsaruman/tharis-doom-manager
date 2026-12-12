@@ -1510,7 +1510,7 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/auto-dev-pilot-001-docs",
-      "base": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
+      "base": "6c8da331ecce499141696646afc272e68b40b3d0",
       "dependencies": [],
       "scope": [
         "One non-functional documentation-only change on a new isolated branch, subject to separate specification and authorization",
@@ -1528,7 +1528,7 @@
       "automationApproved": false,
       "modelInvocationAuthorized": false,
       "checkpoint": "docs/governance/orchestration/AUTO-PROBE-002-REVIEW-CHECKPOINT.md",
-      "notes": "Branch and documentation task specification prepared only; executor still supports read-only probe, not code patch/publish. No Codex execution, tests or automation activated.",
+      "notes": "Isolated runner and task specification committed; canonical task remains draft, no model call, no automation or reservation claimed. New runtime capability awaits specific authorization and isolated validation.",
       "specification": "docs/governance/orchestration/AUTO-DEV-PILOT-001-SPEC.md",
       "specificationCommit": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
       "allowedPaths": [
@@ -1550,6 +1550,19 @@
         "autoMerge": false,
         "globalAutomation": false,
         "allowOtherPaths": false
+      },
+      "executorModule": "docs/governance/orchestration/automation/dev-pilot-runner.mjs",
+      "preparation": {
+        "status": "code_prepared_static_review_only",
+        "date": "2026-12-12",
+        "executorModule": "docs/governance/orchestration/automation/dev-pilot-runner.mjs",
+        "branchHead": "6c8da331ecce499141696646afc272e68b40b3d0",
+        "syntaxStaticParse": "passed_syntax_only_no_runtime",
+        "integrationTests": "not_run",
+        "codexInvocation": "not_run",
+        "remotePush": "not_run",
+        "workstationInstallation": "not_done",
+        "executionAuthorized": false
       }
     }
   ],
@@ -2786,6 +2799,21 @@
       "automationEnabled": false,
       "modelInvocationAuthorized": false,
       "next": "Design and review real task executor separately; obtain explicit task-specific authorization before any execution."
+    },
+    {
+      "event": "dev_pilot_runner_prepared",
+      "id": "AUTO-DEV-PILOT-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "branch": "governance/auto-dev-pilot-001-docs",
+      "head": "6c8da331ecce499141696646afc272e68b40b3d0",
+      "scope": "isolated one-document executor only",
+      "staticSyntax": "passed",
+      "modelInvocation": false,
+      "testsExecuted": false,
+      "automationEnabled": false,
+      "reservation": "pending_claim_no_lock",
+      "next": "Explicit separate approval for runtime pilot, no automatic start"
     }
   ],
   "protectedBranches": [
