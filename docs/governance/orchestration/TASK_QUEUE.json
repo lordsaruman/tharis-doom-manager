@@ -4029,6 +4029,14 @@
       "repo": "lordsaruman/tharis-doom-library",
       "branch": "preview/library-v1",
       "agent": "codex"
+    },
+    {
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/library-forge-v1",
+      "agent": "codex",
+      "owner": "codex/library-github-001",
+      "head": "82db23d1f5c147167e0e51fca7dee5abffbd80e5"
     }
   ],
   "audit": [
@@ -6532,6 +6540,14 @@
         49023865573
       ],
       "formalCredit": 0
+    },
+    {
+      "event": "validation_claim",
+      "id": "LIBRARY-GITHUB-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/library-forge-v1",
+      "owner": "codex/library-github-001",
+      "head": "82db23d1f5c147167e0e51fca7dee5abffbd80e5"
     }
   ],
   "protectedBranches": [
