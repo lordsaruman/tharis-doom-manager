@@ -50,3 +50,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Trait follow-up
 6ca0f76: separate test deck and effective inspection stats integrated. GENERAL and layout accepted by user; DEBILITAR reported failing; regeneration not evaluated. UI combat validation and root cause pending; default CI triggered.
+
+### Trait UI validation
+49006891668 engine/browser/Pages success. 64ef691 adds targeted official DEBILITAR field clicks and inspection test with seeded field fixture; no motor change. Pending targeted CI and root cause confirmation.

@@ -3074,7 +3074,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "ci_pending",
+        "status": "deck_inspection_published_ui_test_pending",
         "human": {
           "general": "accepted",
           "layout": "accepted",
@@ -3084,7 +3084,29 @@
         "limitations": [
           "Inspection and separate test deck implemented; DEBILITAR root cause and UI combat test still pending",
           "Default CI triggered; no targeted classifier change"
-        ]
+        ],
+        "publication": {
+          "run": 49006891668,
+          "job": 150737873180,
+          "status": "success"
+        },
+        "uiTest": {
+          "commit": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
+          "runs": [
+            {
+              "id": 49007470238,
+              "name": "Player Experience Pages",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_number": 43,
+              "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49007470238/jobs",
+              "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49007470238/logs",
+              "workflow_id": 449194743
+            }
+          ],
+          "status": "pending",
+          "scope": "official cards seeded via fixture, real field clicks and inspection"
+        }
       }
     },
     {
@@ -3382,7 +3404,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1",
+      "head": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5646,6 +5668,11 @@
       "ciRun": 49003954281,
       "commit": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
       "formalRoadmapCredit": 0
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "trait_deck_published_ui_test_pending",
+      "commit": "64ef6918cd14bb244cbf5b34085a7326d2ecf267"
     }
   ],
   "protectedBranches": [
