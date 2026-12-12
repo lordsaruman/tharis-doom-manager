@@ -44,3 +44,6 @@ Baseline a800763: engine, Chromium and Pages success (48999626591). Catalog 65d8
 
 ### Targeted validation correction
 Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to versioned session URL. Pages skipped. 7ec8974 corrects fixture and adds official trait/browser CSS test; scoped reuse of passing evidence. Final CI pending.
+
+### Dynamic stats — technical publication
+7ec8974: run 49003447451, browser job 150725412792, two targeted tests passed (4.1s); 109 prior passing results reused. Pages job 150725587428 success, pages_build_version exact SHA. Engine skipped by scoped classifier, not rerun. Official traits checked in browser-loaded engine, CSS colors on test element; human real-match and visual acceptance pending. Temporary/cost card-specific resolvers remain pending. Preserve reservations.

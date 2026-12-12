@@ -2855,7 +2855,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
-      "state": "claimed",
+      "state": "review",
       "agent": "chatgpt",
       "reviewer": "human",
       "dependencies": [
@@ -2986,7 +2986,7 @@
         "catalogCommit": "65d8817a59a9ce0b3fb86cf409c70e65d7b64073",
         "commit": "50fef319510f9c232cc29a80c1198eca8d7112da",
         "level": "N2",
-        "status": "ci_pending",
+        "status": "technical_pass_beta_published",
         "runs": [
           {
             "id": 49000701001,
@@ -3007,7 +3007,7 @@
       "lifeColorCorrection": {
         "commit": "26b15350bccead97bd0e48bcfa76c1d52d9fddc4",
         "level": "N2",
-        "status": "ci_pending",
+        "status": "technical_pass_beta_published",
         "runs": [
           {
             "id": 49002915237,
@@ -3022,8 +3022,9 @@
         ],
         "reportedFailure": "User reports traits not working in real match despite previous CI success",
         "limitations": [
-          "Cache refresh is mitigation, not proven root cause",
-          "Official session test covers GENERAL II; other official triggers require real-session validation"
+          "Cache root cause not proven",
+          "Official DEBILITAR and REGENERAÇÃO verified via browser-loaded engine commands, not end-to-end UI match; CSS colors verified on test element",
+          "Human visual and real-match acceptance pending"
         ],
         "validation": {
           "run": 49002915237,
@@ -3045,9 +3046,20 @@
               "workflow_id": 449194743
             }
           ],
-          "status": "pending"
+          "status": "success",
+          "targetedRun": 49003447451,
+          "targetedJob": 150725412792,
+          "targetedPassed": 2,
+          "reusedPassed": 109,
+          "publication": {
+            "status": "success",
+            "job": 150725587428,
+            "commit": "7ec897409e9171fb11e85a22577a163f39c9a097",
+            "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+          }
         }
-      }
+      },
+      "statusNote": "Technical validation and Pages publication confirmed; human visual and real-match acceptance pending. Card-specific temporary/cost resolvers remain pending."
     },
     {
       "id": "FORJA-CARD-FIELD-MODE-001",
@@ -5561,6 +5573,12 @@
       "commit": "d708729c3f1acc8f7a876bd4f62fe428802d0e47",
       "reason": "N2 Chromium fixture stale after 9 to 10 stage change",
       "newRun": 49003468917
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "technical_complete_beta_published",
+      "commit": "7ec897409e9171fb11e85a22577a163f39c9a097",
+      "run": 49003447451
     }
   ],
   "protectedBranches": [
