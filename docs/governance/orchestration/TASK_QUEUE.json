@@ -1563,7 +1563,7 @@
     },
     {
       "id": "AUTO-DEV-PILOT-001",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/auto-dev-pilot-001-docs",
@@ -1582,10 +1582,10 @@
         "Single controlled trial with verifiable GitHub evidence and reservation release"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false,
-      "modelInvocationAuthorized": false,
+      "automationApproved": true,
+      "modelInvocationAuthorized": true,
       "checkpoint": "docs/governance/orchestration/AUTO-PROBE-002-REVIEW-CHECKPOINT.md",
-      "notes": "Isolated runner and task specification committed; canonical task remains draft, no model call, no automation or reservation claimed. New runtime capability awaits specific authorization and isolated validation.",
+      "notes": "One locally initiated model invocation authorized, not executed. Preserve disabled queue. Claim lock only via CAS on actual local launch; do not repeat on failure or ambiguous result.",
       "specification": "docs/governance/orchestration/AUTO-DEV-PILOT-001-SPEC.md",
       "specificationCommit": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
       "allowedPaths": [
@@ -1599,7 +1599,7 @@
         "lockActive": false
       },
       "executionGuards": {
-        "singleInvocationAuthorized": false,
+        "singleInvocationAuthorized": true,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
@@ -1634,7 +1634,23 @@
           "Runtime implementation needs one authorized live test before homologation"
         ],
         "finalApprovalRequired": true,
-        "readyForExecution": false
+        "readyForExecution": true,
+        "authorizationRecorded": true,
+        "localExecutionNotStarted": true,
+        "windowsOneShotRequiresUserAction": true
+      },
+      "authorization": {
+        "date": "2026-12-12",
+        "source": "User explicitly authorized preparing one real isolated AUTO-DEV-PILOT-001 local Codex invocation via included ChatGPT subscription only; no remote invocation",
+        "maxInvocations": 1,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "globalAutomation": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "validOnlyForBase": "6c8da331ecce499141696646afc272e68b40b3d0"
       }
     },
     {
@@ -2989,6 +3005,24 @@
       "localResult": "unverified_missing_stdout",
       "authorization": "not_granted",
       "next": "Review local output or explicit success confirmation before concluding preflight; separate user approval required before state transition to ready and any real invocation."
+    },
+    {
+      "event": "auto_dev_pilot_one_shot_ready",
+      "id": "AUTO-DEV-PILOT-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "decision": "authorized_for_single_user_initiated_local_run_only",
+      "base": "6c8da331ecce499141696646afc272e68b40b3d0",
+      "branch": "governance/auto-dev-pilot-001-docs",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/AUTO-DEV-PILOT-001-RESULT.md"
+      ],
+      "invocationsAuthorized": 1,
+      "invocationsPerformedByChatGPT": 0,
+      "payment": "existing ChatGPT subscription only; never paid API/credits/fallback; stop if uncertain",
+      "automationEnabled": false,
+      "reservation": "pending_claim",
+      "noAutoMerge": true
     }
   ],
   "protectedBranches": [
