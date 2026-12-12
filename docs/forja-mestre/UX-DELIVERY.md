@@ -4,3 +4,5 @@ Reorganização dos controles existentes em seções e navegação por âncoras;
 UX-02: configurações avançadas recolhidas inicialmente, efeitos adicionais expansíveis, atalho abre seção avançada. Controles e eventos preservados. Validação pendente; não declarar Beta confirmada.
 
 CI 49032620295 e 49032701717: 138/140, dois testes DOM simulado sem before. Guarda de capacidade mantém montagem estrutural nos testes; navegador usa UX. Campos específicos de atributos, quantidades e limites ocultados somente quando desabilitados pela lógica existente e vazios; valores preenchidos permanecem visíveis. CI/Beta pendentes.
+
+CI 49032808972: 139/140; teste de referências selecionava primeiro details, agora montagem simulada mantém div. UX-03/04: estilo do painel, grade PH e indicadores PT/custo recomendado/previsto; relatório original preservado. CI/Beta pendentes.
