@@ -2034,7 +2034,7 @@
     },
     {
       "id": "FORJA-CARD-LIBRARY-SAVE-001",
-      "state": "ready",
+      "state": "review",
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -2071,6 +2071,28 @@
         "forjaHead": "85d315eb09842549778c743f715f9229a8792f2b",
         "result": "administrative_lock_released; functional_completion_not_established; resume from existing checkpoint",
         "noConcurrentConversationConfirmedByUser": true
+      },
+      "progress": {
+        "status": "implementation_and_isolated_ci_verified_pending_functional_review",
+        "implementationCommit": "c6a793d1a8d18972b65f6d3a7be8eab1dd779e9b",
+        "testCommit": "85d315eb09842549778c743f715f9229a8792f2b",
+        "ci": [
+          {
+            "id": 48978472311,
+            "name": "Forge library save isolated",
+            "conclusion": "success"
+          },
+          {
+            "id": 48978472230,
+            "name": "Forja regression",
+            "conclusion": "success"
+          }
+        ],
+        "pending": [
+          "Reconfirm existing gallery integration and Beta publication, preserve existing evidence",
+          "Functional checkpoint and final closure of save task before using completed status"
+        ],
+        "reservationReleasedUnder": "V3"
       }
     },
     {
@@ -5034,6 +5056,16 @@
       "date": "2026-12-12",
       "forjaHead": "85d315eb09842549778c743f715f9229a8792f2b",
       "action": "release inactive administrative lock; preserve unfinished functional task, other locks and tests; no Codex"
+    },
+    {
+      "event": "functional_checkpoint_recovered",
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "implementation": "c6a793d1a8d18972b65f6d3a7be8eab1dd779e9b",
+      "ci": "48978472311 and 48978472230 passed",
+      "status": "review",
+      "note": "Prior tests reused, no Codex and no functional new writes"
     }
   ],
   "protectedBranches": [
