@@ -4128,6 +4128,12 @@
         "date": "2026-12-12",
         "status": "accepted",
         "scope": "Visual preview of shield and central button with institutional symbol; exact pixel match, independent PNGs and recomposition not verified"
+      },
+      "environmentApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "scope": "Visual sheet of flames, embers, sparks, fog and lighting; individual alpha PNGs and recomposition not verified"
       }
     }
   ],
