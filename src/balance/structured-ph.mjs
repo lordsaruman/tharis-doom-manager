@@ -12,3 +12,25 @@ export function structuredPH(state,profile=createCoefficientProfile('baseline'))
  const amount=Number(raw);const comparison=compareExperimentalPH(profile,{effect,frequency,range,probability:1});
  const value=amount*count*comparison?.experimental;return Number.isFinite(value)?{value,amount,count,effect,frequency,range,probability:1,profile:{id:profile.id,revision:profile.revision}}:null;
 }
+
+ // Explicit experimental group model; no inference from free-text alternatives.
+export function compoundPH(groups,profile=createCoefficientProfile('baseline')){
+ if(!Array.isArray(groups)||!groups.length)return null;
+ const seen=new Set(),details=[];
+ for(const group of groups){
+  if(!['cumulative','choice','random'].includes(group?.mode)||!Array.isArray(group.effects)||!group.effects.length)return null;
+  const rows=[];
+  for(const e of group.effects){
+   if(typeof e?.id!=='string'||!e.id.trim()||seen.has(e.id))return null;
+   seen.add(e.id);
+   if(typeof e.probability!=='number'||!Number.isFinite(e.probability)||e.probability<0||e.probability>1)return null;
+   const result=structuredPH(e.state,profile);if(!result)return null;
+   rows.push({...result,id:e.id,probability:e.probability,value:result.value*e.probability});
+  }
+  if(group.mode==='random'&&Math.abs(rows.reduce((s,r)=>s+r.probability,0)-1)>1e-9)return null;
+  const value=group.mode==='choice'?Math.max(...rows.map(r=>r.value)):rows.reduce((s,r)=>s+r.value,0);
+  details.push({mode:group.mode,rows,value});
+ }
+ const value=details.reduce((s,g)=>s+g.value,0);
+ return Number.isFinite(value)?{value,groups:details,profile:{id:profile.id,revision:profile.revision}}:null;
+}
