@@ -3507,6 +3507,39 @@
         "status": "technical_review_pass_pages_pending",
         "note": "Reused 12 Node + targeted Chromium; CI 49007470238 fails independent official DEBILITAR UI test; catalog real fieldImage remains pending"
       }
+    },
+    {
+      "id": "FORJA-COST-PREVIEW-05-1-001",
+      "state": "ready",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "2e4c582641bba026a2c19f663f94938ea302a527",
+      "dependencies": [],
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "scope": [
+        "Wire the existing src/balance/cost-integration.mjs read-only core to a visible experimental preview in Forja M04/05.1, reusing stored experimental values only",
+        "Clearly display available component values, missing components and review-required/uncalibrated status; preserve manually intended and official cost, card identity, library storage and Arena boundary"
+      ],
+      "criteria": [
+        "Verify latest branch HEAD, task and concurrent edits before coding; do not touch active Arena fieldImage task or existing Forja frame work",
+        "No proposed/official coefficient change, no new weights, no automatic cost update or implied official approval",
+        "N2 focused Node/DOM integration tests only for changed behavior; reuse passing prior regressions and skip unrelated tests",
+        "Publish only after proportional gates, verify Beta and checkpoint; request visual approval only for user-visible result"
+      ],
+      "evidence": {
+        "planning": "docs/forja-mestre/modules/M03-poder/M03-CONSOLIDATED-2026-12-12.md",
+        "currentState": "ready_not_claimed",
+        "implementation": "pending",
+        "ci": "not_run",
+        "beta": "not_published"
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "not_claimed"
+      }
     }
   ],
   "locks": [
@@ -5931,6 +5964,16 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "impact_feedback_114_checks_passed",
       "run": 49010561026
+    },
+    {
+      "event": "delivery_first_m03_consolidation_and_m04_read_only_cost_preview_queued",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "taskId": "FORJA-COST-PREVIEW-05-1-001",
+      "checkpoint": "2e4c582641bba026a2c19f663f94938ea302a527",
+      "scope": "operational_only",
+      "testsRun": 0,
+      "formalCredit": 0
     }
   ],
   "protectedBranches": [
