@@ -4583,6 +4583,11 @@ async function signedImage(path,revision){
  return entry.promise;
 }
 async function loadCloudCards(){
+ if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
+  const {loadLibraryCards}=await import('./library-integration/read.mjs');
+  const loaded=await loadLibraryCards();
+  cards=loaded;render();$('cloudStatus').textContent='GitHub · '+cards.length+' cartas aprovadas';return;
+ }
  $('cloudStatus').textContent='Online · carregando biblioteca…';
  const {data,error}=await sb.from('cards').select('*').order('updated_at',{ascending:false});
  if(error)throw error;
