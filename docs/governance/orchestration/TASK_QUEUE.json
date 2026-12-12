@@ -4134,6 +4134,18 @@
         "date": "2026-12-12",
         "status": "accepted",
         "scope": "Visual sheet of flames, embers, sparks, fog and lighting; individual alpha PNGs and recomposition not verified"
+      },
+      "navigationDecision": {
+        "date": "2026-12-12",
+        "by": "Thiago",
+        "status": "specified",
+        "menuArena": "Open new cinematic entrance",
+        "primaryButton": "ENTRAR NA ARENA",
+        "secondaryButton": "PREPARAR",
+        "secondaryPosition": "Centered below primary",
+        "secondaryAction": "Open existing Arena portal; preserve faction and deck selection",
+        "primaryAction": "Start match via sword clash; proposed handling of missing configuration and persistence pending confirmation",
+        "implementation": "pending"
       }
     }
   ],
