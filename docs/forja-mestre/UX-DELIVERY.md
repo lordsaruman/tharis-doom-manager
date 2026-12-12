@@ -12,3 +12,5 @@ UX-05: CSS restrito a #tdForge, superfície escura, controles consistentes, foco
 CI 49033145974 e 49033250631: 139/140; teste de custo dependia da posição do relatório, agora usa atributo semântico existente. Sem novas funcionalidades. Validação final pendente.
 
 Revisão visual após captura: CI 49033343616 aprovado; revisão servida não identificável via acesso HTTP. Construtor central, painel experimental realocado para lateral na etapa 5, JSON principal recolhível; montagem e limpeza por etapa, atualização via seletor global da Forja. N2 DOM; validação pendente. Motor e Biblioteca intactos.
+
+CI 49034619701: 138/140; referência q ausente no construtor isolado. Corrigida resolução local com fallback ao ancestral #tdForge, preservando atualização lateral. CI pendente.
