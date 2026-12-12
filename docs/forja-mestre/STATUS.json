@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "activeModule": "M03",
-  "next": "04.4",
+  "activeModule": "M04",
+  "next": "M02-M04 integrated automatic scenario and Beta",
   "formalCompleted": 17,
   "totalSteps": 132,
   "phase00": "homologated",
@@ -25,87 +25,121 @@
         {
           "id": "01.1",
           "title": "Auditoria da Forja ativa",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.2",
           "title": "Arquitetura modular",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.3",
           "title": "Importação das fontes",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.4",
           "title": "Versionamento",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.5",
           "title": "Classificação",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.6",
           "title": "Roadmap permanente",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "01.7",
           "title": "Compatibilidade",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.1",
           "title": "Características",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.2",
           "title": "Condições",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.3",
           "title": "Eventos e gatilhos",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.4",
           "title": "Alvos e restrições",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.5",
           "title": "Efeitos duração frequência",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.6",
           "title": "Combate e posição",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.7",
           "title": "Economia",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.8",
           "title": "Exceções",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.9",
           "title": "Importar habilidades da biblioteca",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         },
         {
           "id": "02.10",
           "title": "Identificar lacunas",
-          "status": "completed"
+          "status": "completed",
+          "functional": "complete",
+          "technical": "passed"
         }
       ],
       "checkpoint": "modules/M01-fundamentacao/CHECKPOINT.md"
@@ -120,82 +154,114 @@
         {
           "id": "03.1",
           "title": "Interface",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.2",
           "title": "Gatilhos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.3",
           "title": "Categorias de efeito",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.4",
           "title": "Intensidade",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.5",
           "title": "Alvos e cobertura",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.6",
           "title": "Condições",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.7",
           "title": "Duração e frequência",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.8",
           "title": "Custos de ativação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.9",
           "title": "Limites",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.10",
           "title": "Múltiplos efeitos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.11",
           "title": "Condicionais e alternativas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.12",
           "title": "Texto mecânico proposto",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.13",
           "title": "Modelos reutilizáveis",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.14",
           "title": "Editar e duplicar",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.15",
           "title": "Prévia",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "03.16",
           "title": "Validar biblioteca e Lady Jocastha",
-          "status": "pending"
+          "status": "pending",
+          "functional": "partial",
+          "technical": "partial"
         }
       ],
       "checkpoint": "modules/M02-construtor/CHECKPOINT.md"
@@ -210,52 +276,72 @@
         {
           "id": "04.1",
           "title": "PB",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "04.2",
           "title": "PC",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "04.3",
           "title": "PH",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "04.4",
           "title": "PS",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "04.5",
           "title": "PE",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "04.6",
           "title": "PL",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "04.7",
           "title": "Editor de coeficientes",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "04.8",
           "title": "Memória de cálculo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "04.9",
           "title": "Incerteza",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "04.10",
           "title": "Testes matemáticos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         }
       ],
       "checkpoint": "modules/M03-poder/CHECKPOINT.md"
@@ -270,52 +356,72 @@
         {
           "id": "05.1",
           "title": "Integrar componentes",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "05.2",
           "title": "Fórmula",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "05.3",
           "title": "Curva",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "05.4",
           "title": "Custo recomendado",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "05.5",
           "title": "Eficiência",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "05.6",
           "title": "Comparar custo pretendido",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "passed_scope"
         },
         {
           "id": "05.7",
           "title": "Sensibilidade",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "05.8",
           "title": "Sugestões de ajuste",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "05.9",
           "title": "Acima do teto",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         },
         {
           "id": "05.10",
           "title": "Custo zero",
-          "status": "pending"
+          "status": "pending",
+          "functional": "implemented",
+          "technical": "integration_pending"
         }
       ],
       "checkpoint": "modules/M04-custo/CHECKPOINT.md"
@@ -330,57 +436,79 @@
         {
           "id": "06.1",
           "title": "Catálogo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.2",
           "title": "Característica com característica",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.3",
           "title": "Característica com habilidade",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.4",
           "title": "Habilidade com habilidade",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.5",
           "title": "Atributos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.6",
           "title": "Posição",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.7",
           "title": "Economia",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.8",
           "title": "Combinações de três ou mais",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.9",
           "title": "Antissinergias",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.10",
           "title": "Biblioteca externa",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "06.11",
           "title": "Quantificação calibrada",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M05-sinergias/CHECKPOINT.md"
@@ -395,52 +523,72 @@
         {
           "id": "07.1",
           "title": "Violações",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.2",
           "title": "Ambiguidades",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.3",
           "title": "Limites ausentes",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.4",
           "title": "Loops",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.5",
           "title": "Crescimento excessivo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.6",
           "title": "Aceleração econômica",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.7",
           "title": "Contrajogo insuficiente",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.8",
           "title": "Redundância",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.9",
           "title": "Severidade",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "07.10",
           "title": "Correções e fontes",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M06-riscos/CHECKPOINT.md"
@@ -455,57 +603,79 @@
         {
           "id": "08.1",
           "title": "Arquétipos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.2",
           "title": "Função",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.3",
           "title": "Forças",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.4",
           "title": "Fraquezas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.5",
           "title": "Contrajogo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.6",
           "title": "Sugestões de características",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.7",
           "title": "Sugestões de habilidades",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.8",
           "title": "Combos da biblioteca",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.9",
           "title": "Decks",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.10",
           "title": "Identidade validada de facções",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "08.11",
           "title": "IA opcional",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M07-estrategia/CHECKPOINT.md"
@@ -520,62 +690,86 @@
         {
           "id": "09.1",
           "title": "Motor de combate",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.2",
           "title": "Ataque e retaliação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.3",
           "title": "Sobrevivência",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.4",
           "title": "Características ofensivas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.5",
           "title": "Defensivas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.6",
           "title": "Coletivas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.7",
           "title": "Contínuas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.8",
           "title": "Sequências de gatilhos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.9",
           "title": "Recursos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.10",
           "title": "Comparação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.11",
           "title": "Gráficos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "09.12",
           "title": "Registros",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M08-simulador/CHECKPOINT.md"
@@ -590,67 +784,93 @@
         {
           "id": "10.1",
           "title": "Painel ao vivo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.2",
           "title": "Seis poderes",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.3",
           "title": "PT",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.4",
           "title": "Custo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.5",
           "title": "Gráfico de composição",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.6",
           "title": "Curva",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.7",
           "title": "Perfil estratégico",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.8",
           "title": "Sinergias",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.9",
           "title": "Alertas",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.10",
           "title": "Recomendações",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.11",
           "title": "Revisão",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.12",
           "title": "Exportação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "10.13",
           "title": "Padrão visual",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M09-integracao/CHECKPOINT.md"
@@ -666,112 +886,156 @@
         {
           "id": "11.1",
           "title": "Cartas de referência",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.2",
           "title": "Pesos A/D/V",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.3",
           "title": "Características",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.4",
           "title": "Habilidades",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.5",
           "title": "Frequência duração cobertura",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.6",
           "title": "Sinergias",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.7",
           "title": "Limitações",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.8",
           "title": "Curva",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.9",
           "title": "Playtests",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.10",
           "title": "Regressão",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.11",
           "title": "Aprovação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "11.12",
           "title": "Publicação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.1",
           "title": "Magias",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.2",
           "title": "Itens",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.3",
           "title": "Construções",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.4",
           "title": "Castelos",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.5",
           "title": "Biblioteca",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.6",
           "title": "Comparação",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.7",
           "title": "Criador de decks",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.8",
           "title": "Poder e sinergia de decks",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.9",
           "title": "Playtest",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         },
         {
           "id": "12.10",
           "title": "Ambiente definitivo",
-          "status": "pending"
+          "status": "pending",
+          "functional": "not_reconciled",
+          "technical": "not_reconciled"
         }
       ],
       "checkpoint": "modules/M10-calibracao/CHECKPOINT.md"
@@ -1356,5 +1620,15 @@
     ],
     "target": "preview/ajustes-gerenciador",
     "arenaConsumer": "pending_outside_manager_scope"
+  },
+  "functionalProgress": {
+    "total": 132,
+    "implemented": 52,
+    "technicalPassed": 43,
+    "formalCompleted": 17,
+    "unreconciled": 79,
+    "evidenceCommit": "85400ba4d081e0efc8eb01d94aa060f5887269f8",
+    "workflow": 49027753236,
+    "scope": "conservative documented scope; not full end-to-end approval"
   }
 }
