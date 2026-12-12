@@ -4188,7 +4188,7 @@
       "progress": {
         "approvedStages": 3,
         "totalStages": 12,
-        "assets": "pending",
+        "assets": "uploaded_and_build_validated",
         "branchCreated": true,
         "background": "visual_accepted"
       },
@@ -4331,6 +4331,20 @@
           "Clipped native pixel motion, not independently reconstructed cloth or physical deformation",
           "Human visual evaluation pending"
         ]
+      },
+      "v3Integration": {
+        "userVisualApproval": "accepted local V3; published visual review pending",
+        "uploadCommit": "52f2a7401b9623bb11cc39dfbe2e0b67cc6c837b",
+        "integrationCommit": "86e9845d9e570ecffb70395c0f3afc0d45cc04a0",
+        "integratedRevision": "7d314fda6c966eff54db05897e2b4beb13d788e2",
+        "buildRun": 49037812247,
+        "buildConclusion": "success",
+        "promotion": "b4d6365a5f7b9f344c2bef0657f81f69a05151c7",
+        "pagesRun": 49037878084,
+        "pagesStatus": "pending",
+        "publicVersionVerified": false,
+        "blocker": "Earlier Pages run 49037605998 still running; preserve concurrent work",
+        "next": "Verify Pages and public version, then human visual review; no redundant tests"
       }
     }
   ],
