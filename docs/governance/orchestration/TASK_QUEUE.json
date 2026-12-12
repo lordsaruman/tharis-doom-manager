@@ -3107,6 +3107,32 @@
           "status": "pending",
           "scope": "official cards seeded via fixture, real field clicks and inspection"
         }
+      },
+      "impactFeedback": {
+        "commit": "82848759be83ab6d6d5cb2aa9203eaf210a80fed",
+        "parent": "cb761b05d6fded949fa885e8cd92e3bd97943f99",
+        "runs": [
+          {
+            "id": 49010012253,
+            "name": "Player Experience Pages",
+            "status": "in_progress",
+            "conclusion": null,
+            "run_number": 45,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49010012253/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49010012253/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "status": "ci_pending",
+        "human": {
+          "debilitar": "apparently working in real game",
+          "regeneration": "deferred by user"
+        },
+        "limitations": [
+          "Visual event labels cover emitted damage/heal/modifier events; unimplemented abilities not added",
+          "Browser and publication pending",
+          "Default regression triggered"
+        ]
       }
     },
     {
@@ -3485,7 +3511,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
+      "head": "82848759be83ab6d6d5cb2aa9203eaf210a80fed",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5843,6 +5869,11 @@
         "official fieldImage catalog data",
         "existing DEBILITAR UI failure"
       ]
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "impact_feedback_integrated",
+      "commit": "82848759be83ab6d6d5cb2aa9203eaf210a80fed"
     }
   ],
   "protectedBranches": [

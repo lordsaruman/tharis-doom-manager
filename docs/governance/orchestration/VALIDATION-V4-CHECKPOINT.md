@@ -53,3 +53,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Trait UI validation
 49006891668 engine/browser/Pages success. 64ef691 adds targeted official DEBILITAR field clicks and inspection test with seeded field fixture; no motor change. Pending targeted CI and root cause confirmation.
+
+### Impact feedback
+8284875: render combat stats at impact callback and floating damage/heal/modifier labels; motor unchanged. Chromium assertion added to existing combat test. CI pending. User observed DEBILITAR working and deferred REGENERAÇÃO acceptance. Parent cb761b0 preserved.
