@@ -3094,6 +3094,17 @@
       "queueEnabled": false,
       "automaticTasks": "individual_approval_only",
       "modelCalls": 0
+    },
+    {
+      "event": "automation_bridge_launcher_repair_published",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "branch": "governance/automation-service-v1",
+      "head": "d000ee5181df31263d4fbc07840e1a97a593a111",
+      "queueEnabled": false,
+      "installationVerified": false,
+      "taskState": "ready",
+      "locksPreserved": true
     }
   ],
   "protectedBranches": [
@@ -3130,9 +3141,9 @@
   ],
   "automationService": {
     "version": "1",
-    "status": "awaiting_windows_installation_and_verified_pilot",
+    "status": "repair_published_pending_windows_evidence",
     "sourceBranch": "governance/automation-service-v1",
-    "sourceCommit": "73a5ae2da244a8ecd8afb8d66f90cf8dc17ac89d",
+    "sourceCommit": "d000ee5181df31263d4fbc07840e1a97a593a111",
     "entrypoint": "docs/governance/orchestration/automation/auto-service.mjs",
     "mode": "windows_user_session_watch_60_seconds",
     "autoActivateAfterPilot": true,
@@ -3156,6 +3167,19 @@
       "installerFilesVerified": true,
       "windowsRuntime": "not_validated",
       "modelInvocations": "none"
+    },
+    "repair": {
+      "date": "2026-12-12",
+      "causeConfirmed": "Original installer reported successful launcher request but did not validate persistent process or send a startup heartbeat",
+      "crashCause": "not established; local process logs unavailable",
+      "newSourceHead": "d000ee5181df31263d4fbc07840e1a97a593a111",
+      "manualActions": "one in-place repair, no reinstall of Codex",
+      "newCapabilities": [
+        "sanitized local log",
+        "startup GitHub heartbeat",
+        "guarded restart of bridge process"
+      ],
+      "codexInvocationsByChatGPT": 0
     }
   }
 }
