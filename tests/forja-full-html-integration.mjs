@@ -34,6 +34,42 @@ try{
  await steps.nth(i).click();
  assert.equal(await forge.locator('.stage').innerText(),'ETAPA '+(i+1)+' / 9');
  }
+ await steps.nth(2).click();
+ const layout=forge.locator('[data-trait-layout]');
+ const visual=layout.locator('[data-trait-setting="text"]');
+ const catalog=forge.locator('.master-traits input');
+ const picks=await catalog.count();
+ assert.ok(picks>2);
+ const canvas=forge.locator('.master-canvas');
+ const renderCalls=async()=>page.evaluate(()=>{
+  const calls=[];
+  const proto=CanvasRenderingContext2D.prototype;
+  const fill=proto.fillText;
+  proto.fillText=function(text,x,y,...args){calls.push({text,x,y,align:this.textAlign,font:this.font});return fill.call(this,text,x,y,...args)};
+  try{window.tdMasterDraw(document.querySelector('.master-canvas'),{type:'Criatura',rarity:'Bronze',name:'Nome de teste',trait:'BARREIRA, ATIRADOR, GUARDIÃO',effect:'HABILIDADE',traitLayout:{}})}finally{proto.fillText=fill}
+  return calls;
+ });
+ const calls=await renderCalls();
+ const trait=calls.filter(call=>/BARREIRA|ATIRADOR|GUARDIÃO/.test(call.text));
+ assert.ok(trait.length>0);
+ assert.ok(trait.every(call=>call.y>771*.64&&call.y<771*.70));
+ const baseline=await canvas.evaluate(el=>el.toDataURL());
+ await visual.fill('Características visuais de teste');
+ await layout.locator('[data-trait-setting="font"]').selectOption('sans');
+ await layout.locator('[data-trait-setting="align"]').selectOption('right');
+ assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),baseline);
+ for(const [k,value] of [['size','115'],['x','3'],['y','1'],['spacing','130']])
+  await layout.locator('[data-trait-setting="'+k+'"]').evaluate((el,value)=>{el.value=value;el.dispatchEvent(new Event('input'))},value);
+ const traitsDownloadPromise=page.waitForEvent('download');
+ await forge.getByRole('button',{name:'Exportar carta',exact:true}).click();
+ const traitsDownload=await traitsDownloadPromise;
+ const traitsExported=JSON.parse(fs.readFileSync(await traitsDownload.path(),'utf8'));
+ assert.equal(traitsExported.data['Características'],'A');
+ assert.deepEqual(traitsExported.data.traitLayout,{size:115,x:3,y:1,spacing:130,text:'Características visuais de teste',font:'sans',align:'right'});
+ await layout.getByRole('button',{name:'Restaurar aparência'}).click();
+ assert.equal(await visual.inputValue(),'');
+ assert.equal(await layout.locator('[data-trait-setting="align"]').inputValue(),'center');
+ await visual.fill('Rascunho com visual próprio');
  await steps.nth(3).click();
  const panel=forge.locator('[data-experimental-panel]');
  await panel.waitFor({state:'visible'});
@@ -132,6 +168,10 @@ try{
  const dialog=forge.locator('.td-drafts-dialog');
  await dialog.waitFor({state:'visible'});
  await dialog.locator('.td-draft-row').filter({hasText:'Teste CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();
+ await steps.nth(2).click();
+ assert.equal(await visual.inputValue(),'Rascunho com visual próprio');
+ assert.equal(await forge.locator('.master-traits input:checked').count(),1);
+ await steps.nth(3).click();
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
