@@ -1,5 +1,5 @@
 {
-  "automationEnabled": false,
+  "automationEnabled": true,
   "protectedBranches": [
     "main"
   ],
