@@ -3984,6 +3984,51 @@
         "lockActive": false,
         "status": "review_no_active_lock"
       }
+    },
+    {
+      "id": "FORJA-M02-LADY-JOCASTA-0316-001",
+      "state": "review",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "dependencies": [],
+      "scope": [
+        "Validate the existing M02 builder against 47 historical ability review entries, focusing on Lady Jocasta D'Meer, without importing proposed cards or resolving unknown official rules",
+        "Require explicit allegiance/self inclusion review for collective characteristic grants while preserving source texts and additional unknown effect category"
+      ],
+      "criteria": [
+        "Real Lady record remains analise_proposta with structuredAbility null",
+        "Domo draft demonstrates recognized entry and grant.trait with unresolved collective target",
+        "Voz remains unclassified, no auto-assumption of obtained card type or trigger",
+        "N2 proportional tests pass; no edits to Library GitHub reserved task or official rules"
+      ],
+      "evidence": {
+        "source": "data/balance/library-ability-review.json",
+        "sourceEntries": 47,
+        "sourceStatus": "analise_proposta",
+        "unapprovedStructured": 47,
+        "implementation": "7a826ea38f9ca28064fe5417b715214069f998e5",
+        "realCaseTest": "f689f31094e646c6c7595224ff9f6836fe937084",
+        "checkpoint": "e53f756afe932e2975644d2d8cf32fbd83b5eb72",
+        "ci": {
+          "run": 49024498719,
+          "status": "running"
+        },
+        "formalCredit": 0,
+        "beta": "preview branch; live Pages not independently verified",
+        "remaining": [
+          "Lady open semantics require explicit human choices",
+          "No official source approvals",
+          "Library GitHub Codex reservation preserved"
+        ]
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "review"
+      }
     }
   ],
   "locks": [
@@ -6564,6 +6609,14 @@
         49023861306,
         49023865573
       ],
+      "formalCredit": 0
+    },
+    {
+      "event": "m02_0316_real_lady_library_partial_validation",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-M02-LADY-JOCASTA-0316-001",
+      "ciRun": 49024498719,
       "formalCredit": 0
     }
   ],
