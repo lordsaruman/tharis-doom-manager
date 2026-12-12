@@ -92,26 +92,70 @@ function allowed(t,q) {
       !p.includes('..') && !p.includes('/.git/') && !p.endsWith('/')) &&
     (t.dependencies??[]).every(id=>q.tasks.some(d=>d.id===id&&d.state==='accepted'));
 }
-function getChangedFiles(root) {
-  // --untracked-files=all is essential: without it Git can report only "?? docs/"
-  // for a newly generated file nested under docs/. Never widen the allowlist.
-  const bytes=call('git',['-C',root,'status','--porcelain=v1','-z','--untracked-files=all']);
-  const entries=bytes.split('\0').filter(Boolean);
+const PATCH_REASONS = new Set([
+  'empty_change', 'untracked_directory', 'unexpected_path',
+  'invalid_file_type', 'unsupported_status'
+]);
+
+class InvalidPatch extends Error {
+  constructor(reason) {
+    super('INVALID_PATCH');
+    this.reason=reason;
+  }
+}
+
+function parseChangedFiles(status, allowedPaths) {
+  if(status==='') throw new InvalidPatch('empty_change');
+  if(!status.endsWith('\0')) throw new InvalidPatch('unsupported_status');
   const changed=[];
-  for(const item of entries) {
-    // -z returns one record per file except renames/copies (which add a second).
-    // Reject unsupported states rather than attempting to parse their extra record.
-    if(item.length<4) throw new Error('INVALID_PATCH');
-    const xy=item.slice(0,2),path=item.slice(3);
-    if(!/^(?:\?\?|[ AM][ AM])$/.test(xy) || item[2]!==' ' || !path)
-      throw new Error('INVALID_PATCH');
-    // A path reported as a file must actually be a regular file: no link,
-    // directory, deleted entry or unsupported Git status may reach git add.
-    if(!lstatSync(join(root,path)).isFile()) throw new Error('INVALID_PATCH');
+  const allowed=new Set(allowedPaths);
+  for(const item of status.slice(0,-1).split('\0')) {
+    const xy=item.slice(0,2), path=item.slice(3);
+    // Renames and copies have a second NUL record. Refuse them before reading it.
+    if(!/^(?:\?\?| A| M|A |AM|M |MM)$/.test(xy) || item[2]!==' ' || !path)
+      throw new InvalidPatch('unsupported_status');
+    if(xy==='??' && path.endsWith('/'))
+      throw new InvalidPatch('untracked_directory');
+    if(!allowed.has(path)) throw new InvalidPatch('unexpected_path');
+    if(changed.includes(path)) throw new InvalidPatch('unsupported_status');
     changed.push(path);
   }
   return changed;
 }
+
+function getChangedFiles(root, allowedPaths) {
+  let status;
+  try {
+    status=git(root,'status','--porcelain=v1','-z','--untracked-files=all');
+  } catch {
+    throw new InvalidPatch('unsupported_status');
+  }
+  const changed=parseChangedFiles(status,allowedPaths);
+  for(const path of changed) assertRegularPatchFile(root,path);
+  return changed;
+}
+
+function assertRegularPatchFile(root,path) {
+  const segments=path.split('/');
+  let current=root;
+  let stat;
+  for(const [index,segment] of segments.entries()) {
+    current=join(current,segment);
+    try { stat=lstatSync(current); }
+    catch { throw new InvalidPatch('invalid_file_type'); }
+    if(!(index===segments.length-1 ? stat.isFile() : stat.isDirectory()))
+      throw new InvalidPatch('invalid_file_type');
+  }
+  return stat;
+}
+
+function patchEvidence(result) {
+  if(!ALLOWED_ERRORS.has(result.errorCode)) return {};
+  return {errorCode:result.errorCode,
+    ...(result.errorCode==='invalid_patch' && PATCH_REASONS.has(result.patchReason)
+      ? {patchReason:result.patchReason}: {})};
+}
+
 function runModel(t) {
   const dir=mkdtempSync(join(tmpdir(),'tharis-auto-'));
   try {
@@ -122,7 +166,7 @@ function runModel(t) {
     if(git(dir,'rev-parse','HEAD').trim()!==t.base)
       return {exitCode:1,errorCode:'head_changed'};
     if(git(dir,'status','--porcelain').trim())
-      return {exitCode:1,errorCode:'invalid_patch'};
+      return {exitCode:1,errorCode:'invalid_patch',patchReason:'unsupported_status'};
     const env={...process.env};
     for(const key of [...ENV_BLOCK,'GH_TOKEN','GITHUB_TOKEN','GIT_ASKPASS','SSH_ASKPASS']) delete env[key];
     const prompt='Perform exactly this approved task:\n'+t.automationJob.prompt+
@@ -134,13 +178,18 @@ function runModel(t) {
         call('cmd.exe',['/d','/c','codex.cmd',...args],{cwd:dir,env});
       else call('codex',args,{cwd:dir,env});
     }catch {return {exitCode:1,errorCode:'model_failed'};}
-    const changed=getChangedFiles(dir);
-    if(changed.length<1 || changed.length>t.allowedPaths.length ||
-      changed.some(p=>!t.allowedPaths.includes(p)))
-      return {exitCode:1,errorCode:'invalid_patch'};
-    for(const p of changed) {
-      const st=lstatSync(join(dir,p));
-      if(!st.isFile() || st.size>131072) return {exitCode:1,errorCode:'invalid_output'};
+    if(git(dir,'rev-parse','HEAD').trim()!==t.base)
+      return {exitCode:1,errorCode:'head_changed'};
+    let changed;
+    try {
+      changed=getChangedFiles(dir,t.allowedPaths);
+      for(const path of changed) {
+        if(assertRegularPatchFile(dir,path).size>131072)
+          return {exitCode:1,errorCode:'invalid_output'};
+      }
+    } catch(error) {
+      if(!(error instanceof InvalidPatch)) throw error;
+      return {exitCode:1,errorCode:'invalid_patch',patchReason:error.reason};
     }
     if(safe(t.automationJob.expectedMarker)) {
       if(!changed.some(p=>readFileSync(join(dir,p),'utf8').includes(t.automationJob.expectedMarker)))
@@ -179,7 +228,7 @@ function runApproved(t,initial) {
       verifiedOutput:result.verifiedOutput===true,
       ...(result.commit?{commit:result.commit}:{}),
       ...(result.paths?{paths:result.paths}:{}),
-      ...(ALLOWED_ERRORS.has(result.errorCode)?{errorCode:result.errorCode}:{})};
+      ...patchEvidence(result)};
   }catch {evidence.errorCode='model_failed';}
   const last=getSnapshot(),head=remoteHead(t);
   if(!exclusiveOwner(last.queue,t,owner) || head!==(evidence.commit??t.base))
@@ -281,4 +330,4 @@ if(process.argv.includes('--watch')){
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
 }
 
-export { getChangedFiles };
+export { getChangedFiles, parseChangedFiles, patchEvidence, assertRegularPatchFile };
