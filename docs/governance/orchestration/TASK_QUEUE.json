@@ -2028,6 +2028,73 @@
       "executionApproved": true,
       "executionMode": "manual_codex_existing_subscription",
       "automationApproved": false
+    },
+    {
+      "id": "AUTO-BRIDGE-PATCH-ENUM-001",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-patch-enum-001",
+      "base": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72",
+      "dependencies": [],
+      "scope": [
+        "Correct the reproduced Git status porcelain untracked file path enumeration defect in the isolated bridge source",
+        "Add local deterministic regression tests without starting Codex or service",
+        "No merge, no Windows service update, no change to existing reservations or task AUTO-SERVICE-VALIDATION-002"
+      ],
+      "criteria": [
+        "Fix complete paths with --untracked-files=all and preserve exact allowlist enforcement",
+        "Regression tests cover nested new files and unauthorized paths, renames, symlinks and empty changes",
+        "Only two approved paths may change; independent review before any deployment",
+        "Do not claim or invoke model without a new task-specific authorization"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "specification": "docs/governance/orchestration/automation/AUTO-BRIDGE-PATCH-ENUM-001-SPEC.md",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/auto-service.mjs",
+        "docs/governance/orchestration/automation/auto-service-paths.test.mjs"
+      ],
+      "reservation": {
+        "status": "unclaimed",
+        "lockActive": false,
+        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-patch-enum-001",
+        "mode": "exclusive"
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      },
+      "authorization": {
+        "maxInvocations": 0,
+        "status": "awaiting_explicit_user_approval",
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "autoRetry": false,
+        "autoMerge": false
+      },
+      "automationJob": {
+        "type": "isolated_patch",
+        "enabled": false,
+        "prompt": "Fix getChangedFiles untracked paths in docs/governance/orchestration/automation/auto-service.mjs using git status --porcelain -z --untracked-files=all; maintain strict allowlist and fail-closed checks. Add a focused Node built-in test file docs/governance/orchestration/automation/auto-service-paths.test.mjs with deterministic nested new-file and invalid-change tests. Do not change any other files, invoke Codex from tests or start watchers.",
+        "expectedMarker": "--untracked-files=all"
+      },
+      "preparation": {
+        "status": "draft_no_model_execution",
+        "date": "2026-12-12",
+        "diagnosis": "Git temporary repo reproduced collapsed untracked directory behavior",
+        "priorBlockedTask": "AUTO-SERVICE-VALIDATION-002",
+        "priorTaskLockUntouched": true
+      }
     }
   ],
   "locks": [
@@ -3600,6 +3667,17 @@
       "date": "2026-12-12",
       "head": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
       "note": "Existing draft and card save paths located in index.html; reuse and integrate. Manual execution only; do not expand automation service authorization."
+    },
+    {
+      "event": "auto_bridge_patch_enum_001_prepared",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "id": "AUTO-BRIDGE-PATCH-ENUM-001",
+      "branch": "codex/auto-bridge-patch-enum-001",
+      "base": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72",
+      "authorization": false,
+      "modelInvocations": 0,
+      "priorLockPreserved": true
     }
   ],
   "protectedBranches": [
