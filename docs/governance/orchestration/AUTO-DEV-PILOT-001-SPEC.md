@@ -31,3 +31,13 @@ Comprovar, somente após nova aprovação expressa, que um executor consegue rec
 
 ## Checkpoint
 Esta especificação é um preparativo. Enquanto `AUTO-DEV-PILOT-001` estiver `draft` com `automationApproved=false` e `modelInvocationAuthorized=false`, **nenhuma execução deverá ocorrer**. A reserva operacional é `pending_claim`: não criar lock ativo até a tarefa ser efetivamente autorizada e iniciada. Preservar o histórico AUTO-PROBE-001/002, as reservas de outros módulos e o protocolo ERR-003.
+
+## Implementação preparada do executor — revisão estática de 2026-12-12
+- Código isolado: `docs/governance/orchestration/automation/dev-pilot-runner.mjs`. A execução está bloqueada enquanto esta tarefa for `draft` e `modelInvocationAuthorized=false`.
+- Recebimento: leitura da fila canônica e do HEAD remoto via GitHub; pré-condições de tarefa, autorização, filial e allowlist; reserva exclusiva adquirida por CAS junto com `state=claimed`.
+- Geração: Codex somente quando autorizado, uma vez, em diretório temporário vazio e separado da árvore Git; o script aceita exclusivamente o arquivo de resultado com seções e marcador exigidos.
+- Publicação futura: a cópia validada é adicionada a um worktree destacado, commitada e enviada por push normal (sem force) exclusivamente à branch documental; fila recebe SHA, estado `review` e liberação da reserva via CAS; falhas são marcadas `blocked` e mantêm reserva para reconciliação.
+- Evidência: código de saída, marcador de validade, SHA do commit ou categoria de erro permitida, sem armazenar resposta bruta do modelo.
+- Revisão estática: estrutura de JavaScript verificada por análise sintática sem execução; observados gates de autorização, saída allowlisted, isolamento do diretório, CAS, ausência de auto-retry e ausência de force push.
+- Não foram realizados testes de integração com Windows, Git push, sandbox workspace-write ou execução do Codex. A revisão estática não prova seu funcionamento. Não repetir testes homologados anteriores; validar somente o novo fluxo quando houver autorização específica.
+- O executor ainda não está instalado no checkout local do Windows. Não existe comando de execução aprovado nesta etapa.
