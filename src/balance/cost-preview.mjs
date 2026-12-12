@@ -1,16 +1,16 @@
 import {integrateCost} from './cost-integration.mjs';
 
 // Read-only preview. It must not write draft, official cost, or coefficient profiles.
-export function costPreviewModel({card,components,manualCost}={}){
+export function costPreviewModel({card,components,manualCost,evaluation:sharedEvaluation}={}){
  const result=integrateCost(card,components,manualCost);
- const evaluation=result.evaluation;
+ const evaluation=sharedEvaluation??result.evaluation;
  const componentsStatus=Object.fromEntries(['PB','PC','PH','PS','PE','PL'].map(k=>[k,evaluation.components[k]]));
  const missing=evaluation.missing;
  const reasons=[...(missing.length?['Componentes sem avaliação: '+missing.join(', ')]:[]),...(evaluation.overlapReview?['Sobreposição PS/PE exige revisão.']:[]),...(result.intendedCost===null?['Custo manual não informado ou inválido.']:[])];
  if(!reasons.length&&evaluation.requiresReview)reasons.push('Resultado fora dos critérios experimentais; requer revisão.');
  // Positive delta means experimental suggestion is higher than the intended cost.
  const costDelta=evaluation.suggestedCost!==null&&result.intendedCost!==null?evaluation.suggestedCost-result.intendedCost:null;
- return {status:'experimental',components:componentsStatus,missing,reasons,PT:evaluation.PT,suggestedCost:evaluation.suggestedCost,intendedCost:result.intendedCost,costDelta,requiresReview:result.requiresReview,officialCostAdjustment:result.officialCostAdjustment};
+ return {status:'experimental',components:componentsStatus,missing,reasons,PT:evaluation.PT,suggestedCost:evaluation.suggestedCost,intendedCost:result.intendedCost,costDelta,requiresReview:evaluation.requiresReview||result.intendedCost===null,officialCostAdjustment:result.officialCostAdjustment};
 }
 
 export function mountCostPreview(parent){

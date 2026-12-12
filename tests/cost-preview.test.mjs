@@ -30,3 +30,7 @@ test('comparison handles higher, equal, missing and zero costs without mutating 
  assert.equal(costPreviewModel({card,components:{PC:2,PH:3},manualCost:7}).costDelta,null);
  assert.equal(card.cost,7);assert.equal(c.PC,2);
 });
+
+import {evaluate} from '../src/balance/experimental-power.mjs';
+import {buildCalculationMemory,replayCalculationMemory} from '../src/balance/calculation-memory.mjs';
+test('weighted experimental PB is shared by cost and reproducible memory',()=>{const components={PC:2,PH:3,PS:0,PE:0,PL:0};const evaluation=evaluate(card,{...components,pbWeights:[2,1,1]});evaluation.pbProfile={id:'synthetic',revision:1,weights:[2,1,1]};assert.equal(evaluation.PT,17);assert.equal(costPreviewModel({card,components,manualCost:7,evaluation}).PT,17);const memory=buildCalculationMemory(evaluation,{A:3,D:3,V:3});assert.equal(memory.profileApplied,true);assert.equal(replayCalculationMemory(memory).consistent,true);assert.equal(card.cost,7);});

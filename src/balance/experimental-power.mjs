@@ -1,14 +1,15 @@
 // Experimental v0.2 — no official cost mutation.
 export const thresholds=Object.freeze([3,7,12,17,23,30,38,47,57,68]);
 const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
-export function basePower(card){
+export function basePower(card,weights=null){
  if(card?.type!=='creature')return null;
  const v=[card.A,card.D,card.V];
  if(!v.every(valid))return null;
- const sum=v.reduce((a,b)=>a+b,0);return valid(sum)?sum:null;
+ const w=weights??[1,1,1];if(!Array.isArray(w)||w.length!==3||!w.every(valid))return null;
+ const sum=v.reduce((a,b,i)=>a+b*w[i],0);return valid(sum)?sum:null;
 }
 export function evaluate(card,components={}){
- const values={PB:basePower(card),PC:null,PH:null,PS:null,PE:null,PL:null};
+ const values={PB:basePower(card,components.pbWeights),PC:null,PH:null,PS:null,PE:null,PL:null};
  for(const k of ['PC','PH','PS','PE','PL'])if(valid(components[k]))values[k]=components[k];
  const overlapReview=values.PS>0&&values.PE>0&&components.peExcludesSynergy!==true;
  const missing=Object.keys(values).filter(k=>values[k]===null);

@@ -1,13 +1,13 @@
 // Experimental calculation snapshot, independent of official cost.
 export function buildCalculationMemory(result,inputs,justification=''){
  const keys=['PB','PC','PH','PS','PE','PL'];
- const components=keys.map(key=>({key,value:result.components[key],sign:key==='PL'?-1:1,source:key==='PB'?'A+D+V':key==='PC'||key==='PH'?'avaliação manual ou agregada':'avaliação manual',details:key==='PB'?{A:inputs.A,D:inputs.D,V:inputs.V}:result.calculationMemory?.[key]??{manual:inputs.evaluations?.[key]??null}}));
- return JSON.parse(JSON.stringify({schemaVersion:2,status:'experimental',source:'05_Manual_Balanceamento.md v0.2',formula:'PB+PC+PH+PS+PE-PL',inputs,components,missing:result.missing,alerts:[...(result.overlapReview?['PS/PE: dupla contagem não revisada']:[]),...(result.requiresReview?['Revisão necessária']:[])],PT:result.PT,suggestedCost:result.suggestedCost,justification,profileApplied:false,overlapReview:result.overlapReview===true,curve:[3,7,12,17,23,30,38,47,57,68]}));
+ const components=keys.map(key=>({key,value:result.components[key],sign:key==='PL'?-1:1,source:key==='PB'?(result.pbProfile?'PB ponderado experimental':'A+D+V'):key==='PC'||key==='PH'?'avaliação manual ou agregada':'avaliação manual',details:key==='PB'?{A:inputs.A,D:inputs.D,V:inputs.V,...(result.pbProfile?{profile:result.pbProfile}: {})}:result.calculationMemory?.[key]??{manual:inputs.evaluations?.[key]??null}}));
+ return JSON.parse(JSON.stringify({schemaVersion:2,status:'experimental',source:'05_Manual_Balanceamento.md v0.2',formula:'PB+PC+PH+PS+PE-PL',inputs,components,missing:result.missing,alerts:[...(result.overlapReview?['PS/PE: dupla contagem não revisada']:[]),...(result.requiresReview?['Revisão necessária']:[])],PT:result.PT,suggestedCost:result.suggestedCost,justification,profileApplied:!!result.pbProfile,overlapReview:result.overlapReview===true,curve:[3,7,12,17,23,30,38,47,57,68]}));
 }
 export function replayCalculationMemory(m){
  const keys=['PB','PC','PH','PS','PE','PL'];const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
  if(!m||!Array.isArray(m.components)||m.components.length!==6||!keys.every((k,i)=>m.components[i]?.key===k&&m.components[i].sign===(k==='PL'?-1:1)))return {consistent:false,PT:null};
- const values=m.components.map(x=>x.value);const missing=keys.filter((k,i)=>!valid(values[i]));const pb=[m.inputs?.A,m.inputs?.D,m.inputs?.V];const baseConsistent=values[0]===null||pb.every(valid)&&pb.reduce((a,b)=>a+b,0)===values[0];
+ const values=m.components.map(x=>x.value);const missing=keys.filter((k,i)=>!valid(values[i]));const pb=[m.inputs?.A,m.inputs?.D,m.inputs?.V];const weights=m.profileApplied?m.components[0].details?.profile?.weights:[1,1,1];const baseConsistent=values[0]===null||pb.every(valid)&&Array.isArray(weights)&&weights.length===3&&weights.every(valid)&&pb.reduce((a,b,i)=>a+b*weights[i],0)===values[0];
  const aggregationConsistent=m.components.slice(1,3).every(x=>!Array.isArray(x.details)||!x.details.length||(x.details.every(r=>valid(r.value))?x.details.reduce((s,r)=>s+r.value,0):null)===x.value);
  const sum=missing.length||m.overlapReview?null:values.slice(0,5).reduce((a,b)=>a+b,0)-values[5];const PT=Number.isFinite(sum)?sum:null;
  const curve=[3,7,12,17,23,30,38,47,57,68];const index=PT!==null&&PT>0?curve.findIndex(x=>x>=PT):-1;const suggestedCost=index>=0?index+1:null;
