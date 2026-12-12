@@ -36,7 +36,7 @@ function verifyPid(pid){
 function pidExists(pid){
   try{process.kill(pid,0);return true;}catch{return false;}
 }
-function start(){
+async function start(){
   if(!existsSync(entry))throw new Error('SERVICE_FILES_MISSING');
   const queue=getQueue();
   if(hasActivePilot(queue)) throw new Error('PILOT_ALREADY_CLAIMED_DO_NOT_RESTART');
@@ -47,6 +47,19 @@ function start(){
         if(!verifyPid(pid))throw new Error('PROCESS_IDENTITY_UNVERIFIED_NO_KILL');
         if(hasActivePilot(getQueue()))throw new Error('PILOT_CLAIMED_DO_NOT_RESTART');
         process.kill(pid);
+        // Wait for the verified bridge to exit and remove its own pid marker.
+        // Never start a second watcher while the old one is still alive.
+        let stopped=false;
+        for(let n=0;n<50;n++){
+          await new Promise(resolve=>setTimeout(resolve,100));
+          if(!pidExists(pid)){stopped=true;break;}
+        }
+        if(!stopped)throw new Error('OLD_PROCESS_STILL_RUNNING');
+        if(existsSync(lock)){
+          const currentPid=Number(readFileSync(lock,'utf8'));
+          if(currentPid!==pid)throw new Error('PID_LOCK_CHANGED');
+          unlinkSync(lock);
+        }
       }else{
         console.log('THARIS_BRIDGE_ALREADY_RUNNING');
         return;
@@ -60,8 +73,13 @@ function start(){
   console.log('THARIS_BRIDGE_START_REQUESTED');
   console.log('STATUS_FILE='+join(home,'TharisDoom','bridge-status.log'));
 }
-try {start();}
-catch {
-  console.error('THARIS_BRIDGE_REPAIR_BLOCKED_NO_CODEX_RETRY');
+start().catch(error=>{
+  const allowed=new Set(['SERVICE_FILES_MISSING','PILOT_ALREADY_CLAIMED_DO_NOT_RESTART',
+    'PROCESS_IDENTITY_UNVERIFIED_NO_KILL','PILOT_CLAIMED_DO_NOT_RESTART',
+    'OLD_PROCESS_STILL_RUNNING','PID_LOCK_CHANGED']);
+  const category=allowed.has(error?.message)?error.message:
+    error?.code==='ENOENT'?'TOOL_NOT_FOUND':'QUEUE_OR_LOCAL_CONFIGURATION_ERROR';
+  console.error('THARIS_BRIDGE_REPAIR_BLOCKED_'+category);
+  console.error('NO_CODEX_RETRY');
   process.exitCode=1;
-}
+});
