@@ -2193,6 +2193,19 @@
         "Matriz aprovada não equivale a homologação da implementação. Não alterar main. Atributos dinâmicos serão etapa posterior."
       ],
       "notes": "Referência visual aprovada na conversa; imagem não transferida ao GitHub. Usar anexo fornecido pelo usuário ao Codex. Não aceitar automaticamente tarefas anteriores."
+    },
+    {
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-service-patch-diagnostics",
+      "base": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+      "state": "claimed",
+      "agent": "codex",
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "scope": [
+        "Direct offline patch diagnostics and Windows update runbook; no installed service activation"
+      ]
     }
   ],
   "locks": [
@@ -2215,6 +2228,14 @@
       "branch": "codex/auto-bridge-patch-enum-001",
       "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
       "agent": "codex"
+    },
+    {
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-service-patch-diagnostics",
+      "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "agent": "codex",
+      "head": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
     }
   ],
   "audit": [
@@ -3873,6 +3894,13 @@
       "date": "2026-12-12",
       "head": "f500461789955ed2bb7630404405c74d50bddce2",
       "humanArtApproval": true
+    },
+    {
+      "event": "claim",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "agent": "codex",
+      "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
     }
   ],
   "protectedBranches": [
