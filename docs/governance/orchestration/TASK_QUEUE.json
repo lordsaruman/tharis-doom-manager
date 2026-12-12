@@ -3123,7 +3123,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "targeted_ci_pending",
+        "status": "technical_pass_publication_pending",
         "human": {
           "debilitar": "apparently working in real game",
           "regeneration": "deferred by user"
@@ -3153,6 +3153,12 @@
               "workflow_id": 449194743
             }
           ]
+        },
+        "targetedValidation": {
+          "run": 49010561026,
+          "passed": 1,
+          "reused": 113,
+          "publish": "in_progress"
         }
       }
     },
@@ -5920,6 +5926,11 @@
       "run": 49010323219,
       "pagesRun": 49010478455,
       "realInterface": "pending"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "impact_feedback_114_checks_passed",
+      "run": 49010561026
     }
   ],
   "protectedBranches": [
