@@ -3049,7 +3049,7 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Promovido com CAS à branch Beta 463400d, aguardando CI/Pages 48996132368 antes de declarar publicação. Revisão visual humana pendente.",
+      "statusNote": "Correção do seletor de teste e classificação V4 restrita integradas; publicação pendente.",
       "executionBranch": "codex/arena-indicators-layout",
       "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
       "evidence": {
@@ -3085,6 +3085,17 @@
           "pagesStatus": "in_progress",
           "testScope": "specific N2 browser passed; push coordinator has launched separate engine/browser CI due pre-existing SHA-specific classifier",
           "reviewStatus": "pending Pages completion"
+        },
+        "correction": {
+          "failedRun": 48996132368,
+          "browserPassed": 42,
+          "browserFailed": 1,
+          "engine": "success",
+          "cause": "assertion inspected wrapper instead of image carrying persistent glow",
+          "testFix": "84223c81b939487dc91300c9b055c304408d5748",
+          "integration": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
+          "run": 48996766620,
+          "status": "in_progress"
         }
       }
     }
@@ -3130,7 +3141,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+      "head": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5266,6 +5277,12 @@
       "locksPreserved": true,
       "retryRequested": false,
       "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-MAINTENANCE-FINAL-REVISION.md"
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "event": "targeted_glow_fix_integrated",
+      "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
+      "run": 48996766620
     }
   ],
   "protectedBranches": [
