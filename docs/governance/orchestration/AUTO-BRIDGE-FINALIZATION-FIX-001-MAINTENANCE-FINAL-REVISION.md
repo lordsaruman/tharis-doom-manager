@@ -24,3 +24,10 @@ Data: 2026-12-12. **Arquivo preparado e inspecionado; não executado.** Escopo: 
 - Se sucesso: confirmar captura `SOURCE_UPDATED_WATCHER_RESTARTED_VERIFIED`, HEAD e PID no Windows e somente então registrar implantação verificada (ainda não comprova E2E Codex). Não considerar automação homologada sem execução real concluída e revisada, que permanece restrita a autorizações específicas.
 
 Nenhum serviço/projeto foi modificado, nenhuma tarefa Codex acionada e nenhum lock alterado nesta revisão.
+
+## Resultado observado na última tentativa Windows
+- Data: 2026-12-12. **Evidência:** captura fornecida pelo usuário após executar `THARIS-IMPLANTAR-PONTE-CORRECAO-FINAL.cmd` uma única vez.
+- Texto observado: `BASE=6b9c6fe9e4242141a923f685d4c98e34ceb44703`, `TARGET=da288cbcc916eb630ad39ddf060ec3a02028e4f4`, `RESULTADO=BLOCKED_REAL_CODEX_PROCESS_ACTIVE`, `ATTENTION=WATCHER_UNTOUCHED_NO_CHECKOUT_UPDATE`, `ExitCode=1`.
+- **Conclusão comprovada:** procedimento recusou aplicar patch; o próprio script reporta watcher intocado e checkout não atualizado. Não há evidência de publicação da correção ou mudança de PID. A classificação de processo real não prova que uma tarefa do Codex esteja em execução nem indica seu PID; não inferir causa além da detecção do script.
+- Por decisão comunicada pelo usuário, **não realizar novas rodadas de diagnóstico nem pedir repetição do arquivo**. Não interromper qualquer processo, não liberar locks e não reciclar autorização incerta.
+- **Decisão de continuidade:** suspender implantação desta ponte automática por tempo indeterminado, mantendo fix em `review` e instalação não verificada; priorizar Arena, Forja e demais módulos mediante governança V4 e tarefas autorizadas, sem dependência da ponte. Os testes offline 27/28 permanecem válidos para o código, mas não significam implantação.
