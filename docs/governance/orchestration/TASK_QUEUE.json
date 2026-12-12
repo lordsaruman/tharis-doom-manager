@@ -2172,6 +2172,27 @@
         },
         "historicalCauseConfirmed": false
       }
+    },
+    {
+      "id": "PE-ARENA-EXPANSION-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "f500461789955ed2bb7630404405c74d50bddce2",
+      "state": "ready",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "dependencies": [],
+      "scope": [
+        "Matriz artística expandida homologada por Thiago nesta conversa; referência de composição, não bitmap de jogo.",
+        "Preservar arquivo arena-cenario-medieval-v5.webp e sistema de coordenadas central; criar extensões laterais independentes com textura de pedra existente, iluminação e acabamento compatíveis; sem esticar ou incorporar UI ao fundo.",
+        "Reposicionar suprimentos ampliados inferior esquerdo e superior direito, saída e qualidade na lateral direita superior, rodada e turno na lateral direita; tutorial esquerdo. Garantir dez moedas e mãos completas sem sobreposição.",
+        "Preservar hitboxes, animações, inspeção, bandeiras, regras, plaquetas e Effekseer; adaptar telas estreitas sem cortar controles."
+      ],
+      "criteria": [
+        "100 regressões existentes e novas verificações geométricas em 1771x832, 1920x1080, 1366x768 e móvel; capturas e publicação Beta; checkpoint e liberação da reserva.",
+        "Matriz aprovada não equivale a homologação da implementação. Não alterar main. Atributos dinâmicos serão etapa posterior."
+      ],
+      "notes": "Referência visual aprovada na conversa; imagem não transferida ao GitHub. Usar anexo fornecido pelo usuário ao Codex. Não aceitar automaticamente tarefas anteriores."
     }
   ],
   "locks": [
@@ -3844,6 +3865,14 @@
       "modelInvocations": 0,
       "previousBlockedLocksPreserved": true,
       "mainUnchanged": true
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-ARENA-EXPANSION-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "f500461789955ed2bb7630404405c74d50bddce2",
+      "humanArtApproval": true
     }
   ],
   "protectedBranches": [
