@@ -1466,6 +1466,36 @@
           "mobile": "430x900"
         },
         "provisionalPolicy": "Same ten verified creatures for each default; opponent assigned next faction in matrix; saved decks remain selectable."
+      },
+      "review": {
+        "status": "technical_pass",
+        "reviewer": "chatgpt",
+        "date": "2026-12-12",
+        "commit": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+        "implementationCommit": "12cb051acf6b19b567e1a8dda83c10a55e817215",
+        "engine": {
+          "job": 150579162595,
+          "passed": 61,
+          "failed": 0,
+          "conclusion": "success"
+        },
+        "browser": {
+          "job": 150579162818,
+          "passed": 35,
+          "conclusion": "success"
+        },
+        "pages": {
+          "run": 48957608426,
+          "job": 150580188526,
+          "conclusion": "success",
+          "deployedCommit": "e6cd1f31df766f8997cda3f5b28216bd95e330d5"
+        },
+        "screenshots": {
+          "artifact": 16609503470,
+          "files": 2,
+          "review": "human visual pending"
+        },
+        "notes": "Independent code review: eight faction mappings in 4x2 CSS grid, official asset paths, explicit selected faction and opponent assigned next faction, verified ten-card provisional decks, saved deck selector, existing tdPassFlag handler retained. CI logs verify 61 engine/35 Chromium and exact-SHA Pages deployment. Static code review; visual screenshots not inspected, user acceptance pending. Desktop Portal lower controls may require internal scrolling."
       }
     }
   ],
@@ -2631,6 +2661,16 @@
       "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
       "publicationRun": 48957608426,
       "reservationReleased": true
+    },
+    {
+      "event": "independent_technical_review",
+      "id": "PE-ARENA-PORTAL-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "status": "technical_pass",
+      "head": "e6cd1f31df766f8997cda3f5b28216bd95e330d5",
+      "run": 48957608426,
+      "humanVisualAcceptance": "pending"
     }
   ],
   "protectedBranches": [
