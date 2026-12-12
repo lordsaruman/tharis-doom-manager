@@ -56,3 +56,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Impact feedback
 8284875: render combat stats at impact callback and floating damage/heal/modifier labels; motor unchanged. Chromium assertion added to existing combat test. CI pending. User observed DEBILITAR working and deferred REGENERAÇÃO acceptance. Parent cb761b0 preserved.
+
+### Impact feedback regression
+49010012253: 68 engine and 45 browser passed, one DEBILITAR fixture failure. Enemy logical slot 0 maps to DOM index 5. b25deac corrects fixture and checks identity/life; targeted CI only, publication pending.

@@ -3123,7 +3123,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "ci_pending",
+        "status": "targeted_ci_pending",
         "human": {
           "debilitar": "apparently working in real game",
           "regeneration": "deferred by user"
@@ -3132,7 +3132,28 @@
           "Visual event labels cover emitted damage/heal/modifier events; unimplemented abilities not added",
           "Browser and publication pending",
           "Default regression triggered"
-        ]
+        ],
+        "validation": {
+          "run": 49010012253,
+          "enginePassed": 68,
+          "browserPassed": 45,
+          "browserFailed": 1,
+          "publish": "skipped",
+          "failure": "DEBILITAR fixture selected DOM enemy index 0 rather than logical slot 0 at DOM index 5",
+          "correction": "b25deac1d1b86d0ae95b3079155e64f57746a50b",
+          "runs": [
+            {
+              "id": 49010561026,
+              "name": "Player Experience Pages",
+              "status": "in_progress",
+              "conclusion": null,
+              "run_number": 46,
+              "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49010561026/jobs",
+              "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49010561026/logs",
+              "workflow_id": 449194743
+            }
+          ]
+        }
       }
     },
     {
@@ -3511,7 +3532,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "82848759be83ab6d6d5cb2aa9203eaf210a80fed",
+      "head": "b25deac1d1b86d0ae95b3079155e64f57746a50b",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5874,6 +5895,11 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "impact_feedback_integrated",
       "commit": "82848759be83ab6d6d5cb2aa9203eaf210a80fed"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "impact_feedback_113_passed_fixture_corrected",
+      "commit": "b25deac1d1b86d0ae95b3079155e64f57746a50b"
     }
   ],
   "protectedBranches": [
