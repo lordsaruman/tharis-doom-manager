@@ -2320,7 +2320,7 @@
     },
     {
       "id": "AUTO-BRIDGE-E2E-FINAL-001",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-e2e-final-001",
@@ -2338,20 +2338,20 @@
         "No retry, auto merge, paid API/credits/fallback/recharge or changes to reserved tasks"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false,
-      "modelInvocationAuthorized": false,
+      "automationApproved": true,
+      "modelInvocationAuthorized": true,
       "specification": "docs/governance/orchestration/AUTO-BRIDGE-E2E-FINAL-001-SPEC.md",
       "allowedPaths": [
         "docs/governance/orchestration/automation/AUTO-BRIDGE-E2E-FINAL-001-RESULT.md"
       ],
       "reservation": {
-        "status": "unclaimed",
+        "status": "pending_claim",
         "lockActive": false,
         "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-e2e-final-001",
         "mode": "exclusive"
       },
       "executionGuards": {
-        "singleInvocationAuthorized": false,
+        "singleInvocationAuthorized": true,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
@@ -2361,26 +2361,31 @@
         "allowOtherPaths": false
       },
       "authorization": {
-        "maxInvocations": 0,
-        "status": "awaiting_explicit_user_approval",
+        "maxInvocations": 1,
+        "status": "approved_single_local_invocation_only",
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
         "autoRecharge": false,
         "autoRetry": false,
-        "autoMerge": false
+        "autoMerge": false,
+        "date": "2026-12-12",
+        "source": "Explicit user approval for AUTO-BRIDGE-E2E-FINAL-001 in ChatGPT",
+        "validOnlyForBase": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
       },
       "automationJob": {
         "type": "isolated_patch",
-        "enabled": false,
+        "enabled": true,
         "prompt": "Create only docs/governance/orchestration/automation/AUTO-BRIDGE-E2E-FINAL-001-RESULT.md. Content must include # AUTO-BRIDGE-E2E-FINAL-001, ## Objetivo, ## Evidência, and literal AUTO_BRIDGE_E2E_FINAL_001_OK. Do not modify any other file. Do not use network, git push, commit or other processes.",
         "expectedMarker": "AUTO_BRIDGE_E2E_FINAL_001_OK"
       },
       "preparation": {
         "date": "2026-12-12",
-        "status": "draft_no_execution",
+        "status": "ready_for_local_service_pickup",
         "windowsV2": "process_confirmed_pid_20992_source_2ca7d94",
-        "previousBlockedTasksPreserved": true
+        "previousBlockedTasksPreserved": true,
+        "codexInvocation": "authorized_not_observed",
+        "authorizationDate": "2026-12-12"
       }
     }
   ],
@@ -4141,6 +4146,23 @@
       "modelInvocationsAuthorized": 0,
       "locksPreserved": true,
       "readOnlyWindowsProof": "diagnostic_V2_PID_20992"
+    },
+    {
+      "event": "auto_bridge_e2e_final_001_authorized",
+      "id": "AUTO-BRIDGE-E2E-FINAL-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "branch": "codex/auto-bridge-e2e-final-001",
+      "base": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+      "oneLocalInvocation": true,
+      "paidApi": false,
+      "paidCredits": false,
+      "paidFallback": false,
+      "autoRecharge": false,
+      "autoRetry": false,
+      "autoMerge": false,
+      "remoteCodexExecution": false,
+      "previousLocksPreserved": true
     }
   ],
   "protectedBranches": [
