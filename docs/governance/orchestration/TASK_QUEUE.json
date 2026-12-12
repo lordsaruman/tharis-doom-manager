@@ -3083,6 +3083,17 @@
       "globalQueueStillDisabled": true,
       "noModelExecution": true,
       "activationConditional": true
+    },
+    {
+      "event": "automation_bridge_installer_published",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "branch": "governance/automation-service-v1",
+      "commit": "73a5ae2da244a8ecd8afb8d66f90cf8dc17ac89d",
+      "installationPending": true,
+      "queueEnabled": false,
+      "automaticTasks": "individual_approval_only",
+      "modelCalls": 0
     }
   ],
   "protectedBranches": [
@@ -3121,7 +3132,7 @@
     "version": "1",
     "status": "awaiting_windows_installation_and_verified_pilot",
     "sourceBranch": "governance/automation-service-v1",
-    "sourceCommit": "92a6088948ccb5e53bc18e1b4c7b76bcd7413b37",
+    "sourceCommit": "73a5ae2da244a8ecd8afb8d66f90cf8dc17ac89d",
     "entrypoint": "docs/governance/orchestration/automation/auto-service.mjs",
     "mode": "windows_user_session_watch_60_seconds",
     "autoActivateAfterPilot": true,
@@ -3134,6 +3145,17 @@
     ],
     "executionPolicy": "task-by-task approvals; no main, no auto-merge, no retry; preserve ERR-003",
     "installationVerified": false,
-    "globalRunningVerified": false
+    "globalRunningVerified": false,
+    "installer": "docs/governance/orchestration/automation/install-bridge.cmd",
+    "windowsStartupLauncher": "docs/governance/orchestration/automation/start-bridge.cmd",
+    "staticReview": {
+      "date": "2026-12-12",
+      "javascriptSyntax": "passed",
+      "casGuards": "inspected",
+      "mutexAndWatch": "inspected",
+      "installerFilesVerified": true,
+      "windowsRuntime": "not_validated",
+      "modelInvocations": "none"
+    }
   }
 }
