@@ -3897,6 +3897,47 @@
         "lockActive": false,
         "status": "review_complete_no_branch_lock_claimed"
       }
+    },
+    {
+      "id": "FORJA-M02-COMPOUND-CONDITIONS-001",
+      "state": "review",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "scope": [
+        "Validate condition comparison operands and compound alternatives in the existing ability builder without changing official rules, UX or Library GitHub"
+      ],
+      "criteria": [
+        "Detect missing condition operator, comparator operand, description/reference for active comparisons",
+        "Whitespace-only alternatives do not trigger missing-condition warnings; real alternatives still require a condition",
+        "Use approved N2 CI and preserve 17/132 and other agents"
+      ],
+      "evidence": {
+        "implementation": "8eea5d1e08d3094671b006ae3b7e228206b387a4",
+        "checkpoint": "67910070f9785b46ca542dcdd71e80cae0882461",
+        "ci": {
+          "run": 49022825097,
+          "conclusion": "success",
+          "jobs": {
+            "classify": "success",
+            "regression": "success",
+            "libraryIsolated": "success"
+          }
+        },
+        "level": "N2",
+        "formalCredit": 0,
+        "beta": {
+          "branch": "preview/ajustes-gerenciador",
+          "livePages": "unverified"
+        }
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "review"
+      }
     }
   ],
   "locks": [
@@ -6430,6 +6471,15 @@
       "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
       "commit": "01c4b4f00e226dd3608c7634fbcd997b9ab130d0",
       "ciRun": 49018070520,
+      "formalCredit": 0
+    },
+    {
+      "event": "forja_m02_compound_conditions_n2_passed",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-M02-COMPOUND-CONDITIONS-001",
+      "commit": "8eea5d1e08d3094671b006ae3b7e228206b387a4",
+      "ciRun": 49022825097,
       "formalCredit": 0
     }
   ],
