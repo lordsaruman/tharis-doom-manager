@@ -83,3 +83,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Forecast refinement
 User accepted PROTEGIDO, forecast and SOMBRA from 22bb461. 403299580ad999a6200632b6af6269a3ed8eaf22 adds forecast styling, swap confirmation with state revalidation, official SOMBRAS description. Targeted browser validation pending. Engine unchanged; prior evidence retained.
+
+### Forecast refinement — N2 validation and Beta publication (2026-12-12)
+Commit `403299580ad999a6200632b6af6269a3ed8eaf22` on `preview/arena-pve`: run `49017654682` completed `success` (attempt 1, 2026-12-12 19:42:29 UTC). `classify` success (job 150771486329), `browser / chromium` success (job 150771536257), `publish` success with `deploy-pages@v4` (job 150771698868), `engine` skipped by scoped workflow (job 150771537572); existing engine evidence reused, no engine modifications. Scope: crossed swords/combat forecast colors and attacker outcome; confirmation of allied swap; official SOMBRAS inspection. GitHub branch HEAD reread equals this commit. N2 technical and Beta publication gates satisfied; human visual homologation remains pending. INFILTRAR and touch forecast remain out of scope. No Codex, no repeated tests, main/Effekseer preserved. Task remains `review`; reservation not released.
