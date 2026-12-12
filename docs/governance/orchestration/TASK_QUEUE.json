@@ -2734,7 +2734,18 @@
         "package": "THARIS-ATUALIZAR-FINALIZADOR-SOMENTE-JANELA-SEGURA.cmd",
         "packageBehavior": "fail_closed_on_live_watcher_or_codex_claim_no_restart",
         "deploymentPreparationCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-DEPLOYMENT-PREPARATION.md",
-        "serviceInstalled": false
+        "serviceInstalled": false,
+        "latestWindowsMaintenance": {
+          "date": "2026-12-12",
+          "source": "user_screenshot",
+          "result": "BLOCKED_REAL_CODEX_PROCESS_ACTIVE",
+          "attention": "WATCHER_UNTOUCHED_NO_CHECKOUT_UPDATE",
+          "exitCode": 1,
+          "sourceHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+          "targetHead": "da288cbcc916eb630ad39ddf060ec3a02028e4f4",
+          "installationVerified": false,
+          "repeatForbidden": true
+        }
       }
     },
     {
@@ -5242,6 +5253,19 @@
       "workflow": 48996132368,
       "publication": "in_progress",
       "reservationPreserved": "PE-ARENA-DYNAMIC-STATS-001"
+    },
+    {
+      "event": "auto_bridge_finalization_final_windows_blocked_real_codex_process",
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "result": "BLOCKED_REAL_CODEX_PROCESS_ACTIVE",
+      "source": "user_capture",
+      "serviceRestarted": false,
+      "serviceUpdated": false,
+      "locksPreserved": true,
+      "retryRequested": false,
+      "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-MAINTENANCE-FINAL-REVISION.md"
     }
   ],
   "protectedBranches": [
