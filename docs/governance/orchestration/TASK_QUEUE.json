@@ -2106,6 +2106,29 @@
             48978472230
           ],
           "gallery": "Existing card grid and inspector render the persisted primary illustration; no new storage."
+        },
+        "latestFocusedFix": {
+          "implementation": "b9a4a3b73061187056fca50c7a968b03a4d1d21f",
+          "checkpoint": "7324d48354cf5217c8af406708717e49ec50fc17",
+          "level": "N2",
+          "behavior": "omit empty fieldImage on publish without artwork source so existing library Field image survives",
+          "ci": {
+            "id": 49013982221,
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": {
+              "classify": "success",
+              "regression": "success",
+              "libraryIsolated": "success"
+            }
+          },
+          "manualTestsReexecuted": 0,
+          "livePages": "not_independently_verified",
+          "limitations": [
+            "remote real library sync not confirmed",
+            "independent workflow review remains pending"
+          ],
+          "formalCredit": 0
         }
       }
     },
@@ -6212,6 +6235,16 @@
       "event": "visual_effects_beta_published",
       "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a",
       "run": 49013903700
+    },
+    {
+      "event": "forja_library_field_image_preservation_fix_n2_passed",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "implementation": "b9a4a3b73061187056fca50c7a968b03a4d1d21f",
+      "checkpoint": "7324d48354cf5217c8af406708717e49ec50fc17",
+      "ciRun": 49013982221,
+      "formalCredit": 0
     }
   ],
   "protectedBranches": [
