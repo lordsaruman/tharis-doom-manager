@@ -5,6 +5,7 @@
   "formalCompleted": 17,
   "totalSteps": 132,
   "phase00": "homologated",
+  "latestVisualChange": {"id":"FORJA-CARD-TRAITS-LAYOUT-001","implementation":"33c21533118209b7c61ed58aecc093a230cab217","scope":"visual de características na Forja","validation":"117 testes Node, 16 scripts inline e duas regressões em Chromium local aprovados","beta":"preview/ajustes-gerenciador"},
   "legacyStatus": "../balance/STATUS.json",
   "modules": [
     {
