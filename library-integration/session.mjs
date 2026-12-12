@@ -1,6 +1,7 @@
 import { githubAdapter } from './github.mjs';
 import { publishAtomic } from './atomic.mjs';
 import { publicForgeEnvelope } from './public-card.mjs';
+import { externalizeAssets, hydrateAssets } from './assets.mjs';
 
 let session;
 let connecting;
@@ -38,12 +39,14 @@ export async function connectSession(){
 export async function publishVerified(adapter,draft,card,{approved=false}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
  const envelope=publicForgeEnvelope(draft,card);
- if(new TextEncoder().encode(JSON.stringify(envelope,null,2)).length>900000){
-  throw Error('O pacote da carta excede 900 kB. Preserve o rascunho e reduza o tamanho da ilustração.');
+ const {stored,assets}=await externalizeAssets(envelope);
+ if(new TextEncoder().encode(JSON.stringify(stored,null,2)).length>900000){
+  throw Error('Os metadados da carta excedem 900 kB.');
  }
- const sha=await publishAtomic(adapter,envelope,{approved});
- const reopened=await adapter.readPublished(envelope.data.libraryCardId,sha);
- if(JSON.stringify(reopened)!==JSON.stringify(envelope))throw Error('A releitura da carta publicada divergiu.');
+ const sha=await publishAtomic(adapter,stored,{approved,assets});
+ const readback=await adapter.readPublished(envelope.data.libraryCardId,sha);
+ if(JSON.stringify(readback)!==JSON.stringify(stored))throw Error('A releitura da carta publicada divergiu.');
+ const reopened=await hydrateAssets(readback,path=>adapter.readAsset(path,sha));
  return {sha,card:{...reopened.libraryCard,forgeData:reopened.data,approvalStatus:'approved'}};
 }
 

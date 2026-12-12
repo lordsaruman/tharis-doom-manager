@@ -9,3 +9,11 @@ Evidências anteriores reutilizadas: 49022909065 (leitura) e 49023172297 (adapta
 Inventário atual somente leitura: 47 aprovadas, 47 IDs estáveis, 33 referências locais válidas, 14 sem arte e zero publicadas. Fingerprint de entrada 311e9414ef5f3f12b5b7b0d9d83d5c8b4e030f13181e91c208d96b6b081f3c4d. A migração deve recuperar as 14 fontes, usar as artes originais e as molduras aprovadas do Gerenciador, validar render e fidelidade em resolução final e enviar cartas e catálogo em uma única atualização condicional. Conferir ID, estatísticas, ilustração, moldura, modos e exclusão de dados de equipe por carta. Preservar SQLite e fontes até conferência do lote completo.
 
 A Arena permanece reservada por PE-ARENA-DYNAMIC-STATS-001. Beta depende do catálogo aprovado e da integração Arena, com validação N3 do conjunto. Nenhuma carta real foi publicada nesta etapa.
+
+## Arquivos grandes e Carta Pronta
+
+O Manager grava arte principal, Campo e fonte opcional em blobs binários endereçados por SHA-256. O cartão mantém referências pequenas. O catálogo, envelope e referências aos blobs entram no mesmo commit, com verificação do HEAD e publicação sem force push. A leitura pelo commit exato valida os bytes antes de reabrir. Envelopes legados com imagens incorporadas continuam válidos. O teto local é 16 MiB por imagem.
+
+O caminho de edição restaura o modo Carta Pronta a partir do registro. O salvamento mantém a imagem pronta e o Campo já existente. Uma nova composição de Campo exige fonte própria quando o modo é Carta Pronta.
+
+Validação focalizada: 43/43 imagens do lote privado idênticas, incluindo os 27 envelopes acima do limite anterior. Cinco edições e salvamentos de cartas prontas preservaram modo, ID e imagem. A fixture do adaptador testa o blob binário acima de 1 MB, leitura pública e autenticada pela revisão exata e rejeição após adulteração dos bytes. GitHub foi simulado nos testes, sem publicação de cartas. Quatro fontes ausentes seguem adiadas.

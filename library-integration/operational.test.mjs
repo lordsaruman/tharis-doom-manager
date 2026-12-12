@@ -25,11 +25,12 @@ test('editor access checks the authenticated GitHub account and repository push 
 });
 
 test('publication excludes private draft data, requires approval and confirms reopened modes',async()=>{
- let written;
+ let written, assets;
  const adapter={
   snapshot:async()=>({head:sha,catalog:{format:'tharis-library-catalog',version:1,cards:[]}}),
-  commit:async({files})=>{written=JSON.parse(files[0].content);return sha},
-  readPublished:async(cardId,revision)=>{assert.equal(cardId,id);assert.equal(revision,sha);return written}
+  commit:async({files})=>{written=JSON.parse(files[0].content);assets=new Map(files.filter(x=>x.base64).map(x=>[x.path,x.base64]));return sha},
+  readPublished:async(cardId,revision)=>{assert.equal(cardId,id);assert.equal(revision,sha);return written},
+  readAsset:async(path)=>Buffer.from(assets.get(path),'base64')
  };
  await assert.rejects(publishVerified(adapter,draft,card),/aprovação/);
  assert.equal(written,undefined);

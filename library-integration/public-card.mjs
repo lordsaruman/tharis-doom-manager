@@ -1,6 +1,6 @@
 const common = [
  'name','type','faction','rarity','alignment','trait','traitLayout','cost','life','power','defense',
- 'effect','flavor','creationMode','image','fieldImage','imageZoom','imageX','imageY','imageRotation',
+ 'effect','flavor','creationMode','creatureFrame','image','fieldImage','imageZoom','imageX','imageY','imageRotation',
  'imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation','imageSharpness',
  'nameOffsetY','nameFontScale','nameBold',
  'nameItalic','nameUnderline','flavorDividerOffsetY','magicGradientOffsetY','magicTextGradient',

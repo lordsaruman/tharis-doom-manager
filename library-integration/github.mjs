@@ -1,3 +1,5 @@
+import { isLibraryAssetPath } from './assets.mjs';
+
 export function githubAdapter(token,fetcher=fetch){
  if(typeof token!=='string'||!token.trim())throw Error('Authentication required');
  const root='https://api.github.com/repos/lordsaruman/tharis-doom-library';
@@ -22,10 +24,28 @@ export function githubAdapter(token,fetcher=fetch){
  const entry=await api('/contents/cartas/'+id+'.tharis.json?ref='+sha);
  return JSON.parse(contents(entry));
  },
+ async readAsset(path,sha){
+ if(!isLibraryAssetPath(path)||!/^[a-f0-9]{40}$/.test(sha))throw Error('Referência de imagem inválida.');
+ const response=await fetcher(root+'/contents/'+path+'?ref='+sha,{redirect:'error',cache:'no-store',
+  headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json'}});
+ if(!response.ok)throw Error('GitHub HTTP '+response.status);
+ return response.arrayBuffer();
+ },
  async commit({expectedHead,files}){
  if(await head()!==expectedHead)throw Error('Concurrent update');
  const parent=await api('/git/commits/'+expectedHead);
- const tree=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:files.map(f=>({path:f.path,mode:'100644',type:'blob',content:f.content}))});
+ const entries=[];
+ for(const f of files){
+  const entry={path:f.path,mode:'100644',type:'blob'};
+  if(f.base64!==undefined){
+   if(!isLibraryAssetPath(f.path))throw Error('Referência de imagem inválida.');
+   const blob=await api('/git/blobs','POST',{encoding:'base64',content:f.base64});
+   if(!/^[a-f0-9]{40}$/.test(blob.sha))throw Error('Blob inválido.');
+   entry.sha=blob.sha;
+  }else entry.content=f.content;
+  entries.push(entry);
+ }
+ const tree=await api('/git/trees','POST',{base_tree:parent.tree.sha,tree:entries});
  const c=await api('/git/commits','POST',{message:'Publish approved library card',tree:tree.sha,parents:[expectedHead]});
  if(await head()!==expectedHead)throw Error('Concurrent update');
  await api('/git/refs/heads/'+branch,'PATCH',{sha:c.sha,force:false});
