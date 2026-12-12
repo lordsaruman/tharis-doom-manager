@@ -2061,11 +2061,11 @@
     },
     {
       "id": "AUTO-BRIDGE-PATCH-ENUM-001",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-patch-enum-001",
-      "base": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72",
+      "base": "353ad1410bf943066dd791e969f1958f849b515d",
       "dependencies": [],
       "scope": [
         "Correct the reproduced Git status porcelain untracked file path enumeration defect in the isolated bridge source",
@@ -2079,21 +2079,21 @@
         "Do not claim or invoke model without a new task-specific authorization"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false,
-      "modelInvocationAuthorized": false,
+      "automationApproved": true,
+      "modelInvocationAuthorized": true,
       "specification": "docs/governance/orchestration/automation/AUTO-BRIDGE-PATCH-ENUM-001-SPEC.md",
       "allowedPaths": [
         "docs/governance/orchestration/automation/auto-service.mjs",
         "docs/governance/orchestration/automation/auto-service-paths.test.mjs"
       ],
       "reservation": {
-        "status": "unclaimed",
+        "status": "pending_claim",
         "lockActive": false,
         "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-patch-enum-001",
         "mode": "exclusive"
       },
       "executionGuards": {
-        "singleInvocationAuthorized": false,
+        "singleInvocationAuthorized": true,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
@@ -2103,27 +2103,34 @@
         "allowOtherPaths": false
       },
       "authorization": {
-        "maxInvocations": 0,
-        "status": "awaiting_explicit_user_approval",
+        "maxInvocations": 1,
+        "status": "approved_single_local_invocation_only",
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
         "autoRecharge": false,
         "autoRetry": false,
-        "autoMerge": false
+        "autoMerge": false,
+        "date": "2026-12-12",
+        "source": "Explicit user authorization in this conversation for AUTO-BRIDGE-PATCH-ENUM-001",
+        "validOnlyForBase": "353ad1410bf943066dd791e969f1958f849b515d"
       },
       "automationJob": {
         "type": "isolated_patch",
-        "enabled": false,
-        "prompt": "Fix getChangedFiles untracked paths in docs/governance/orchestration/automation/auto-service.mjs using git status --porcelain -z --untracked-files=all; maintain strict allowlist and fail-closed checks. Add a focused Node built-in test file docs/governance/orchestration/automation/auto-service-paths.test.mjs with deterministic nested new-file and invalid-change tests. Do not change any other files, invoke Codex from tests or start watchers.",
+        "enabled": true,
+        "prompt": "Implement only the Git untracked file path validator fix in docs/governance/orchestration/automation/auto-service.mjs using git status --porcelain -z --untracked-files=all, preserving fail-closed exact allowlist and no symlink, rename or directory bypass. REPLACE the existing tracked placeholder file docs/governance/orchestration/automation/auto-service-paths.test.mjs with real deterministic Node built-in tests for deeply nested untracked files, multiple files with restricted allowlist, modified files, forbidden/renamed/symlink paths, empty state and spaces; do not add any other file. Do not start watcher, invoke Codex from tests, commit, push, merge or use network. Run local offline tests when possible.",
         "expectedMarker": "--untracked-files=all"
       },
       "preparation": {
-        "status": "draft_no_model_execution",
+        "status": "ready_for_local_service_pickup",
         "date": "2026-12-12",
         "diagnosis": "Git temporary repo reproduced collapsed untracked directory behavior",
         "priorBlockedTask": "AUTO-SERVICE-VALIDATION-002",
-        "priorTaskLockUntouched": true
+        "priorTaskLockUntouched": true,
+        "codexInvocation": "authorized_not_observed",
+        "authorizationDate": "2026-12-12",
+        "pretrackedTestStubCommit": "353ad1410bf943066dd791e969f1958f849b515d",
+        "pretrackedStubPurpose": "avoid known installed validator untracked directory collapse"
       }
     }
   ],
@@ -3718,6 +3725,24 @@
       "status": "technical_pass",
       "humanVisualAcceptance": "pending",
       "run": 48966740466
+    },
+    {
+      "event": "auto_bridge_patch_enum_001_authorized",
+      "id": "AUTO-BRIDGE-PATCH-ENUM-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "branch": "codex/auto-bridge-patch-enum-001",
+      "base": "353ad1410bf943066dd791e969f1958f849b515d",
+      "oneLocalCodexInvocation": true,
+      "paidApi": false,
+      "paidCredits": false,
+      "paidFallback": false,
+      "autoRecharge": false,
+      "autoRetry": false,
+      "autoMerge": false,
+      "previousBlockedTaskPreserved": true,
+      "stubPretracked": true,
+      "remoteCodexExecution": false
     }
   ],
   "protectedBranches": [
