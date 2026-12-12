@@ -30,3 +30,6 @@ Manter um workflow coordenador por branch de entrega. Chamar suítes reutilizáv
 - ChatGPT conferiu refs, diff, logs e fila; atualizou `preview/arena-pve` por CAS (expected HEAD `62d83c1`), confirmou HEAD `463400d` por releitura.
 - Publicação iniciada automaticamente pelo workflow `48996132368`, ainda sem conclusão na última consulta. O coordenador existente possui classificação limitada a SHA, portanto executou CI adicional no push; não declarar deploy até Pages sucesso.
 - Reserva administrativa `PE-ARENA-DYNAMIC-STATS-001` preservada com owner original e HEAD reconciliado; não remover locks de terceiros, não alterar main ou Effekseer. Homologação visual humana ainda pendente.
+
+## Indicadores Arena — conclusão técnica
+Run 48996132368: motor aprovado, Chromium 42/43, Pages não executado. Correção 84223c8 do seletor de brilho; integração ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330. Run 48996766620: classificação V4 aprovada, Chromium 4/4, motor omitido com evidência anterior, Pages aprovado (job 150704018032, pages_build_version igual ao SHA integrado). Tarefa tecnicamente concluída, review humano visual pendente. Reservas preservadas.

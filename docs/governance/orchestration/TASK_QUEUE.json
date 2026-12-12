@@ -3049,7 +3049,7 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Correção do seletor de teste e classificação V4 restrita integradas; publicação pendente.",
+      "statusNote": "Finalização técnica concluída; homologação visual humana pendente.",
       "executionBranch": "codex/arena-indicators-layout",
       "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
       "evidence": {
@@ -3063,8 +3063,12 @@
           "reservations": [
             "PE-ARENA-DYNAMIC-STATS-001"
           ],
-          "status": "pending",
-          "observedHead": "62d83c1f1af010f8121e7770fe2d4af2bb48718e"
+          "status": "success",
+          "observedHead": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+          "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
+          "run": 48996766620,
+          "job": 150704018032,
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
         },
         "coverage": [
           "mão, campo, câmera, ataque e dano, troca, inspeção por teclado, mouse e toque"
@@ -3082,9 +3086,9 @@
           "n2Passed": 9,
           "n2Run": 48995781776,
           "pagesRun": 48996132368,
-          "pagesStatus": "in_progress",
+          "pagesStatus": "failure",
           "testScope": "specific N2 browser passed; push coordinator has launched separate engine/browser CI due pre-existing SHA-specific classifier",
-          "reviewStatus": "pending Pages completion"
+          "reviewStatus": "superseded by successful correction"
         },
         "correction": {
           "failedRun": 48996132368,
@@ -3095,8 +3099,10 @@
           "testFix": "84223c81b939487dc91300c9b055c304408d5748",
           "integration": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
           "run": 48996766620,
-          "status": "in_progress"
-        }
+          "status": "success",
+          "targetedPassed": 4
+        },
+        "technicalStatus": "complete"
       }
     }
   ],
@@ -5283,6 +5289,14 @@
       "event": "targeted_glow_fix_integrated",
       "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
       "run": 48996766620
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "event": "technical_complete_beta_published",
+      "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
+      "run": 48996766620,
+      "targetedPassed": 4,
+      "visualApproval": "pending"
     }
   ],
   "protectedBranches": [
