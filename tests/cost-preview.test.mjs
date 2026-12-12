@@ -17,7 +17,7 @@ test('preview DOM refresh does not mutate draft or create inputs',()=>{
   globalThis.document={createElement(tag){return {tagName:tag,children:[],textContent:'',attributes:{},append(...children){this.children.push(...children)},setAttribute(k,v){this.attributes[k]=v}}}};
   const host={children:[],append(x){this.children.push(x)}};const preview=mountCostPreview(host);const input={card,components:{PC:2,PH:3},manualCost:7};const before=JSON.stringify(input);preview.refresh(input);
   assert.equal(JSON.stringify(input),before);assert.equal(host.children.length,1);assert.equal(host.children[0].attributes['data-cost-preview'],'');
-  assert.match(host.children[0].children[2].textContent,/Custo sugerido experimental: indisponível/);
+  assert.match(host.children[0].children.find(x=>Object.hasOwn(x.attributes,'data-cost-preview-result')).textContent,/Custo sugerido experimental: indisponível/);
   assert.ok(host.children[0].children.every(x=>x.tagName!=='input'));
  }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old}
 });
