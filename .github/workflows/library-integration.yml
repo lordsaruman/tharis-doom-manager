@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node library-integration/read.test.mjs
+      - run: node library-integration/read.test.mjs && node library-integration/github.test.mjs

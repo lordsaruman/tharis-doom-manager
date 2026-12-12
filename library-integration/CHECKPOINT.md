@@ -1,2 +1,2 @@
 # LIBRARY-GITHUB-001
-Independent public catalog startup on GitHub Pages; local SQLite startup unchanged. Read fixture CI added. Existing role-dependent modules and actual authenticated write/browser validation remain pending. No Beta promotion.
+Read fixture CI 49022909065 passed. Authenticated adapter fixture tests added (no real credential): missing token, approval, atomic tree, non-force update, stale head. Actual browser role access and real authenticated publication remain unverified. No migration or Beta promotion.
