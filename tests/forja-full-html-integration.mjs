@@ -81,7 +81,7 @@ try{
  assert.equal(await layout.locator('[data-trait-setting="align"]').inputValue(),'center');
  await visual.fill('Rascunho com visual próprio');
  await steps.nth(4).click();
- const panel=forge.locator('[data-experimental-panel]');
+ const panel=forge.locator('[data-experimental-panel]');await forge.locator('.td-forge-advanced').evaluate(e=>e.open=true);
  await panel.waitFor({state:'visible'});
  assert.equal(await panel.count(),1);
  assert.equal(JSON.parse(await panel.locator('[data-uncertainty-review] pre').innerText()).rejectedStoredScenarios,1,'initial persisted rejection');
@@ -228,8 +228,8 @@ try{
  localStorage.setItem('tdForgeDraft',JSON.stringify({'Nome da Carta':'Automática CI','Tipo de Carta':'Criatura','Ataque':4,'Defesa':3,'Vida':3,'Custo previsto':4,'Características':'ATIRADOR',abilityBuilderDraftV1:state,experimentalPowerV1:{autoPC:true,phMode:'structured',PS:1,residualNumericV1:{confirmPE:true,confirmPL:true,pe:{imediato:5,inicial:2,sinergia:0,flexibilidade:0,exploracao:0},pl:{condicao_moderada:0,condicao_dificil:0,posicionamento:0,nao_ataca:0,descarte:2,sacrificio:0,autodestruicao:0,dependencia:0}}}}));
  });
  await synthetic.goto(origin+'/#tdForge',{waitUntil:'load'});
- const sf=synthetic.locator('#tdForge');await sf.locator('.steps button').nth(4).click();
- const sp=sf.locator('[data-experimental-panel]');
+ const sf=synthetic.locator('#tdForge');await sf.locator('.steps button').nth(4).click(); await page.locator('.td-forge-advanced').evaluate(e=>e.open=true).catch(()=>{});
+ const sp=sf.locator('[data-experimental-panel]');await sf.locator('.td-forge-advanced').evaluate(e=>e.open=true);
  const field=name=>sp.locator('label').filter({hasText:name}).locator('input');
  await field('PH composto: confirmo').check();
  for(const id of ['primary','1']){await field('PH '+id+' — Grupo').fill('a');await field('PH '+id+' — Modo').fill('cumulative');await field('PH '+id+' — Probabilidade').fill(id==='primary'?'1':'0.5');}
@@ -238,7 +238,7 @@ try{
  const preview=sp.locator('[data-cost-preview-result]');assert.match(await preview.innerText(),/Eficiência PT\/custo:/);assert.match(await preview.innerText(),/Sensibilidade/);assert.match(await preview.innerText(),/Reduzir PT/);
  const sm=sp.locator('[data-calculation-memory]');await sm.locator('textarea').fill('auto CI');await sm.getByRole('button',{name:'Salvar memória',exact:true}).click();await sm.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await sm.locator('pre').innerText()).consistent,true);
  await synthetic.on('dialog',d=>d.accept());await sf.locator('[data-save]').click();await synthetic.waitForFunction(()=>/Cópia local salva|Rascunho salvo/.test(document.querySelector('#tdForge [role=status]')?.textContent??''));
- await synthetic.reload({waitUntil:'load'});await sf.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();await sf.locator('.td-draft-row').filter({hasText:'Automática CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();await sf.locator('.steps button').nth(4).click();assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.match(await sp.locator('pre').first().textContent(),/Custo previsto: 4/);
+ await synthetic.reload({waitUntil:'load'});await sf.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();await sf.locator('.td-draft-row').filter({hasText:'Automática CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();await sf.locator('.steps button').nth(4).click(); await page.locator('.td-forge-advanced').evaluate(e=>e.open=true).catch(()=>{});assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.match(await sp.locator('pre').first().textContent(),/Custo previsto: 4/);
  await synthetic.close();
  }
  await page.close();
