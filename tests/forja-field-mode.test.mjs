@@ -47,7 +47,7 @@ test('publication updates one library ID and retains both modes across reopening
  slice('publish.onclick=async()=>', 'const modes=q('), context);
  context.window.tdPersistLibraryCard = async card => {
   assert.equal(drafts.get('draft-1').data.libraryCardId, card.id);
-  library.set(card.id, { ...card, imagePath: 'stored/complete.png' });
+  library.set(card.id, { ...library.get(card.id), ...card, imagePath: 'stored/complete.png' });
  };
  await context.publish.onclick();
  let card = library.get('one-card');
@@ -61,6 +61,13 @@ test('publication updates one library ID and retains both modes across reopening
  card = library.get('one-card');
  assert.equal(card.fieldImage, 'alternate60');
  assert.equal(card.image, 'complete');
+ // Reopen without a new field source: preserve the prior field image instead of blanking it.
+ context.data.fieldSource = '';
+ context.data.image = '';
+ await context.publish.onclick();
+ card = library.get('one-card');
+ assert.equal(card.fieldImage, 'alternate60');
+ assert.equal(card.id, 'one-card');
  assert.equal(library.size, 1);
 });
 
