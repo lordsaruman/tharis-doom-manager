@@ -2720,6 +2720,21 @@
         "humanConfirmedStopped": true,
         "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20",
         "date": "2026-12-12"
+      },
+      "progress": {
+        "implementationCommit": "ab1268225d9a887d18c949973bcdebd5fdda6c20",
+        "fixCommit": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
+        "rootCause": "Legacy depth CSS overrides panoramic background; five Chromium failures share old background URL.",
+        "previousBrowser": {
+          "passed": 36,
+          "failed": 5
+        },
+        "runs": {
+          "browser": 48978215951,
+          "engine": 48978215961,
+          "pages": 48978215965
+        },
+        "status": "ci_pending"
       }
     }
   ],
@@ -2762,7 +2777,7 @@
       "id": "PE-ARENA-EXPANSION-002",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
-      "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20",
+      "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-expansion-002"
     },
@@ -4756,6 +4771,14 @@
       "date": "2026-12-12",
       "humanConfirmedStopped": true,
       "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20"
+    },
+    {
+      "event": "implementation_checkpoint",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2",
+      "status": "ci_pending"
     }
   ],
   "protectedBranches": [
