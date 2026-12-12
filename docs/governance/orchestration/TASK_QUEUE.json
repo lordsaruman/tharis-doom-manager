@@ -3294,15 +3294,16 @@
           {
             "id": 49017654682,
             "name": "Player Experience Pages",
-            "status": "queued",
-            "conclusion": null,
+            "status": "completed",
+            "conclusion": "success",
             "run_number": 49,
             "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49017654682/jobs",
             "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49017654682/logs",
-            "workflow_id": 449194743
+            "workflow_id": 449194743,
+            "completed_at": "2026-12-12T19:42:29Z"
           }
         ],
-        "status": "ci_pending",
+        "status": "n2_success_beta_published_visual_review_pending",
         "scope": [
           "forecast CSS and attacker outcome",
           "allied swap confirmation",
@@ -3311,7 +3312,22 @@
         "limitations": [
           "Visual acceptance pending",
           "INFILTRAR and touch forecast remain pending"
-        ]
+        ],
+        "validation": {
+          "level": "N2",
+          "run": 49017654682,
+          "commit": "403299580ad999a6200632b6af6269a3ed8eaf22",
+          "classify": "success",
+          "browser": "success",
+          "publish": "success",
+          "engine": "skipped_scoped_no_engine_change",
+          "browserJob": 150771536257,
+          "publishJob": 150771698868,
+          "pagesDeployStep": "success",
+          "beta": "published",
+          "humanVisualAcceptance": "pending",
+          "noRepeatTests": true
+        }
       }
     },
     {
