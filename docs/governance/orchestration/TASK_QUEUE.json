@@ -2809,7 +2809,26 @@
       ],
       "criteria": [
         "Regressões pertinentes, publicação Beta, homologação visual"
-      ]
+      ],
+      "progress": {
+        "implementationCommit": "b0c41f145a2a2ae6c052857139a058edd1a62aa4",
+        "status": "ci_pending",
+        "scope": "Esferas CSS provisórias, snapshot de mão própria e campo; sem alterações de regras",
+        "runs": [
+          {
+            "id": 48983439425,
+            "name": "Player Experience Pages"
+          },
+          {
+            "id": 48983439438,
+            "name": "Arena browser regression"
+          },
+          {
+            "id": 48983439480,
+            "name": "Arena PvE tests"
+          }
+        ]
+      }
     }
   ],
   "locks": [
@@ -2860,7 +2879,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511"
+      "head": "b0c41f145a2a2ae6c052857139a058edd1a62aa4"
     }
   ],
   "audit": [
