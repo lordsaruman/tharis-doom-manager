@@ -1698,7 +1698,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "reviewer": "chatgpt",
       "scope": [
@@ -1715,7 +1715,33 @@
         "Não declarar homologação visual por CI; registrar capturas desktop e móvel, evidências e liberar reserva."
       ],
       "dependencies": [],
-      "notes": "Solicitação explícita de Thiago. PORTAL-001 e PLAQUE-002 permanecem review; não inferir homologação. Workflows 48961786161, 48961786176, 48961786230 concluídos success. Preparação artística especificada; novos recursos ainda não produzidos. Codex deve adquirir reserva antes de editar."
+      "notes": "Solicitação explícita de Thiago. PORTAL-001 e PLAQUE-002 permanecem review; não inferir homologação. Workflows 48961786161, 48961786176, 48961786230 concluídos success. Preparação artística especificada; novos recursos ainda não produzidos. Codex deve adquirir reserva antes de editar.",
+      "evidence": {
+        "commit": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+        "implementationCommit": "b1e66086513b9d4d8b13ace855ef47a81834f50d",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "engine": {
+          "job": 150601414834,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150601414592,
+          "passed": 36,
+          "baseline": 35
+        },
+        "beta": {
+          "run": 48964608370,
+          "job": 150602310651,
+          "commit": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+          "conclusion": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+        },
+        "screenshots": {
+          "arena": 16612134340,
+          "portal": 16613335163
+        },
+        "notes": "Recorte por camadas CSS com haste fixa, PNGs originais mantidos. Moeda SVG nova; variantes reaproveitam o verso e a pilha com filtros. Áudio Web Audio vinculado ao evento turn.started, opção persistida, sem declaração de homologação visual."
+      }
     }
   ],
   "locks": [
@@ -1724,14 +1750,6 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
-    },
-    {
-      "id": "PE-ARENA-B06-3-003",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
-      "agent": "codex",
-      "owner": "codex/b06-3"
     }
   ],
   "audit": [
@@ -3105,6 +3123,15 @@
       "installationVerified": false,
       "taskState": "ready",
       "locksPreserved": true
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-B06-3-003",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+      "publicationRun": 48964608370,
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
