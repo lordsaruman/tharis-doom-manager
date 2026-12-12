@@ -2317,6 +2317,71 @@
         "installationUpdated": false,
         "newPilotAuthorized": false
       }
+    },
+    {
+      "id": "AUTO-BRIDGE-E2E-FINAL-001",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-e2e-final-001",
+      "base": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+      "dependencies": [],
+      "scope": [
+        "Single post-hotfix end-to-end validation of the generic local GitHub-to-Codex-to-GitHub bridge, without manual Codex dispatch",
+        "Create exactly one nonfunctional Markdown file in isolated branch after separate explicit authorization",
+        "No changes to main or other modules, task locks, service runtime, billing or production"
+      ],
+      "criteria": [
+        "One GitHub claim, one local Codex invocation max after explicit task-specific approval",
+        "Exactly one generated allowed Markdown with marker AUTO_BRIDGE_E2E_FINAL_001_OK",
+        "Verified HEAD diff, successful commit, state review and released new lock",
+        "No retry, auto merge, paid API/credits/fallback/recharge or changes to reserved tasks"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "specification": "docs/governance/orchestration/AUTO-BRIDGE-E2E-FINAL-001-SPEC.md",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/AUTO-BRIDGE-E2E-FINAL-001-RESULT.md"
+      ],
+      "reservation": {
+        "status": "unclaimed",
+        "lockActive": false,
+        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-e2e-final-001",
+        "mode": "exclusive"
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      },
+      "authorization": {
+        "maxInvocations": 0,
+        "status": "awaiting_explicit_user_approval",
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "autoRetry": false,
+        "autoMerge": false
+      },
+      "automationJob": {
+        "type": "isolated_patch",
+        "enabled": false,
+        "prompt": "Create only docs/governance/orchestration/automation/AUTO-BRIDGE-E2E-FINAL-001-RESULT.md. Content must include # AUTO-BRIDGE-E2E-FINAL-001, ## Objetivo, ## Evidência, and literal AUTO_BRIDGE_E2E_FINAL_001_OK. Do not modify any other file. Do not use network, git push, commit or other processes.",
+        "expectedMarker": "AUTO_BRIDGE_E2E_FINAL_001_OK"
+      },
+      "preparation": {
+        "date": "2026-12-12",
+        "status": "draft_no_execution",
+        "windowsV2": "process_confirmed_pid_20992_source_2ca7d94",
+        "previousBlockedTasksPreserved": true
+      }
     }
   ],
   "locks": [
@@ -4065,6 +4130,17 @@
       "status": "technical_pass",
       "humanVisualAcceptance": "pending",
       "run": 48970748262
+    },
+    {
+      "event": "auto_bridge_e2e_final_001_prepared",
+      "id": "AUTO-BRIDGE-E2E-FINAL-001",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "branch": "codex/auto-bridge-e2e-final-001",
+      "base": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a",
+      "modelInvocationsAuthorized": 0,
+      "locksPreserved": true,
+      "readOnlyWindowsProof": "diagnostic_V2_PID_20992"
     }
   ],
   "protectedBranches": [
