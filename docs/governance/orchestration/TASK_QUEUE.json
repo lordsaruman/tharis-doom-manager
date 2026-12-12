@@ -3517,7 +3517,7 @@
     },
     {
       "id": "FORJA-COST-PREVIEW-05-1-001",
-      "state": "ready",
+      "state": "review",
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -3538,14 +3538,38 @@
       ],
       "evidence": {
         "planning": "docs/forja-mestre/modules/M03-poder/M03-CONSOLIDATED-2026-12-12.md",
-        "currentState": "ready_not_claimed",
-        "implementation": "pending",
-        "ci": "not_run",
-        "beta": "not_published"
+        "currentState": "implemented_n2_passed_live_pages_unverified",
+        "implementation": "8f180a41160fa54dfbe53a380f3b60648eb388f6",
+        "ci": {
+          "id": 49011231697,
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": {
+            "classify": "success",
+            "regression": "success",
+            "libraryIsolated": "success"
+          }
+        },
+        "beta": {
+          "branch": "preview/ajustes-gerenciador",
+          "commit": "8f180a41160fa54dfbe53a380f3b60648eb388f6",
+          "state": "commit_pushed_and_CI_passed_live_Pages_not_independently_verified",
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/"
+        },
+        "checkpoint": "2ac309f78520fb70eaeadbf3b7b99246bbedbc38",
+        "tests": {
+          "newSpecific": "tests/cost-preview.test.mjs (3)",
+          "existingCore": "tests/cost-integration.test.mjs",
+          "browser": "existing Chromium integration in workflow",
+          "additionalManualReruns": 0
+        },
+        "humanVisualAcceptance": "pending",
+        "formalCredit": 0
       },
       "reservation": {
         "lockActive": false,
-        "status": "not_claimed"
+        "status": "no_concurrent_branch_lock_observed",
+        "owner": "chatgpt/forja-cost-preview-05-1-001"
       }
     }
   ],
@@ -5987,6 +6011,17 @@
       "event": "impact_feedback_beta_published",
       "commit": "b25deac1d1b86d0ae95b3079155e64f57746a50b",
       "run": 49010561026
+    },
+    {
+      "event": "forja_cost_preview_05_1_n2_passed_checkpointed",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "id": "FORJA-COST-PREVIEW-05-1-001",
+      "commit": "8f180a41160fa54dfbe53a380f3b60648eb388f6",
+      "ciRun": 49011231697,
+      "conclusion": "success",
+      "beta": "live_pages_unverified",
+      "formalCredit": 0
     }
   ],
   "protectedBranches": [
