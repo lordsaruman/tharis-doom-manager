@@ -2792,6 +2792,24 @@
         "date": "2026-12-12",
         "scope": "expansão panorâmica da Arena"
       }
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "reviewer": "human",
+      "dependencies": [
+        "PE-ARENA-EXPANSION-002"
+      ],
+      "scope": [
+        "Esferas de atributos e valores reais, sem alterar regras ou panorama"
+      ],
+      "criteria": [
+        "Regressões pertinentes, publicação Beta, homologação visual"
+      ]
     }
   ],
   "locks": [
@@ -2835,6 +2853,14 @@
       "branch": "preview/ajustes-gerenciador",
       "owner": "chatgpt/forja-library-save-001",
       "agent": "chatgpt"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "agent": "chatgpt",
+      "owner": "chatgpt/arena-dynamic-stats-001",
+      "head": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511"
     }
   ],
   "audit": [
@@ -4880,6 +4906,13 @@
       "actor": "Thiago",
       "date": "2026-12-12",
       "head": "95f3137bb6bd68d84aeab26b080eb496242b72b2"
+    },
+    {
+      "event": "claimed",
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "head": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511"
     }
   ],
   "protectedBranches": [
