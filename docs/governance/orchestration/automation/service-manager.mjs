@@ -18,9 +18,11 @@ function getQueue(){
   return JSON.parse(Buffer.from(v.content,'base64').toString('utf8'));
 }
 function hasActivePilot(q){
-  const t=q.tasks.find(x=>x.id==='AUTO-DEV-PILOT-001');
-  return t?.state==='claimed'||q.locks.some(x=>x.id==='AUTO-DEV-PILOT-001'||
-    (x.repo===repo && x.branch==='governance/auto-dev-pilot-001-docs'));
+  // Never restart if ANY Codex task is claimed by a bridge or an uncertain task is locked.
+  return q.tasks.some(t=>t.agent==='codex' && t.state==='claimed') ||
+    q.locks.some(x=>x.id==='AUTO-DEV-PILOT-001' ||
+      (x.repo===repo && x.branch==='governance/auto-dev-pilot-001-docs') ||
+      x.owner==='local-bridge');
 }
 function verifyPid(pid){
   if(!Number.isSafeInteger(pid)||pid<1) return false;
