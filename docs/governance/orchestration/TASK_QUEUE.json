@@ -3071,6 +3071,18 @@
       "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
       "agent": "codex",
       "owner": "codex/b06-3"
+    },
+    {
+      "event": "automation_bridge_prepared_for_single_install",
+      "id": "AUTO-DEV-PILOT-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "branch": "governance/automation-service-v1",
+      "sourceCommit": "92a6088948ccb5e53bc18e1b4c7b76bcd7413b37",
+      "mode": "queue_watcher_after_login",
+      "globalQueueStillDisabled": true,
+      "noModelExecution": true,
+      "activationConditional": true
     }
   ],
   "protectedBranches": [
@@ -3104,5 +3116,24 @@
       ],
       "humanApprovalRequired": false
     }
-  ]
+  ],
+  "automationService": {
+    "version": "1",
+    "status": "awaiting_windows_installation_and_verified_pilot",
+    "sourceBranch": "governance/automation-service-v1",
+    "sourceCommit": "92a6088948ccb5e53bc18e1b4c7b76bcd7413b37",
+    "entrypoint": "docs/governance/orchestration/automation/auto-service.mjs",
+    "mode": "windows_user_session_watch_60_seconds",
+    "autoActivateAfterPilot": true,
+    "bootstrapTask": "AUTO-DEV-PILOT-001",
+    "approvedBy": "user request 2026-12-12 to eliminate manual transport between ChatGPT GitHub and Codex",
+    "activationRequires": [
+      "AUTO-DEV-PILOT-001 state review with exitCode 0, verifiedOutput true and remote commit equal to GitHub branch head",
+      "No exclusive lock for pilot repo/branch",
+      "No paid API/credits/recharge/fallback; only individually approved tasks may be selected"
+    ],
+    "executionPolicy": "task-by-task approvals; no main, no auto-merge, no retry; preserve ERR-003",
+    "installationVerified": false,
+    "globalRunningVerified": false
+  }
 }
