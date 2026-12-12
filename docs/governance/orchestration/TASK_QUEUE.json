@@ -2178,7 +2178,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "f500461789955ed2bb7630404405c74d50bddce2",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [],
@@ -2236,6 +2236,14 @@
       "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "agent": "codex",
       "head": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
+    },
+    {
+      "id": "PE-ARENA-EXPANSION-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "f500461789955ed2bb7630404405c74d50bddce2",
+      "agent": "codex",
+      "owner": "codex/arena-expansion"
     }
   ],
   "audit": [
@@ -3901,6 +3909,15 @@
       "agent": "codex",
       "owner": "codex/AUTO-SERVICE-PATCH-DIAGNOSTICS-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "2ca7d9410d3d6ae51730c0bfe6e4d15952ee364a"
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-EXPANSION-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "f500461789955ed2bb7630404405c74d50bddce2",
+      "agent": "codex",
+      "owner": "codex/arena-expansion"
     }
   ],
   "protectedBranches": [
