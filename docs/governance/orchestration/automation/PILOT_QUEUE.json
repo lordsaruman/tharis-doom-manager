@@ -3,14 +3,21 @@
   "protectedBranches": [
     "main"
   ],
-  "locks": [],
+  "locks": [
+    {
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-pilot",
+      "id": "AUTO-PROBE-001",
+      "owner": "a1d97f12-dad8-4948-9e4c-eddb17fd55c1"
+    }
+  ],
   "tasks": [
     {
       "id": "AUTO-PROBE-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
       "base": "e6e1817ff866d68ea4504002466ee647bcb2f9bf",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "automationApproved": true,
       "dependencies": [],
