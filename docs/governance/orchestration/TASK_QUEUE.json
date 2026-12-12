@@ -3917,6 +3917,15 @@
             }
           ],
           "next": "Manual Codex: implement both P0 fixes together and targeted validation using private local batch; no real publication."
+        },
+        "largeAssetsAndReady": {
+          "commit": "fbb02cba370ca71bf13fbf5ca9cea413534c3248",
+          "checkpoint": "72d20ce9382de32fb664cc9f13e81a6462d880a6",
+          "offlineTests": 5,
+          "privateImagesExact": 43,
+          "formerlyOversized": 27,
+          "readyRoundTrips": 5,
+          "remoteCardWrites": 0
         }
       },
       "blocker": "Large envelope publication and ready-mode roundtrip; Arena concurrent work remains protected."
@@ -4237,14 +4246,6 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
-    },
-    {
-      "id": "LIBRARY-GITHUB-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/library-forge-v1",
-      "head": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
-      "owner": "codex/library-github-001/large-ready",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -6832,6 +6833,21 @@
       "branch": "preview/library-forge-v1",
       "head": "64e2fa6a22f0ff6d70053fae9878236cf7f0372c",
       "note": "Only Manager large file and Carta Pronta work; original task stays blocked for other gates."
+    },
+    {
+      "event": "validation_completed",
+      "id": "LIBRARY-GITHUB-001",
+      "owner": "codex/library-github-001/large-ready",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "fbb02cba370ca71bf13fbf5ca9cea413534c3248",
+        "checkpoint": "72d20ce9382de32fb664cc9f13e81a6462d880a6",
+        "offlineTests": 5,
+        "privateImagesExact": 43,
+        "formerlyOversized": 27,
+        "readyRoundTrips": 5,
+        "remoteCardWrites": 0
+      }
     }
   ],
   "protectedBranches": [
