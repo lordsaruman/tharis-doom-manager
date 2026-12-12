@@ -2463,7 +2463,7 @@
     },
     {
       "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-bridge-classified-smoke-001",
@@ -2488,7 +2488,7 @@
         "docs/governance/orchestration/automation/AUTO-BRIDGE-CLASSIFIED-SMOKE-001-RESULT.md"
       ],
       "reservation": {
-        "status": "claimed",
+        "status": "needs_reconciliation",
         "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
         "lockActive": true
       },
@@ -2528,6 +2528,48 @@
         "previousLocksPreserved": true,
         "modelInvocationPerformed": false,
         "authorizationDate": "2026-12-12"
+      },
+      "evidence": {
+        "kind": "codex_isolated_patch",
+        "verifiedOutput": false,
+        "status": "unknown_outcome_after_claim",
+        "branchHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+        "remoteResultPresent": false,
+        "localObservation": {
+          "executorPid": 21728,
+          "pidMatch": true,
+          "childProcessSamples": 2,
+          "childProcessesObserved": 0,
+          "tempDirectoriesObserved": 0,
+          "events": [
+            "service_started",
+            "startup_queue_unexpected",
+            "tick_error_no_retry"
+          ],
+          "tickErrorLocalTime": "2026-12-12T09:14:31-03:00",
+          "source": "user-provided readonly Windows inspection; not independently fetched by ChatGPT"
+        },
+        "codexInvocationConsumed": "unknown",
+        "errorCode": "tick_error_no_retry",
+        "rootCause": "not_confirmed"
+      },
+      "technicalReview": {
+        "result": "reconciliation_blocked_preserve_lock",
+        "reviewer": "chatgpt",
+        "date": "2026-12-12",
+        "codeReference": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+        "findings": [
+          "runApproved claims via CAS before runModel",
+          "after runModel, getSnapshot or remoteHead or final CAS exceptions propagate to loop with only tick_error_no_retry",
+          "No published output; no specific exception or proof of model invocation in available logs"
+        ],
+        "modelInvocationProven": false,
+        "modelInvocationNotUsedProven": false,
+        "autoRetryForbidden": true,
+        "lockPreserved": true,
+        "serviceModified": false,
+        "executorRestarted": false,
+        "independentAcceptance": false
       }
     }
   ],
@@ -4449,6 +4491,20 @@
       "claimedSmokePreserved": true,
       "locksPreserved": true,
       "date": "2026-12-12"
+    },
+    {
+      "event": "auto_bridge_classified_smoke_001_reconciled_blocked_unknown_outcome",
+      "id": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "observedBranchHead": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "reason": "claimed_no_remote_result_after_tick_error_no_retry",
+      "modelInvocationConsumed": "unknown",
+      "lockOwner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
+      "lockPreserved": true,
+      "otherLocksPreserved": true,
+      "executorTouched": false,
+      "modelInvocationsByReviewer": 0
     }
   ],
   "protectedBranches": [
