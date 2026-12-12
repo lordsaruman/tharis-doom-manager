@@ -1509,8 +1509,8 @@
       "state": "draft",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "pending/isolated-documentation-pilot",
-      "base": "pending_uncreated_branch",
+      "branch": "governance/auto-dev-pilot-001-docs",
+      "base": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
       "dependencies": [],
       "scope": [
         "One non-functional documentation-only change on a new isolated branch, subject to separate specification and authorization",
@@ -1528,7 +1528,29 @@
       "automationApproved": false,
       "modelInvocationAuthorized": false,
       "checkpoint": "docs/governance/orchestration/AUTO-PROBE-002-REVIEW-CHECKPOINT.md",
-      "notes": "Proposal only; branch not created, no running executor, no programming task launched"
+      "notes": "Branch and documentation task specification prepared only; executor still supports read-only probe, not code patch/publish. No Codex execution, tests or automation activated.",
+      "specification": "docs/governance/orchestration/AUTO-DEV-PILOT-001-SPEC.md",
+      "specificationCommit": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/AUTO-DEV-PILOT-001-RESULT.md"
+      ],
+      "reservation": {
+        "status": "pending_claim",
+        "key": "lordsaruman/tharis-doom-manager@governance/auto-dev-pilot-001-docs",
+        "mode": "exclusive",
+        "claimRequires": "separate user authorization, exact HEAD check and CAS state+lock",
+        "lockActive": false
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      }
     }
   ],
   "locks": [
@@ -2750,6 +2772,20 @@
         "No paid-credit exclusion attestation"
       ],
       "next": "AUTO-DEV-PILOT-001 remains draft and requires specific authorization"
+    },
+    {
+      "event": "development_pilot_prepared",
+      "id": "AUTO-DEV-PILOT-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "state": "draft",
+      "branch": "governance/auto-dev-pilot-001-docs",
+      "base": "8f62e8cded9361cb3f6edf2aa3a524d246c0b13d",
+      "specification": "docs/governance/orchestration/AUTO-DEV-PILOT-001-SPEC.md",
+      "reservation": "pending_claim_no_active_lock",
+      "automationEnabled": false,
+      "modelInvocationAuthorized": false,
+      "next": "Design and review real task executor separately; obtain explicit task-specific authorization before any execution."
     }
   ],
   "protectedBranches": [
