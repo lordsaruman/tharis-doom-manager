@@ -2178,7 +2178,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "f500461789955ed2bb7630404405c74d50bddce2",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [],
@@ -2192,7 +2192,44 @@
         "100 regressões existentes e novas verificações geométricas em 1771x832, 1920x1080, 1366x768 e móvel; capturas e publicação Beta; checkpoint e liberação da reserva.",
         "Matriz aprovada não equivale a homologação da implementação. Não alterar main. Atributos dinâmicos serão etapa posterior."
       ],
-      "notes": "Referência visual aprovada na conversa; imagem não transferida ao GitHub. Usar anexo fornecido pelo usuário ao Codex. Não aceitar automaticamente tarefas anteriores."
+      "notes": "Referência visual aprovada na conversa; imagem não transferida ao GitHub. Usar anexo fornecido pelo usuário ao Codex. Não aceitar automaticamente tarefas anteriores.",
+      "evidence": {
+        "commit": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+        "implementationCommit": "51332733332b5e4a104f8c4f9f56a094aa48ee53",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "engine": {
+          "job": 150620759526,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150620759800,
+          "passed": 40,
+          "baseline": 39,
+          "viewports": [
+            "1771x832",
+            "1920x1080",
+            "1366x768",
+            "430x900"
+          ],
+          "coverage": "Full hands 10+10, original central measurements, wings flush to edges, no controls overlap."
+        },
+        "beta": {
+          "run": 48970748262,
+          "job": 150621854351,
+          "commit": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+          "conclusion": "success"
+        },
+        "screenshots": {
+          "artifact": 16615193530,
+          "files": [
+            "expansion-1771x832.png",
+            "expansion-1920x1080.png",
+            "expansion-1366x768.png",
+            "expansion-430x900.png"
+          ]
+        },
+        "notes": "Independent CSS wings use existing stone texture; no scene bitmap, controller, rules, Effekseer or dynamic attributes edits. Prior automation configuration unchanged."
+      }
     },
     {
       "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
@@ -2247,14 +2284,6 @@
       "branch": "codex/auto-bridge-patch-enum-001",
       "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
       "agent": "codex"
-    },
-    {
-      "id": "PE-ARENA-EXPANSION-001",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "f500461789955ed2bb7630404405c74d50bddce2",
-      "agent": "codex",
-      "owner": "codex/arena-expansion"
     }
   ],
   "audit": [
@@ -3952,6 +3981,15 @@
         "windowsUpdate": "not_applied",
         "endToEnd": "not_validated"
       }
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-EXPANSION-001",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+      "publicationRun": 48970748262,
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
