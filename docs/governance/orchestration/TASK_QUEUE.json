@@ -2970,6 +2970,19 @@
       "executionApproved": true,
       "automationApproved": false,
       "gate": "technical_dependency_only; no administrative reservation block"
+    },
+    {
+      "agent": "codex",
+      "id": "GOV-V4-TECHNICAL-001",
+      "dependencies": [],
+      "base": "85d315eb09842549778c743f715f9229a8792f2b",
+      "branch": "preview/ajustes-gerenciador",
+      "scope": [
+        "Validação proporcional e deduplicação de disparos na Forja; sem alteração de regras ou executor"
+      ],
+      "reviewer": "chatgpt",
+      "state": "claimed",
+      "repo": "lordsaruman/tharis-doom-manager"
     }
   ],
   "locks": [
@@ -3014,6 +3027,14 @@
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
+    },
+    {
+      "id": "GOV-V4-TECHNICAL-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "owner": "codex/gov-v4-technical",
+      "head": "85d315eb09842549778c743f715f9229a8792f2b",
+      "agent": "codex",
+      "branch": "preview/ajustes-gerenciador"
     }
   ],
   "audit": [
@@ -4425,7 +4446,7 @@
     {
       "event": "automation_service_windows_startup",
       "agent": "local-bridge",
-      "date": "2026-12-12T10:50:22.580Z",
+      "date": "2026-12-12T10:50:22.58Z",
       "verification": "GitHub CAS startup heartbeat, no Codex invocation"
     },
     {
@@ -5092,6 +5113,12 @@
       "ci": "48978472311 and 48978472230 passed",
       "status": "review",
       "note": "Prior tests reused, no Codex and no functional new writes"
+    },
+    {
+      "event": "claim",
+      "owner": "codex/gov-v4-technical",
+      "head": "85d315eb09842549778c743f715f9229a8792f2b",
+      "id": "GOV-V4-TECHNICAL-001"
     }
   ],
   "protectedBranches": [
@@ -5168,7 +5195,7 @@
       ],
       "codexInvocationsByChatGPT": 0
     },
-    "startupSeenAt": "2026-12-12T10:50:22.580Z",
+    "startupSeenAt": "2026-12-12T10:50:22.58Z",
     "activatedByPilot": "59bcfff24ffb905a0a195e76a0fc50f8c8049450",
     "stagedSourceCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
     "stagedHotfix": "AUTO-BRIDGE-HOTFIX-001",
