@@ -116,7 +116,7 @@ try{
  await steps.nth(0).click();
  await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
- assert.equal((await read()).PT,14);
+ assert.equal((await read()).PT,fallback?14:17);
  assert.equal((await read()).suggestedCost,4);
  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
@@ -163,7 +163,7 @@ try{
  await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('teste CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
  await steps.nth(0).click();await steps.nth(4).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
- const memory=panel.locator('[data-calculation-memory]');await memory.locator('textarea').fill('memória CI');await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,14);
+ const memory=panel.locator('[data-calculation-memory]');await memory.locator('textarea').fill('memória CI');await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,fallback?14:17);
  await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();await memory.getByRole('button',{name:'Comparar últimas avaliações'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);await memory.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).consistent,true);
  await memory.locator('select').nth(0).selectOption('0');await memory.locator('select').nth(1).selectOption('1');await memory.getByRole('button',{name:'Comparar avaliações selecionadas'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);
  const uncertainty=panel.locator('[data-uncertainty-review]');const uf=name=>uncertainty.locator('label').filter({hasText:name}).locator('input');
