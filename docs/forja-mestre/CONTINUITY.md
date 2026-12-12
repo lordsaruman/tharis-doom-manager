@@ -242,3 +242,9 @@ Base 3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc. Reutilizadas as evidências de sa
 Contrato para a Arena: preferir fieldImage na representação em campo; usar a representação de carta legada quando fieldImage estiver ausente. A inspeção usa o Completo. O consumidor da Arena pertence a outro repositório e fica pendente. O HTML publicado é index.html; o arquivo legado já divergia nesta base e permanece histórico.
 
 Validação específica em tests/forja-field-mode.test.mjs e tests/forja-field-browser.mjs. Revisão independente e confirmação de Beta são registradas na fila canônica.
+
+## Homologação visual — rodapé e etapa Construtor (2026-12-12)
+
+Aprovação explícita do usuário para FORJA-MASTER-FOOTER-ABILITY-STAGE-001: cinco botões alinhados na área inferior e Construtor de Habilidades em etapa própria, separado de Habilidades 1/2. Código do ajuste 85c9f66daf54c60933770f0df0bee6a85d7b72a2, fixture final e198bf41bf36a8ea3c39922a13103b42b1d21849. CI N2 49003954281 completed/success (classify, regression, library isolated). Estado aceito registrado na fila canônica governance/multiagent-v1, commit 2e2fb9ffaa16b25545e911be04ded8e1e4fab9e1. Testes já aprovados não repetidos; inspeção HTTP da Beta não confirmada independentemente. Preservada a mesma identidade da carta, modos Completo/Campo, versões antigas, reservas e trabalhos paralelos. O HEAD da branch antes deste registro era 3734d92619d892011307fd762e1036eb72d0f066; avanços de assets de moldura não foram alterados. A contagem formal continua 17/132.
+
+Próximo checkpoint: M03 etapa 04.4 (PS), ainda sem homologação formal. Reutilizar implementação e evidência técnica já existentes; revisar apenas lacunas concretas de rastreabilidade, dupla contagem PS/PE e saída PS nula sem coeficientes aprovados. Não criar coeficientes nem custo oficial. Integração fieldImage da Arena é outro repositório e não faz parte desta homologação.
