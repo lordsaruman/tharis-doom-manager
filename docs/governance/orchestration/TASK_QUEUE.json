@@ -3423,8 +3423,12 @@
         "chromium": "field orb centers, life damage color and inverse camera scaling at 150%",
         "ci": "not_triggered_on_isolated_branch",
         "beta": {
-          "status": "not_promoted_existing_reservation",
-          "blockingTask": "PE-ARENA-DYNAMIC-STATS-001"
+          "status": "branch_promoted_pages_pending",
+          "commit": "cb761b05d6fded949fa885e8cd92e3bd97943f99",
+          "previousHead": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
+          "verifiedHead": "cb761b05d6fded949fa885e8cd92e3bd97943f99",
+          "method": "CAS_fast_forward",
+          "run": 49009046486
         },
         "assetGitBlob": "220cecb94791827711470c81e34afc235cbe021b",
         "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
@@ -3435,7 +3439,8 @@
       },
       "review": {
         "reviewer": "chatgpt",
-        "status": "requested"
+        "status": "technical_review_pass_pages_pending",
+        "note": "Reused 12 Node + targeted Chromium; CI 49007470238 fails independent official DEBILITAR UI test; catalog real fieldImage remains pending"
       }
     }
   ],
@@ -5821,6 +5826,23 @@
           "Beta promotion requires reconciliation of the existing Arena reservation and HEAD."
         ]
       }
+    },
+    {
+      "event": "arena_creature_field_frame_beta_branch_promotion",
+      "id": "PE-ARENA-CREATURE-FIELD-FRAME-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "from": "64ef6918cd14bb244cbf5b34085a7326d2ecf267",
+      "to": "cb761b05d6fded949fa885e8cd92e3bd97943f99",
+      "method": "CAS_fast_forward",
+      "pagesRun": 49009046486,
+      "pagesStatus": "in_progress",
+      "preservedReservation": "PE-ARENA-DYNAMIC-STATS-001",
+      "pending": [
+        "Pages verification",
+        "official fieldImage catalog data",
+        "existing DEBILITAR UI failure"
+      ]
     }
   ],
   "protectedBranches": [
