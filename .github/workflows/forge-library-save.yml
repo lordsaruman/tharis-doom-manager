@@ -1,8 +1,7 @@
 name: Forge library save isolated
 on:
-  push:
-    branches: [preview/ajustes-gerenciador]
-    paths: ['index.html', '.github/workflows/forge-library-save.yml']
+  workflow_call:
+  workflow_dispatch:
 jobs:
   isolated:
     runs-on: ubuntu-latest

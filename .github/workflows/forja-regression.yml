@@ -6,7 +6,26 @@ on:
 permissions:
   contents: read
 jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    outputs:
+      level: ${{ steps.diff.outputs.level }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          bash .github/scripts/classify-forja-validation.sh "$BEFORE" "$GITHUB_SHA" | tee -a "$GITHUB_OUTPUT"
+  library:
+    needs: classify
+    if: needs.classify.outputs.level != 'N1'
+    uses: ./.github/workflows/forge-library-save.yml
   regression:
+    needs: classify
+    if: needs.classify.outputs.level == 'N3'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
