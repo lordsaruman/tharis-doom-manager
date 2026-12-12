@@ -2034,7 +2034,7 @@
     },
     {
       "id": "FORJA-CARD-LIBRARY-SAVE-001",
-      "state": "claimed",
+      "state": "ready",
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -2060,7 +2060,17 @@
       "automationApproved": false,
       "reservation": {
         "owner": "chatgpt/forja-library-save-001",
-        "lockActive": true
+        "lockActive": false,
+        "status": "administrative_release_user_confirmed",
+        "releasedBy": "user_authorized_chatgpt",
+        "releasedDate": "2026-12-12",
+        "preservedOwner": "chatgpt/forja-library-save-001"
+      },
+      "lastReconciliation": {
+        "date": "2026-12-12",
+        "forjaHead": "85d315eb09842549778c743f715f9229a8792f2b",
+        "result": "administrative_lock_released; functional_completion_not_established; resume from existing checkpoint",
+        "noConcurrentConversationConfirmedByUser": true
       }
     },
     {
@@ -2910,7 +2920,8 @@
       ],
       "humanApprovalRequired": false,
       "executionApproved": true,
-      "automationApproved": false
+      "automationApproved": false,
+      "gate": "technical_dependency_only; no administrative reservation block"
     }
   ],
   "locks": [
@@ -2947,13 +2958,6 @@
       "branch": "codex/auto-bridge-classified-smoke-001",
       "owner": "af7918e6-da90-4db9-a405-1d005f2ec1f5",
       "agent": "codex"
-    },
-    {
-      "id": "FORJA-CARD-LIBRARY-SAVE-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "owner": "chatgpt/forja-library-save-001",
-      "agent": "chatgpt"
     },
     {
       "id": "PE-ARENA-DYNAMIC-STATS-001",
@@ -5021,6 +5025,15 @@
       "actor": "Thiago",
       "date": "2026-12-12",
       "scope": "Câmera e modos Completo/Campo"
+    },
+    {
+      "event": "governance_v3_administrative_lock_reconciliation",
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "actor": "chatgpt",
+      "authorizedBy": "user",
+      "date": "2026-12-12",
+      "forjaHead": "85d315eb09842549778c743f715f9229a8792f2b",
+      "action": "release inactive administrative lock; preserve unfinished functional task, other locks and tests; no Codex"
     }
   ],
   "protectedBranches": [
@@ -5121,5 +5134,7 @@
       "completeEndToEndValidated": false,
       "checkpoint": "docs/governance/orchestration/AUTO-SERVICE-PATCH-DIAGNOSTICS-001-DEPLOYMENT-CHECKPOINT.md"
     }
-  }
+  },
+  "governanceRevision": "V3",
+  "reservationPolicy": "advisory_after_checkpoint_reconciliation; active concurrent executions protected by head CAS"
 }
