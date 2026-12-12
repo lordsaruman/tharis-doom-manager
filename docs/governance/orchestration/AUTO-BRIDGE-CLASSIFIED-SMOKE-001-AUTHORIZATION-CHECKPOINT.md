@@ -24,3 +24,9 @@ Data: 2026-12-12. **Autorização única publicada. Resultado do executor local 
 - Em caso de sucesso, conferir commit `evidence.commit`, HEAD, diff de somente um novo documento, marcador `AUTO_BRIDGE_CLASSIFIED_SMOKE_001_OK`, `exitCode=0`, `verifiedOutput=true`, `state=review` e lock liberado.
 - Em caso de falha, registrar exatamente `errorCode` e `patchReason` sanitizado se presentes, com `state=blocked` e reserva mantida. Nenhuma nova execução sem autorização distinta e análise causal.
 - Preservar main, Arena, Forja, Cinema, Effekseer, ERR-003 e todos os trabalhos/reservas.
+
+## Revisão independente intermediária após claim
+- Consultas subsequentes ao GitHub mostraram `ready → claimed` com owner exclusivo `af7918e6-da90-4db9-a405-1d005f2ec1f5` e `reservation.lockActive=true` para `AUTO-BRIDGE-CLASSIFIED-SMOKE-001`.
+- O commit-base remoto da branch continua `6b9c6fe9e4242141a923f685d4c98e34ceb44703` e o documento de resultado continua ausente (404). A tarefa não possuía `evidence`, nem `errorCode` ou `patchReason`, nas últimas leituras.
+- **Parecer parcial: somente despacho e aquisição de lock confirmados**. Não declarar sucesso, falha ou execução completa do modelo enquanto o serviço não publicar transição final; não inferir timeout de consultas repetidas.
+- A reserva é propriedade do executor; não reiniciar serviço, executar outra invocação, limpar lock, alterar branches funcionais ou reclassificar tarefa via ChatGPT. Revisão final ficará condicionada ao estado canônico futuro `review` ou `blocked` e à inspeção do HEAD/arquivo.
