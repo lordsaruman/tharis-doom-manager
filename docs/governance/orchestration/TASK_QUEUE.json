@@ -1832,7 +1832,7 @@
     },
     {
       "id": "AUTO-SERVICE-VALIDATION-002",
-      "state": "draft",
+      "state": "ready",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/auto-service-validation-002",
@@ -1850,20 +1850,20 @@
         "Verify GitHub state transitions claimed to review, exact one-file diff and released reservation; fail closed/no retry on error"
       ],
       "humanApprovalRequired": true,
-      "automationApproved": false,
-      "modelInvocationAuthorized": false,
+      "automationApproved": true,
+      "modelInvocationAuthorized": true,
       "specification": "docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-SPEC.md",
       "allowedPaths": [
         "docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-RESULT.md"
       ],
       "reservation": {
-        "status": "unclaimed",
+        "status": "pending_claim",
         "lockActive": false,
         "key": "lordsaruman/tharis-doom-manager@codex/auto-service-validation-002",
         "mode": "exclusive"
       },
       "executionGuards": {
-        "singleInvocationAuthorized": false,
+        "singleInvocationAuthorized": true,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
@@ -1873,27 +1873,32 @@
         "allowOtherPaths": false
       },
       "authorization": {
-        "maxInvocations": 0,
+        "maxInvocations": 1,
         "paidApi": false,
         "paidCredits": false,
         "paidFallback": false,
         "autoRecharge": false,
         "autoRetry": false,
         "autoMerge": false,
-        "status": "awaiting_explicit_user_approval"
+        "status": "approved_single_local_invocation_only",
+        "date": "2026-12-12",
+        "source": "Explicit user approval in ChatGPT for AUTO-SERVICE-VALIDATION-002, local Codex via included ChatGPT subscription only",
+        "globalAutomation": false,
+        "validOnlyForBase": "0bdc9d14b486627405c58926ccbb647ab27d4ebc"
       },
       "automationJob": {
         "type": "isolated_patch",
-        "enabled": false,
+        "enabled": true,
         "prompt": "Create exactly one Markdown document at docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-RESULT.md with headings ## Objetivo, ## Evidência and marker AUTO_SERVICE_VALIDATION_002_OK. Do not modify any other file.",
         "expectedMarker": "AUTO_SERVICE_VALIDATION_002_OK"
       },
       "checkpoint": "docs/governance/orchestration/AUTO-DEV-PILOT-001-REVIEW-CHECKPOINT.md",
       "preparation": {
-        "status": "draft_no_dispatch",
+        "status": "ready_for_local_service_pickup",
         "continuity": "unverified_no_periodic_heartbeat",
-        "codexInvocation": "not_authorized",
-        "date": "2026-12-12"
+        "codexInvocation": "authorized_not_observed",
+        "date": "2026-12-12",
+        "authorizedDate": "2026-12-12"
       }
     }
   ],
@@ -3380,6 +3385,24 @@
       "executionStarted": false,
       "locksPreserved": true,
       "continuityProof": "insufficient_no_periodic_heartbeat"
+    },
+    {
+      "event": "auto_service_validation_002_authorized",
+      "id": "AUTO-SERVICE-VALIDATION-002",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "branch": "codex/auto-service-validation-002",
+      "base": "0bdc9d14b486627405c58926ccbb647ab27d4ebc",
+      "authorization": "one local Codex invocation via existing ChatGPT subscription only",
+      "paidApi": false,
+      "paidCredits": false,
+      "paidFallback": false,
+      "autoRecharge": false,
+      "autoRetry": false,
+      "autoMerge": false,
+      "remoteCodexExecution": false,
+      "queueEnabled": true,
+      "locksPreserved": true
     }
   ],
   "protectedBranches": [
