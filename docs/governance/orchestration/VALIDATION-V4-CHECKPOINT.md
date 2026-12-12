@@ -65,3 +65,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Impact feedback publication
 49010561026 Pages job 150748671585 succeeded for b25deac1d1b86d0ae95b3079155e64f57746a50b. 114 checks approved across two runs; no additional tests. Technical checkpoint complete; visual acceptance pending and regeneration deferred. Reservations preserved.
+
+### Consolidated visual effects
+3329740: six visual changes, engine unchanged. User confirmed REGENERAÇÃO in real match. Scoped browser validation pending. CSS pulses are initial visual prototypes; heal event has no source and modifier origin creature is not recorded. Preserve reservations and prior 114 passing checks.

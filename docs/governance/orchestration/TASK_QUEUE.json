@@ -3167,6 +3167,37 @@
           "status": "success",
           "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
         }
+      },
+      "visualEffects": {
+        "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a",
+        "runs": [
+          {
+            "id": 49013903700,
+            "name": "Player Experience Pages",
+            "status": "queued",
+            "conclusion": null,
+            "run_number": 47,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49013903700/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49013903700/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "status": "ci_pending",
+        "humanRegeneration": "accepted in real match by user",
+        "scope": [
+          "2s labels",
+          "debilitar pulse",
+          "heal pulse",
+          "general aura change",
+          "shadow mist",
+          "active effects inspection"
+        ],
+        "limitations": [
+          "CSS prototype pulses rather than bespoke particle systems",
+          "Heal event does not identify source",
+          "Individual modifier source creature not available in engine event",
+          "Visual acceptance pending"
+        ]
       }
     },
     {
@@ -3710,7 +3741,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "b25deac1d1b86d0ae95b3079155e64f57746a50b",
+      "head": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     },
     {
@@ -6149,6 +6180,11 @@
       "run": 49012565672,
       "commit": "1da57e7d64014d463ce0e6dad2e024994cf09c64",
       "formalCredit": 0
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "regeneration_human_accepted_visual_effects_integrated",
+      "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a"
     }
   ],
   "protectedBranches": [
