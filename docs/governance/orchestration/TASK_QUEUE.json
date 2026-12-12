@@ -2034,8 +2034,8 @@
     },
     {
       "id": "FORJA-CARD-LIBRARY-SAVE-001",
-      "state": "ready",
-      "agent": "codex",
+      "state": "claimed",
+      "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
@@ -2056,8 +2056,12 @@
       ],
       "humanApprovalRequired": false,
       "executionApproved": true,
-      "executionMode": "manual_codex_existing_subscription",
-      "automationApproved": false
+      "executionMode": "direct_github_user_authorized",
+      "automationApproved": false,
+      "reservation": {
+        "owner": "chatgpt/forja-library-save-001",
+        "lockActive": true
+      }
     },
     {
       "id": "AUTO-BRIDGE-PATCH-ENUM-001",
@@ -2716,6 +2720,13 @@
       "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
       "agent": "codex",
       "owner": "codex/arena-expansion-002"
+    },
+    {
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "owner": "chatgpt/forja-library-save-001",
+      "agent": "chatgpt"
     }
   ],
   "audit": [
@@ -4659,6 +4670,12 @@
       "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
       "agent": "codex",
       "owner": "codex/arena-expansion-002"
+    },
+    {
+      "event": "direct_implementation_claim",
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12"
     }
   ],
   "protectedBranches": [
