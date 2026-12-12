@@ -3842,14 +3842,15 @@
         "managerBranch": "preview/library-forge-v1",
         "managerHead": "82db23d1f5c147167e0e51fca7dee5abffbd80e5",
         "pending": [
-          "Authenticated adapter fixture CI",
-          "Browser role access",
+          "Browser role access independent of legacy profiles",
           "Real authenticated write",
           "Migration",
           "N3 validation"
         ],
         "publication": "isolated branches only",
-        "readCI": 49022909065
+        "readCI": 49022909065,
+        "adapterCI": 49023172297,
+        "adapterCIConclusion": "success"
       }
     },
     {
