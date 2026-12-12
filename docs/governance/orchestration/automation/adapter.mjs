@@ -17,7 +17,27 @@ export function adapter(exec=execFileSync){
  async read(){const f=JSON.parse(gh([api+'?ref='+queueBranch]));const head=JSON.parse(gh(['repos/'+repo+'/git/ref/heads/'+branch]));return {sha:f.sha,queue:JSON.parse(Buffer.from(f.content,'base64').toString('utf8')),heads:{[repo+'@'+branch]:head.object.sha}}},
  async cas(sha,queue){try{gh(['--method','PUT',api,'--input','-'],{input:JSON.stringify({sha,branch:queueBranch,message:'Pilot queue transition',content:Buffer.from(JSON.stringify(queue,null,2)+'\n').toString('base64')})});return true}catch(e){if(/HTTP 409/.test(String(e.stderr)))return false;throw e}},
  async publishReview(){const body={title:'Tharis automation pilot: review queue evidence',head:queueBranch,base:branch,body:'Read-only pilot. Inspect PILOT_QUEUE.json for evidence. Do not merge.',draft:true};const existing=JSON.parse(gh(['repos/'+repo+'/pulls?state=open&head=lordsaruman:'+queueBranch+'&base='+branch]));if(existing.length)return reviewUrl(existing[0]);const pr=JSON.parse(gh(['--method','POST','repos/'+repo+'/pulls','--input','-'],{input:JSON.stringify(body)}));return reviewUrl(pr)},
- async runProbe(){const cwd=mkdtempSync(join(tmpdir(),'tharis-probe-'));try{const output=join(cwd,'answer.txt');call('codex',['exec','--output-last-message',output,'--sandbox','read-only','--skip-git-repo-check','Respond only with THARIS_PROBE_OK. Do not read files, use tools or modify anything.'],{cwd,stdio:['ignore','pipe','pipe']});const valid=readFileSync(output,'utf8')==='THARIS_PROBE_OK';return {exitCode:valid?0:1,kind:'codex-read-only-probe',verifiedResponse:valid}}catch{return {exitCode:1,kind:'codex-read-only-probe'}}finally{rmSync(cwd,{recursive:true,force:true})}}
+ async runProbe(){
+  const cwd=mkdtempSync(join(tmpdir(),'tharis-probe-'));
+  try {
+   const output=join(cwd,'answer.txt');
+   const args=['exec','--output-last-message',output,'--sandbox','read-only','--skip-git-repo-check','Respond only with THARIS_PROBE_OK. Do not read files, use tools or modify anything.'];
+   // Windows npm installs codex.cmd; invoke via cmd.exe rather than npm.ps1 or a shell policy change.
+   const windows=process.platform==='win32';
+   try {
+    if(windows) call('cmd.exe',['/d','/c','codex.cmd',...args],{cwd,stdio:['ignore','pipe','pipe']});
+    else call('codex',args,{cwd,stdio:['ignore','pipe','pipe']});
+   } catch(error) {
+    const errorCode=error?.code==='ENOENT'?'command_not_found':error?.code==='ETIMEDOUT'?'timeout':'codex_execution_failed';
+    return {exitCode:1,kind:'codex-read-only-probe',verifiedResponse:false,errorCode};
+   }
+   let response;
+   try {response=readFileSync(output,'utf8');}
+   catch {return {exitCode:1,kind:'codex-read-only-probe',verifiedResponse:false,errorCode:'response_missing'};}
+   const valid=response.trimEnd()==='THARIS_PROBE_OK';
+   return {exitCode:valid?0:1,kind:'codex-read-only-probe',verifiedResponse:valid,...(!valid?{errorCode:'response_mismatch'}:{})};
+  } finally {rmSync(cwd,{recursive:true,force:true});}
+ }
  };
 }
 
