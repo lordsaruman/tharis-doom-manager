@@ -1829,10 +1829,83 @@
         "97 testes anteriores e regressões de mãos cheias, oito bandeiras, som padrão e inspeção contínua mouse/toque; capturas desktop/móvel; publicar Beta e atualizar checkpoint, liberar reserva.",
         "Preservar main, Effekseer, regras, plaquetas e demais funcionalidades. Homologação humana pendente."
       ]
+    },
+    {
+      "id": "AUTO-SERVICE-VALIDATION-002",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-service-validation-002",
+      "base": "0bdc9d14b486627405c58926ccbb647ab27d4ebc",
+      "dependencies": [],
+      "scope": [
+        "Verify the already-installed Windows GitHub-to-Codex bridge detects a newly authorized isolated task without manual handoff",
+        "Create exactly one nonfunctional Markdown verification document on a new isolated branch, after separate user authorization only",
+        "No production, other branches, Arena, Forja, Cinema, Effekseer, ERR-003, main, installation or billing changes"
+      ],
+      "criteria": [
+        "No Codex invocation until separate task-specific authorization and exact head/reservation recheck",
+        "Output file only: sections Objetivo/Evidência and marker AUTO_SERVICE_VALIDATION_002_OK",
+        "One local Codex invocation maximum within existing subscription, no paid API/credits/fallback/recharge",
+        "Verify GitHub state transitions claimed to review, exact one-file diff and released reservation; fail closed/no retry on error"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "specification": "docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-SPEC.md",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-RESULT.md"
+      ],
+      "reservation": {
+        "status": "unclaimed",
+        "lockActive": false,
+        "key": "lordsaruman/tharis-doom-manager@codex/auto-service-validation-002",
+        "mode": "exclusive"
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      },
+      "authorization": {
+        "maxInvocations": 0,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "status": "awaiting_explicit_user_approval"
+      },
+      "automationJob": {
+        "type": "isolated_patch",
+        "enabled": false,
+        "prompt": "Create exactly one Markdown document at docs/governance/orchestration/automation/AUTO-SERVICE-VALIDATION-002-RESULT.md with headings ## Objetivo, ## Evidência and marker AUTO_SERVICE_VALIDATION_002_OK. Do not modify any other file.",
+        "expectedMarker": "AUTO_SERVICE_VALIDATION_002_OK"
+      },
+      "checkpoint": "docs/governance/orchestration/AUTO-DEV-PILOT-001-REVIEW-CHECKPOINT.md",
+      "preparation": {
+        "status": "draft_no_dispatch",
+        "continuity": "unverified_no_periodic_heartbeat",
+        "codexInvocation": "not_authorized",
+        "date": "2026-12-12"
+      }
     }
   ],
   "locks": [
-    {"id":"PE-ARENA-B06-3-004","repo":"lordsaruman/tharis-doom-investor-experience","branch":"preview/arena-pve","head":"e3daa1f40ee1ed40cd347e17b842ef9e7e22405d","agent":"codex","owner":"codex/b06-3-004"},
+    {
+      "id": "PE-ARENA-B06-3-004",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+      "agent": "codex",
+      "owner": "codex/b06-3-004"
+    },
     {
       "id": "CIN-02-BETA",
       "agent": "chatgpt",
@@ -1849,7 +1922,13 @@
     }
   ],
   "audit": [
-    {"event":"claim","id":"PE-ARENA-B06-3-004","head":"e3daa1f40ee1ed40cd347e17b842ef9e7e22405d","agent":"codex","note":"Manual task authorized by user; pre-existing automation settings untouched, as recorded in prior activation event for 59bcfff."},
+    {
+      "event": "claim",
+      "id": "PE-ARENA-B06-3-004",
+      "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+      "agent": "codex",
+      "note": "Manual task authorized by user; pre-existing automation settings untouched, as recorded in prior activation event for 59bcfff."
+    },
     {
       "event": "pilot_prepared",
       "id": "ORCH-PILOT-001",
@@ -3289,6 +3368,18 @@
       "agent": "chatgpt",
       "date": "2026-12-12",
       "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d"
+    },
+    {
+      "event": "auto_service_validation_002_prepared",
+      "id": "AUTO-SERVICE-VALIDATION-002",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "branch": "codex/auto-service-validation-002",
+      "base": "0bdc9d14b486627405c58926ccbb647ab27d4ebc",
+      "modelInvocationsAuthorized": 0,
+      "executionStarted": false,
+      "locksPreserved": true,
+      "continuityProof": "insufficient_no_periodic_heartbeat"
     }
   ],
   "protectedBranches": [
