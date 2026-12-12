@@ -4087,16 +4087,23 @@
         "scope": "Visual matrix and 22-layer concept approved; actual assets and recomposition not yet approved"
       },
       "progress": {
-        "approvedStages": 2,
+        "approvedStages": 3,
         "totalStages": 12,
         "assets": "pending",
-        "branchCreated": false
+        "branchCreated": false,
+        "background": "visual_accepted"
       },
       "criteria": [
         "Actual transparent PNG layers",
         "Faithful static recomposition",
         "Human visual approval before animation"
-      ]
+      ],
+      "backgroundApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "scope": "Reconstructed static background visual preview; binary asset publication and recomposition not verified"
+      }
     }
   ],
   "locks": [
