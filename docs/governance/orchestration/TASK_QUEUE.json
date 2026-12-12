@@ -1809,6 +1809,26 @@
       "executionApproved": true,
       "executionMode": "manual_codex_existing_subscription",
       "automationApproved": false
+    },
+    {
+      "id": "PE-ARENA-B06-3-004",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
+      "state": "ready",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "dependencies": [],
+      "scope": [
+        "Reposicionar suprimentos do jogador à esquerda e adversário à direita sem interseção com mãos no limite real de cartas, em resoluções suportadas.",
+        "Eliminar área cinza atrás dos oito estandartes: diagnosticar alfa e máscara do cenário, corrigir derivados sem modificar originais, preservar animação e passar turno.",
+        "Remover opção de som de turno do Portal e ignorar preferência antiga desativada; som padrão respeitando desbloqueio do navegador.",
+        "Evoluir inspeção da mão: manter clique 350ms, abrir overlay com carta ampliada e todas as cartas da mão em faixa inferior; durante mesmo pointerdown trocar carta por hit-test das miniaturas sob cursor ou dedo, inclusive com pointer capture; fechar imediatamente ao soltar/cancelar/blur; impedir ações e clique residual; preservar inspeção de campo e teclado."
+      ],
+      "criteria": [
+        "97 testes anteriores e regressões de mãos cheias, oito bandeiras, som padrão e inspeção contínua mouse/toque; capturas desktop/móvel; publicar Beta e atualizar checkpoint, liberar reserva.",
+        "Preservar main, Effekseer, regras, plaquetas e demais funcionalidades. Homologação humana pendente."
+      ]
     }
   ],
   "locks": [
@@ -3260,6 +3280,13 @@
       "agent": "codex",
       "owner": "codex/FORJA-CARD-TRAITS-LAYOUT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
       "head": "14a95c3097ce765841f79d9e3ff16aaf034f726c"
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-ARENA-B06-3-004",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d"
     }
   ],
   "protectedBranches": [
