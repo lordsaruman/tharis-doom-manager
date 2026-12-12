@@ -3182,7 +3182,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "ci_pending",
+        "status": "technical_pass_publication_pending",
         "humanRegeneration": "accepted in real match by user",
         "scope": [
           "2s labels",
@@ -3197,7 +3197,15 @@
           "Heal event does not identify source",
           "Individual modifier source creature not available in engine event",
           "Visual acceptance pending"
-        ]
+        ],
+        "validation": {
+          "run": 49013903700,
+          "passed": 6,
+          "priorHistoricalPasses": 114,
+          "engine": "skipped",
+          "publication": "in_progress",
+          "job": 150759851824
+        }
       }
     },
     {
@@ -6185,6 +6193,12 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "regeneration_human_accepted_visual_effects_integrated",
       "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "visual_effects_targeted_validation_passed",
+      "run": 49013903700,
+      "publication": "in_progress"
     }
   ],
   "protectedBranches": [

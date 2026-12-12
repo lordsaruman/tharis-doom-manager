@@ -68,3 +68,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Consolidated visual effects
 3329740: six visual changes, engine unchanged. User confirmed REGENERAÇÃO in real match. Scoped browser validation pending. CSS pulses are initial visual prototypes; heal event has no source and modifier origin creature is not recorded. Preserve reservations and prior 114 passing checks.
+
+### Visual effects validation
+49013903700: six targeted Chromium tests passed in 37.9s; engine skipped, prior 114 historical passes retained. Pages in_progress. Human visual acceptance remains pending.
