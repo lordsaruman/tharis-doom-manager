@@ -14,3 +14,5 @@ CI 49033145974 e 49033250631: 139/140; teste de custo dependia da posição do r
 Revisão visual após captura: CI 49033343616 aprovado; revisão servida não identificável via acesso HTTP. Construtor central, painel experimental realocado para lateral na etapa 5, JSON principal recolhível; montagem e limpeza por etapa, atualização via seletor global da Forja. N2 DOM; validação pendente. Motor e Biblioteca intactos.
 
 CI 49034619701: 138/140; referência q ausente no construtor isolado. Corrigida resolução local com fallback ao ancestral #tdForge, preservando atualização lateral. CI pendente.
+
+CI 49034831888: unitários e integração Chromium do painel aprovados; HTML completo falhou na leitura innerText do JSON recolhido. Teste passa a ler textContent, mantendo as asserções numéricas. Publicação Pages ainda não verificada.

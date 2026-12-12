@@ -87,12 +87,12 @@ try{
  assert.equal(JSON.parse(await panel.locator('[data-uncertainty-review] pre').innerText()).rejectedStoredScenarios,1,'initial persisted rejection');
  assert.equal(await panel.evaluate(el=>typeof el.refreshExperimental),'function');
  assert.equal(await panel.locator('select').count(),3);
- const read=async()=>JSON.parse((await panel.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
+ const read=async()=>JSON.parse((await panel.locator('pre').first().textContent()).split('\nCusto previsto:')[0]);
  assert.equal((await read()).PT,null);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])await panel.locator('label').filter({hasText:name}).locator('input').fill(value);
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
- assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().textContent(),/Custo previsto: 7/);
  const synergy=forge.locator('[data-synergy-scenario]');
  assert.equal(await synergy.count(),fallback?0:1);
  if(!fallback){
@@ -118,7 +118,7 @@ try{
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
- assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().textContent(),/Custo previsto: 7/);
  for(const [name,value] of [['PC — A','2'],['PH — Teste','3'],['PS — avaliação manual','0'],['PE — avaliação manual','0'],['PL — avaliação manual','0']])assert.equal(await panel.locator('label').filter({hasText:name}).locator('input').inputValue(),value);
  {
  const ps=panel.locator('label').filter({hasText:'PS — avaliação manual'}).locator('input');
@@ -126,7 +126,7 @@ try{
  const residual=panel.locator('label').filter({hasText:'PE residual:'}).locator('input');
  await ps.fill('2');await pe.fill('3');
  assert.equal((await read()).PT,null);assert.equal((await read()).overlapReview,true);
- assert.match(await panel.locator('pre').first().innerText(),/PT bloqueado/);
+ assert.match(await panel.locator('pre').first().textContent(),/PT bloqueado/);
  await residual.check();assert.equal((await read()).PT,19);
  await steps.nth(0).click();await steps.nth(4).click();
  assert.equal(await residual.isChecked(),true);assert.equal((await read()).PT,19);
@@ -184,7 +184,7 @@ try{
  await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,fallback?14:17);
- assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
+ assert.match(await panel.locator('pre').first().textContent(),/Custo previsto: 7/);
  if(!fallback)assert.equal(JSON.parse(await synergy.locator('pre').innerText()).interaction,2);
  assert.equal(await panel.locator('label').filter({hasText:'PE residual:'}).locator('input').isChecked(),true);
  assert.equal(await review.locator('[data-pe-entry]').count(),2);
@@ -233,12 +233,12 @@ try{
  const field=name=>sp.locator('label').filter({hasText:name}).locator('input');
  await field('PH composto: confirmo').check();
  for(const id of ['primary','1']){await field('PH '+id+' — Grupo').fill('a');await field('PH '+id+' — Modo').fill('cumulative');await field('PH '+id+' — Probabilidade').fill(id==='primary'?'1':'0.5');}
- const sr=async()=>JSON.parse((await sp.locator('pre').first().innerText()).split('\nCusto previsto:')[0]);
+ const sr=async()=>JSON.parse((await sp.locator('pre').first().textContent()).split('\nCusto previsto:')[0]);
  assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.equal((await sr()).suggestedCost,5);
  const preview=sp.locator('[data-cost-preview-result]');assert.match(await preview.innerText(),/Eficiência PT\/custo:/);assert.match(await preview.innerText(),/Sensibilidade/);assert.match(await preview.innerText(),/Reduzir PT/);
  const sm=sp.locator('[data-calculation-memory]');await sm.locator('textarea').fill('auto CI');await sm.getByRole('button',{name:'Salvar memória',exact:true}).click();await sm.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await sm.locator('pre').innerText()).consistent,true);
  await synthetic.on('dialog',d=>d.accept());await sf.locator('[data-save]').click();await synthetic.waitForFunction(()=>/Cópia local salva|Rascunho salvo/.test(document.querySelector('#tdForge [role=status]')?.textContent??''));
- await synthetic.reload({waitUntil:'load'});await sf.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();await sf.locator('.td-draft-row').filter({hasText:'Automática CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();await sf.locator('.steps button').nth(4).click();assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.match(await sp.locator('pre').first().innerText(),/Custo previsto: 4/);
+ await synthetic.reload({waitUntil:'load'});await sf.getByRole('button',{name:'Rascunhos salvos',exact:true}).click();await sf.locator('.td-draft-row').filter({hasText:'Automática CI'}).first().getByRole('button',{name:'Avaliar / editar'}).click();await sf.locator('.steps button').nth(4).click();assert.ok(Math.abs((await sr()).PT-19.7)<1e-8);assert.match(await sp.locator('pre').first().textContent(),/Custo previsto: 4/);
  await synthetic.close();
  }
  await page.close();
