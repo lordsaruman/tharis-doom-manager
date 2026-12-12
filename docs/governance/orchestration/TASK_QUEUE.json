@@ -3182,7 +3182,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "technical_pass_publication_pending",
+        "status": "technical_pass_beta_published",
         "humanRegeneration": "accepted in real match by user",
         "scope": [
           "2s labels",
@@ -3203,8 +3203,15 @@
           "passed": 6,
           "priorHistoricalPasses": 114,
           "engine": "skipped",
-          "publication": "in_progress",
+          "publication": "success",
           "job": 150759851824
+        },
+        "publication": {
+          "run": 49013903700,
+          "job": 150759851824,
+          "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a",
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
         }
       }
     },
@@ -6199,6 +6206,12 @@
       "event": "visual_effects_targeted_validation_passed",
       "run": 49013903700,
       "publication": "in_progress"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "visual_effects_beta_published",
+      "commit": "3329740aefa039658a57f3fb19c3e7ee02ee7f9a",
+      "run": 49013903700
     }
   ],
   "protectedBranches": [

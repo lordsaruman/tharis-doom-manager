@@ -71,3 +71,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Visual effects validation
 49013903700: six targeted Chromium tests passed in 37.9s; engine skipped, prior 114 historical passes retained. Pages in_progress. Human visual acceptance remains pending.
+
+### Visual effects Beta publication
+49013903700 Pages job 150759851824 succeeded for 3329740aefa039658a57f3fb19c3e7ee02ee7f9a. Six targeted tests passed, 114 historical passes retained. No additional tests. Technical checkpoint complete; six visual items awaiting human acceptance. Reservations preserved.
