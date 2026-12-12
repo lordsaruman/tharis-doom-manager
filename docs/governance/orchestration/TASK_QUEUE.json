@@ -1698,7 +1698,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "reviewer": "chatgpt",
       "scope": [
@@ -1724,6 +1724,14 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "PE-ARENA-B06-3-003",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
+      "agent": "codex",
+      "owner": "codex/b06-3"
     }
   ],
   "audit": [
@@ -3054,6 +3062,15 @@
       "agent": "chatgpt",
       "date": "2026-12-12",
       "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4"
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-B06-3-003",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "head": "3a2a853c67667eeb09c7095eeabf036bec8d4da4",
+      "agent": "codex",
+      "owner": "codex/b06-3"
     }
   ],
   "protectedBranches": [
