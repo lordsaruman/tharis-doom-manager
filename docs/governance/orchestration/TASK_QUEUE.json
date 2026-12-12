@@ -3275,7 +3275,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "ebfeb8d1cb66517f1d12c0d4de4bcd7244894d63",
-      "state": "review",
+      "state": "accepted",
       "agent": "chatgpt",
       "dependencies": [
         "FORJA-CARD-FIELD-MODE-001"
@@ -3315,19 +3315,29 @@
           "branchHead": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
           "url": "https://lordsaruman.github.io/tharis-doom-manager/"
         },
-        "humanVisualAcceptance": "pending",
+        "humanVisualAcceptance": "approved_by_user_2026-12-12",
         "fixCommit": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
         "firstCI": {
           "id": 49003167305,
           "conclusion": "failure",
           "cause": "Full Forge HTML fixture asserted 9 rather than 10 steps",
           "passedOtherJobs": true
-        }
+        },
+        "acceptedScope": [
+          "five_footer_buttons_same_row",
+          "dedicated_ability_builder_stage"
+        ]
       },
       "reservation": {
         "owner": "chatgpt/forja-master-footer-ability-stage-001",
         "lockActive": false,
         "status": "no_concurrent_branch_reservation_observed"
+      },
+      "review": {
+        "reviewer": "user",
+        "status": "visual_accepted",
+        "date": "2026-12-12",
+        "notes": "Explicit user approval of footer alignment and independent ability builder stage; live Pages byte verification remains separate."
       }
     }
   ],
@@ -5627,6 +5637,15 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "inspection_and_trait_deck_integrated",
       "commit": "6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1"
+    },
+    {
+      "event": "forja_footer_ability_stage_user_visual_accepted",
+      "actor": "user",
+      "id": "FORJA-MASTER-FOOTER-ABILITY-STAGE-001",
+      "date": "2026-12-12",
+      "ciRun": 49003954281,
+      "commit": "e198bf41bf36a8ea3c39922a13103b42b1d21849",
+      "formalRoadmapCredit": 0
     }
   ],
   "protectedBranches": [
