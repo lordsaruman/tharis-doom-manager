@@ -13,3 +13,12 @@ test('compound groups distinguish cumulative, choice, random and conditional eff
  assert.equal(compoundPH([{mode:'random',effects:[e('a',0.4)]}]),null);
  assert.equal(compoundPH([{mode:'cumulative',effects:[e('a'),e('a')]}]),null);
 });
+
+import {configuredCompoundPH} from '../src/balance/structured-ph.mjs';
+test('M02 compound configuration requires explicit confirmation and probabilities',()=>{
+ const draft={...state,additionalEffects:[{slot:1,effectId:'heal',intensity:'2',frequency:'Na entrada',duration:'Instantâneo'}]};
+ const config={confirmed:true,rows:[{id:'primary',group:'a',mode:'cumulative',probability:1},{id:'1',group:'a',mode:'cumulative',probability:0.5}]};
+ assert.equal(configuredCompoundPH(draft,config).value,3.7);
+ assert.equal(configuredCompoundPH(draft,{...config,confirmed:false}),null);
+ assert.equal(configuredCompoundPH(draft,{...config,rows:[config.rows[0],{...config.rows[1],probability:null}]}),null);
+});

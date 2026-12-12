@@ -34,3 +34,24 @@ export function compoundPH(groups,profile=createCoefficientProfile('baseline')){
  const value=details.reduce((s,g)=>s+g.value,0);
  return Number.isFinite(value)?{value,groups:details,profile:{id:profile.id,revision:profile.revision}}:null;
 }
+
+ // Explicit group configuration tied to the current M02 signature by the caller.
+export function configuredCompoundPH(state,config,profile){
+ const extras=(state?.additionalEffects??[]).filter(e=>!e.removed);
+ if(!extras.length||!config||config.confirmed!==true)return null;
+ const v=state.values??{};
+ // Conditions and activation costs cannot be silently discarded.
+ if(Object.entries(v).some(([k,x])=>/^(Custo de ativação|Suprimentos de ativação|Consome ação natural|Outros custos de ativação|Limite de ativações|Tipo de limite|Máximo de ativações|Período do limite|Restrições do alvo|Detalhe da frequência)/.test(k)&&String(x??'').trim()))return null;
+ const clean=Object.fromEntries(Object.entries(v).filter(([k])=>!/^(Condição|Referência da condição|Operador da condição|Valor de comparação)/.test(k)));
+ const primary={...state,values:clean,additionalEffects:[]};
+ const effects=[{id:'primary',state:primary},...extras.map(e=>({id:String(e.slot),state:{...primary,effectId:e.effectId,values:{...clean,Intensidade:e.intensity,'Frequência':e.frequency,'Duração':e.duration}}}))];
+ if(!Array.isArray(config.rows)||config.rows.length!==effects.length)return null;
+ const groups=new Map();
+ for(const e of effects){
+  const row=config.rows.find(x=>x.id===e.id);
+  if(!row||typeof row.group!=='string'||!row.group.trim()||!['cumulative','choice','random'].includes(row.mode)||typeof row.probability!=='number')return null;
+  const g=groups.get(row.group)??{mode:row.mode,effects:[]};if(g.mode!==row.mode)return null;
+  g.effects.push({...e,probability:row.probability});groups.set(row.group,g);
+ }
+ return compoundPH([...groups.values()],profile);
+}
