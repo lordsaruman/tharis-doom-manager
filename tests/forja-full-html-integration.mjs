@@ -29,11 +29,21 @@ try{
  const forge=page.locator('#tdForge');
  await forge.waitFor({state:'visible'});
  const steps=forge.locator('.steps button');
- assert.equal(await steps.count(),9);
- for(let i=0;i<9;i++){
+ assert.equal(await steps.count(),10);
+ for(let i=0;i<10;i++){
  await steps.nth(i).click();
- assert.equal(await forge.locator('.stage').innerText(),'ETAPA '+(i+1)+' / 9');
+ assert.equal(await forge.locator('.stage').innerText(),'ETAPA '+(i+1)+' / 10');
  }
+ await steps.nth(3).click();
+ assert.equal(await forge.locator('[data-experimental-panel]').count(),0,'builder must not mix with Habilidades 1 e 2');
+ assert.equal(await forge.locator('input').count()>0,true);
+ await steps.nth(4).click();
+ assert.equal(await forge.locator('[data-experimental-panel]').count(),1,'builder has its own stage');
+ assert.equal(await forge.locator('.td-ability-builder').count(),1);
+ const actionButtons=forge.locator('footer > button');
+ assert.equal(await actionButtons.count(),5);
+ const rowTops=await actionButtons.evaluateAll(buttons=>buttons.map(b=>Math.round(b.getBoundingClientRect().top)));
+ assert.equal(new Set(rowTops).size,1,'five footer buttons must remain on one row');
  await steps.nth(2).click();
  const layout=forge.locator('[data-trait-layout]');
  const visual=layout.locator('[data-trait-setting="text"]');
@@ -70,7 +80,7 @@ try{
  assert.equal(await visual.inputValue(),'');
  assert.equal(await layout.locator('[data-trait-setting="align"]').inputValue(),'center');
  await visual.fill('Rascunho com visual próprio');
- await steps.nth(3).click();
+ await steps.nth(4).click();
  const panel=forge.locator('[data-experimental-panel]');
  await panel.waitFor({state:'visible'});
  assert.equal(await panel.count(),1);
@@ -104,7 +114,7 @@ try{
  }
  // Rebuild the panel after navigating away: the same draft must retain its evaluations.
  await steps.nth(0).click();
- await steps.nth(3).click();
+ await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.equal((await read()).suggestedCost,4);
@@ -118,7 +128,7 @@ try{
  assert.equal((await read()).PT,null);assert.equal((await read()).overlapReview,true);
  assert.match(await panel.locator('pre').first().innerText(),/PT bloqueado/);
  await residual.check();assert.equal((await read()).PT,19);
- await steps.nth(0).click();await steps.nth(3).click();
+ await steps.nth(0).click();await steps.nth(4).click();
  assert.equal(await residual.isChecked(),true);assert.equal((await read()).PT,19);
  await residual.uncheck();assert.equal((await read()).PT,null);
  await residual.check();await ps.fill('0');await pe.fill('0');
@@ -129,12 +139,12 @@ try{
  for(const [label,value] of [['Dimensão','tempo'],['Evidência estratégica','ação antecipada'],['Contexto e comparação','rodada 2'],['Contrajogo ou limitação','remoção'],['Fonte ou referência','playtest inicial']])await review.locator('label').filter({hasText:label}).locator('input').fill(value);
  for(const k of ['PC','PH','PS','PL'])await review.locator('label').filter({hasText:'exclui '+k}).locator('input').check();
  assert.match(await reviewStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
- await steps.nth(0).click();await steps.nth(3).click();assert.match(await reviewStatus.innerText(),/Elegível/);
+ await steps.nth(0).click();await steps.nth(4).click();assert.match(await reviewStatus.innerText(),/Elegível/);
  await review.getByRole('button',{name:'Adicionar evidência PE',exact:true}).click();
  const second=review.locator('[data-pe-entry="pe-1"]');
  await second.locator('label').filter({hasText:'Evidência estratégica'}).locator('input').fill('segunda evidência');
  await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').fill('playtest 01');
- await steps.nth(0).click();await steps.nth(3).click();
+ await steps.nth(0).click();await steps.nth(4).click();
  assert.equal(await second.locator('label').filter({hasText:'Fonte ou referência'}).locator('input').inputValue(),'playtest 01');
  assert.equal(await review.locator('[data-pe-entry]').count(),2);
  assert.match(await reviewStatus.first().innerText(),/Elegível/);
@@ -143,7 +153,7 @@ try{
  for(const [label,value] of [['Restrição PL','sacrifício'],['Contexto PL','rodada 2'],['Comparação sem restrição','sem sacrifício'],['Ônus observado','perda de criatura'],['Referência PL','playtest'],['Classificação PL','onerosa'],['Avaliação compensatória','none']])await pl.locator('label').filter({hasText:label}).locator('input').fill(value);
  for(const label of ['PL: exclui PH','PL: exclui PE','PL: benefício compensatório revisado'])await pl.locator('label').filter({hasText:label}).locator('input').check();
  assert.match(await plStatus.innerText(),/Elegível/);assert.equal((await read()).PT,14);
- await steps.nth(0).click();await steps.nth(3).click();assert.match(await plStatus.innerText(),/Elegível/);
+ await steps.nth(0).click();await steps.nth(4).click();assert.match(await plStatus.innerText(),/Elegível/);
  await pl.getByRole('button',{name:'Adicionar limitação PL',exact:true}).click();
  const plSecond=pl.locator('[data-pl-entry="pl-1"]');
  await plSecond.locator('label').filter({hasText:'Restrição PL'}).locator('input').fill('segunda restrição');
@@ -152,7 +162,7 @@ try{
  await ef('Perfil experimental').fill('teste-ci');await editor.getByRole('button',{name:'Abrir ou criar perfil'}).click();
  await ef('Valor experimental').fill('2');await ef('Justificativa experimental').fill('teste CI');await editor.getByRole('button',{name:'Salvar coeficiente'}).click();
  assert.equal(JSON.parse(await editor.locator('pre').innerText()).comparison.experimental,12);
- await steps.nth(0).click();await steps.nth(3).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
+ await steps.nth(0).click();await steps.nth(4).click();assert.equal(await ef('Perfil experimental').inputValue(),'teste-ci');
  const memory=panel.locator('[data-calculation-memory]');await memory.locator('textarea').fill('memória CI');await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,14);
  await memory.getByRole('button',{name:'Salvar memória',exact:true}).click();await memory.getByRole('button',{name:'Comparar últimas avaliações'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);await memory.getByRole('button',{name:'Reproduzir memória'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).consistent,true);
  await memory.locator('select').nth(0).selectOption('0');await memory.locator('select').nth(1).selectOption('1');await memory.getByRole('button',{name:'Comparar avaliações selecionadas'}).click();assert.equal(JSON.parse(await memory.locator('pre').innerText()).PT,0);
@@ -171,7 +181,7 @@ try{
  await steps.nth(2).click();
  assert.equal(await visual.inputValue(),'Rascunho com visual próprio');
  assert.equal(await forge.locator('.master-traits input:checked').count(),1);
- await steps.nth(3).click();
+ await steps.nth(4).click();
  await panel.waitFor({state:'visible'});
  assert.equal((await read()).PT,14);
  assert.match(await panel.locator('pre').first().innerText(),/Custo previsto: 7/);
