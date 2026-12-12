@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { finalizeApproved } from './auto-service.mjs';
+import { finalizeApproved, jobJournalEntry } from './auto-service.mjs';
 
 // Offline-only adapters: no git, GitHub, network or model process is launched.
 const id='job-1',owner='lock-abc',base='a'.repeat(40),commit='b'.repeat(40);
@@ -96,4 +96,21 @@ test('invalid queue snapshot fails closed without changing ownership',()=>{
   const h=harness();h.ops.getSnapshot=()=>({sha:'0',queue:{tasks:null,locks:[]}});
   assert.equal(finalizeApproved(task,owner,evidence,h.ops),'final_read_failed_keep_lock');
   assert.equal(h.writes,0);
+});
+
+test('sanitized journal record contains only fixed metadata and commit',()=>{
+  const entry=jobJournalEntry({id:'AUTO-BRIDGE-FIX-001',repo:task.repo,
+    branch:task.branch,base},'12345678-1234-1234-1234-123456789abc',
+    'push_attempted',commit);
+  assert.equal(entry.phase,'push_attempted');
+  assert.equal(entry.commit,commit);
+  assert.deepEqual(Object.keys(entry).sort(),
+    ['time','taskId','owner','repo','branch','baseSha','phase','commit'].sort());
+  assert.equal(JSON.stringify(entry).includes('prompt'),false);
+});
+test('journal refuses unexpected task IDs, owners and phases',()=>{
+  const owner='12345678-1234-1234-1234-123456789abc';
+  assert.equal(jobJournalEntry({...task,id:'secret / path'},owner,'claimed'),null);
+  assert.equal(jobJournalEntry(task,'invalid-owner','claimed'),null);
+  assert.equal(jobJournalEntry(task,owner,'arbitrary-secret-phase'),null);
 });
