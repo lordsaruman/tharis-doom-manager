@@ -3843,7 +3843,6 @@
         "managerHead": "82db23d1f5c147167e0e51fca7dee5abffbd80e5",
         "pending": [
           "Recover 14 original artworks and verify all final art and frame outputs",
-          "End-to-end validation with an authorized Forge browser session",
           "Arena integration after existing reservation clears",
           "N3 and Beta promotion only after the catalog and Arena gates"
         ],
@@ -3936,6 +3935,21 @@
           "formerlyOversized": 27,
           "readyRoundTrips": 5,
           "remoteCardWrites": 0
+        },
+        "browserP1": {
+          "checkpoint": "b67961fc1759c70062c836d5144fea3cc9823bd2",
+          "syntheticBranch": "codex/library-github-001-synthetic",
+          "syntheticCommit": "5d0f44b3341d00eb2cfd64f0a8a1bbf01ff8f0d2",
+          "sha256": "b29c95ca12b014261ab7b89603b5304bb36e67c649eacb8c04e5c47abf3d5590",
+          "bytes": 1988280,
+          "authenticatedBrowser": "passed",
+          "libraryLoad": "passed",
+          "readyReopen": "passed",
+          "independentGitBlob": "matched",
+          "previewEntries": 0,
+          "offlineReruns": 0,
+          "arenaHandoff": "prepared; external reservation preserved",
+          "beta": "pending N3"
         }
       },
       "blocker": "P0 resolved offline. P1 authenticated browser E2E and N3 remain; public migration needs explicit approval; Arena concurrent reservation."
@@ -6857,6 +6871,25 @@
         "formerlyOversized": 27,
         "readyRoundTrips": 5,
         "remoteCardWrites": 0
+      }
+    },
+    {
+      "event": "browser_p1_verified",
+      "id": "LIBRARY-GITHUB-001",
+      "evidence": {
+        "checkpoint": "b67961fc1759c70062c836d5144fea3cc9823bd2",
+        "syntheticBranch": "codex/library-github-001-synthetic",
+        "syntheticCommit": "5d0f44b3341d00eb2cfd64f0a8a1bbf01ff8f0d2",
+        "sha256": "b29c95ca12b014261ab7b89603b5304bb36e67c649eacb8c04e5c47abf3d5590",
+        "bytes": 1988280,
+        "authenticatedBrowser": "passed",
+        "libraryLoad": "passed",
+        "readyReopen": "passed",
+        "independentGitBlob": "matched",
+        "previewEntries": 0,
+        "offlineReruns": 0,
+        "arenaHandoff": "prepared; external reservation preserved",
+        "beta": "pending N3"
       }
     }
   ],
