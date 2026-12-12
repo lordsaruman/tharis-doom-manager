@@ -93,12 +93,24 @@ function allowed(t,q) {
     (t.dependencies??[]).every(id=>q.tasks.some(d=>d.id===id&&d.state==='accepted'));
 }
 function getChangedFiles(root) {
-  const bytes=call('git',['-C',root,'status','--porcelain','-z']);
+  // --untracked-files=all is essential: without it Git can report only "?? docs/"
+  // for a newly generated file nested under docs/. Never widen the allowlist.
+  const bytes=call('git',['-C',root,'status','--porcelain=v1','-z','--untracked-files=all']);
   const entries=bytes.split('\0').filter(Boolean);
-  // Refuse renames/copies, which have a second NUL field; do not allow empty status.
-  if(entries.some(s=>s.length<4 || /[RC]/.test(s.slice(0,2))))
-    throw new Error('INVALID_PATCH');
-  return entries.map(s=>s.slice(3));
+  const changed=[];
+  for(const item of entries) {
+    // -z returns one record per file except renames/copies (which add a second).
+    // Reject unsupported states rather than attempting to parse their extra record.
+    if(item.length<4) throw new Error('INVALID_PATCH');
+    const xy=item.slice(0,2),path=item.slice(3);
+    if(!/^(?:\?\?|[ AM][ AM])$/.test(xy) || item[2]!==' ' || !path)
+      throw new Error('INVALID_PATCH');
+    // A path reported as a file must actually be a regular file: no link,
+    // directory, deleted entry or unsupported Git status may reach git add.
+    if(!lstatSync(join(root,path)).isFile()) throw new Error('INVALID_PATCH');
+    changed.push(path);
+  }
+  return changed;
 }
 function runModel(t) {
   const dir=mkdtempSync(join(tmpdir(),'tharis-auto-'));
@@ -268,3 +280,5 @@ if(process.argv.includes('--watch')){
   main().then(result=>console.log('THARIS_BRIDGE:',result))
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
 }
+
+export { getChangedFiles };
