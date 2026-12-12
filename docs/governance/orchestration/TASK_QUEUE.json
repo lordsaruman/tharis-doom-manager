@@ -3841,6 +3841,52 @@
         ],
         "publication": "isolated branches only"
       }
+    },
+    {
+      "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
+      "state": "review",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "scope": [
+        "Validate required structural components in the already existing M02 ability builder; distinguish mandatory trigger and effect categories from optional fields, without changing mechanical rules"
+      ],
+      "criteria": [
+        "Missing trigger, main effect category, active additional effect category, alternative condition, limited activation fields produce explanatory pending state",
+        "No mechanical rule approval and no mutation of existing card or official parameters",
+        "Reuse builder draft tests and passing proportional CI; respect external Library-GitHub reservation"
+      ],
+      "evidence": {
+        "implementation": "fecea10fd3d4656992070cce3a67b8fb6f0959c6",
+        "fixtureCorrection": "01c4b4f00e226dd3608c7634fbcd997b9ab130d0",
+        "checkpoint": "409508913ec9b0b6b26a1b9d5f86ce55b7057ee2",
+        "level": "N2",
+        "ci": {
+          "initial": {
+            "run": 49017954278,
+            "conclusion": "failure",
+            "reason": "fixture expected success despite an active additional effect without category"
+          },
+          "final": {
+            "run": 49018070520,
+            "conclusion": "success",
+            "jobs": {
+              "classify": "success",
+              "regression": "success",
+              "libraryIsolated": "success"
+            }
+          }
+        },
+        "formalCredit": 0,
+        "livePages": "not_independently_verified"
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "review_complete_no_branch_lock_claimed"
+      }
     }
   ],
   "locks": [
@@ -6366,6 +6412,15 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "forecast_human_accepted_and_refinement_integrated",
       "commit": "403299580ad999a6200632b6af6269a3ed8eaf22"
+    },
+    {
+      "event": "m02_builder_structural_validation_n2_passed",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
+      "commit": "01c4b4f00e226dd3608c7634fbcd997b9ab130d0",
+      "ciRun": 49018070520,
+      "formalCredit": 0
     }
   ],
   "protectedBranches": [
