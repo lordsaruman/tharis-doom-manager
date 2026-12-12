@@ -24,3 +24,5 @@ CI 49037465774: classificação aprovada, regressão omitida por diff documental
 CI 49037794294: paridade manual falhou exclusivamente por campo source adicional; preservado formato anterior para linhas manuais. PC vazio = 0 no módulo; testes numéricos de inclusão/remoção e ausência adicionados. N2 pendente.
 
 CI 49038012424: unitários e paridade Chromium aprovados, isolamento aprovado; HTML completo falhou por seletor input[value] inexistente. Corrigido para nome acessível exato do checkbox, mantendo asserções numéricas. Beta e N2 final pendentes.
+
+CI 49038353489: inclusão ATIRADOR 1,8 aprovada no HTML; remoção retornou null. Adaptador ignorava PC automático vazio e consultava exclusivamente manual. Corrigido fallback para pc.total quando manual ausente, mantendo manual explícito. N2 pendente.
