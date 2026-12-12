@@ -2837,7 +2837,7 @@
         }
       },
       "camera": {
-        "commit": "23dfd354b54e5bfabffa9867a93370c9750d650b",
+        "commit": "63d53d386b54ed244b4a41aa45bb662f564ffa00",
         "status": "ci_pending",
         "specification": "docs/player-experience/arena/CAMERA-FIELD-MODE.md",
         "runs": [
@@ -2864,7 +2864,20 @@
           "validação específica pinça, escala e estandartes",
           "modos de carta"
         ],
-        "testFile": "tests/browser/arena.spec.cjs"
+        "testFile": "tests/browser/arena.spec.cjs",
+        "previousEvidence": {
+          "commit": "23dfd354b54e5bfabffa9867a93370c9750d650b",
+          "browserRun": 48985103087,
+          "passed": 39,
+          "failed": 3,
+          "engine": "success"
+        },
+        "fixes": [
+          "board pointer-events auto",
+          "mobile camera controls moved above hand",
+          "ignore unrelated pointer release",
+          "explicit touch emulation in pinch test"
+        ]
       }
     },
     {
@@ -2935,7 +2948,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "23dfd354b54e5bfabffa9867a93370c9750d650b"
+      "head": "63d53d386b54ed244b4a41aa45bb662f564ffa00"
     }
   ],
   "audit": [
