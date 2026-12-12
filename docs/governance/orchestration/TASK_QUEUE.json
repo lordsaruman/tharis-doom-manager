@@ -3059,7 +3059,33 @@
           }
         }
       },
-      "statusNote": "Technical validation and Pages publication confirmed; human visual and real-match acceptance pending. Card-specific temporary/cost resolvers remain pending."
+      "statusNote": "Technical validation and Pages publication confirmed; human visual and real-match acceptance pending. Card-specific temporary/cost resolvers remain pending.",
+      "followup": {
+        "commit": "6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1",
+        "runs": [
+          {
+            "id": 49006891668,
+            "name": "Player Experience Pages",
+            "status": "in_progress",
+            "conclusion": null,
+            "run_number": 42,
+            "jobs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49006891668/jobs",
+            "logs_url": "https://api.github.com/repos/lordsaruman/tharis-doom-investor-experience/actions/runs/49006891668/logs",
+            "workflow_id": 449194743
+          }
+        ],
+        "status": "ci_pending",
+        "human": {
+          "general": "accepted",
+          "layout": "accepted",
+          "debilitar": "reported failure",
+          "regeneration": "not evaluated"
+        },
+        "limitations": [
+          "Inspection and separate test deck implemented; DEBILITAR root cause and UI combat test still pending",
+          "Default CI triggered; no targeted classifier change"
+        ]
+      }
     },
     {
       "id": "FORJA-CARD-FIELD-MODE-001",
@@ -3346,7 +3372,7 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "7ec897409e9171fb11e85a22577a163f39c9a097",
+      "head": "6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
@@ -5596,6 +5622,11 @@
       "ciRun": 49003954281,
       "conclusion": "success",
       "beta": "live HTTP not verified"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "inspection_and_trait_deck_integrated",
+      "commit": "6ca0f7665d2740b6bca2d8fbfad803ea17c88fa1"
     }
   ],
   "protectedBranches": [

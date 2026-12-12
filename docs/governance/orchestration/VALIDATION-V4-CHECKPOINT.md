@@ -47,3 +47,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Dynamic stats — technical publication
 7ec8974: run 49003447451, browser job 150725412792, two targeted tests passed (4.1s); 109 prior passing results reused. Pages job 150725587428 success, pages_build_version exact SHA. Engine skipped by scoped classifier, not rerun. Official traits checked in browser-loaded engine, CSS colors on test element; human real-match and visual acceptance pending. Temporary/cost card-specific resolvers remain pending. Preserve reservations.
+
+### Trait follow-up
+6ca0f76: separate test deck and effective inspection stats integrated. GENERAL and layout accepted by user; DEBILITAR reported failing; regeneration not evaluated. UI combat validation and root cause pending; default CI triggered.
