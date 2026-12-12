@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, lstatSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 
 export const ID = 'AUTO-DEV-PILOT-001';
@@ -17,7 +18,7 @@ const allowedErrors = new Set(['codex_failed', 'missing_output', 'unexpected_cha
 function run(bin, args, opts = {}) {
   return execFileSync(bin, args, {
     encoding: 'utf8', windowsHide: true, timeout: 120000,
-    maxBuffer: 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'], ...opts
+    maxBuffer: 1024 * 1024, stdio: ['pipe', 'pipe', 'pipe'], ...opts
   });
 }
 function ghApi(args, input) {
@@ -169,7 +170,7 @@ export function makeAdapter(root) {
   };
 }
 // Deliberately opt-in, requires explicit --execute; current canonical task is draft and blocks execution.
-if (process.argv[1] && import.meta.url === new URL('file://' + resolve(process.argv[1]).replaceAll('\\', '/')).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   if (!process.argv.includes('--execute') || !process.argv.includes('--one-shot'))
     throw new Error('NOT_AUTHORIZED_USE_EXPLICIT_APPROVAL_AND_ONE_SHOT_FLAGS');
   const root = process.env.LOCALAPPDATA
