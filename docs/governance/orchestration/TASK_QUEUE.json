@@ -3251,7 +3251,7 @@
             "workflow_id": 449194743
           }
         ],
-        "status": "ci_pending",
+        "status": "technical_pass_beta_published",
         "scope": [
           "PROTEGIDO R05.02 inspection",
           "isolated engine attack forecast",
@@ -3262,7 +3262,22 @@
           "Mouse hover only",
           "Visual acceptance pending",
           "Targeted forecast test covers DEBILITAR and state preservation; protected and mist need visual acceptance"
-        ]
+        ],
+        "validation": {
+          "run": 49015380108,
+          "job": 150764213942,
+          "passed": 6,
+          "seconds": 36.2,
+          "engine": "skipped",
+          "priorHistoricalPasses": 120
+        },
+        "publication": {
+          "run": 49015380108,
+          "job": 150764615313,
+          "commit": "22bb4610fac07735be81b1fa8983f14ae3ddedb3",
+          "status": "success",
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/#arena"
+        }
       }
     },
     {
@@ -6290,6 +6305,12 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "combat_forecast_integrated",
       "commit": "22bb4610fac07735be81b1fa8983f14ae3ddedb3"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "combat_forecast_beta_published",
+      "commit": "22bb4610fac07735be81b1fa8983f14ae3ddedb3",
+      "run": 49015380108
     }
   ],
   "protectedBranches": [
