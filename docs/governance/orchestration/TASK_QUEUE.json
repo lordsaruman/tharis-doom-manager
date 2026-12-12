@@ -1619,7 +1619,22 @@
         "codexInvocation": "not_run",
         "remotePush": "not_run",
         "workstationInstallation": "not_done",
-        "executionAuthorized": false
+        "executionAuthorized": false,
+        "preflightReviewDate": "2026-12-12",
+        "sourceBlob": "af9ac1afea6a63c8157a5aad7f42ca77c0776349",
+        "validationFixtures": {
+          "javascriptStaticParse": "pass",
+          "draftRejected": "pass",
+          "approvedSyntheticFixture": "pass",
+          "conflictingLockRejected": "pass"
+        },
+        "limitations": [
+          "Static validation only; no Windows runner execution, no Git push, no Codex invocation",
+          "CLI subscription allowance and paid-credit fallback cannot be proven by queue flags",
+          "Runtime implementation needs one authorized live test before homologation"
+        ],
+        "finalApprovalRequired": true,
+        "readyForExecution": false
       }
     }
   ],
@@ -2882,6 +2897,24 @@
       "technical": "pass",
       "visual": "pending",
       "run": 48960956890
+    },
+    {
+      "event": "auto_dev_pilot_preflight_review",
+      "id": "AUTO-DEV-PILOT-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "taskState": "draft",
+      "sourceBlob": "af9ac1afea6a63c8157a5aad7f42ca77c0776349",
+      "staticChecks": {
+        "javascriptStaticParse": "pass",
+        "draftRejected": "pass",
+        "approvedSyntheticFixture": "pass",
+        "conflictingLockRejected": "pass"
+      },
+      "modelInvocations": 0,
+      "globalAutomation": false,
+      "executionAuthorized": false,
+      "independentRuntimeValidation": false
     }
   ],
   "protectedBranches": [
