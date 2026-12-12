@@ -51,3 +51,12 @@ Data: 2026-12-12. Revisão: ChatGPT. **Resultado: validação simulada aprovada;
 - O arquivo foi criado e inspecionado quanto aos comandos permitidos, mas **a execução no Windows ainda não foi observada**. A validação nativa permanece pendente até evidência de saída real com HEAD correto e exit code zero.
 - A fila contém tarefa Arena `PE-ARENA-EXPANSION-002` com trabalho reservado; não alterar ou reiniciar watcher por este procedimento. Preservar todos os locks, main, Cinema, Forja, Effekseer e ERR-003.
 - **Gate permanece fechado**: mesmo após eventual aprovação dos testes nativos, precisa revisão dos riscos do diário local e janela segura antes de publicar na branch de serviço e preparar/ativar um atualizador. Não confundir execução de suítes isoladas com prova E2E.
+
+## Evidência Windows — suítes Node nativas confirmadas por captura
+
+- Data: 2026-12-12. Fonte: **duas capturas fornecidas pelo usuário da execução local do verificador de testes**. O ChatGPT não executou Node no Windows nem recebeu logs estruturados remotamente.
+- `EXPECTED_HEAD=da288cbcc916eb630ad39ddf060ec3a02028e4f4` e `ACTUAL_HEAD=da288cbcc916eb630ad39ddf060ec3a02028e4f4`: igualdade visível na captura; comparativo GitHub contemporâneo confirmou HEAD e diff exclusivo dos dois arquivos autorizados.
+- `node --test` executou `auto-service-finalization.test.mjs` e `auto-service-paths.test.mjs` no checkout temporário: **28 testes, 27 passaram, 0 falhas, 1 ignorado, 0 cancelados**, `duration_ms 2666.7378`. Ignorado: caso de criação de symlink restringido pelo sistema operacional Windows; demais verificações de junction/diretório passaram.
+- `RESULTADO=PASS_NATIVE_TESTS` exibido pelo atualizador; `[4/4] Suites concluidas. Nenhum servico foi modificado.` O script reportou não chamar Codex, não reiniciar processos e não alterar GitHub.
+- O gate `native Node suites executed` está **satisfeito com evidência de captura**, não é atestado de execução E2E do serviço instalado. Não há prova de deploy, de reinício seguro ou de chamada Codex.
+- Próximos bloqueios: revisão dos riscos e janela de manutenção, eventual aprovação de publicação limitada à branch do serviço e verificação do PID real do watcher. Locks do incidente anterior e das tarefas de outros agentes permanecem intocados. Não reexecutar o piloto original nem repetir testes nativos sem mudança técnica relevante.
