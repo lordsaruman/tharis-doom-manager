@@ -3893,10 +3893,9 @@
           "published": 0,
           "P0": [],
           "P1": [
-            "Authorized browser roundtrip",
-            "Authorized available-card migration",
+            "Authorized available-card migration after explicit publication approval",
             "Arena integration respecting concurrent work",
-            "N3 and Beta"
+            "N3 full-shell and Beta"
           ],
           "deferred": [
             {
@@ -3912,7 +3911,7 @@
               "reason": "Not required for functional delivery"
             }
           ],
-          "next": "P1 authenticated browser flow with single isolated synthetic blob write and exact reread; then approved-only migration; Arena coordination; N3/Beta",
+          "next": "Prepare private approved-only 43-card projection and Arena compatibility without touching reserved Arena branch or publishing real cards; N3 full shell before Beta.",
           "verifiedP0": [
             {
               "item": "large assets binary SHA-256",
@@ -3925,7 +3924,8 @@
               "offline": "passed"
             }
           ],
-          "pendingRealVerification": true
+          "pendingRealVerification": false,
+          "fullShellN3Pending": true
         },
         "largeAssetsAndReady": {
           "commit": "fbb02cba370ca71bf13fbf5ca9cea413534c3248",
@@ -3952,7 +3952,7 @@
           "beta": "pending N3"
         }
       },
-      "blocker": "P0 resolved offline. P1 authenticated browser E2E and N3 remain; public migration needs explicit approval; Arena concurrent reservation."
+      "blocker": "Real browser P1 fixture approved; 43-card migration requires explicit publication approval; Arena reservation active and full-shell N3/Beta remain pending."
     },
     {
       "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
