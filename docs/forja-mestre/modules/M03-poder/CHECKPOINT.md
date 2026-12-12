@@ -227,3 +227,15 @@ CI 48682208795 falhou novamente 0 versus 1. Diagnóstico 77a3e72a; fonte index.h
 
 ## Transição técnica M03 / M04
 CI 48682978732 completed/success integral; 04.9 e 04.10 critérios técnicos atendidos no escopo experimental automatizado, sem homologação doméstica ou coeficientes. 05.1 núcleo read-only src/balance/cost-integration.mjs cb1e47f79683bc605a0b285e5fea355a9f1b0d55; testes f21113ae3389ec2fc522080c0fbce9255e5a7b61, ambos relidos. CI e integração UI pendentes. Formal 17/132, next 04.4 preservado.
+
+## Revisão independente 04.4 PS — 2026-12-12
+
+Releitura independente de código e checkpoint, sem nova execução de testes e sem alteração de regra, custo ou coeficiente. HEAD consultado: `037e643a6d075d7bc3e677eb86ce1a62dd225200`. Evidência N2 preexistente: GitHub Actions 48600911510, commit `ca7e9cdfd2637ba2a536bf2c9d331e3fc8f90063`, concluído com sucesso; o aceite técnico 6/6 já consta neste checkpoint e não foi reatribuído.
+
+**Constatações limitadas à revisão de fonte:**
+- `src/balance/ps-executor.mjs` declara PS01–PS06, monta os subconjuntos de pares (4) e trio (8), mantém métricas ausentes como `null`, calcula interações nas unidades das métricas e retorna `power:null`/`requiresCalibration:true`. Distingue `alternating-v1` com registros executados de `scripted-v1`, em que parte das janelas é planejada, não log de turnos executados.
+- `src/balance/synergy-interaction.mjs` e `synergy-scenario.mjs` calculam `combined-x-y+base` apenas quando há números finitos, unidade de métrica e contexto preenchido; resultado não é pontuação PS calibrada.
+- `src/balance/residual-power-review.mjs` exige declaração de exclusão de PC/PH/PS/PL e fonte para **elegibilidade de revisão qualitativa** de PE. Essa declaração não demonstra independência causal, nem gera coeficiente.
+- `src/balance/experimental-power.mjs` bloqueia PT sugerido quando PS e PE são positivos sem `peExcludesSynergy===true`. Trata componentes numericamente informados como dados experimentais e não equivale a aprovar o coeficiente PS. `src/balance/cost-integration.mjs` declara integração somente experimental/read-only, com `officialCostAdjustment:null`.
+
+**Pendências reais para decisão posterior:** calibração de unidades e pesos de PS, comprovação empírica da independência residual PE/PS, avaliação por partidas e homologação dos coeficientes por decisão do usuário. Conforme distribuição modular, quantificação é trabalho de M05/06.11 e M10/11.6; não reabrir o executor PS01–06 nem exigir simulação universal para encerrar esta revisão documental. A verificação formal 04.4 permanece pendente; 17/132 inalterado. Não inferir que uma Beta experimental aplica custos oficiais.
