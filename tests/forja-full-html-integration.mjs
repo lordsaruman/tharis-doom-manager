@@ -39,7 +39,7 @@ try{
  assert.equal(await forge.locator('input').count()>0,true);
  await steps.nth(4).click();
  assert.equal(await forge.locator('[data-experimental-panel]').count(),1,'builder has its own stage');
- assert.equal(await forge.locator('.td-ability-builder').count(),1);
+ assert.equal(await forge.locator('.fields > section.td-ability-builder').count(),1);
  const actionButtons=forge.locator('footer > button');
  assert.equal(await actionButtons.count(),5);
  const rowTops=await actionButtons.evaluateAll(buttons=>buttons.map(b=>Math.round(b.getBoundingClientRect().top)));
