@@ -2640,6 +2640,38 @@
         "dispatchForbidden": true,
         "sourcePlan": "docs/governance/orchestration/AUTO-BRIDGE-CLAIM-RECOVERY-PLAN-001.md"
       }
+    },
+    {
+      "id": "PE-ARENA-EXPANSION-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
+      "state": "ready",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "dependencies": [],
+      "art": {
+        "filename": "a_highly_detailed_cinematic_fantasy_tcg_arena_ga.png",
+        "sha256": "952e8a478e9863b3a58ef46892ca6624e63377d98cfbf21a17b83e036484ecb8",
+        "width": 1780,
+        "height": 883,
+        "bytes": 3239575,
+        "humanArtApproval": true,
+        "approvedBy": "Thiago",
+        "date": "2026-12-12",
+        "assetUploadPending": true
+      },
+      "scope": [
+        "Integrar exatamente o PNG panorâmico homologado, preservar original v5 e assets existentes. Não regenerar nem esticar a arte.",
+        "Substituir extensões CSS provisórias e remover máscaras antigas de bandeiras somente após verificar fundo limpo; preservar oito estandartes dinâmicos e passar turno.",
+        "Recalibrar coordenadas de slots, mãos, decks, cemitérios, hitboxes e trajetórias de animação conforme nova geometria. Reposicionar suprimentos inferior esquerdo/superior direito, saída e qualidade no extremo superior direito, rodada e turno na lateral direita, tutorial à esquerda.",
+        "Preservar regras, motor, inspeção contínua, som, versos, plaquetas, main, Effekseer e reservas alheias."
+      ],
+      "criteria": [
+        "Verificar SHA256 do anexo antes de integrar; se ausente ou divergente, bloquear sem substituir por outra arte.",
+        "101 regressões anteriores e novas verificações de geometria, interação, dez cartas por mão, dez moedas e responsividade em 1771x832,1920x1080,1366x768,430x900. Capturas, CI e publicação Beta; atualizar checkpoint e liberar reserva.",
+        "Homologação da arte não equivale à homologação da integração. EXPANSION-001 permanece review por divergência visual; atributos dinâmicos fora do escopo."
+      ]
     }
   ],
   "locks": [
@@ -4586,6 +4618,30 @@
       "modelInvocations": 0,
       "previousBlockedLockPreserved": true,
       "otherLocksPreserved": true
+    },
+    {
+      "event": "human_art_acceptance",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "Thiago",
+      "date": "2026-12-12",
+      "art": {
+        "filename": "a_highly_detailed_cinematic_fantasy_tcg_arena_ga.png",
+        "sha256": "952e8a478e9863b3a58ef46892ca6624e63377d98cfbf21a17b83e036484ecb8",
+        "width": 1780,
+        "height": 883,
+        "bytes": 3239575,
+        "humanArtApproval": true,
+        "approvedBy": "Thiago",
+        "date": "2026-12-12",
+        "assetUploadPending": true
+      }
+    },
+    {
+      "event": "task_prepared",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11"
     }
   ],
   "protectedBranches": [
