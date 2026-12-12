@@ -2391,6 +2391,17 @@
         "exitCode": 1,
         "verifiedOutput": false,
         "errorCode": "invalid_patch"
+      },
+      "technicalReview": {
+        "result": "dispatch_confirmed_end_to_end_failed",
+        "date": "2026-12-12",
+        "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-E2E-FINAL-001-REVIEW-CHECKPOINT.md",
+        "commitPublished": false,
+        "branchHeadUnchanged": true,
+        "lockPreserved": true,
+        "repeatForbidden": true,
+        "rootCause": "unknown_invalid_patch",
+        "serviceFullyValidated": false
       }
     }
   ],
@@ -4175,6 +4186,16 @@
       "autoMerge": false,
       "remoteCodexExecution": false,
       "previousLocksPreserved": true
+    },
+    {
+      "event": "independent_review",
+      "id": "AUTO-BRIDGE-E2E-FINAL-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "result": "dispatch_confirmed_end_to_end_failed",
+      "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-E2E-FINAL-001-REVIEW-CHECKPOINT.md",
+      "lockPreserved": true,
+      "reviewerCodexInvocations": 0
     }
   ],
   "protectedBranches": [
