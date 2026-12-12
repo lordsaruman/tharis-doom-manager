@@ -3940,6 +3940,44 @@
         "lockActive": false,
         "status": "review"
       }
+    },
+    {
+      "id": "FORJA-M02-MECHANICAL-TEXT-CONDITIONS-001",
+      "state": "review",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "executionApproved": true,
+      "automationApproved": false,
+      "humanApprovalRequired": false,
+      "dependencies": [],
+      "scope": [
+        "Preserve configured compound conditions, references, operators and comparison values in the M02 proposed mechanic text preview without changing engine or official rules",
+        "Expose recognized category of active additional effects in proposal; keep proposal advisory and do not change stored drafts, exports or UX"
+      ],
+      "criteria": [
+        "Comparison operator and value are visible in live proposal when configured",
+        "No missing fields invented, no extra removed effects, proposal remains non-authoritative",
+        "Re-use N2 regression, no interference with Library GitHub claim or official coefficients"
+      ],
+      "evidence": {
+        "implementation": "240881cf6f28ff353b1b0874e8dc22057f899ce5",
+        "fixture": "eab2bc1719860c78579ac1f89ae3573e03bb7b02",
+        "checkpoint": "ac1c13c536188df1af94b6fc885d072c0c9f5b7f",
+        "ci": {
+          "runs": [
+            49023861306,
+            49023865573
+          ],
+          "status": "running"
+        },
+        "formalCredit": 0,
+        "beta": "branch committed; live Pages not verified"
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "review_no_active_lock"
+      }
     }
   ],
   "locks": [
@@ -6482,6 +6520,17 @@
       "id": "FORJA-M02-COMPOUND-CONDITIONS-001",
       "commit": "8eea5d1e08d3094671b006ae3b7e228206b387a4",
       "ciRun": 49022825097,
+      "formalCredit": 0
+    },
+    {
+      "event": "m02_proposed_mechanic_text_compound_conditions_implemented",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-M02-MECHANICAL-TEXT-CONDITIONS-001",
+      "ciRuns": [
+        49023861306,
+        49023865573
+      ],
       "formalCredit": 0
     }
   ],
