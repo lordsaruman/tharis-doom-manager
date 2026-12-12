@@ -3598,7 +3598,7 @@
     },
     {
       "id": "FORJA-COST-COMPARISON-05-6-001",
-      "state": "ready",
+      "state": "review",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "agent": "chatgpt",
@@ -3619,11 +3619,27 @@
       ],
       "reservation": {
         "lockActive": false,
-        "status": "unclaimed"
+        "status": "review_no_active_lock"
       },
       "evidence": {
         "planning": "User approved proceeding while deferring panel UX on 2026-12-12",
-        "implementation": "pending"
+        "implementation": "1da57e7d64014d463ce0e6dad2e024994cf09c64",
+        "checkpoint": "99b76b41394d8ac3b392940b0d6a0787a748c728",
+        "ci": {
+          "id": 49012565672,
+          "status": "in_progress",
+          "jobs": {
+            "classify": "success",
+            "libraryIsolated": "success",
+            "regression": "in_progress"
+          }
+        },
+        "beta": {
+          "status": "commit_on_preview_branch_live_not_verified",
+          "url": "https://lordsaruman.github.io/tharis-doom-manager/"
+        },
+        "formalCredit": 0,
+        "humanVisualAcceptance": "not_requested_UX_deferred"
       }
     }
   ],
@@ -6083,6 +6099,15 @@
       "actor": "chatgpt",
       "taskId": "FORJA-COST-COMPARISON-05-6-001",
       "uxTask": "FORJA-EXPERIMENTAL-PANELS-UX-001",
+      "formalCredit": 0
+    },
+    {
+      "event": "forja_cost_comparison_05_6_implemented_review_ci_pending",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "id": "FORJA-COST-COMPARISON-05-6-001",
+      "commit": "1da57e7d64014d463ce0e6dad2e024994cf09c64",
+      "ciRun": 49012565672,
       "formalCredit": 0
     }
   ],
