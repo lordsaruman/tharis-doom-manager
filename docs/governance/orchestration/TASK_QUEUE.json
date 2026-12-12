@@ -2571,6 +2571,75 @@
         "executorRestarted": false,
         "independentAcceptance": false
       }
+    },
+    {
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "state": "draft",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/auto-bridge-finalization-fix-001",
+      "base": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "dependencies": [],
+      "scope": [
+        "Correct post-claim final CAS reconciliation without new model invocation",
+        "Add offline tests for concurrent queue updates and ambiguous GitHub states",
+        "No Windows service deployment, no legacy task rerun or reservations released"
+      ],
+      "criteria": [
+        "Draft-only until separate authorization and reconciliation gate satisfied",
+        "Do not re-invoke Codex in any recovery path; preserve strict owner/HEAD invariants",
+        "Diff only two paths, offline test evidence and independent review",
+        "No API paid, credits, fallback, recharge, auto-merge or retry"
+      ],
+      "humanApprovalRequired": true,
+      "automationApproved": false,
+      "modelInvocationAuthorized": false,
+      "specification": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-SPEC.md",
+      "allowedPaths": [
+        "docs/governance/orchestration/automation/auto-service.mjs",
+        "docs/governance/orchestration/automation/auto-service-finalization.test.mjs"
+      ],
+      "reservation": {
+        "status": "unclaimed",
+        "lockActive": false,
+        "key": "lordsaruman/tharis-doom-manager@codex/auto-bridge-finalization-fix-001",
+        "mode": "exclusive"
+      },
+      "executionGuards": {
+        "singleInvocationAuthorized": false,
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRetry": false,
+        "autoMerge": false,
+        "globalAutomation": false,
+        "allowOtherPaths": false
+      },
+      "authorization": {
+        "maxInvocations": 0,
+        "status": "awaiting_specific_approval_and_reconciliation",
+        "paidApi": false,
+        "paidCredits": false,
+        "paidFallback": false,
+        "autoRecharge": false,
+        "autoRetry": false,
+        "autoMerge": false
+      },
+      "automationJob": {
+        "type": "isolated_patch",
+        "enabled": false,
+        "prompt": "Fix safe post-claim finalize and CAS conflict recovery in docs/governance/orchestration/automation/auto-service.mjs and add offline mock tests in docs/governance/orchestration/automation/auto-service-finalization.test.mjs. Never reinvoke runModel for any write retry, preserve owner/lock/HEAD and existing unrelated queue changes. No other changes.",
+        "expectedMarker": "final_cas"
+      },
+      "preparation": {
+        "date": "2026-12-12",
+        "stage": "draft_no_execution",
+        "priorTask": "AUTO-BRIDGE-CLASSIFIED-SMOKE-001",
+        "priorTaskState": "blocked_unknown_outcome_lock_held",
+        "priorAuthorizationConsumed": "unknown",
+        "dispatchForbidden": true,
+        "sourcePlan": "docs/governance/orchestration/AUTO-BRIDGE-CLAIM-RECOVERY-PLAN-001.md"
+      }
     }
   ],
   "locks": [
@@ -4505,6 +4574,18 @@
       "otherLocksPreserved": true,
       "executorTouched": false,
       "modelInvocationsByReviewer": 0
+    },
+    {
+      "event": "auto_bridge_finalization_fix_001_prepared",
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "date": "2026-12-12",
+      "agent": "chatgpt",
+      "branch": "codex/auto-bridge-finalization-fix-001",
+      "base": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "authorization": false,
+      "modelInvocations": 0,
+      "previousBlockedLockPreserved": true,
+      "otherLocksPreserved": true
     }
   ],
   "protectedBranches": [
