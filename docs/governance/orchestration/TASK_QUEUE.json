@@ -4147,6 +4147,16 @@
         "primaryAction": "Start match via sword clash when valid deck exists; otherwise open preparation",
         "implementation": "pending",
         "configurationPersistence": "accepted"
+      },
+      "layoutApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "scope": "Static button arrangement"
+      },
+      "technicalRevision": {
+        "status": "partial",
+        "evidence": "Local experimental native-perspective crops and luminance alpha cleanup; static reference pixel equality verified; independent recomposition not validated; hidden sword geometry and edge cleanup pending; no animation or publication"
       }
     }
   ],
