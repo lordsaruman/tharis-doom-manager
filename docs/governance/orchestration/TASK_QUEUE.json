@@ -2131,6 +2131,18 @@
         "pretrackedTestStubCommit": "353ad1410bf943066dd791e969f1958f849b515d",
         "pretrackedStubPurpose": "avoid known installed validator untracked directory collapse"
       }
+    },
+    {
+      "id": "AUTO-SERVICE-INVALID-PATCH-FIX",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-service-v1",
+      "base": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72",
+      "state": "claimed",
+      "agent": "codex",
+      "automationApproved": false,
+      "scope": [
+        "Correct nested untracked Git status enumeration; offline tests only"
+      ]
     }
   ],
   "locks": [
@@ -2153,6 +2165,13 @@
       "branch": "codex/auto-bridge-patch-enum-001",
       "owner": "e18b30f0-e085-4af5-9975-3ae88a175d19",
       "agent": "codex"
+    },
+    {
+      "id": "AUTO-SERVICE-INVALID-PATCH-FIX",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/automation-service-v1",
+      "owner": "codex/invalid-patch/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72"
     }
   ],
   "audit": [
@@ -3749,6 +3768,13 @@
       "previousBlockedTaskPreserved": true,
       "stubPretracked": true,
       "remoteCodexExecution": false
+    },
+    {
+      "event": "claim",
+      "id": "AUTO-SERVICE-INVALID-PATCH-FIX",
+      "agent": "codex",
+      "owner": "codex/invalid-patch/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "59adcc4f4c064fbc41ba5ec51acdfcd196908b72"
     }
   ],
   "protectedBranches": [
