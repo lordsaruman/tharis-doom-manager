@@ -74,3 +74,6 @@ Run 49002915237: 67 engine and 42 browser passed, one swap fixture failed due to
 
 ### Visual effects Beta publication
 49013903700 Pages job 150759851824 succeeded for 3329740aefa039658a57f3fb19c3e7ee02ee7f9a. Six targeted tests passed, 114 historical passes retained. No additional tests. Technical checkpoint complete; six visual items awaiting human acceptance. Reservations preserved.
+
+### Combat forecast and shadow refinement
+22bb4610fac07735be81b1fa8983f14ae3ddedb3: R05.02 protected inspection, isolated engine attack forecast and layered mist. Engine unchanged; INFILTRAR exception pending. Targeted browser validation pending; prior evidence preserved.
