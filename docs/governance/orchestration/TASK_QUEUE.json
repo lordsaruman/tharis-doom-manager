@@ -1636,6 +1636,23 @@
         "finalApprovalRequired": true,
         "readyForExecution": false
       }
+    },
+    {
+      "id": "PE-ARENA-PORTAL-PLAQUE-002",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve",
+      "base": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "reviewer": "human",
+      "scope": [
+        "Reutilizar plaqueta-universal.webp do Glossário nas oito placas de facção; preservar seleção e layout."
+      ],
+      "criteria": [
+        "Asset original, CSS escopado, 61 motor e 35 Chromium, publicação Beta, homologação visual"
+      ],
+      "authorization": "Thiago solicitou execução sem Codex",
+      "dependencies": []
     }
   ],
   "locks": [
@@ -1644,6 +1661,12 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "PE-ARENA-PORTAL-PLAQUE-002",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-pve"
     }
   ],
   "audit": [
@@ -2915,6 +2938,13 @@
       "globalAutomation": false,
       "executionAuthorized": false,
       "independentRuntimeValidation": false
+    },
+    {
+      "event": "claim",
+      "id": "PE-ARENA-PORTAL-PLAQUE-002",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "eac50d3c527d8f1e7a45c06c5285637bb7f6df0a"
     }
   ],
   "protectedBranches": [
