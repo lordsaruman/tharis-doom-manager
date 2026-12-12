@@ -4257,6 +4257,20 @@
       "modelInvocations": 0,
       "otherTasksUntouched": true,
       "locksPreserved": true
+    },
+    {
+      "event": "windows_patch_diagnostics_updated_from_user_capture",
+      "id": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "sourceCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "pidObserved": 21728,
+      "testsPassed": 13,
+      "testsSkipped": 1,
+      "windowsActiveAtCapture": true,
+      "endToEndValidated": false,
+      "modelInvocationsByReviewer": 0,
+      "locksPreserved": true
     }
   ],
   "protectedBranches": [
@@ -4341,6 +4355,21 @@
     "stagedCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-HOTFIX-001-CHECKPOINT.md",
     "stagedDiagnosticTask": "AUTO-SERVICE-PATCH-DIAGNOSTICS-001",
     "stagedDiagnosticCheckpoint": "docs/governance/orchestration/AUTO-SERVICE-PATCH-DIAGNOSTICS-001-DEPLOYMENT-CHECKPOINT.md",
-    "windowsDiagnosticsAppliedVerified": false
+    "windowsDiagnosticsAppliedVerified": true,
+    "windowsDiagnosticsEvidence": {
+      "source": "user_screenshot_of_windows_updater",
+      "date": "2026-12-12",
+      "sourceCommit": "6b9c6fe9e4242141a923f685d4c98e34ceb44703",
+      "tests": {
+        "total": 14,
+        "passed": 13,
+        "failed": 0,
+        "skipped": 1
+      },
+      "processVerifiedPid": 21728,
+      "scope": "running_at_capture_only",
+      "completeEndToEndValidated": false,
+      "checkpoint": "docs/governance/orchestration/AUTO-SERVICE-PATCH-DIAGNOSTICS-001-DEPLOYMENT-CHECKPOINT.md"
+    }
   }
 }
