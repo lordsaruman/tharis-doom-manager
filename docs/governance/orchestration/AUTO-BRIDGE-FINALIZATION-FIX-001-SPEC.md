@@ -39,3 +39,6 @@ Arquivos permitidos:
 - **Gate adicional:** enquanto qualquer tarefa Codex de ponte estiver `claimed` sem reconciliação, não despachar a tarefa via executor atual: isso poderia concorrer com trabalho indefinido. Preparar apenas.
 
 Preservar Arena, Forja, Cinema, Effekseer, ERR-003, todas as reservas e `main`.
+
+## Atualização de estado durante a preparação
+A tarefa `AUTO-BRIDGE-CLASSIFIED-SMOKE-001` passou de `claimed` a `blocked` em transição concorrente do GitHub. Evidência: `errorCode=tick_error_no_retry`, `status=unknown_outcome_after_claim`, `codexInvocationConsumed=unknown`, sem resultado remoto, com `reservation.status=needs_reconciliation` e **lock ativo**. Este estado é um registro conservador da incerteza, não prova de que a invocação foi ou não consumida. A tarefa de correção permanece apenas rascunho e não pode ser despachada sem avaliação de segurança específica.
