@@ -2001,6 +2001,33 @@
         "lockPreserved": true,
         "reviewDate": "2026-12-12"
       }
+    },
+    {
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "state": "ready",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+      "dependencies": [
+        "FORJA-CARD-TRAITS-LAYOUT-001"
+      ],
+      "scope": [
+        "Integrar finalização da Forja ativa à biblioteca existente; expor permanentemente Salvar rascunho e Salvar e enviar à biblioteca, preservar Exportar carta",
+        "Reutilizar persistDraft/forgeGitSave e save()/API de cartas existentes mediante adaptador explícito de envelope; investigar autenticação, identidade e galeria de ilustrações; não criar armazenamento paralelo"
+      ],
+      "criteria": [
+        "Reconciliar HEAD e trabalho local 05.1, reservar branch antes de editar; preservar main, Glossário, Effekseer, layout de características e regras",
+        "Validar campos obrigatórios e converter dados sem perder ilustração, formatação, características mecânicas ou identidade; salvar rascunho separado de publicação",
+        "Criar/atualizar carta por identidade estável, evitar duplicação inclusive clique repetido e retry; integrar galeria de cartas e ilustrações pelo mecanismo existente",
+        "Exibir estado de salvamento, sucesso somente após confirmação real, erro recuperável e rascunho preservado; não publicar dados de teste em biblioteca real",
+        "Testar criação, edição, reabertura, atualização, duplicação, falha de rede/autenticação, galeria, regressões Chromium/Node e contrato; usar fixtures isoladas",
+        "Publicar Beta existente após CI aprovado, verificar commit e URL, atualizar CONTINUITY.md e STATUS.json e devolver para revisão independente"
+      ],
+      "humanApprovalRequired": false,
+      "executionApproved": true,
+      "executionMode": "manual_codex_existing_subscription",
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -3565,6 +3592,14 @@
       "lockPreserved": true,
       "modelInvocationsByReviewer": 0,
       "otherTasksUnmodified": true
+    },
+    {
+      "event": "task_prepared",
+      "id": "FORJA-CARD-LIBRARY-SAVE-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "head": "22ec2cc089fb8922e23e6c76440c71187e0fa72e",
+      "note": "Existing draft and card save paths located in index.html; reuse and integrate. Manual execution only; do not expand automation service authorization."
     }
   ],
   "protectedBranches": [
