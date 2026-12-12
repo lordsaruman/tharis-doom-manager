@@ -1988,6 +1988,18 @@
         "exitCode": 1,
         "verifiedOutput": false,
         "errorCode": "invalid_patch"
+      },
+      "technicalReview": {
+        "result": "partial_pass_dispatch_failed_patch",
+        "checkpoint": "docs/governance/orchestration/AUTO-SERVICE-VALIDATION-002-REVIEW-CHECKPOINT.md",
+        "dispatchConfirmed": true,
+        "fullAutomationValidated": false,
+        "branchUnchanged": true,
+        "outputPresent": false,
+        "rootCause": "hypothesis_untracked_directory_collapsed_not_confirmed",
+        "retryForbidden": true,
+        "lockPreserved": true,
+        "reviewDate": "2026-12-12"
       }
     }
   ],
@@ -3541,6 +3553,18 @@
       "head": "f500461789955ed2bb7630404405c74d50bddce2",
       "publicationRun": 48966740466,
       "reservationReleased": true
+    },
+    {
+      "event": "independent_review",
+      "id": "AUTO-SERVICE-VALIDATION-002",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "result": "partial_pass_dispatch_failed_patch",
+      "checkpoint": "docs/governance/orchestration/AUTO-SERVICE-VALIDATION-002-REVIEW-CHECKPOINT.md",
+      "taskBlocked": true,
+      "lockPreserved": true,
+      "modelInvocationsByReviewer": 0,
+      "otherTasksUnmodified": true
     }
   ],
   "protectedBranches": [
