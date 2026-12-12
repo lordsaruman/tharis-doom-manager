@@ -3,14 +3,7 @@
   "protectedBranches": [
     "main"
   ],
-  "locks": [
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/automation-pilot",
-      "id": "AUTO-PROBE-002",
-      "owner": "177a31c5-9f4b-4c0e-a6c7-b3c84188bc41"
-    }
-  ],
+  "locks": [],
   "tasks": [
     {
       "id": "AUTO-PROBE-001",
@@ -59,7 +52,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/automation-pilot",
       "base": "1064a1f73e76c9e8303a97228f6d14e270c2b490",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "automationApproved": true,
       "dependencies": [],
@@ -86,6 +79,11 @@
         "previousProbe": "AUTO-PROBE-001 remains blocked; no retry",
         "remoteModelInvocation": false,
         "independentRuntimeValidation": false
+      },
+      "evidence": {
+        "exitCode": 0,
+        "kind": "codex-read-only-probe",
+        "verifiedResponse": true
       }
     }
   ]
