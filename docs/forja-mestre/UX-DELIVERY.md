@@ -10,3 +10,5 @@ CI 49032808972: 139/140; teste de referências selecionava primeiro details, ago
 UX-05: CSS restrito a #tdForge, superfície escura, controles consistentes, foco visível, responsividade. Sem alteração de estado ou motor. CI 49033145974: classificação e isolamento aprovados, regressão em execução na consulta. Nova revisão e Beta pendentes de verificação.
 
 CI 49033145974 e 49033250631: 139/140; teste de custo dependia da posição do relatório, agora usa atributo semântico existente. Sem novas funcionalidades. Validação final pendente.
+
+Revisão visual após captura: CI 49033343616 aprovado; revisão servida não identificável via acesso HTTP. Construtor central, painel experimental realocado para lateral na etapa 5, JSON principal recolhível; montagem e limpeza por etapa, atualização via seletor global da Forja. N2 DOM; validação pendente. Motor e Biblioteca intactos.
