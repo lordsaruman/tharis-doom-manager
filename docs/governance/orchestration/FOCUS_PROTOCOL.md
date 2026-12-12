@@ -1,0 +1,10 @@
+# Protocolo permanente de foco e caminho crítico
+Aplicação global a ChatGPT e Codex, todos os módulos, repositórios e conversas Tharis Doom TCG. Complementa V4 e ERR-003; não revoga segurança, homologações ou reservas.
+
+1. Fixar objetivo principal e critérios objetivos de conclusão no checkpoint. Não ampliar ou substituir escopo sem autorização do usuário.
+2. P0: bloqueador comprovado do objetivo; resolver imediatamente. P1: requisito indispensável à entrega; executar no caminho crítico. P2: melhoria pertinente não bloqueante; registrar e adiar. P3: refinamento opcional; registrar e adiar. Somente P0/P1 integram a execução prioritária. Segurança e integridade obrigatórias permanecem requisitos.
+3. Antes de agir, verificar necessidade real, alternativa funcional mais curta, evidências anteriores e possibilidade de adiamento. Não investigar hipóteses ou repetir testes sem necessidade comprovada.
+4. Agrupar implementação, testes indispensáveis e checkpoint na mesma entrega. Evitar rodadas administrativas e diagnósticos sem execução quando autorizada. Usar executor mais eficiente disponível, respeitando escopo e concorrência.
+5. Registrar melhorias adiadas com módulo, descrição, prioridade e motivo; retomar apenas após concluir a prioridade ou autorização expressa. Não transformar pendências de conteúdo em bloqueios funcionais sem evidência.
+6. Checkpoint e relatório: objetivo, critérios, progresso comprovado, bloqueadores reais, pendências adiadas, próxima ação concreta e intervenção humana indispensável. Recuperar esses dados em novas conversas; não reiniciar trabalho concluído.
+7. LIBRARY-GITHUB-001: prioridade funcional de salvar, editar, carregar e disponibilizar cartas online para Arena. P0: arquivos grandes e preservação do modo ready. P1: validação autenticada real, migração disponível após autorização, integração Arena respeitando concorrência, N3 e Beta. P2: quatro artes ausentes. P3: refinamento visual. Preservar lote privado, SQLite, main, ERR-003 e reservas. Nenhuma publicação real sem autorização.

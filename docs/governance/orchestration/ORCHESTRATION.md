@@ -12,3 +12,7 @@ Aplicar os níveis N1/N2/N3 de GLOBAL_POLICY.md. Consolidar checkpoints por bloc
 ## Entregas funcionais agrupadas — complemento operacional autorizado em 2026-12-12
 
 Aplicar `DELIVERY_FLOW_V4.md` como rotina de execução, subordinada à política V4 e às reservas ativas. Não reabrir revisões individuais de componentes com evidência técnica vigente. Consolidar checkpoint por módulo ou entrega demonstrável, mantendo histórico e crédito formal separados. O primeiro checkpoint único é `docs/forja-mestre/modules/M03-poder/M03-CONSOLIDATED-2026-12-12.md` na branch `preview/ajustes-gerenciador`. A próxima tarefa funcional independente é `FORJA-COST-PREVIEW-05-1-001`; a integração `fieldImage` na Arena pertence à tarefa e reserva já existentes. Não alterada a automação nem a política de gate N1/N2/N3.
+
+
+## Foco e caminho crítico — protocolo permanente
+Aplicar obrigatoriamente [FOCUS_PROTOCOL.md](FOCUS_PROTOCOL.md) a todos os agentes, módulos e conversas. Somente P0/P1 no caminho crítico; registrar e adiar P2/P3. Preservar V4, ERR-003 e controles existentes.
