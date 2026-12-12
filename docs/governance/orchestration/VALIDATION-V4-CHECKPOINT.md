@@ -22,3 +22,11 @@ Manter um workflow coordenador por branch de entrega. Chamar suítes reutilizáv
 - Arena commit `62d83c1f1af010f8121e7770fe2d4af2bb48718e`, run `48992210371`: browser direcionado e publish success; engine skipped por escopo. Classificação da Arena ainda restrita a SHA, sem homologação visual implícita.
 - Limites mantidos: Cinema reservado; Agent sem workflow no ref consultado. Não há validação global dos demais módulos nem mudança em main, executores ou ERR-003.
 - Próxima atividade após esta revisão: PE-ARENA-INDICATORS-LAYOUT-001. Pedido expresso de adiamento; não implementar até retomada. Prioridade: apenas custo à direita na mão; no campo vida à esquerda, custo à direita, demais atributos abaixo; vincular os orbes à transformação visual de flutuação e testar riscos direcionados.
+
+## PE-ARENA-INDICATORS-LAYOUT-001 — promoção Beta em andamento (2026-12-12)
+
+- Codex: commit `463400df60d51db4cdf138881b57ff6e35a9e5e3`, descendente direto de `62d83c1f1af010f8121e7770fe2d4af2bb48718e`.
+- GitHub Actions N2 direcionado `48995781776`: 9/9 Chromium aprovados; engine omitido na execução isolada porque nenhuma regra do jogo foi alterada.
+- ChatGPT conferiu refs, diff, logs e fila; atualizou `preview/arena-pve` por CAS (expected HEAD `62d83c1`), confirmou HEAD `463400d` por releitura.
+- Publicação iniciada automaticamente pelo workflow `48996132368`, ainda sem conclusão na última consulta. O coordenador existente possui classificação limitada a SHA, portanto executou CI adicional no push; não declarar deploy até Pages sucesso.
+- Reserva administrativa `PE-ARENA-DYNAMIC-STATS-001` preservada com owner original e HEAD reconciliado; não remover locks de terceiros, não alterar main ou Effekseer. Homologação visual humana ainda pendente.

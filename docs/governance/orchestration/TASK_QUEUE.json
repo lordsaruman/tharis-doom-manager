@@ -3038,7 +3038,7 @@
         "Run N2 targeted interaction/browser and relevant state tests, reuse approved evidence; publish Beta only after pass"
       ],
       "priority": "next_after_governance_v4_review",
-      "statusNote": "Implementação e N2 confirmados em ref isolado. A promoção Beta permanece pendente por reserva existente ou HEAD divergente.",
+      "statusNote": "Promovido com CAS à branch Beta 463400d, aguardando CI/Pages 48996132368 antes de declarar publicação. Revisão visual humana pendente.",
       "executionBranch": "codex/arena-indicators-layout",
       "executionBase": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
       "evidence": {
@@ -3061,7 +3061,20 @@
         "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
         "engine": "not_run_no_rules_changed",
         "commit": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
-        "level": "N2"
+        "level": "N2",
+        "integration": {
+          "commit": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+          "branch": "preview/arena-pve",
+          "previousHead": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+          "verifiedHead": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+          "update": "CAS_fast_forward",
+          "n2Passed": 9,
+          "n2Run": 48995781776,
+          "pagesRun": 48996132368,
+          "pagesStatus": "in_progress",
+          "testScope": "specific N2 browser passed; push coordinator has launched separate engine/browser CI due pre-existing SHA-specific classifier",
+          "reviewStatus": "pending Pages completion"
+        }
       }
     }
   ],
@@ -3106,7 +3119,8 @@
       "branch": "preview/arena-pve",
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
+      "head": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+      "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
     }
   ],
   "audit": [
@@ -5216,6 +5230,18 @@
       "reservationReleased": true,
       "commit": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
       "agent": "codex"
+    },
+    {
+      "id": "PE-ARENA-INDICATORS-LAYOUT-001",
+      "event": "beta_promotion_cas_verified",
+      "agent": "chatgpt",
+      "from": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+      "to": "463400df60d51db4cdf138881b57ff6e35a9e5e3",
+      "n2Run": 48995781776,
+      "n2Passed": 9,
+      "workflow": 48996132368,
+      "publication": "in_progress",
+      "reservationPreserved": "PE-ARENA-DYNAMIC-STATS-001"
     }
   ],
   "protectedBranches": [
