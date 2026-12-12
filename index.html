@@ -3283,6 +3283,27 @@ const RARITY_METALS={
 function rarityKey(value){return ({Dark:'Platina',Esmeralda:'Platina',Rubi:'Cobre',Topázio:'Bronze'})[value]||(['Cobre','Bronze','Prata','Ouro','Platina'].includes(value)?value:'Bronze')}
 const creatureFrameBlobs={"Cobre":"2c14a370ca367047854e4b0950b017dce522e9dc","Bronze":"25140911f6bdda2c174391cb6ea2585342332b45","Prata":"077d78ac77cb4db96cec2eae61af8b681f55fea9","Ouro":"b29e775b713e1752998caf46d856ef66788049ef","Platina":"bb69e48bbd7db438ecfc7825e8775896c37259bf"};
 const creatureRarityFrames=Object.fromEntries(Object.keys(creatureFrameBlobs).map(key=>{const img=new Image();img.crossOrigin='anonymous';const path='assets/molduras/criaturas/criatura-'+key.toLowerCase()+'.png';const sources=['https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/'+path+'?v='+creatureFrameBlobs[key],new URL(path+'?v='+creatureFrameBlobs[key],document.baseURI).href];let attempt=0;const notify=()=>window.dispatchEvent(new Event('td-creature-frame-ready'));img.onload=()=>{notify();if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};img.onerror=async()=>{if(++attempt<sources.length){img.src=sources[attempt];return}if(attempt===sources.length){try{const response=await fetch('https://api.github.com/repos/lordsaruman/tharis-doom-manager/git/blobs/'+creatureFrameBlobs[key]);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.json();if(blob.encoding!=='base64'||!blob.content)throw Error('Formato inesperado');img.src='data:image/png;base64,'+blob.content.replace(/\s/g,'');return}catch(error){console.error('Moldura '+key,error)}}img.dataset.failed='true';notify()};img.src=sources[0];return [key,img]}));
+const approvedCreatureFrames=Object.fromEntries([
+ ['complete','14_49_41','4d10759861bebe7d66fb2ba222990788e6056c9a'],
+ ['field','14_49_48','220cecb94791827711470c81e34afc235cbe021b']
+].map(([mode,time,hash])=>{
+ const frame=new Image();
+ frame.onload=()=>{window.dispatchEvent(new Event('td-creature-frame-ready'));render()};
+ frame.src='assets/molduras/criaturas/'+encodeURIComponent('Imagem do ChatGPT 12 de dez. de 2026, '+time+'.webp')+'?v='+hash;
+ return [mode,frame];
+}));
+function approvedCreatureFrame(mode){
+ const frame=approvedCreatureFrames[mode];
+ return frame?.complete&&frame.naturalWidth?frame:null;
+}
+function drawApprovedCreatureStats(ctx,c,w,h){
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#17110d';
+ ctx.font='bold '+(w*.102)+'px Georgia';
+ for(const [value,x,y] of [[c.life,.111,.051],[c.cost??0,.893,.051],[c.power,.110,.939],[c.defense,.886,.939]]){
+  if(value!==null&&value!==undefined&&value!=='')ctx.fillText(String(value),w*x,h*y,w*.135);
+ }
+ ctx.restore();
+}
 function getCreatureRarityFrame(rarity){const img=creatureRarityFrames[rarityKey(rarity)];return img?.complete&&img.naturalWidth?img:null}
 function getRarityFrame(source,rarity){
  if(!source?.complete||!source.naturalWidth)return source;
@@ -3684,7 +3705,9 @@ function forgeTraitStyle(value={}){
 function drawCreatureCard(canvas,c){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const creatureTextColor='#76572f';
- const ix=w*.061,iy=h*.066,iw=w*.878,ih=h*.622;
+ const approved=c.creatureFrame==='approved-v1'?approvedCreatureFrame('complete'):null;
+ const ix=w*(approved ? .077 : .061),iy=h*(approved ? .048 : .066);
+ const iw=w*(approved ? .846 : .878),ih=h*(approved ? .531 : .622);
  // Quebra linhas respeitando linhas e parágrafos digitados no campo.
  const drawRichText=(text,x,y,maxWidth,maxHeight,baseSize,minSize,lineHeight,color,fitToBox=false,style=null)=>{
   const paragraphs=String(text||'').replace(/\r\n?/g,'\n').split('\n');
@@ -3737,17 +3760,20 @@ function drawCreatureCard(canvas,c){
  const paint=()=>{
   // A haste da bandeira passa por trás da moldura e da esfera de custo.
   drawInsigniaFlag(ctx,c,w,h,'background');
-  const frame=getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
+  const frame=approved||getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
   if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
   drawInsigniaFlag(ctx,c,w,h,'emblems');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#29231b';
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   const stat=(value,x,y,size)=>{if(value!==undefined&&value!==null&&value!==''){ctx.font='normal '+(w*size)+'px Georgia';ctx.fillText(String(value),w*x,h*y)}};
   // Números maiores; custo ligeiramente elevado para o centro vertical da esfera.
-  stat(c.life,.50,.047+3/771,.105);
+  if(approved)drawApprovedCreatureStats(ctx,c,w,h);
+  else{
+   stat(c.life,.50,.047+3/771,.105);
   stat(c.cost??0,.934-1/408,.032-1/771,.090);
   stat(c.power,.099+5/408,.947-5/771,.105);
-  stat(c.defense,.890-2/408,.947-5/771,.105);
+   stat(c.defense,.890-2/408,.947-5/771,.105);
+  }
   ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   ctx.fillStyle=creatureTextColor;ctx.font='normal '+(w*.050)+'px Georgia';
   drawAdjustableCardName(ctx,c,w,h*(.622-4/771+(+c.nameOffsetY||0)),w*.050);
@@ -4310,7 +4336,7 @@ async function persistLibraryCard(c){
  for(const family of ['MULT-ATAQUE','FORTALECER','GENERAL']){if(traitKeys.includes(family+' I')&&traitKeys.includes(family+' II')){throw Error('Selecione apenas um nível de '+family+'.');}}
  const previousCard=cards.find(x=>x.id===c.id);
  // O editor Artesão não possui controles de Campo. Preserve o modo ao editar uma carta existente.
- for(const key of ['fieldImage','forgeData'])if(c[key]===undefined&&previousCard?.[key]!==undefined)c[key]=previousCard[key];
+ for(const key of ['fieldImage','forgeData','creatureFrame'])if(c[key]===undefined&&previousCard?.[key]!==undefined)c[key]=previousCard[key];
  if(c.isNew)c.newSince=previousCard?.isNew&&previousCard.newSince?previousCard.newSince:Date.now();else delete c.newSince;
  if(!c.name){throw Error('Informe o nome da carta.')}
  if(c.creationMode==='ready'&&!c.image){throw Error('Envie a imagem completa da carta.')}
@@ -4353,7 +4379,7 @@ async function exportPNG(){const c=collect();if(!c.name){alert('Informe o nome d
 $('creationMode').addEventListener('change',updateCreationMode);
 $('factionPicker').addEventListener('click',e=>{const pick=e.target.closest('[data-faction]');if(!pick)return;const current=$('faction').value;$('faction').value=current===pick.dataset.faction?'':pick.dataset.faction;updateFactionPicker();drawCard($('preview'),collect())});
 $('traitPicker').addEventListener('change',syncTraitSelection);$('traitPicker').addEventListener('click',e=>{const edit=e.target.closest('[data-edit-trait]'),remove=e.target.closest('[data-delete-trait]');if(edit){e.preventDefault();e.stopPropagation();editCreatureTrait(edit.dataset.editTrait)}else if(remove){e.preventDefault();e.stopPropagation();deleteCreatureTrait(remove.dataset.deleteTrait)}});$('addTraitBtn').addEventListener('click',addCreatureTrait);$('newTraitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCreatureTrait()}});
-$('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>{location.hash='tdForge'};window.tdInitForgeArtisan=(card=null)=>openEditor(card);window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterTraitLayout={normalize:forgeTraitStyle,ranges:forgeTraitRanges};window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
+$('faction').addEventListener('change',updateFactionPicker);$('type').addEventListener('change',updateEffectLabel);$('newBtn').onclick=()=>{location.hash='tdForge'};window.tdInitForgeArtisan=(card=null)=>openEditor(card);window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterDrawFieldFrame=(canvas,card)=>{if(card.type!=='Criatura')return;const frame=approvedCreatureFrame('field');if(!frame)return;const ctx=canvas.getContext('2d');ctx.drawImage(frame,0,0,canvas.width,canvas.height);drawApprovedCreatureStats(ctx,card,canvas.width,canvas.height)};window.tdMasterTraitLayout={normalize:forgeTraitStyle,ranges:forgeTraitRanges};window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
 
 $('deleteBtn').onclick=async()=>{if(tdHomeHost)return alert('Exclusão local ainda não habilitada.');if(!editingId||!confirm('Excluir esta carta?'))return;
  if(cloudUser){const c=cards.find(x=>x.id===editingId);try{const {error}=await sb.from('cards').delete().eq('id',editingId);if(error)throw error;if(c?.imagePath)await sb.storage.from('tharis-cartas').remove([c.imagePath]);cards=cards.filter(x=>x.id!==editingId);render();$('modal').classList.remove('open')}catch(error){alert('Não foi possível excluir online: '+error.message)}}
@@ -6937,15 +6963,21 @@ function refreshVisualMode(){
  fieldButton.setAttribute('aria-pressed',String(isField));
  const request=++fieldPreviewRequest;
  if(!isField){window.tdMasterDraw?.(canvas,masterLibraryCard());return;}
+ const creature=val('Tipo de Carta')==='Criatura'||!val('Tipo de Carta');
+ const width=creature?408:480,height=creature?812:480;
+ if(fieldCanvas.width!==width||fieldCanvas.height!==height){fieldCanvas.width=width;fieldCanvas.height=height;}
  const settings=fieldSettings(data.fieldAppearance);
  for(const [key,input] of Object.entries(fieldInputs))input.value=settings[key];
  const source=data.fieldSource||data.image;
  fieldCanvas.getContext('2d').clearRect(0,0,fieldCanvas.width,fieldCanvas.height);
- if(source)renderFieldImage(fieldCanvas,source,settings,()=>request===fieldPreviewRequest).catch(()=>{
+ const paintFrame=()=>{if(request===fieldPreviewRequest)window.tdMasterDrawFieldFrame?.(fieldCanvas,masterLibraryCard())};
+ if(!source){paintFrame();return;}
+ renderFieldImage(fieldCanvas,source,settings,()=>request===fieldPreviewRequest).then(paintFrame).catch(()=>{
+  paintFrame();
   if(request===fieldPreviewRequest)status('Não foi possível carregar a ilustração de Campo.');
  });
 }
-function preview(){refreshPB();q('[data-experimental-panel]')?.refreshExperimental?.();const gradientControl=q('.master-text-gradient');if(gradientControl){gradientControl.hidden=!['Magias','Construção'].includes(val('Tipo de Carta'));gradientControl.querySelector('input').value=data.magicTextGradient??180;gradientControl.querySelector('output').textContent=(data.magicTextGradient??180)+'%'}const effect=[1,2].map(i=>[val('Nome da habilidade '+i)?'**'+val('Nome da habilidade '+i)+'**':'',val('Descrição da habilidade '+i)].filter(Boolean).join('\n')).filter(Boolean).join('\n');refreshVisualMode();}function masterLibraryCard(){const effect=[1,2].map(i=>[val('Nome da habilidade '+i)?'**'+val('Nome da habilidade '+i)+'**':'',val('Descrição da habilidade '+i)].filter(Boolean).join('\n')).filter(Boolean).join('\n');return {creationMode:'normal',name:val('Nome da Carta'),type:val('Tipo de Carta')||'Criatura',faction:val('Facção'),rarity:val('Raridade')||'Bronze',alignment:val('Alinhamento'),trait:val('Características'),traitLayout:window.tdMasterTraitLayout.normalize(data.traitLayout),cost:val('Custo previsto'),life:val('Vida'),power:val('Ataque'),defense:val('Defesa'),effect,flavor:val('Lore'),image:data.image||'',imagePath:data.imagePath||'',...Object.fromEntries(artControls.map(([k,label,min,max,initial])=>[k,data[k]??initial])),nameOffsetY:data.nameOffsetY??0,nameFontScale:data.nameFontScale??100,nameBold:!!data.nameBold,nameItalic:!!data.nameItalic,nameUnderline:!!data.nameUnderline,flavorDividerOffsetY:data.flavorDividerOffsetY??0,magicGradientOffsetY:data.magicGradientOffsetY??0,magicTextGradient:data.magicTextGradient??180,flavorTextOffsetY:data.flavorTextOffsetY??0,flavorFontScale:data.flavorFontScale??100,effectOffsetY:data.effectOffsetY||0,effectFontScale:data.effectFontScale||100}}function field(k,kind='input',opts=[]){const l=document.createElement('label');l.textContent=k;const e=document.createElement(kind==='select'?'select':kind==='textarea'?'textarea':'input');if(kind==='select'){for(const v of ['',...new Set([...opts,...(val(k)?[val(k)]:[])])]){const o=document.createElement('option');o.value=v;o.textContent=v||'Selecione';e.append(o)}}if(kind==='number'){e.type='number';e.min='0';e.step='1';l.classList.add('master-number')}if(kind==='textarea'||k==='Nome da Carta')l.className='wide';if(k==='Nome da Carta')e.maxLength=60;e.value=val(k);e.oninput=()=>{data[k]=e.value;preview()};if(k==='Tipo de Carta')e.onchange=render;l.append(e);if(kind==='number')window.tdWrapStat(e,k);q('.fields').append(l)}function traitPowerLegacy(selected,entries){const names=[...new Set(selected)];const rows=names.map(name=>{const raw=Object.hasOwn(entries,name)?entries[name]:null;const value=typeof raw==='number'?raw:typeof raw==='string'&&raw.trim()!==''?Number(raw):NaN;return {name,value:Number.isFinite(value)&&value>=0?value:null}});const total=rows.length&&rows.every(r=>r.value!==null)?rows.reduce((sum,r)=>sum+r.value,0):null;return {rows,total:Number.isFinite(total)?total:null}}
+function preview(){refreshPB();q('[data-experimental-panel]')?.refreshExperimental?.();const gradientControl=q('.master-text-gradient');if(gradientControl){gradientControl.hidden=!['Magias','Construção'].includes(val('Tipo de Carta'));gradientControl.querySelector('input').value=data.magicTextGradient??180;gradientControl.querySelector('output').textContent=(data.magicTextGradient??180)+'%'}const effect=[1,2].map(i=>[val('Nome da habilidade '+i)?'**'+val('Nome da habilidade '+i)+'**':'',val('Descrição da habilidade '+i)].filter(Boolean).join('\n')).filter(Boolean).join('\n');refreshVisualMode();}function masterLibraryCard(){const effect=[1,2].map(i=>[val('Nome da habilidade '+i)?'**'+val('Nome da habilidade '+i)+'**':'',val('Descrição da habilidade '+i)].filter(Boolean).join('\n')).filter(Boolean).join('\n');return {creationMode:'normal',creatureFrame:'approved-v1',name:val('Nome da Carta'),type:val('Tipo de Carta')||'Criatura',faction:val('Facção'),rarity:val('Raridade')||'Bronze',alignment:val('Alinhamento'),trait:val('Características'),traitLayout:window.tdMasterTraitLayout.normalize(data.traitLayout),cost:val('Custo previsto'),life:val('Vida'),power:val('Ataque'),defense:val('Defesa'),effect,flavor:val('Lore'),image:data.image||'',imagePath:data.imagePath||'',...Object.fromEntries(artControls.map(([k,label,min,max,initial])=>[k,data[k]??initial])),nameOffsetY:data.nameOffsetY??0,nameFontScale:data.nameFontScale??100,nameBold:!!data.nameBold,nameItalic:!!data.nameItalic,nameUnderline:!!data.nameUnderline,flavorDividerOffsetY:data.flavorDividerOffsetY??0,magicGradientOffsetY:data.magicGradientOffsetY??0,magicTextGradient:data.magicTextGradient??180,flavorTextOffsetY:data.flavorTextOffsetY??0,flavorFontScale:data.flavorFontScale??100,effectOffsetY:data.effectOffsetY||0,effectFontScale:data.effectFontScale||100}}function field(k,kind='input',opts=[]){const l=document.createElement('label');l.textContent=k;const e=document.createElement(kind==='select'?'select':kind==='textarea'?'textarea':'input');if(kind==='select'){for(const v of ['',...new Set([...opts,...(val(k)?[val(k)]:[])])]){const o=document.createElement('option');o.value=v;o.textContent=v||'Selecione';e.append(o)}}if(kind==='number'){e.type='number';e.min='0';e.step='1';l.classList.add('master-number')}if(kind==='textarea'||k==='Nome da Carta')l.className='wide';if(k==='Nome da Carta')e.maxLength=60;e.value=val(k);e.oninput=()=>{data[k]=e.value;preview()};if(k==='Tipo de Carta')e.onchange=render;l.append(e);if(kind==='number')window.tdWrapStat(e,k);q('.fields').append(l)}function traitPowerLegacy(selected,entries){const names=[...new Set(selected)];const rows=names.map(name=>{const raw=Object.hasOwn(entries,name)?entries[name]:null;const value=typeof raw==='number'?raw:typeof raw==='string'&&raw.trim()!==''?Number(raw):NaN;return {name,value:Number.isFinite(value)&&value>=0?value:null}});const total=rows.length&&rows.every(r=>r.value!==null)?rows.reduce((sum,r)=>sum+r.value,0):null;return {rows,total:Number.isFinite(total)?total:null}}
 function abilityPowerRowsLegacy(draft){return [1,2].flatMap(i=>{const name=String(draft['Nome da habilidade '+i]??'').trim(),description=String(draft['Descrição da habilidade '+i]??'').trim();return name||description?[{id:'slot-'+i,name:name||'Habilidade '+i,signature:JSON.stringify([name,description])}]:[]})}
 function structuredPowerRowsLegacy(draft){const state=draft?.abilityBuilderDraftV1;if(!state||state.version!==1||!state.values)return [];const values=Object.fromEntries(Object.entries(state.values).filter(([k,v])=>typeof v==='string'&&v.trim()));const extras=(Array.isArray(state.additionalEffects)?state.additionalEffects:[]).filter(e=>e&&!e.removed);if(!Object.keys(values).length&&!extras.length)return [];const active=Object.fromEntries(Object.entries(state).filter(([k])=>!['savedModels','duplicates','additionalEffects','values','effects'].includes(k)));return [{id:'structured',name:values.Nome||'Habilidade estruturada',signature:JSON.stringify([values,active,extras])}]}
 function abilityPowerLegacy(rows,entries){return traitPowerLegacy(rows.map(r=>r.id),Object.fromEntries(rows.filter(r=>Object.hasOwn(entries,r.id)&&entries[r.id]?.signature===r.signature).map(r=>[r.id,entries[r.id].value])))}
@@ -7218,7 +7250,7 @@ const visualButton=(label,mode)=>{
  button.onclick=()=>{visualMode=mode;refreshVisualMode()};visualControls.append(button);return button;
 };
 const completeButton=visualButton('Completo','complete'),fieldButton=visualButton('Campo','field');
-const fieldCanvas=document.createElement('canvas');fieldCanvas.width=480;fieldCanvas.height=480;
+const fieldCanvas=document.createElement('canvas');fieldCanvas.width=408;fieldCanvas.height=812;
 fieldCanvas.style.cssText='width:100%;height:auto;max-height:45dvh;object-fit:contain';
 fieldCanvas.setAttribute('aria-label','Prévia da carta em Campo');
 const fieldOptions=document.createElement('fieldset');
@@ -7258,7 +7290,7 @@ const publish=document.createElement('button');publish.type='button';publish.set
 publish.onclick=async()=>{if(save.disabled||publish.disabled)return;save.disabled=publish.disabled=true;try{const card=masterLibraryCard();if(!card.name.trim())throw Error('Informe o nome da carta.');const v={...envelope(),updatedAt:new Date().toISOString()};draftId=v.id;if(!data.libraryCardId)data.libraryCardId=crypto.randomUUID();v.data.libraryCardId=data.libraryCardId;await persistDraft(v);status('Rascunho preservado. Enviando à biblioteca…');const source=v.data.fieldSource||v.data.image;
 let fieldImage='';
 if(source){
- const output=document.createElement('canvas');output.width=output.height=480;
+ const output=document.createElement('canvas');output.width=card.type==='Criatura'?320:480;output.height=card.type==='Criatura'?637:480;
  await renderFieldImage(output,source,fieldSettings(v.data.fieldAppearance));
  fieldImage=boundedFieldImage(output);
 }

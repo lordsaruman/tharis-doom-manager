@@ -21,8 +21,14 @@ try {
  <script>
  const canvas=document.querySelector('#complete');
  let data={}, fullRenders=0;
+ const val=()=> 'Criatura';
  const status=message=>document.body.dataset.status=message;
- const masterLibraryCard=()=>({image:data.image});
+ const masterLibraryCard=()=>({type:'Criatura', image:data.image,life:4,cost:2,power:3,defense:5,name:'oculto',trait:'oculto',effect:'oculto',flavor:'oculto'});
+ const drawCalls=[];
+ ${part('function drawApprovedCreatureStats(', 'function getCreatureRarityFrame(')}
+ window.tdMasterDrawFieldFrame=(canvas,card)=>drawApprovedCreatureStats({
+  save(){},restore(){},fillText(...args){drawCalls.push(args)}
+ },card,canvas.width,canvas.height);
  window.tdMasterDraw=()=>fullRenders++;
  ${part("let visualMode='complete';", 'function preview(){refreshPB();')}
  ${part("const visualControls=document.createElement('div');", 'window.tdOpenMasterCard=card=>')}
@@ -36,7 +42,12 @@ try {
   fieldButton.click();
   check(canvas.hidden&&!fieldCanvas.hidden&&!fieldOptions.hidden,'field controls visible');
   await renderFieldImage(fieldCanvas,data.image,fieldSettings());
-  check(fieldCanvas.getContext('2d').getImageData(240,240,1,1).data[0]===255,'field crop drew art');
+  window.tdMasterDrawFieldFrame(fieldCanvas,masterLibraryCard());
+  check(fieldCanvas.getContext('2d').getImageData(204,406,1,1).data[0]===255,'field crop drew art');
+  check(fieldCanvas.width===408&&fieldCanvas.height===812,'portrait field dimensions');
+  const numbers=drawCalls.slice(-4);
+  check(numbers.map(a=>a[0]).join('')==='4235','only the four live attributes are drawn');
+  check(numbers[0][1]<204&&numbers[1][1]>204&&numbers[0][2]<100&&numbers[3][2]>700,'attribute centers');
   fieldInputs.x.value='42';fieldInputs.x.dispatchEvent(new Event('input'));
   check(data.fieldAppearance.x===42 && data.image===swatch.toDataURL(),'independent appearance');
   check(boundedFieldImage(fieldCanvas).startsWith('data:image/webp'),'rendered field output');
