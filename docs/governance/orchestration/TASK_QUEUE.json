@@ -2981,8 +2981,22 @@
         "Validação proporcional e deduplicação de disparos na Forja; sem alteração de regras ou executor"
       ],
       "reviewer": "chatgpt",
-      "state": "claimed",
-      "repo": "lordsaruman/tharis-doom-manager"
+      "state": "review",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "evidence": {
+        "arenaCommit": "62d83c1f1af010f8121e7770fe2d4af2bb48718e",
+        "commit": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+        "forjaPages": 48993143876,
+        "arenaPages": 48992210371,
+        "checkpoint": "docs/governance/orchestration/VALIDATION-V4-CHECKPOINT.md",
+        "classificationFixture": [
+          "N1 docs",
+          "N2 isolated library workflow only",
+          "N3 index.html",
+          "N3 missing base"
+        ],
+        "forjaCi": 48993144650
+      }
     }
   ],
   "locks": [
@@ -3027,14 +3041,6 @@
       "agent": "chatgpt",
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "08ee7c24055a4de839a82e3149e7b0fcc409d2b5"
-    },
-    {
-      "id": "GOV-V4-TECHNICAL-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "owner": "codex/gov-v4-technical",
-      "head": "85d315eb09842549778c743f715f9229a8792f2b",
-      "agent": "codex",
-      "branch": "preview/ajustes-gerenciador"
     }
   ],
   "audit": [
@@ -5119,6 +5125,15 @@
       "owner": "codex/gov-v4-technical",
       "head": "85d315eb09842549778c743f715f9229a8792f2b",
       "id": "GOV-V4-TECHNICAL-001"
+    },
+    {
+      "id": "GOV-V4-TECHNICAL-001",
+      "ci": 48993144650,
+      "commit": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+      "reviewer": "chatgpt",
+      "reservationReleased": true,
+      "event": "review",
+      "agent": "codex"
     }
   ],
   "protectedBranches": [

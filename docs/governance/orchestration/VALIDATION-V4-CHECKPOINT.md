@@ -1,0 +1,17 @@
+# Validação proporcional V4 — checkpoint de implantação
+
+| Nível | Verificação mínima | Quando subir de nível |
+| --- | --- | --- |
+| N1 | Verificar diff, estrutura e integridade dos recursos pertinentes. Solicitar revisão visual na Beta quando houver mudança visual. | Dependência de comportamento, dados ou cobertura ambígua. |
+| N2 | Executar testes específicos do comportamento alterado. Incluir navegador para DOM, toque ou câmera e motor para regras. | Mudança transversal, risco elevado ou escopo não classificável com segurança. |
+| N3 | Executar a regressão completa pertinente e manter gates de segurança, dados, produção e revisão. | Base ausente, histórico divergente ou mudança de classificação não reconhecida seguem o nível conservador. |
+
+Manter um workflow coordenador por branch de entrega. Chamar suítes reutilizáveis e retirar disparos de push redundantes. Preservar os casos de teste e a verificação manual independente quando útil. Registrar SHA, nível, testes executados e omitidos, motivo, deploy e limites do escopo. Usar a política financeira vigente e conservar ERR-003.
+
+## Evidências e escopo por módulo
+
+- Arena, 62d83c1. Run 48992210371: teste específico de câmera no Chromium 1/1, motor omitido por escopo, Pages confirmou o SHA exato. O seletor de câmera desse checkpoint é específico ao SHA de base. A reserva contemporânea PE-ARENA-DYNAMIC-STATS-001 de ChatGPT impediu substituir o seletor na própria branch sem interferir em trabalho ativo. O checkpoint anterior da expansão continua homologado.
+- Forja, 3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc. Run 48993144650: classificador N3, regressão completa e fixture isolada passaram. Workflow Pages existente 48993143876 passou. Em repositório temporário, o classificador real retornou N1 para documentação, N2 para ajuste exclusivo do fixture de biblioteca, N3 para HTML, N3 para base ausente. Na Forja, HTML embute comportamento, por isso é conservador. O fixture continua disponível para chamada e execução manual; só o coordenador dispara no push.
+- Cinema Beta. O ref de trabalho permanece reservado a CIN-02-BETA. O workflow listado no repositório não estava presente no ref consultado. Nenhuma mudança aplicada.
+- Agent. A branch autorizada de governança não contém workflow a adaptar. Nenhum gatilho foi criado.
+- Conector GitHub nesta sessão retornou -32001 Unknown tool; acesso e escritas confirmados pela CLI existente. ERR-003 preservado. Sem alteração de executores, credenciais, automações ativas ou cobrança.
