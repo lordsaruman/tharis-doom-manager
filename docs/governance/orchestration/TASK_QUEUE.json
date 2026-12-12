@@ -2966,8 +2966,8 @@
       "id": "FORJA-CARD-FIELD-MODE-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
-      "state": "draft",
-      "agent": "chatgpt",
+      "state": "claimed",
+      "agent": "codex",
       "dependencies": [
         "FORJA-CARD-LIBRARY-SAVE-001"
       ],
@@ -2980,7 +2980,8 @@
       "humanApprovalRequired": false,
       "executionApproved": true,
       "automationApproved": false,
-      "gate": "technical_dependency_only; no administrative reservation block"
+      "gate": "technical_dependency_only; no administrative reservation block",
+      "base": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc"
     },
     {
       "agent": "codex",
@@ -3155,6 +3156,14 @@
       "owner": "chatgpt/arena-dynamic-stats-001",
       "head": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330",
       "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+    },
+    {
+      "id": "FORJA-CARD-FIELD-MODE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "head": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc",
+      "owner": "codex/forja-card-field-mode-001/v4",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -5309,6 +5318,12 @@
       "event": "human_visual_accepted",
       "items": 6,
       "commit": "ab57e3ef7b708b9ee4ccb91afd9fa06176fbf330"
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-CARD-FIELD-MODE-001",
+      "owner": "codex/forja-card-field-mode-001/v4",
+      "head": "3dde09a0eb93af2b9e0f947b6e66331dfe2d76bc"
     }
   ],
   "protectedBranches": [
