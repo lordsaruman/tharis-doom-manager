@@ -1789,7 +1789,7 @@
     },
     {
       "id": "FORJA-CARD-TRAITS-LAYOUT-001",
-      "state": "ready",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
@@ -1817,6 +1817,14 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-cinema-beta",
       "branch": "preview/cin-02"
+    },
+    {
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "owner": "codex/FORJA-CARD-TRAITS-LAYOUT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "14a95c3097ce765841f79d9e3ff16aaf034f726c"
     }
   ],
   "audit": [
@@ -3245,6 +3253,13 @@
       "queueEnabled": true,
       "continuousUptimeVerified": false,
       "checkpoint": "docs/governance/orchestration/AUTO-DEV-PILOT-001-REVIEW-CHECKPOINT.md"
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-CARD-TRAITS-LAYOUT-001",
+      "agent": "codex",
+      "owner": "codex/FORJA-CARD-TRAITS-LAYOUT-001/01a262ee-e8a1-7d03-bf9f-f1965df669ae",
+      "head": "14a95c3097ce765841f79d9e3ff16aaf034f726c"
     }
   ],
   "protectedBranches": [
