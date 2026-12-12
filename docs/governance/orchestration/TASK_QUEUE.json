@@ -4343,7 +4343,7 @@
       "id": "LIBRARY-GITHUB-001",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/library-github-001-arena-n3",
-      "head": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
+      "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
     }
@@ -6997,6 +6997,13 @@
       "head": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
       "owner": "codex/library-github-001/arena-n3",
       "note": "Authorized approved set of 43; isolated N3 on current Arena HEAD; preserve the Beta reservation."
+    },
+    {
+      "event": "staging_base_reconciled",
+      "id": "LIBRARY-GITHUB-001",
+      "owner": "codex/library-github-001/arena-n3",
+      "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
+      "prior": "04ac7d7f61e5f67444ecd2c279577070aaf275e8"
     }
   ],
   "protectedBranches": [
