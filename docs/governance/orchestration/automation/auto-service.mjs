@@ -17,7 +17,7 @@ const ALLOWED_REPOS = new Set([
   MANAGER, OWNER + '/tharis-doom-investor-experience',
   OWNER + '/tharis-doom-cinema-beta', OWNER + '/tharis-doom-agent'
 ]);
-const ALLOWED_ERRORS = new Set(['model_failed','invalid_patch','invalid_output','push_failed','head_changed','credentials_blocked']);
+const ALLOWED_ERRORS = new Set(['model_failed','invalid_patch','invalid_output','push_failed','head_changed','credentials_blocked','journal_unavailable']);
 const ENV_BLOCK = ['OPENAI_API_KEY','CODEX_API_KEY','CODEX_ACCESS_TOKEN','OPENAI_BASE_URL'];
 const safe = text => typeof text === 'string' && text.length > 0 && text.length <= 4096;
 const LOG_PATH=process.env.LOCALAPPDATA
