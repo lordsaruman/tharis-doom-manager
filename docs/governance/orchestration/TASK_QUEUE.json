@@ -4015,7 +4015,13 @@
         "checkpoint": "e53f756afe932e2975644d2d8cf32fbd83b5eb72",
         "ci": {
           "run": 49024498719,
-          "status": "running"
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": {
+            "classify": "success",
+            "regression": "success",
+            "libraryIsolated": "success"
+          }
         },
         "formalCredit": 0,
         "beta": "preview branch; live Pages not independently verified",
@@ -4023,7 +4029,8 @@
           "Lady open semantics require explicit human choices",
           "No official source approvals",
           "Library GitHub Codex reservation preserved"
-        ]
+        ],
+        "currentState": "partial_0316_N2_passed_human_semantic_review_pending"
       },
       "reservation": {
         "lockActive": false,
@@ -6616,6 +6623,13 @@
       "date": "2026-12-12",
       "actor": "chatgpt",
       "id": "FORJA-M02-LADY-JOCASTA-0316-001",
+      "ciRun": 49024498719,
+      "formalCredit": 0
+    },
+    {
+      "event": "m02_0316_real_lady_N2_success",
+      "date": "2026-12-12",
+      "taskId": "FORJA-M02-LADY-JOCASTA-0316-001",
       "ciRun": 49024498719,
       "formalCredit": 0
     }
