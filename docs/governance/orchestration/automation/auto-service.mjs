@@ -2,7 +2,7 @@
 // The bootstrap only routes the already authorized AUTO-DEV-PILOT-001.
 // Generic tasks must be individually approved and the canonical queue globally enabled.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, readFileSync, lstatSync, readdirSync, mkdirSync, openSync, closeSync, writeFileSync, unlinkSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, lstatSync, readdirSync, mkdirSync, openSync, closeSync, writeFileSync, unlinkSync, existsSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -20,6 +20,33 @@ const ALLOWED_REPOS = new Set([
 const ALLOWED_ERRORS = new Set(['model_failed','invalid_patch','invalid_output','push_failed','head_changed','credentials_blocked']);
 const ENV_BLOCK = ['OPENAI_API_KEY','CODEX_API_KEY','CODEX_ACCESS_TOKEN','OPENAI_BASE_URL'];
 const safe = text => typeof text === 'string' && text.length > 0 && text.length <= 4096;
+const LOG_PATH=process.env.LOCALAPPDATA
+  ? join(process.env.LOCALAPPDATA,'TharisDoom','bridge-status.log'):null;
+function logEvent(status) {
+  // Persist only fixed status categories, never stdout, secrets or prompts.
+  const allowed=/^[a-zA-Z0-9_:.-]{1,90}$/;
+  const item=allowed.test(String(status))?String(status):'internal_error';
+  if(!LOG_PATH)return;
+  try {
+    mkdirSync(join(process.env.LOCALAPPDATA,'TharisDoom'),{recursive:true});
+    appendFileSync(LOG_PATH,new Date().toISOString()+' '+item+'\n','utf8');
+  }catch{/* Logging must not alter queue or restart Codex. */}
+}
+function reportStartup() {
+  // One GitHub heartbeat proves that Windows actually started the runner.
+  // This is NOT proof of a successful Codex invocation.
+  const initial=getSnapshot();
+  if(!initial.queue.automationService || initial.queue.automationEnabled!==false)
+    return 'startup_queue_unexpected';
+  const next=structuredClone(initial.queue);
+  next.automationService.startupSeenAt=new Date().toISOString();
+  next.automationService.installationVerified=true;
+  next.automationService.status='windows_started_pending_pilot';
+  next.audit.push({event:'automation_service_windows_startup',agent:'local-bridge',
+    date:next.automationService.startupSeenAt,
+    verification:'GitHub CAS startup heartbeat, no Codex invocation'});
+  return cas(initial.sha,next)?'startup_heartbeat_recorded':'startup_heartbeat_conflict';
+}
 
 function call(bin, args, options={}) {
   return execFileSync(bin,args,{encoding:'utf8',windowsHide:true,timeout:180000,
@@ -220,19 +247,23 @@ async function loop() {
   writeFileSync(fd,String(process.pid));
   closeSync(fd);
   process.on('exit',()=>{try{unlinkSync(lock);}catch{}});
+  logEvent('service_started');
+  try { logEvent(reportStartup()); }
+  catch { logEvent('startup_github_unreachable'); }
   // Only a user-approved ready task is eligible; idle ticks never call the model.
   for(;;) {
     try {
       const result=await main();
-      if(result!=='idle'&&result!=='idle_disabled') console.log('THARIS_BRIDGE:',result);
+      if(result!=='idle'&&result!=='idle_disabled') { logEvent(result); console.log('THARIS_BRIDGE:',result); }
     } catch {
+      logEvent('tick_error_no_retry');
       console.error('THARIS_BRIDGE_CHECK_GITHUB_NO_RETRY');
     }
     await new Promise(resolve=>setTimeout(resolve,60000));
   }
 }
 if(process.argv.includes('--watch')){
-  loop().catch(()=>{console.error('THARIS_BRIDGE_START_FAILED');process.exitCode=1;});
+  loop().catch(()=>{logEvent('fatal_start_error');console.error('THARIS_BRIDGE_START_FAILED');process.exitCode=1;});
 }else if(process.argv.includes('--once')){
   main().then(result=>console.log('THARIS_BRIDGE:',result))
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
