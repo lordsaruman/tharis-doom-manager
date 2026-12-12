@@ -2805,14 +2805,16 @@
         "PE-ARENA-EXPANSION-002"
       ],
       "scope": [
-        "Esferas de atributos e valores reais, sem alterar regras ou panorama"
+        "Esferas de atributos e valores reais, sem alterar regras ou panorama",
+        "Câmera homologada: zoom 50–150%, pan, HUD fixo, esferas escala constante; preservar 100% original"
       ],
       "criteria": [
-        "Regressões pertinentes, publicação Beta, homologação visual"
+        "Regressões pertinentes, publicação Beta, homologação visual",
+        "Verificar escala constante, hitboxes, inspeção, reset, mouse e toque"
       ],
       "progress": {
         "implementationCommit": "b0c41f145a2a2ae6c052857139a058edd1a62aa4",
-        "status": "ci_pending",
+        "status": "technical_pass",
         "scope": "Esferas CSS provisórias, snapshot de mão própria e campo; sem alterações de regras",
         "runs": [
           {
@@ -2827,8 +2829,32 @@
             "id": 48983439480,
             "name": "Arena PvE tests"
           }
-        ]
+        ],
+        "ci": {
+          "engine": "success",
+          "browser": "success",
+          "pages": "success"
+        }
       }
+    },
+    {
+      "id": "FORJA-CARD-FIELD-MODE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "state": "draft",
+      "agent": "chatgpt",
+      "dependencies": [
+        "FORJA-CARD-LIBRARY-SAVE-001"
+      ],
+      "scope": [
+        "Modo Completo e Campo, identidade única, configurações visuais independentes, duas imagens no armazenamento existente, fallback legado"
+      ],
+      "criteria": [
+        "Salvar e reabrir ambos os modos; sem duplicar cartas; Arena usa Campo e inspeção Completo"
+      ],
+      "humanApprovalRequired": false,
+      "executionApproved": true,
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4932,6 +4958,13 @@
       "actor": "chatgpt",
       "date": "2026-12-12",
       "head": "c9eddcd0f3dcc8a4e1a490e15bf1218b44be2511"
+    },
+    {
+      "event": "human_scope_approval",
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "actor": "Thiago",
+      "date": "2026-12-12",
+      "scope": "Câmera e modos Completo/Campo"
     }
   ],
   "protectedBranches": [
