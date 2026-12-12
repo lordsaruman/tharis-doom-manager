@@ -1873,7 +1873,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "reviewer": "chatgpt",
       "dependencies": [],
@@ -1886,7 +1886,33 @@
       "criteria": [
         "97 testes anteriores e regressões de mãos cheias, oito bandeiras, som padrão e inspeção contínua mouse/toque; capturas desktop/móvel; publicar Beta e atualizar checkpoint, liberar reserva.",
         "Preservar main, Effekseer, regras, plaquetas e demais funcionalidades. Homologação humana pendente."
-      ]
+      ],
+      "evidence": {
+        "commit": "f500461789955ed2bb7630404405c74d50bddce2",
+        "implementationCommit": "be2b754c873d17b268bf1b8e45a12f04599bad52",
+        "checkpoint": "docs/player-experience/arena/CONTINUITY.md",
+        "engine": {
+          "job": 150608113969,
+          "passed": 61
+        },
+        "chromium": {
+          "job": 150608114223,
+          "passed": 39,
+          "baseline": 36,
+          "coverage": "mouse/touch slide with same press, dismissal/no action, default audio, full 10-card hands no intersection with supply indicators"
+        },
+        "beta": {
+          "run": 48966740466,
+          "job": 150609156214,
+          "commit": "f500461789955ed2bb7630404405c74d50bddce2",
+          "conclusion": "success"
+        },
+        "screenshots": {
+          "arena": 16612734454,
+          "portal": 16612944243
+        },
+        "notes": "Original artwork and animations preserved; CSS backdrop behind embedded banners uses dark stone instead of gray. Prior pilot automation configuration preserved verbatim."
+      }
     },
     {
       "id": "AUTO-SERVICE-VALIDATION-002",
@@ -1966,14 +1992,6 @@
     }
   ],
   "locks": [
-    {
-      "id": "PE-ARENA-B06-3-004",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "e3daa1f40ee1ed40cd347e17b842ef9e7e22405d",
-      "agent": "codex",
-      "owner": "codex/b06-3-004"
-    },
     {
       "id": "CIN-02-BETA",
       "agent": "chatgpt",
@@ -3514,6 +3532,15 @@
       "reservationReleased": true,
       "mainUnchanged": "not independently checked",
       "note": "Accepted technical scope based on GitHub implementation, regression tests and completed workflows; no visual or production approval."
+    },
+    {
+      "event": "review",
+      "id": "PE-ARENA-B06-3-004",
+      "agent": "codex",
+      "reviewer": "chatgpt",
+      "head": "f500461789955ed2bb7630404405c74d50bddce2",
+      "publicationRun": 48966740466,
+      "reservationReleased": true
     }
   ],
   "protectedBranches": [
