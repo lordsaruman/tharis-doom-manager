@@ -28,10 +28,12 @@ export async function tick(io) {
   !ownsReservation(current, task, owner)) return 'blocked';
 
  const result = await io.runProbe();
+ const safeErrorCodes = new Set(['command_not_found','timeout','codex_execution_failed','response_missing','response_mismatch']);
  const evidence = {
   exitCode: result.exitCode,
   kind: 'codex-read-only-probe',
-  verifiedResponse: result.verifiedResponse === true
+  verifiedResponse: result.verifiedResponse === true,
+  ...(safeErrorCodes.has(result.errorCode) ? {errorCode:result.errorCode} : {})
  };
  try {
   const latest = await io.read();
