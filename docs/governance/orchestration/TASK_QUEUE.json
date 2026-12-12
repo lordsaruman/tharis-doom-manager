@@ -3883,9 +3883,43 @@
             "reservation": "PE-ARENA-DYNAMIC-STATS-001"
           },
           "beta": "withheld_pending_end_to_end_N3"
+        },
+        "focus": {
+          "objective": "Functional online Forge–Library–Arena flow",
+          "checkpoint": "278c6ddaccf3210fcfce77fc6a63fc900e9aa9d9",
+          "prepared": 43,
+          "approved": 47,
+          "ready": 5,
+          "oversize": 27,
+          "published": 0,
+          "P0": [
+            "Lossless large-envelope publication",
+            "Preserve ready mode through edit/save/reopen"
+          ],
+          "P1": [
+            "Authorized browser roundtrip",
+            "Authorized available-card migration",
+            "Arena integration respecting concurrent work",
+            "N3 and Beta"
+          ],
+          "deferred": [
+            {
+              "priority": "P2",
+              "module": "Library",
+              "description": "Recover four missing original artworks",
+              "reason": "Not a functional blocker"
+            },
+            {
+              "priority": "P3",
+              "module": "Forge",
+              "description": "Visual refinements",
+              "reason": "Not required for functional delivery"
+            }
+          ],
+          "next": "Manual Codex: implement both P0 fixes together and targeted validation using private local batch; no real publication."
         }
       },
-      "blocker": "Approved-only migration lacks 14 source artworks and verified frame fidelity. Arena branch has a concurrent reservation. N3 and Beta pending."
+      "blocker": "Large envelope publication and ready-mode roundtrip; Arena concurrent work remains protected."
     },
     {
       "id": "FORJA-M02-ABILITY-STRUCTURAL-VALIDATION-001",
