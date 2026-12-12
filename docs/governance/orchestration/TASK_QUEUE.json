@@ -2659,7 +2659,7 @@
         "windowsRestarted": false
       },
       "technicalReview": {
-        "status": "offline_function_tests_passed_integration_pending",
+        "status": "mocked_full_module_tests_passed_native_node_pending",
         "date": "2026-12-12",
         "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-REVIEW-CHECKPOINT.md",
         "localUnitTests": {
@@ -2672,7 +2672,16 @@
         "fullModuleNodeSuiteExecuted": false,
         "windowsValidated": false,
         "independentSecondReviewer": false,
-        "accepted": false
+        "accepted": false,
+        "integrationCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-INTEGRATION-CHECKPOINT.md",
+        "publishedTestBodies": {
+          "passed": 14,
+          "failed": 0,
+          "mode": "V8 integration with external Node APIs mocked"
+        },
+        "nativeNodeSuiteExecuted": false,
+        "windowsDeploymentApproved": false,
+        "reason": "full checkout unavailable; native ESM Node suites and safe maintenance window pending"
       }
     },
     {
@@ -4720,6 +4729,19 @@
       "reviewCheckpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-REVIEW-CHECKPOINT.md",
       "windowsDeployment": false,
       "locksPreserved": true
+    },
+    {
+      "event": "auto_bridge_finalization_fix_001_mock_integration_review",
+      "id": "AUTO-BRIDGE-FINALIZATION-FIX-001",
+      "agent": "chatgpt",
+      "date": "2026-12-12",
+      "result": "14_pass_0_fail_simulated_only",
+      "checkoutUnreachable": "DNS",
+      "nativeNodeTested": false,
+      "windowsDeploymentApproved": false,
+      "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-INTEGRATION-CHECKPOINT.md",
+      "locksPreserved": true,
+      "modelInvocations": 0
     }
   ],
   "protectedBranches": [
