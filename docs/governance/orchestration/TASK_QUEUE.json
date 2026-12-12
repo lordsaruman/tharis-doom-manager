@@ -4261,6 +4261,22 @@
           "by": "Thiago",
           "scope": "New static entrance opens in Player Experience; animation pending"
         }
+      },
+      "ambient": {
+        "commit": "04ac7d7f61e5f67444ecd2c279577070aaf275e8",
+        "level": "N1",
+        "run": 49030444308,
+        "status": "validation_pending",
+        "scope": [
+          "pulsating fire illumination",
+          "36 SVG embers",
+          "CSS mist"
+        ],
+        "limitations": [
+          "No independent flame geometry or banner animation",
+          "Visual review pending"
+        ],
+        "reusedN2": 49029436144
       }
     }
   ],
