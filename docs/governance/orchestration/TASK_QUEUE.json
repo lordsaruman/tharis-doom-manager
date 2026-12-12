@@ -3263,14 +3263,21 @@
           "footerFiveColumnCheck": "passed"
         },
         "ci": {
-          "id": 49003167305,
+          "id": 49003468917,
           "status": "in_progress",
           "conclusion": null
         },
         "beta": {
-          "state": "pending_ci"
+          "state": "awaiting_N2_ci"
         },
-        "humanVisualAcceptance": "pending"
+        "humanVisualAcceptance": "pending",
+        "fixCommit": "d708729c3f1acc8f7a876bd4f62fe428802d0e47",
+        "firstCI": {
+          "id": 49003167305,
+          "conclusion": "failure",
+          "cause": "Full Forge HTML fixture asserted 9 rather than 10 steps",
+          "passedOtherJobs": true
+        }
       },
       "reservation": {
         "owner": "chatgpt/forja-master-footer-ability-stage-001",
@@ -5545,6 +5552,15 @@
       "id": "PE-ARENA-DYNAMIC-STATS-001",
       "event": "targeted_fixture_correction_pending",
       "commit": "7ec897409e9171fb11e85a22577a163f39c9a097"
+    },
+    {
+      "event": "forja_footer_ability_stage_fixture_fix",
+      "actor": "chatgpt",
+      "id": "FORJA-MASTER-FOOTER-ABILITY-STAGE-001",
+      "date": "2026-12-12",
+      "commit": "d708729c3f1acc8f7a876bd4f62fe428802d0e47",
+      "reason": "N2 Chromium fixture stale after 9 to 10 stage change",
+      "newRun": 49003468917
     }
   ],
   "protectedBranches": [
