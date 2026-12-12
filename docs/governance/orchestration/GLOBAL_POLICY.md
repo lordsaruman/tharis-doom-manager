@@ -1,4 +1,4 @@
-# Padrão global Tharis Doom — V3 (2026-12-12)
+# Padrão global Tharis Doom — V4 (2026-12-12)
 Fonte canônica: lordsaruman/tharis-doom-manager, branch governance/multiagent-v1, docs/governance/orchestration/.
 Aplica-se a todos os módulos e conversas. Esta revisão autorizada substitui as orientações conflitantes anteriores de responsabilidade, branch e consultas preparatórias; preserva restrições específicas de segurança e homologação.
 
@@ -17,3 +17,12 @@ Desenvolvimento rotineiro autorizado nos serviços gratuitos e franquias das ass
 ## Continuidade sem bloqueio administrativo — V3 (autorização 2026-12-12)
 A reserva é um registro de intenção e coordenação, não prova de processo ativo. O estado `claimed` ou a presença em `locks` não impedem por si só que o usuário retome diretamente uma tarefa autorizada. Confirmada pelo usuário a ausência de outra conversa executora, verificar HEAD e checkpoint, registrar a transferência/continuação no mesmo commit da fila e prosseguir na branch designada. Não marcar como concluída uma funcionalidade não comprovada. Dependências técnicas não são dispensadas automaticamente.
 Para concorrência real, antes de cada escrita conferir HEAD e usar atualização condicional por SHA, rejeitando divergência e realizando releitura. Não tomar reservas de agentes externos nem executar/interromper Codex existente apenas por antiguidade do lock; se execução remota estiver indefinida, manter seu registro e isolar branches. `main` e branches protegidas não se alteram. Sem force push. Esta revisão não modifica autorização financeira, automação ou testes homologados.
+
+
+## Validação proporcional e desenvolvimento rápido — V4 (2026-12-12)
+Autorização global de Thiago. Aplica-se a todos os repositórios e módulos atuais e futuros, sem Codex obrigatório.
+- N1 visual: CSS, arte, texto e posicionamento sem mudança comportamental. Validar sintaxe/estrutura e integridade dos recursos; publicar Beta rapidamente e solicitar avaliação visual. Chromium completo não é gate.
+- N2 funcional: controles, eventos, estado, regras ou integrações localizadas. Executar testes específicos das áreas afetadas, incluindo navegador quando interação DOM/toque/câmera mudar; motor quando regras mudarem. Publicar Beta após verificações proporcionais; registrar resultados pendentes explicitamente.
+- N3 consolidação: fechamento de módulo, integração transversal, versão estável ou risco elevado (dados, segurança, regressão ampla). Executar regressão completa pertinente, Chromium completo para interfaces, revisão e homologação. Não reduzir gates de produção, segurança ou integridade de dados.
+Classificar pelo impacto real, não extensão do diff. Alteração mista adota o maior nível aplicável. Falha comprovada relevante impede aprovação; não ocultar falhas nem tratar testes omitidos como aprovados. Reutilizar evidências apenas quando o escopo e dependências não mudarem. Beta não equivale a homologação ou main.
+Checkpoints por bloco funcional ou mudança de estado relevante; registrar SHA, nível, evidências reutilizadas, testes executados/omitidos, publicação e pendências. Consultar política no início da tarefa e quando mudar; verificar HEAD esperado antes de cada escrita. Autorizações rotineiras abrangem o bloco autorizado, sem confirmações intermediárias redundantes. Reservas administrativas seguem V3; preservar executores ativos, locks externos e ERR-003. Sem force push, sem alteração de main, sem novos custos ou automação global. Workflows existentes devem ser adaptados por branch autorizada e sem interromper runs ativos; até adaptação comprovada, não presumir que CI já foi acelerada.
