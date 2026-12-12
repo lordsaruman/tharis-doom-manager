@@ -2690,8 +2690,8 @@
       "branch": "preview/arena-pve",
       "base": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
       "state": "claimed",
-      "agent": "codex",
-      "reviewer": "chatgpt",
+      "agent": "chatgpt",
+      "reviewer": "human",
       "dependencies": [],
       "art": {
         "filename": "a_highly_detailed_cinematic_fantasy_tcg_arena_ga.png",
@@ -2714,7 +2714,13 @@
         "Verificar SHA256 do anexo antes de integrar; se ausente ou divergente, bloquear sem substituir por outra arte.",
         "101 regressões anteriores e novas verificações de geometria, interação, dez cartas por mão, dez moedas e responsividade em 1771x832,1920x1080,1366x768,430x900. Capturas, CI e publicação Beta; atualizar checkpoint e liberar reserva.",
         "Homologação da arte não equivale à homologação da integração. EXPANSION-001 permanece review por divergência visual; atributos dinâmicos fora do escopo."
-      ]
+      ],
+      "reconciliation": {
+        "previousAgent": "codex",
+        "humanConfirmedStopped": true,
+        "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20",
+        "date": "2026-12-12"
+      }
     }
   ],
   "locks": [
@@ -2756,9 +2762,9 @@
       "id": "PE-ARENA-EXPANSION-002",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
-      "head": "25d6dfdbf4b87314768a6b241bb2711825c34d11",
-      "agent": "codex",
-      "owner": "codex/arena-expansion-002"
+      "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20",
+      "agent": "chatgpt",
+      "owner": "chatgpt/arena-expansion-002"
     },
     {
       "id": "FORJA-CARD-LIBRARY-SAVE-001",
@@ -4742,6 +4748,14 @@
       "checkpoint": "docs/governance/orchestration/AUTO-BRIDGE-FINALIZATION-FIX-001-INTEGRATION-CHECKPOINT.md",
       "locksPreserved": true,
       "modelInvocations": 0
+    },
+    {
+      "event": "reservation_reconciled",
+      "id": "PE-ARENA-EXPANSION-002",
+      "actor": "chatgpt",
+      "date": "2026-12-12",
+      "humanConfirmedStopped": true,
+      "head": "ab1268225d9a887d18c949973bcdebd5fdda6c20"
     }
   ],
   "protectedBranches": [
