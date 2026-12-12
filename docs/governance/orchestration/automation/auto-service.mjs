@@ -200,8 +200,14 @@ function runModel(t) {
       '-c','user.email=tharis-bridge@users.noreply.github.com',
       'commit','-m','Codex isolated task '+t.id);
     const commit=git(dir,'rev-parse','HEAD').trim();
+    logEvent('task_commit_created');
+    logEvent('task_push_attempted');
     try {git(dir,'push','origin','HEAD:refs/heads/'+t.branch);}
-    catch {return {exitCode:1,errorCode:'push_failed'};}
+    catch {
+      // The remote may have accepted the push before the response was lost.
+      // Keep the exact commit SHA for manual reconciliation; do not retry.
+      return {exitCode:1,errorCode:'push_failed',commit,paths:changed,pushUncertain:true};
+    }
     return {exitCode:0,verifiedOutput:true,commit,paths:changed};
   } finally {rmSync(dir,{recursive:true,force:true});}
 }
@@ -210,6 +216,40 @@ function exclusiveOwner(q,t,owner) {
   return lock.length===1 && lock[0].id===t.id && lock[0].owner===owner &&
     q.tasks.find(x=>x.id===t.id)?.state==='claimed';
 }
+function finalizeApproved(t, owner, evidence, ops, maxAttempts=3) {
+  // Only retry the final GitHub write, never runModel, git commit, or git push.
+  const expectedHead=evidence.commit??t.base;
+  if(evidence.pushUncertain===true) return 'push_outcome_ambiguous_keep_lock';
+  const success=evidence.exitCode===0&&evidence.verifiedOutput===true&&!!evidence.commit;
+  for(let attempt=0;attempt<maxAttempts;attempt++) {
+    let latest;
+    try { latest=ops.getSnapshot(); }
+    catch { return 'final_read_failed_keep_lock'; }
+    const found=latest.queue.tasks.filter(x=>x.id===t.id);
+    const locks=latest.queue.locks.filter(l=>l.repo===t.repo&&l.branch===t.branch);
+    const own=found.length===1&&found[0].state==='claimed'&&
+      found[0].reservation?.owner===owner&&found[0].reservation?.lockActive===true&&
+      found[0].repo===t.repo&&found[0].branch===t.branch&&found[0].base===t.base&&
+      found[0].modelInvocationAuthorized===true&&found[0].authorization?.maxInvocations===1&&
+      locks.length===1&&locks[0].id===t.id&&locks[0].owner===owner;
+    if(!own) return 'final_owner_mismatch_keep_lock';
+    let head;
+    try { head=ops.remoteHead(t); }
+    catch { return 'final_head_read_failed_keep_lock'; }
+    if(head!==expectedHead) return 'final_head_ambiguous_keep_lock';
+    const updated=structuredClone(latest.queue);
+    const task=updated.tasks.find(x=>x.id===t.id);
+    task.state=success?'review':'blocked';
+    task.evidence=evidence;
+    if(success) {
+      updated.locks=updated.locks.filter(x=>!(x.repo===t.repo&&x.branch===t.branch&&x.owner===owner));
+      task.reservation={status:'released',lockActive:false};
+    } else task.reservation={status:'needs_reconciliation',owner,lockActive:true};
+    try { if(ops.cas(latest.sha,updated)) return task.state; }
+    catch { return 'final_write_failed_keep_lock'; }
+  }
+  return 'final_cas_conflict_keep_lock';
+}
 function runApproved(t,initial) {
   const owner=randomUUID(),next=structuredClone(initial.queue);
   const claimed=next.tasks.find(x=>x.id===t.id);
@@ -217,32 +257,33 @@ function runApproved(t,initial) {
   claimed.reservation={status:'claimed',owner,lockActive:true};
   next.locks.push({id:t.id,repo:t.repo,branch:t.branch,owner,agent:'codex'});
   if(!cas(initial.sha,next)) return 'conflict';
+  logEvent('task_claimed');
   let evidence={kind:'codex_isolated_patch',exitCode:1,verifiedOutput:false};
+  let phase='preflight';
   try {
     const latest=getSnapshot();
     if(!exclusiveOwner(latest.queue,t,owner) ||
       latest.queue.automationEnabled!==true || remoteHead(t)!==t.base)
       throw new Error('PRE_INVOCATION_CONFLICT');
+    phase='model_started';
+    logEvent('task_model_started');
     const result=runModel(t);
+    phase='model_finished';
+    logEvent('task_model_finished');
     evidence={kind:'codex_isolated_patch',exitCode:result.exitCode,
       verifiedOutput:result.verifiedOutput===true,
       ...(result.commit?{commit:result.commit}:{}),
       ...(result.paths?{paths:result.paths}:{}),
+      ...(result.pushUncertain?{pushUncertain:true}:{}),
       ...patchEvidence(result)};
-  }catch {evidence.errorCode='model_failed';}
-  const last=getSnapshot(),head=remoteHead(t);
-  if(!exclusiveOwner(last.queue,t,owner) || head!==(evidence.commit??t.base))
-    throw new Error('AMBIGUOUS_OUTCOME_KEEP_LOCK');
-  const success=evidence.exitCode===0&&evidence.verifiedOutput&&!!evidence.commit;
-  const finished=structuredClone(last.queue),item=finished.tasks.find(x=>x.id===t.id);
-  item.state=success?'review':'blocked';
-  item.evidence=evidence;
-  if(success) {
-    finished.locks=finished.locks.filter(x=>x.owner!==owner);
-    item.reservation={status:'released',lockActive:false};
-  } else item.reservation={status:'needs_reconciliation',owner,lockActive:true};
-  if(!cas(last.sha,finished))throw new Error('FINAL_CAS_FAILED_KEEP_LOCK');
-  return item.state;
+  }catch {
+    // Do not report model_failed when no model was invoked.
+    evidence.errorCode=phase==='preflight'?'pre_invocation_conflict':'model_failed';
+  }
+  logEvent('task_final_verification');
+  const result=finalizeApproved(t,owner,evidence,{getSnapshot,remoteHead,cas});
+  logEvent(result);
+  return result;
 }
 function userAuthenticated(){
   if(ENV_BLOCK.some(k=>process.env[k])) return false;
@@ -330,4 +371,4 @@ if(process.argv.includes('--watch')){
     .catch(()=>{console.error('THARIS_BRIDGE_BLOCKED_CHECK_GITHUB');process.exitCode=1;});
 }
 
-export { getChangedFiles, parseChangedFiles, patchEvidence, assertRegularPatchFile };
+export { getChangedFiles, parseChangedFiles, patchEvidence, assertRegularPatchFile, finalizeApproved };
