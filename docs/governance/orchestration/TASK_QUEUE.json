@@ -3571,6 +3571,60 @@
         "status": "no_concurrent_branch_lock_observed",
         "owner": "chatgpt/forja-cost-preview-05-1-001"
       }
+    },
+    {
+      "id": "FORJA-EXPERIMENTAL-PANELS-UX-001",
+      "state": "draft",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "chatgpt",
+      "automationApproved": false,
+      "executionApproved": false,
+      "scope": [
+        "Refactor experimental JSON-heavy power/cost/synergy UI into legible summaries and collapsible technical details after primary functional development"
+      ],
+      "criteria": [
+        "Preserve current calculations, draft data, accessibility and mobile layout",
+        "Request visual acceptance; N1 or N2 proportional tests depending on behavioral changes"
+      ],
+      "evidence": {
+        "origin": "user provided screenshots 2026-12-12",
+        "decision": "defer until core functionality is stable"
+      },
+      "reservation": {
+        "lockActive": false,
+        "status": "unclaimed"
+      }
+    },
+    {
+      "id": "FORJA-COST-COMPARISON-05-6-001",
+      "state": "ready",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "chatgpt",
+      "automationApproved": false,
+      "executionApproved": true,
+      "humanApprovalRequired": false,
+      "dependencies": [
+        "FORJA-COST-PREVIEW-05-1-001"
+      ],
+      "scope": [
+        "Add read-only, unambiguous comparison of the user's intended cost versus experimental suggested cost in the existing 05.1 preview, including delta and unavailable state",
+        "No coefficient or official cost changes, no UX redesign"
+      ],
+      "criteria": [
+        "Compare only finite, valid cost values, never replace missing with zero",
+        "Keep original intended/official values untouched and avoid storing comparison as card data",
+        "Focused unit/DOM N2 checks, reuse already passing tests and record checkpoint"
+      ],
+      "reservation": {
+        "lockActive": false,
+        "status": "unclaimed"
+      },
+      "evidence": {
+        "planning": "User approved proceeding while deferring panel UX on 2026-12-12",
+        "implementation": "pending"
+      }
     }
   ],
   "locks": [
@@ -6021,6 +6075,14 @@
       "ciRun": 49011231697,
       "conclusion": "success",
       "beta": "live_pages_unverified",
+      "formalCredit": 0
+    },
+    {
+      "event": "forja_ux_deferred_and_next_functional_cost_comparison_queued",
+      "date": "2026-12-12",
+      "actor": "chatgpt",
+      "taskId": "FORJA-COST-COMPARISON-05-6-001",
+      "uxTask": "FORJA-EXPERIMENTAL-PANELS-UX-001",
       "formalCredit": 0
     }
   ],
