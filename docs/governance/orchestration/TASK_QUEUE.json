@@ -4373,11 +4373,18 @@
         "publication": "pending",
         "supersedes": "V3/V4 independent reconstruction",
         "integration": {
-          "status": "awaiting_binary_transfer",
-          "betaHead": "b4d6365a5f7b9f344c2bef0657f81f69a05151c7",
-          "package": "arena-entrada-homologada.zip",
-          "validation": "Six embedded PNGs byte-identical to original crop archive; ZIP integrity verified locally",
-          "next": "Upload package to isolated portal branch assets; integrate existing navigation before promotion"
+          "status": "committed_pending_ci",
+          "upload": "1f5326fcc856176b0371364413db303b9ec76799",
+          "blob": "b1145dee9abcdb4c82177f99b397db76f5b2c3d1",
+          "commit": "26fb448b26dd180aa4f7ad24f5734b74cca7507a",
+          "runs": [
+            {
+              "id": 49049959294,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "scope": "Approved matrix and six states; build-time extraction and existing navigation preserved; publication pending"
         }
       }
     }
