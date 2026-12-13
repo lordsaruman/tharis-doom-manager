@@ -4370,21 +4370,31 @@
         "artifact": "arena_nova_animada_interativa.html",
         "scope": "New matrix, original six button crops with embedded text, environmental animations and interactive visual states",
         "next": "Integrate approved assets preserving existing navigation; validate targeted integration and publish Beta",
-        "publication": "pending",
+        "publication": "beta_deployed",
         "supersedes": "V3/V4 independent reconstruction",
         "integration": {
-          "status": "committed_pending_ci",
+          "status": "beta_deployed_visual_review_pending",
           "upload": "1f5326fcc856176b0371364413db303b9ec76799",
           "blob": "b1145dee9abcdb4c82177f99b397db76f5b2c3d1",
           "commit": "26fb448b26dd180aa4f7ad24f5734b74cca7507a",
           "runs": [
             {
               "id": 49049959294,
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             }
           ],
-          "scope": "Approved matrix and six states; build-time extraction and existing navigation preserved; publication pending"
+          "scope": "Approved matrix and six states; build-time extraction and existing navigation preserved; publication pending",
+          "validation": {
+            "sha256": 8,
+            "syntax": "passed",
+            "engine": "skipped",
+            "browser": "skipped",
+            "deploy": "success"
+          },
+          "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+          "next": "Human check of deployed entrance; no new art or redundant tests",
+          "publicBrowserVerified": false
         }
       }
     }
