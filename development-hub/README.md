@@ -1,0 +1,2 @@
+# Tharis Doom Development Hub 0.1
+Isolated prototype. Run npm install and npm test in development-hub. For a future Vercel project use this directory as root. Server requires HUB_GITHUB_TOKEN (fine-grained read-only Contents and Actions for allowlisted repositories) and HUB_ACCESS_TOKEN (random secret at least 32 characters). Never commit secrets. Do not deploy publicly until authentication and ChatGPT compatibility are validated. Endpoint /api/mcp uses stateless Streamable HTTP POST. No OAuth yet. No write tools. See CHECKPOINT.md.
