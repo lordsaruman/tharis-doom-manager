@@ -2278,6 +2278,22 @@ let tdAdminPage='overview';
 // Firebase grants local administration visibility only; Supabase writes keep their own guards.
 let tdFirebaseAdminNavigation=false;
 const tdCanNavigateAdmin=()=>tdFirebaseAdminNavigation&&!staffPlayerPreviewMode&&!staffCollaboratorPreviewMode;
+// ID-05: header display derives from verified Firebase state, not a Supabase session.
+function tdSyncFirebaseHeader(){
+ const state=window.tdFirebaseHeaderProfile;
+ const verified=!!state&&typeof state==='object'&&typeof state.name==='string';
+ const container=$('headerPlayerProfile'),image=$('headerAvatarImage'),avatar=$('headerAvatarButton');
+ if(!verified){
+  if(!cloudUser){container.style.display='none';$('authBtn').style.display='inline-block';$('authBtn').textContent='Entrar'}
+  return;
+ }
+ container.style.display='flex';$('authBtn').style.display='none';
+ $('headerPlayerName').textContent=state.name.trim()||'Jogador';
+ $('headerPlayerGold').textContent=Number.isFinite(state.gold)?state.gold.toLocaleString('pt-BR'):'—';
+ if(state.avatar){image.src=state.avatar;avatar.classList.add('has-image');image.onerror=()=>{image.removeAttribute('src');avatar.classList.remove('has-image')}}
+ else{image.removeAttribute('src');avatar.classList.remove('has-image')}
+}
+window.addEventListener('td-firebase-profile-change',tdSyncFirebaseHeader);
 function tdSyncFirebaseAdminNavigation(){
  tdFirebaseAdminNavigation=!!window.tdFirebaseAdminVerified;
  if(!tdFirebaseAdminNavigation&&$('sector-admin').classList.contains('active')&&!isAdmin&&!isStaff&&!isPlayer)setSector('library');
@@ -2476,9 +2492,9 @@ function initSectorNavigation(){
   else if(remove){e.preventDefault();e.stopPropagation();const deck=cachedPlayerDecks.find(d=>String(d.id)===String(activePlayerDeckId)),entry=deck?.cards?.find(x=>String(x.card_id)===String(remove.dataset.tdVremove));if(entry)tdVisualChangeCard(remove.dataset.tdVremove,-Number(entry.quantity||1))}
  },true);
 
- $('headerAvatarButton').addEventListener('click',()=>{const url=cloudUser?.user_metadata?.avatar_url||'';$('profileAvatarUrl').value=url;$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').style.display=url?'block':'none';$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url);$('profileAvatarStatus').textContent='';$('profileDisplayName').value=$('headerPlayerName').textContent;$('profileNameStatus').textContent='';$('profileAvatarModal').classList.add('open')});
+ $('headerAvatarButton').addEventListener('click',()=>{if(window.tdFirebaseHeaderProfile&&!cloudUser)return;const url=cloudUser?.user_metadata?.avatar_url||'';$('profileAvatarUrl').value=url;$('profileAvatarFile').value='';$('profileAvatarPreview').src=url;$('profileAvatarPreview').style.display=url?'block':'none';$('profileAvatarPreview').parentElement.classList.toggle('has-image',!!url);$('profileAvatarStatus').textContent='';$('profileDisplayName').value=$('headerPlayerName').textContent;$('profileNameStatus').textContent='';$('profileAvatarModal').classList.add('open')});
  $('profileNameSave').addEventListener('click',async()=>{if(!cloudUser||!sb)return;const name=$('profileDisplayName').value.trim(),status=$('profileNameStatus'),btn=$('profileNameSave'),uid=cloudUser.id;if(!name||name.length>80){status.textContent='Informe um nome de 1 a 80 caracteres.';return}btn.disabled=true;status.textContent='Salvando nome…';try{const {data,error}=await sb.from('player_profiles').update({display_name:name}).eq('user_id',uid).select('display_name').single();if(error)throw error;if(cloudUser?.id!==uid)return;const authResult=await sb.auth.updateUser({data:{display_name:data.display_name}});if(authResult.error)throw authResult.error;if(cloudUser?.id!==uid)return;cloudUser=authResult.data.user;$('headerPlayerName').textContent=data.display_name;tdPv1IdentitySync();status.textContent='Nome salvo.'}catch(error){status.textContent='Não foi possível concluir: '+error.message}finally{btn.disabled=false}});
- $('headerAvatarButton').addEventListener('click',tdBannerOpen);
+ $('headerAvatarButton').addEventListener('click',()=>{if(window.tdFirebaseHeaderProfile&&!cloudUser)return;tdBannerOpen()});
  $('tdBannerSelect').addEventListener('change',tdBannerPreview);$('tdFrameSelect').addEventListener('change',tdBannerPreview);$('profileDisplayName').addEventListener('input',tdBannerPreview);
  $('tdBannerPosition').addEventListener('input',tdBannerPreview);
  $('tdBannerFlip').addEventListener('change',tdBannerPreview);
@@ -2659,7 +2675,7 @@ function tdPv1IdentitySync(){tdBannerApply();
 }
 function updateHeaderPlayerProfile(displayName,balance){
  const wrap=$('headerPlayerProfile'),img=$('headerAvatarImage'),btn=$('headerAvatarButton');
- if(!cloudUser){wrap.style.display='none';$('authBtn').style.display='inline-block';tdPv1IdentitySync();return}
+ if(!cloudUser){if(window.tdFirebaseHeaderProfile){tdSyncFirebaseHeader();return}wrap.style.display='none';$('authBtn').style.display='inline-block';tdPv1IdentitySync();return}
  $('authBtn').style.display='none';wrap.style.display='flex';
  const name=cloudUser.user_metadata?.display_name||displayName||cloudUser.email?.split('@')[0]||'Jogador';
  $('headerPlayerName').textContent=name;tdPv1IdentitySync();$('headerPlayerGold').textContent=coinFormat(balance);

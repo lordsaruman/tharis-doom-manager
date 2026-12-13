@@ -23,6 +23,15 @@ try{
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
  assert.equal(await page.locator('#tdPv1Gold').textContent(),'7');
  await page.waitForFunction(()=>document.body.classList.contains('td-firebase-forge-admin'));
+ await page.waitForFunction(()=>document.querySelector('#headerPlayerProfile').style.display==='flex');
+ assert.equal(await page.locator('#authBtn').isVisible(),false);
+ assert.equal(await page.locator('#headerPlayerName').textContent(),'Fixture Admin');
+ assert.equal(await page.locator('#headerPlayerGold').textContent(),'7');
+ await page.evaluate(()=>document.querySelector('#headerAvatarButton').click());
+ assert.equal(await page.locator('#profileAvatarModal').evaluate(e=>e.classList.contains('open')),true);
+ assert.equal(await page.locator('#profileNameSave').isEnabled(),false);
+ assert.equal(await page.locator('#profileAvatarSave').isEnabled(),false);
+ await page.evaluate(()=>document.querySelector('#profileAvatarClose').click());
  await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
  await page.waitForFunction(()=>document.querySelector('#sector-admin').classList.contains('active'));
  assert.equal(await page.locator('#adminStaffView').isVisible(),true);
@@ -44,9 +53,12 @@ try{
  assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('open')),false);
  assert.equal(await page.locator('#playerDeckCreateForm').evaluate(e=>e.hidden),true);
  await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
+ assert.equal(await page.locator('#headerPlayerName').textContent(),'Fixture Admin');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
  assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),false);
+ assert.equal(await page.locator('#headerPlayerProfile').isVisible(),false);
+ assert.equal(await page.locator('#authBtn').isVisible(),true);
  await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
  assert.equal(await page.locator('#adminStaffView').isVisible(),false);
  assert.equal(await page.locator('#newBtn').isVisible(),false);

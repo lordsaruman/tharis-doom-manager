@@ -20,7 +20,33 @@ async function initialize(){
 
 let active=null;
 export function canEditForge(){return active?.status==='ready' && active.uid===client?.a.currentUser?.uid && active.profile.role==='admin'}
-function announceForge(){window.tdFirebaseAdminVerified=canEditForge();window.dispatchEvent(new Event('td-firebase-profile-change'))}
+function announceForge(){window.tdFirebaseAdminVerified=canEditForge();paintHeader();window.dispatchEvent(new Event('td-firebase-profile-change'))}
+// ID-05: expose only verified header data; never masquerade as a Supabase user.
+const safeImage=value=>{try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch{return ''}};
+function paintHeader(){
+ const ready=active?.status==='ready'&&active.uid===client?.a.currentUser?.uid;
+ const profile=ready?active.profile:null;
+ const gold=Number(profile?.wallet?.balance);
+ window.tdFirebaseHeaderProfile=profile?{
+  name:String(profile.displayName||profile.display_name||client.a.currentUser?.displayName||client.a.currentUser?.email?.split('@')[0]||'Jogador'),
+  gold:profile?.wallet?.balance!=null&&Number.isFinite(gold)?gold:null,
+  avatar:safeImage(profile.avatarUrl||profile.avatar_url||profile.profile?.avatar_url||client.a.currentUser?.photoURL)
+ }:null;
+}
+function openFirebaseIdentityMenu(){
+ if(!active||!window.tdFirebaseHeaderProfile)return;
+ const state=window.tdFirebaseHeaderProfile;
+ $('profileDisplayName').value=state.name;
+ $('profileAvatarUrl').value=state.avatar;
+ $('profileAvatarPreview').src=state.avatar||'';
+ $('profileAvatarPreview').style.display=state.avatar?'block':'none';
+ $('profileNameStatus').textContent='Nome e imagem gerenciados pelo perfil Firebase. Edição indisponível nesta integração.';
+ $('profileAvatarStatus').textContent='A sessão Firebase não autoriza gravações no serviço anterior.';
+ for(const id of ['profileDisplayName','profileAvatarUrl','profileAvatarFile','profileNameSave','profileAvatarSave','tdBannerSelect','tdFrameSelect','tdBannerPosition','tdBannerFlip','tdBannerCenter','tdBannerSave'])$(id).disabled=true;
+ $('profileAvatarLogout').disabled=false;
+ $('profileAvatarModal').classList.add('open');
+}
+
 function setActive(result){active=result;announceForge()}
 
 const array=v=>Array.isArray(v)?v:[];
@@ -52,6 +78,8 @@ document.addEventListener('click',e=>{
  if(!active)return;
  const target=e.target.closest('button');if(!target)return;
  if(target.id==='authBtn'){e.preventDefault();e.stopImmediatePropagation();message.textContent='Sessão Firebase conectada.';modal.classList.add('open');return}
+ if(target.id==='headerAvatarButton'){e.preventDefault();e.stopImmediatePropagation();openFirebaseIdentityMenu();return}
+ if(target.id==='profileAvatarLogout'){e.preventDefault();e.stopImmediatePropagation();out.click();$('profileAvatarModal').classList.remove('open');return}
  if(target.id==='playerProfileNav'){e.preventDefault();e.stopImmediatePropagation();show();return}
  if(target.dataset.sector&&target.dataset.sector!=='profile'){portal.style.display='none';return}
  if(portal.contains(target)){e.preventDefault();e.stopImmediatePropagation();const page=target.dataset.profileGo;
