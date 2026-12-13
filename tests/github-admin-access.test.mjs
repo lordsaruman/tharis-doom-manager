@@ -30,11 +30,12 @@ test('hosted library has isolated administrative controls and preserves private 
  const session=readFileSync(new URL('../library-integration/session.mjs',import.meta.url),'utf8');
  const ui=readFileSync(new URL('../library-integration/admin-ui.mjs',import.meta.url),'utf8');
  assert.match(html,/src="\.\/library-integration\/admin-ui\.mjs"/);
- assert.match(html,/await access\.connectAdminSession\(\)/);
+ assert.match(html,/access\.canEditForge\(\)/);
+ assert.doesNotMatch(html,/await access\.connectAdminSession\(\)/);
  assert.match(html,/publish\.textContent='Aprovar e publicar no GitHub'/);
  assert.match(session,/await connectAdminSession\(\);[\s\S]*?publishVerified/);
  assert.match(html,/Rascunho privado salvo apenas neste dispositivo/);
- assert.match(ui,/Never grant Supabase roles/);
- assert.match(ui,/cardInspector'\)\?\.prepend\(toolbar\)/);
+ assert.match(ui,/canEditForge\(\)/);
+ assert.doesNotMatch(ui,/connectAdminSession/);
  assert.doesNotMatch(ui,/\bisAdmin\s*=|\bprofileRole\s*=/);
 });
