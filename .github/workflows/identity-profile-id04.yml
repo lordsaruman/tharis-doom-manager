@@ -15,4 +15,4 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/identity-profile-browser.mjs
-      - run: node tests/forja-full-html-integration.mjs && node tests/github-admin-browser.mjs
+      - run: node --test tests/github-admin-access.test.mjs

@@ -18,6 +18,10 @@ async function initialize(){
 }
 
 let active=null;
+export function canEditForge(){return active?.status==='ready' && active.uid===client?.a.currentUser?.uid && active.profile.role==='admin'}
+function announceForge(){window.dispatchEvent(new Event('td-firebase-profile-change'))}
+function setActive(result){active=result;announceForge()}
+
 const array=v=>Array.isArray(v)?v:[];
 const avatar=$('tdPv1Avatar');
 function paintAvatar(p){avatar.hidden=true;avatar.removeAttribute('src');const value=p.avatarUrl||p.avatar_url||p.profile?.avatar_url;try{const u=new URL(value);if(u.protocol==='https:'){avatar.onload=()=>{avatar.hidden=false};avatar.onerror=()=>{avatar.hidden=true};avatar.src=u.href}}catch{}}
@@ -58,10 +62,10 @@ document.addEventListener('click',e=>{
  }
 },true);
 const run=fn=>async()=>{button.disabled=reset.disabled=verify.disabled=out.disabled=true;try{await fn(await connect())}catch{message.textContent='Operação indisponível. Confira a configuração e tente novamente.'}finally{button.disabled=reset.disabled=verify.disabled=out.disabled=false}};
-button.onclick=run(async c=>{const password=$('authPassword');let result;try{result=await c.session.signIn($('authEmail').value.trim(),password.value)}finally{password.value=''}if(result.status!=='ready'){verify.hidden=result.status!=='verification-required';message.textContent=verify.hidden?'Perfil ainda não provisionado.':'Verifique seu e-mail antes de acessar o perfil.';return}active=result;out.style.display='inline-block';verify.hidden=true;show()});
+button.onclick=run(async c=>{const password=$('authPassword');let result;setActive(null);try{result=await c.session.signIn($('authEmail').value.trim(),password.value)}finally{password.value=''}if(result.status!=='ready'){verify.hidden=result.status!=='verification-required';message.textContent=verify.hidden?'Perfil ainda não provisionado.':'Verifique seu e-mail antes de acessar o perfil.';return}setActive(result);out.style.display='inline-block';verify.hidden=true;show()});
 reset.onclick=run(async c=>{await c.session.resetPassword($('authEmail').value.trim());message.textContent='Se a conta estiver disponível, consulte seu e-mail.'});
 verify.onclick=run(async c=>{if(!c.a.currentUser)throw Error('No session');await c.auth.sendEmailVerification(c.a.currentUser);message.textContent='Verificação solicitada.'});
-out.onclick=run(async c=>{await c.session.signOut();active=null;paintAvatar({});notice.hidden=true;portal.style.display='none';portal.classList.remove('active');document.querySelector('[data-sector="library"]')?.click();for(const id of ['playerWelcome','playerEmailLabel','tdProfileRole','tdPv1Gold','tdPv1ResourceGold','playerBalance','tdPv1Decks','playerEarned','playerSpent','playerDecksList','tdPv1MedalHint'])put(id,'—');$('playerDeckCreateForm').hidden=false;out.style.display='none';message.textContent='Sessão encerrada.'});
+out.onclick=run(async c=>{await c.session.signOut();setActive(null);paintAvatar({});notice.hidden=true;portal.style.display='none';portal.classList.remove('active');document.querySelector('[data-sector="library"]')?.click();for(const id of ['playerWelcome','playerEmailLabel','tdProfileRole','tdPv1Gold','tdPv1ResourceGold','playerBalance','tdPv1Decks','playerEarned','playerSpent','playerDecksList','tdPv1MedalHint'])put(id,'—');$('playerDeckCreateForm').hidden=false;out.style.display='none';message.textContent='Sessão encerrada.'});
 
 // Restore only a freshly verified owner profile, never cached roles.
-connect().then(async c=>{await c.a.authStateReady();if(c.a.currentUser&&!active){const result=await c.session.readProfile(c.a.currentUser);if(result?.status==='ready'){active=result;out.style.display='inline-block';show()}}}).catch(()=>{});
+connect().then(async c=>{await c.a.authStateReady();if(c.a.currentUser&&!active){const result=await c.session.readProfile(c.a.currentUser);if(result?.status==='ready'){setActive(result);out.style.display='inline-block';show()}}}).catch(()=>{});
