@@ -18,7 +18,7 @@ jobs:
           path: /tmp/frame-review
       - run: |
           mkdir -p frame-export
-          cp /tmp/frame-review/*.png frame-export/
+          cp /tmp/frame-review/creature-frame-review/*.png frame-export/
           test "$(find frame-export -name '*.png' | wc -l)" = 27
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
