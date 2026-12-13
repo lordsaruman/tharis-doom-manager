@@ -4371,7 +4371,14 @@
         "scope": "New matrix, original six button crops with embedded text, environmental animations and interactive visual states",
         "next": "Integrate approved assets preserving existing navigation; validate targeted integration and publish Beta",
         "publication": "pending",
-        "supersedes": "V3/V4 independent reconstruction"
+        "supersedes": "V3/V4 independent reconstruction",
+        "integration": {
+          "status": "awaiting_binary_transfer",
+          "betaHead": "b4d6365a5f7b9f344c2bef0657f81f69a05151c7",
+          "package": "arena-entrada-homologada.zip",
+          "validation": "Six embedded PNGs byte-identical to original crop archive; ZIP integrity verified locally",
+          "next": "Upload package to isolated portal branch assets; integrate existing navigation before promotion"
+        }
       }
     }
   ],
