@@ -8,8 +8,8 @@ const root="docs/governance/orchestration/";
 const modules={
  forge:[manager,"preview/ajustes-gerenciador","docs/forja-mestre/CONTINUITY.md"],
  arena:["lordsaruman/tharis-doom-investor-experience","preview/arena-pve","docs/player-experience/arena/CONTINUITY.md"],
- library:["lordsaruman/tharis-doom-library","preview/library-v1","CONTINUITY.md"],
- cinema:["lordsaruman/tharis-doom-cinema-beta","preview/cin-02","CONTINUITY.md"],
+ library:["lordsaruman/tharis-doom-library","preview/library-v1","docs/CHECKPOINT.md"],
+ cinema:["lordsaruman/tharis-doom-cinema-beta","preview/cin-02","evidence/manifest.json"],
  governance:[manager,governance,root+"GLOBAL_POLICY.md"]
 };
 const moduleSchema=z.enum(Object.keys(modules));
@@ -43,7 +43,7 @@ export function createServer(){
  add("project_status","Current canonical queue summary",{},async()=>{const {commit,blob,q}=await queue();return {commit,blob,total:q.tasks.length,states:q.tasks.reduce((a,t)=>(a[t.state]=(a[t.state]||0)+1,a),{}),reservations:q.locks.length,automationVerified:q.automationService?.globalRunningVerified===true};});
  add("get_governance","Canonical policies at one immutable commit",{},async()=>{const commit=await head(manager,governance);return {commit,files:await Promise.all(["GLOBAL_POLICY.md","ORCHESTRATION.md","FOCUS_PROTOCOL.md","ERROR_PROTOCOL.md"].map(p=>file(manager,commit,root+p)))};});
  add("get_head","Current module branch head",{module:moduleSchema},async({module})=>{const [repo,branch]=modules[module];return {repo,branch,commit:await head(repo,branch)};});
- add("get_checkpoint","Read module checkpoint; missing files are errors",{module:moduleSchema},async({module})=>{const [repo,branch,path]=modules[module];const commit=await head(repo,branch);return {repo,branch,commit,...await file(repo,commit,path)};});
+ add("get_checkpoint","Read module checkpoint; missing files are errors",{module:moduleSchema},async({module})=>{const [repo,branch,path]=modules[module];const commit=await head(repo,branch);return {repo,branch,commit,sourceKind:module==="cinema"?"evidence_manifest":"checkpoint",...await file(repo,commit,path)};});
  add("list_tasks","Filter canonical task queue",{state:z.enum(["draft","ready","claimed","review","accepted","blocked"]).optional(),module:moduleSchema.optional()},async({state,module})=>{const {commit,q}=await queue();return {commit,tasks:q.tasks.filter(t=>(!state||t.state===state)&&(!module||t.repo===modules[module][0]&&t.branch===modules[module][1])).map(taskView)};});
  add("get_reservations","Registered reservations, not proof of active execution",{},async()=>{const {commit,q}=await queue();return {commit,activeExecutionVerified:false,reservations:q.locks.map(({id,repo,branch,agent,head})=>({id,repo,branch,agent,head}))};});
  add("get_next_action","Conservative candidates only; never authorizes execution",{},async()=>{const {commit,q}=await queue();return {commit,candidates:q.tasks.filter(t=>t.state==="ready"&&Array.isArray(t.dependencies)&&t.dependencies.every(id=>q.tasks.some(d=>d.id===id&&d.state==="accepted"))&&!q.locks.some(l=>l.repo===t.repo&&l.branch===t.branch)).map(taskView),requiresCheckpointAndHumanScopeReview:true};});
