@@ -18,6 +18,7 @@ try{
  await page.waitForFunction(()=>document.querySelector('style')&&document.querySelector('#tdFirebaseForgeEntry'));
  assert.equal(await page.locator('#newBtn').isVisible(),false);
  await page.waitForFunction(()=>document.querySelector('#loginBtn')?.parentElement.textContent.includes('Redefinir senha'));
+ assert.equal(await page.locator('#loginBtn').textContent(),'Entrar com Firebase');
  await page.evaluate(()=>{document.querySelector('#authModal').classList.add('open');document.querySelector('#authEmail').value='fixture@example.com';document.querySelector('#authPassword').value='fixture';document.querySelector('#loginBtn').click()});
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
  assert.equal(await page.locator('#tdPv1Gold').textContent(),'7');
@@ -26,6 +27,7 @@ try{
  assert.equal(await page.locator('#newBtn').isVisible(),true);
  await page.evaluate(()=>document.querySelector('#tdFirebaseForgeEntry').click());
  await page.waitForFunction(()=>location.hash==='#tdForge');
+ assert.equal(await page.locator('#tdForge').isVisible(),true);
  assert.equal(await page.locator('dialog input[type=password]').count(),0);
  assert.equal(await page.locator('#tdProfileRole').textContent(),'Administrador');
  assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('open')),false);
@@ -33,6 +35,9 @@ try{
  await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
+ assert.equal(await page.locator('#newBtn').isVisible(),false);
+ await page.evaluate(()=>location.hash='tdForge');
+ await page.waitForFunction(()=>location.hash!=='#tdForge');
  await page.reload();await page.waitForFunction(()=>document.querySelector('#loginBtn')?.parentElement.textContent.includes('Redefinir senha'));
  assert.notEqual(await page.locator('#playerWelcome').textContent(),'Fixture Admin');
  assert.equal(await page.locator('#newBtn').isVisible(),false);
