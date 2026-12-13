@@ -50,3 +50,5 @@ jobs:
         run: node tests/forja-browser-integration.mjs
       - name: Full Forge HTML integration
         run: node tests/forja-full-html-integration.mjs
+      - name: GitHub administrative card access in Chromium
+        run: node tests/github-admin-browser.mjs

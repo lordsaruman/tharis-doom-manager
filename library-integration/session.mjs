@@ -5,8 +5,13 @@ import { externalizeAssets, hydrateAssets } from './assets.mjs';
 
 let session;
 let connecting;
-export function clearSession(){session=undefined}
+let adminVerified=false;
+function announceAdminChange(){
+ if(typeof window!=='undefined')window.dispatchEvent(new Event('td-github-admin-change'));
+}
+export function clearSession(){session=undefined;adminVerified=false;announceAdminChange()}
 export function sessionLogin(){return session?.login ?? null}
+export function isAdminSession(){return adminVerified&&session?.login?.toLowerCase()==='lordsaruman'}
 
 async function askToken(){
  const dialog=document.createElement('dialog'), form=document.createElement('form');
@@ -36,6 +41,17 @@ export async function connectSession(){
  return connecting;
 }
 
+export async function connectAdminSession(){
+ await connectSession();
+ try{
+  const confirmed=await session.adapter.verifyAdminAccess();
+  if(confirmed.toLowerCase()!==session.login.toLowerCase())throw Error('A identidade GitHub mudou durante a autenticação.');
+  adminVerified=true;
+  announceAdminChange();
+  return confirmed;
+ }catch(error){clearSession();throw error}
+}
+
 export async function publishVerified(adapter,draft,card,{approved=false}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
  const envelope=publicForgeEnvelope(draft,card);
@@ -52,7 +68,7 @@ export async function publishVerified(adapter,draft,card,{approved=false}={}){
 
 export async function publishForgeCard(v,card,{approved=false}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
- await connectSession();
+ await connectAdminSession();
  try{return await publishVerified(session.adapter,v,card,{approved})}
  catch(error){clearSession();throw error}
 }

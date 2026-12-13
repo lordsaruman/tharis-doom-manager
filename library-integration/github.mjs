@@ -19,6 +19,20 @@ export function githubAdapter(token,fetcher=fetch){
  if(typeof user.login!=='string'||!user.login||repository.full_name!=='lordsaruman/tharis-doom-library'||repository.permissions?.push!==true)throw Error('A conta GitHub não tem acesso de escrita à biblioteca.');
  return user.login;
  },
+ async verifyAdminAccess(){
+ const account=await fetcher('https://api.github.com/user',{redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+ if(!account.ok)throw Error('Não foi possível confirmar a identidade GitHub.');
+ const user=await account.json(),repository=await api('');
+ const owner=repository.owner;
+ if(typeof user.login!=='string'||user.login.toLowerCase()!=='lordsaruman'
+  ||repository.full_name!=='lordsaruman/tharis-doom-library'
+  ||owner?.login?.toLowerCase()!=='lordsaruman'
+  ||typeof user.id!=='number'||user.id!==owner.id
+  ||repository.permissions?.admin!==true||repository.permissions?.push!==true){
+  throw Error('A conta GitHub não possui permissão administrativa para publicar cartas.');
+ }
+ return user.login;
+ },
  async readPublished(id,sha){
  if(!/^[a-zA-Z0-9_-]{1,128}$/.test(id)||!/^[a-f0-9]{40}$/.test(sha))throw Error('Identidade ou revisão inválida.');
  const entry=await api('/contents/cartas/'+id+'.tharis.json?ref='+sha);

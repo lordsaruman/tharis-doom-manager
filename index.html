@@ -5682,7 +5682,7 @@ if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
  const forgeEntry=document.createElement('button');forgeEntry.type='button';forgeEntry.textContent='Forja do Mestre · GitHub';
  forgeEntry.onclick=async()=>{
   forgeEntry.disabled=true;
-  try{const access=await import('./library-integration/session.mjs');await access.connectSession();location.hash='tdForge';}
+  try{const access=await import('./library-integration/session.mjs');await access.connectAdminSession();location.hash='tdForge';}
   catch(error){$('cloudStatus').textContent=error.message;}
   finally{forgeEntry.disabled=false;}
  };
@@ -7301,7 +7301,9 @@ async function draftApi(method='GET',id='',v){const r=await fetch('/api/drafts'+
 async function forgeGitSave(v){await draftApi('PUT',v.id,v);return true}
 async function forgeGitList(){const j=await draftApi();deletedDrafts=new Set(j.deleted||[]);return j.drafts||[]}
 async function removeForgeDraft(v){await draftApi('DELETE',v.id);await draftTransaction('readwrite',store=>store.delete(v.id));const old=JSON.parse(localStorage.getItem(draftKey)||'[]');if(Array.isArray(old))localStorage.setItem(draftKey,JSON.stringify(old.filter(x=>x.id!==v.id)));if(v.id==='legacy-draft')localStorage.removeItem('tdForgeDraft');if(draftId===v.id)draftId=null;await showDrafts()}
-const save=q('[data-save]');save.textContent='Salvar rascunho';save.onclick=async()=>{if(save.disabled)return;save.disabled=true;try{const v={...envelope(),updatedAt:new Date().toISOString()};await persistDraft(v);draftId=v.id;status('Cópia local salva. Enviando ao servidor…');try{const sent=await forgeGitSave(v);status(sent?'Rascunho salvo neste dispositivo e no servidor.':'Rascunho salvo apenas neste dispositivo.')}catch(e){status('Cópia local salva. Falha no servidor: '+e.message)}}catch(e){status('Não foi possível salvar: '+e.message)}finally{save.disabled=false}};
+const save=q('[data-save]');save.textContent='Salvar rascunho';save.onclick=async()=>{if(save.disabled)return;save.disabled=true;try{const v={...envelope(),updatedAt:new Date().toISOString()};await persistDraft(v);draftId=v.id;status('Cópia local salva. Enviando ao servidor…');if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
+ status('Rascunho privado salvo apenas neste dispositivo.');
+}else try{const sent=await forgeGitSave(v);status(sent?'Rascunho salvo neste dispositivo e no servidor.':'Rascunho salvo apenas neste dispositivo.')}catch(e){status('Cópia local salva. Falha no servidor: '+e.message)}}catch(e){status('Não foi possível salvar: '+e.message)}finally{save.disabled=false}};
 const visualControls=document.createElement('div');
 visualControls.className='td-draft-transfer';
 const visualButton=(label,mode)=>{
@@ -7346,6 +7348,7 @@ window.tdOpenMasterCard=card=>{
  location.hash='tdForge';
 };
 const publish=document.createElement('button');publish.type='button';publish.setAttribute('data-library-save','');publish.textContent='Salvar e enviar à biblioteca';save.after(publish);
+if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io')publish.textContent='Aprovar e publicar no GitHub';
 publish.onclick=async()=>{if(save.disabled||publish.disabled)return;save.disabled=publish.disabled=true;try{const card=masterLibraryCard();if(!card.name.trim())throw Error('Informe o nome da carta.');const v={...envelope(),updatedAt:new Date().toISOString()};draftId=v.id;if(!data.libraryCardId)data.libraryCardId=crypto.randomUUID();v.data.libraryCardId=data.libraryCardId;await persistDraft(v);status('Rascunho preservado. Enviando à biblioteca…');const source=v.data.fieldSource||(card.creationMode==='ready'?'':v.data.image);
 let fieldImage=card.creationMode==='ready'?v.data.readyFieldImage||'':'';
 if(source){
@@ -7524,4 +7527,4 @@ action('Rascunhos salvos',showDrafts);q('.layout>main.paper').prepend(transfer);
 #tdForge .master-preview-panel>.cardmock:has(.master-canvas){display:block!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;margin:0!important;overflow:visible!important}
 #tdForge .master-preview-panel .master-canvas{display:block!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
 @media(max-width:767px){#tdForge>.layout>.master-preview-panel{overflow:visible!important}}
-</style></body></html>
+</style><script type="module" src="./library-integration/admin-ui.mjs"></script></body></html>
