@@ -28,12 +28,18 @@ jobs:
             await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
               const url=new URL(route.request().url());
               const response=await route.fetch({url:'http://127.0.0.1:8080/'+url.pathname.replace(/^\/tharis-doom-manager\//,'')});
-              await route.fulfill({response});
+              if(url.pathname==='/tharis-doom-manager/'){
+                const html=await response.text();
+                const marker='function drawCreatureCard(canvas,c){';
+                assert.equal(html.split(marker).length,2);
+                await route.fulfill({response,body:html.replace(marker,'window.__frameGate={drawCreatureCard,approvedCreatureFrame};'+marker)});
+              }else await route.fulfill({response});
             });
             await page.goto('https://lordsaruman.github.io/tharis-doom-manager/');
             await page.waitForFunction(()=>document.getElementById('cloudStatus')?.textContent.includes('43 cartas aprovadas'),{},{timeout:180000});
-            await page.waitForFunction(()=>typeof drawCreatureCard==='function'&&approvedCreatureFrame('complete'),{},{timeout:60000});
+            await page.waitForFunction(()=>window.__frameGate?.approvedCreatureFrame('complete')?.naturalWidth>0,{},{timeout:60000});
             const result=await page.evaluate(async()=>{
+              const {drawCreatureCard,approvedCreatureFrame}=window.__frameGate;
               const {loadLibraryCards}=await import('./library-integration/read.mjs');
               const all=await loadLibraryCards();
               const creatures=all.filter(c=>c.type==='Criatura');
