@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
-import { timingSafeEqual } from "node:crypto";
+import { config, verify, challenge } from "../src/oauth.mjs";
 const manager="lordsaruman/tharis-doom-manager";
 const governance="governance/multiagent-v1";
 const root="docs/governance/orchestration/";
@@ -50,13 +50,9 @@ export function createServer(){
  add("get_ci_status","Push workflows for current module HEAD",{module:moduleSchema},async({module})=>{const [repo,branch]=modules[module];const commit=await head(repo,branch);const x=await github("repos/"+repo+"/actions/runs?head_sha="+commit+"&event=push&per_page=100");return {commit,total:x.total_count,runs:x.workflow_runs.map(({id,name,status,conclusion,html_url})=>({id,name,status,conclusion,html_url}))};});
  return s;
 }
-export function authorized(header,secret){
- if(!secret||secret.length<32||typeof header!=="string")return false;
- const a=Buffer.from(header),b=Buffer.from("Bearer "+secret);
- return a.length===b.length&&timingSafeEqual(a,b);
-}
 export default async function handler(req,res){
- if(!authorized(req.headers.authorization,process.env.HUB_ACCESS_TOKEN)){res.status(401).end();return;}
+ let c;try{c=config();}catch{res.status(503).end();return;}
+ if(!await verify(req.headers.authorization,c)){res.setHeader("WWW-Authenticate",challenge(c));res.status(401).end();return;}
  if(req.method!=="POST"){res.status(405).end();return;}
  const server=createServer();
  const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
