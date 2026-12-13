@@ -4416,6 +4416,18 @@
             "engine": "skipped"
           },
           "publicBrowserVerified": false
+        },
+        "prepareHoverCorrection": {
+          "commit": "5e420f2facc88f42a4b49ba31101d3425aa8cf3b",
+          "status": "pending_ci",
+          "scope": "Remove hover mask and vertical offset only",
+          "runs": [
+            {
+              "id": 49052099837,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
         }
       }
     }
