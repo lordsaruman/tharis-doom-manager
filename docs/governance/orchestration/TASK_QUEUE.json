@@ -4461,6 +4461,31 @@
           "publicBrowserVerified": false
         }
       }
+    },
+    {
+      "id": "DEV-HUB-MVP-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/development-hub-mvp",
+      "base": "92cb7d7ce703b26644647296968161b44a4795ed",
+      "state": "review",
+      "agent": "chatgpt",
+      "scope": [
+        "Read-only eight MCP tools",
+        "Configurable OAuth resource adapter; no production changes or deployment"
+      ],
+      "criteria": [
+        "OAuth tests pass",
+        "Actual provider resource audience and owner validation",
+        "N3 before exposure"
+      ],
+      "dependencies": [],
+      "progress": {
+        "commit": "b41fba6050db5063368b94e18418449299ec30a0",
+        "priorCI": 49120885732,
+        "oauthTests": "pending",
+        "deployment": false
+      },
+      "next": "Verify OAuth CI and provider compatibility without production changes"
     }
   ],
   "locks": [
