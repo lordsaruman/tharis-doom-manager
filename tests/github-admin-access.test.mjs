@@ -35,5 +35,6 @@ test('hosted library has isolated administrative controls and preserves private 
  assert.match(session,/await connectAdminSession\(\);[\s\S]*?publishVerified/);
  assert.match(html,/Rascunho privado salvo apenas neste dispositivo/);
  assert.match(ui,/Never grant Supabase roles/);
+ assert.match(ui,/cardInspector'\)\?\.prepend\(toolbar\)/);
  assert.doesNotMatch(ui,/\bisAdmin\s*=|\bprofileRole\s*=/);
 });

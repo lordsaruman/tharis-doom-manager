@@ -8,7 +8,7 @@ if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
  body.td-github-library-host:not(.td-github-library-admin) #editSelectedBtn,
  body.td-github-library-host:not(.td-github-library-admin) #tdEditMasterCard,
  body.td-github-library-host:not(.td-github-library-admin) #tdForge [data-library-save]{display:none!important}
- #tdGithubAdminToolbar{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #tdGithubAdminToolbar{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-bottom:12px}
  #tdGithubAdminStatus{font-size:12px;color:#d6c096}
  #tdGithubAdminToolbar button{font-size:12px}`;
  document.head.append(style);
@@ -17,7 +17,7 @@ if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
  const connect=document.createElement('button');connect.id='tdGithubAdminConnect';connect.type='button';connect.textContent='Entrar como administrador GitHub';
  const logout=document.createElement('button');logout.id='tdGithubAdminLogout';logout.type='button';logout.textContent='Sair do GitHub';
  toolbar.append(connect,logout,status);
- document.getElementById('cloudStatus')?.after(toolbar);
+ document.getElementById('cardInspector')?.prepend(toolbar);
  function sync(){
   const allowed=isAdminSession();
   document.body.classList.toggle('td-github-library-admin',allowed);
