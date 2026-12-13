@@ -2275,6 +2275,15 @@ function tdCloseMissionWindow(){$('tdTeamWindowModal').classList.remove('open');
 
 
 let tdAdminPage='overview';
+// Firebase grants local administration visibility only; Supabase writes keep their own guards.
+let tdFirebaseAdminNavigation=false;
+const tdCanNavigateAdmin=()=>tdFirebaseAdminNavigation&&!staffPlayerPreviewMode&&!staffCollaboratorPreviewMode;
+function tdSyncFirebaseAdminNavigation(){
+ tdFirebaseAdminNavigation=!!window.tdFirebaseAdminVerified;
+ if(!tdFirebaseAdminNavigation&&$('sector-admin').classList.contains('active')&&!isAdmin&&!isStaff&&!isPlayer)setSector('library');
+ else if(tdFirebaseAdminNavigation&&$('sector-admin').classList.contains('active'))setSector('admin');
+}
+window.addEventListener('td-firebase-profile-change',tdSyncFirebaseAdminNavigation);
 let tdAdmBusy=false,tdAdmMissionBusy=false;
 async function tdAdmMissionRefresh(){if(tdAdmMissionBusy||!isStaff||!cloudUser||staffPlayerPreviewMode||tdAdminPage!=='overview')return;tdAdmMissionBusy=true;const uid=cloudUser.id,admin=isAdmin;try{let q=sb.from('collaborator_missions').select('id',{count:'exact',head:true}).in('status',['todo','doing','review']);if(!admin)q=q.eq('assigned_to',uid);const {count,error}=await q;if(error)throw error;if(cloudUser?.id!==uid||isAdmin!==admin||staffPlayerPreviewMode)return;$('tdAdmMissions').textContent=count??'—';$('tdAdmMissionScope').textContent=admin?'Equipe · não concluídas':'Minhas missões · não concluídas'}catch(e){$('tdAdmMissions').textContent='—';$('tdAdmMissionScope').textContent='Consulta indisponível'}finally{tdAdmMissionBusy=false}}
 function tdAdmSettingsRefresh(){if(!isAdmin)return;$('tdAdmDesktop').textContent=$('tdWindowsPresence').textContent;$('tdAdmDesktopStatus').textContent=$('tdWindowsPresenceStatus').textContent;}
@@ -2309,7 +2318,18 @@ async function tdTeamLoad(){if(!isStaff||staffPlayerPreviewMode)return;const uid
 $('tdTeamSearch').oninput=tdTeamRender;
 $('tdTeamRefresh').onclick=tdTeamLoad;
 function tdAdminSelect(page){
- if(!isStaff||staffPlayerPreviewMode)return;
+ const firebaseOnly=tdCanNavigateAdmin()&&!isStaff;
+ if((!isStaff&&!firebaseOnly)||staffPlayerPreviewMode)return;
+ if(firebaseOnly){
+  const localPages=new Set(['overview','team','tools','activity','inbox','settings','players','access']);
+  if(!localPages.has(page))return;
+  tdAdminPage=page;
+  document.querySelectorAll('#tdAdminNav [data-td-admin-tab]').forEach(b=>{b.hidden=false;b.classList.toggle('active',b.dataset.tdAdminTab===page);b.setAttribute('aria-pressed',String(b.dataset.tdAdminTab===page))});
+  document.querySelectorAll('#adminStaffView>[data-td-admin-page]').forEach(p=>{p.hidden=p.dataset.tdAdminPage!==page});
+  document.querySelectorAll('#adminStaffView [data-td-admin-only]').forEach(el=>{if(el.matches('button,input,select,textarea'))el.disabled=true});
+  return;
+ }
+
  if(!isAdmin&&['access','players','settings'].includes(page))page='team';
  tdAdminPage=page;
  document.querySelectorAll('#tdAdminNav [data-td-admin-tab]').forEach(b=>{b.hidden=b.hasAttribute('data-td-admin-only')&&!isAdmin;b.classList.toggle('active',b.dataset.tdAdminTab===page);b.setAttribute('aria-pressed',String(b.dataset.tdAdminTab===page))});
@@ -2348,7 +2368,7 @@ function setSector(name){
  
  document.body.classList.toggle('glossary-readonly',isPlayer||staffPlayerPreviewMode);
  if((isPlayer||staffPlayerPreviewMode)&&!['profile','library','rules','store','development','admin','deck-test','decks'].includes(name))return;
- if(name==='admin'&&!isAdmin&&!isPlayer&&profileRole!=='collaborator')return;
+ if(name==='admin'&&!isAdmin&&!isPlayer&&profileRole!=='collaborator'&&!tdCanNavigateAdmin())return;
  document.querySelectorAll('.sector-view').forEach(el=>el.classList.toggle('active',el.id==='sector-'+name||(name==='profile'&&el.id==='playerPortal')));
  document.querySelectorAll('[data-sector]').forEach(el=>el.classList.toggle('active',el.dataset.sector===name));
  $('storeBtn').classList.toggle('active',name==='store');
@@ -2357,10 +2377,10 @@ function setSector(name){
  const playerFacing=isPlayer||staffPlayerPreviewMode;
  $('roadmapPublicView').style.display=name==='development'?'block':'none';
  $('roadmapStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
- $('adminPlayerView').style.display=name==='admin'&&playerFacing?'block':'none';
- $('adminStaffView').style.display=name==='admin'&&isStaff&&!staffPlayerPreviewMode?'block':'none';
+ $('adminPlayerView').style.display=name==='admin'&&playerFacing&&!tdCanNavigateAdmin()?'block':'none';
+ $('adminStaffView').style.display=name==='admin'&&(isStaff||tdCanNavigateAdmin())&&!staffPlayerPreviewMode?'block':'none';
  if(name==='development'){dvLoad().catch(e=>console.warn('Devlog:',e));loadPublicRoadmap().catch(e=>console.warn('Roadmap:',e));}
- if(name==='admin'&&isStaff&&!playerFacing)tdAdminSelect(tdAdminPage);
+ if(name==='admin'&&(isStaff&&!playerFacing||tdCanNavigateAdmin()))tdAdminSelect(tdAdminPage);
  if(name==='admin'){if(playerFacing)loadMyAdminMessages().catch(e=>console.warn('Mensagens:',e));if(isStaff&&!staffPlayerPreviewMode){loadAdminInbox().catch(e=>console.warn('Caixa:',e));loadActivityLog().catch(e=>console.warn('Atividades:',e));loadPlayers().catch(e=>console.warn('Jogadores:',e));}}
 
  
@@ -2410,6 +2430,7 @@ function initSectorNavigation(){
  },true);
  $('playerProfileNav').addEventListener('click',event=>{
   if(!cloudUser||!sb){
+   if(tdCanNavigateAdmin())return;
    event.stopImmediatePropagation();
    $('authMessage').textContent='Entre com seu e-mail e senha para acessar seu perfil.';
    $('authModal').classList.add('open');

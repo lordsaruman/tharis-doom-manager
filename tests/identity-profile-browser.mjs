@@ -23,6 +23,16 @@ try{
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
  assert.equal(await page.locator('#tdPv1Gold').textContent(),'7');
  await page.waitForFunction(()=>document.body.classList.contains('td-firebase-forge-admin'));
+ await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
+ await page.waitForFunction(()=>document.querySelector('#sector-admin').classList.contains('active'));
+ assert.equal(await page.locator('#adminStaffView').isVisible(),true);
+ assert.equal(await page.locator('#adminPlayerView').isVisible(),false);
+ assert.equal(await page.locator('#tdAdminNav [data-td-admin-tab="overview"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#tdAdmOverview').isVisible(),true);
+ await page.evaluate(()=>document.querySelector('#tdAdminNav [data-td-admin-tab="tools"]').click());
+ assert.equal(await page.locator('#adminStaffView [data-td-admin-page="tools"]').isVisible(),true);
+ assert.equal(await page.locator('#adminStaffView [data-td-admin-only] button:enabled').count(),0);
+ assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),true);
  await page.evaluate(()=>document.querySelector('[data-sector="library"]').click());
  assert.equal(await page.locator('#newBtn').isVisible(),true);
  await page.evaluate(()=>document.querySelector('#tdFirebaseForgeEntry').click());
@@ -35,6 +45,9 @@ try{
  await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
+ assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),false);
+ await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
+ assert.equal(await page.locator('#adminStaffView').isVisible(),false);
  assert.equal(await page.locator('#newBtn').isVisible(),false);
  await page.evaluate(()=>location.hash='tdForge');
  await page.waitForFunction(()=>location.hash!=='#tdForge');

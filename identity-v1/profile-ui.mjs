@@ -20,7 +20,7 @@ async function initialize(){
 
 let active=null;
 export function canEditForge(){return active?.status==='ready' && active.uid===client?.a.currentUser?.uid && active.profile.role==='admin'}
-function announceForge(){window.dispatchEvent(new Event('td-firebase-profile-change'))}
+function announceForge(){window.tdFirebaseAdminVerified=canEditForge();window.dispatchEvent(new Event('td-firebase-profile-change'))}
 function setActive(result){active=result;announceForge()}
 
 const array=v=>Array.isArray(v)?v:[];
