@@ -64,7 +64,7 @@ try{
  assert.equal(await page.locator('#tdProfileRole').textContent(),'Administrador');
  assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('open')),false);
  assert.equal(await page.locator('#playerDeckCreateForm').evaluate(e=>e.hidden),true);
- await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
+ await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Nome Firebase');
  assert.equal(await page.locator('#headerPlayerName').textContent(),'Nome Firebase');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
