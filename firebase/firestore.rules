@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Draft only: do not deploy without checking current production rules.
+    function verifiedOwner(uid) {
+      return request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+    match /identityProfiles/{uid} {
+      allow get: if verifiedOwner(uid);
+      allow list, create, update, delete: if false;
+      match /notifications/{notificationId} {
+        allow get, list: if verifiedOwner(uid);
+        allow create, update, delete: if false;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
