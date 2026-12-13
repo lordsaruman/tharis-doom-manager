@@ -1,0 +1,57 @@
+name: Identity security and regression
+on:
+  push:
+    branches: [preview/identity-beta-gate]
+    paths: ['.github/workflows/identity-security.yml']
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install --no-save --package-lock=false firebase-tools@14 @firebase/rules-unit-testing@4 firebase@11
+      - run: |
+          cat > identity-rules-test.mjs <<'JS'
+          import {initializeTestEnvironment,assertSucceeds,assertFails} from '@firebase/rules-unit-testing';
+          import {doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs} from 'firebase/firestore';
+          import {readFileSync} from 'node:fs';
+          const e=await initializeTestEnvironment({projectId:'demo-tharis-identity',firestore:{rules:readFileSync('identity-v1/firestore.rules','utf8')}});
+          try {
+            await e.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'identityProfiles/a'),{role:'admin'});});
+            const own=e.authenticatedContext('a',{email_verified:true}).firestore();
+            const other=e.authenticatedContext('b',{email_verified:true}).firestore();
+            const unverified=e.authenticatedContext('a',{email_verified:false}).firestore();
+            const anon=e.unauthenticatedContext().firestore();
+            await assertSucceeds(getDoc(doc(own,'identityProfiles/a')));
+            for(const db of [other,unverified,anon])await assertFails(getDoc(doc(db,'identityProfiles/a')));
+            await assertFails(getDocs(collection(own,'identityProfiles')));
+            await assertFails(setDoc(doc(own,'identityProfiles/b'),{role:'admin'}));
+            await assertFails(updateDoc(doc(own,'identityProfiles/a'),{role:'player'}));
+            await assertFails(deleteDoc(doc(own,'identityProfiles/a')));
+            await assertFails(getDoc(doc(own,'private/a')));
+          } finally {await e.cleanup();}
+          JS
+          npx firebase emulators:exec --only firestore --project demo-tharis-identity --config identity-v1/firebase.json "node identity-rules-test.mjs"
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/*.test.mjs tests/balance/*.test.mjs
+      - run: python -m pip install jsonschema==4.23.0 && python tests/balance/validate_contract.py
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/forja-browser-integration.mjs && node tests/forja-full-html-integration.mjs && node tests/github-admin-browser.mjs
