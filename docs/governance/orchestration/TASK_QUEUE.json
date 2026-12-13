@@ -4362,6 +4362,16 @@
         "scope": "Use approved full visual matrix unchanged; animate localized regions with soft masks and deformation; preserve functional navigation and Beta until validation",
         "v4": "visual rejected",
         "next": "Matrix-based animation preview"
+      },
+      "latestVisualApproval": {
+        "by": "Thiago",
+        "date": "2026-12-12",
+        "status": "accepted",
+        "artifact": "arena_nova_animada_interativa.html",
+        "scope": "New matrix, original six button crops with embedded text, environmental animations and interactive visual states",
+        "next": "Integrate approved assets preserving existing navigation; validate targeted integration and publish Beta",
+        "publication": "pending",
+        "supersedes": "V3/V4 independent reconstruction"
       }
     }
   ],
