@@ -1,4 +1,5 @@
 import {createIdentitySession} from './session.mjs';
+import {createFirebaseIdentityBridge} from './service-bridge.mjs';
 const $=id=>document.getElementById(id);
 const modal=$('authModal'), message=$('authMessage');
 const button=$('loginBtn').cloneNode(true);$('loginBtn').replaceWith(button);
@@ -14,13 +15,13 @@ async function initialize(){
  const instance=app.initializeApp(config.default,'identity-v1');
  const a=auth.getAuth(instance);await auth.setPersistence(a,auth.browserSessionPersistence);
  const d=db.getFirestore(instance);
- client={a,auth,session:createIdentitySession({auth:a,db:d,sdk:{...auth,...db}})};
+ client={a,auth,db:d,firestore:db,session:createIdentitySession({auth:a,db:d,sdk:{...auth,...db}}),bridge:createFirebaseIdentityBridge({auth:a,db:d,sdk:db})};
  return client;
 }
 
 let active=null;
 export function canEditForge(){return active?.status==='ready' && active.uid===client?.a.currentUser?.uid && active.profile.role==='admin'}
-function announceForge(){window.tdFirebaseAdminVerified=canEditForge();paintHeader();window.dispatchEvent(new Event('td-firebase-profile-change'))}
+function announceForge(){window.tdFirebaseAdminVerified=canEditForge();paintHeader();window.dispatchEvent(new Event('td-firebase-profile-change'));refreshNotifications()}
 // ID-05: expose only verified header data; never masquerade as a Supabase user.
 const safeImage=value=>{try{const url=new URL(value);return url.protocol==='https:'?url.href:''}catch{return ''}};
 function paintHeader(){
@@ -48,6 +49,43 @@ function openFirebaseIdentityMenu(){
 }
 
 function setActive(result){active=result;announceForge()}
+
+const notificationsBtn=$('tdNotificationsBtn');
+const notifList=$('tdNotificationList');
+const notifCount=$('tdNotifCount');
+let notificationRows=[],notificationLoading=false;
+const timeLabel=value=>{try{return value?.toDate?.().toLocaleString('pt-BR')||new Date(value).toLocaleString('pt-BR')}catch{return ''}};
+function renderFirebaseNotifications(){
+ const unread=notificationRows.filter(n=>!n.readAt).length;
+ notifCount.textContent=String(unread>99?'99+':unread);
+ notificationsBtn.classList.toggle('has-unread',unread>0);
+ notificationsBtn.setAttribute('aria-label',unread+' notificações não lidas');
+ notifList.replaceChildren();
+ if(!notificationRows.length){const p=document.createElement('div');p.className='activity-empty';p.textContent='Nenhuma notificação Firebase disponível.';notifList.append(p);return}
+ for(const n of notificationRows){const item=document.createElement('article');item.className='td-notification'+(!n.readAt?' unread':'');
+  const title=document.createElement('strong');title.textContent=n.title||'Aviso';
+  const body=document.createElement('p');body.textContent=n.body||'';
+  const small=document.createElement('small');small.textContent=(timeLabel(n.createdAt)||'')+(n.readAt?' · Lida':' · Não lida');
+  item.append(title,body,small);notifList.append(item)}
+}
+async function refreshNotifications(){
+ notificationsBtn.style.display=active?.status==='ready'?'inline-flex':'none';
+ if(active?.status!=='ready'){notificationRows=[];renderFirebaseNotifications();return}
+ if(notificationLoading)return;
+ notificationLoading=true;
+ try{const identity=active.uid;const rows=await client.bridge.listNotifications({uid:identity});
+  if(active?.uid!==identity)return;
+  notificationRows=rows;renderFirebaseNotifications();
+ }catch(e){if(active?.status==='ready'){notifList.textContent='Notificações indisponíveis: '+(e?.code||'falha de leitura');notifCount.textContent='—'}}
+ finally{notificationLoading=false}
+}
+function openFirebaseNotifications(){
+ $('tdHubModal').classList.add('open');
+ $('tdAnnouncementForm').style.display='none';
+ $('tdMarkAllRead').disabled=true;
+ refreshNotifications();
+}
+
 
 const array=v=>Array.isArray(v)?v:[];
 const avatar=$('tdPv1Avatar');
@@ -78,6 +116,7 @@ document.addEventListener('click',e=>{
  if(!active)return;
  const target=e.target.closest('button');if(!target)return;
  if(target.id==='authBtn'){e.preventDefault();e.stopImmediatePropagation();message.textContent='Sessão Firebase conectada.';modal.classList.add('open');return}
+ if(target.id==='tdNotificationsBtn'){e.preventDefault();e.stopImmediatePropagation();openFirebaseNotifications();return}
  if(target.id==='headerAvatarButton'){e.preventDefault();e.stopImmediatePropagation();openFirebaseIdentityMenu();return}
  if(target.id==='profileAvatarLogout'){e.preventDefault();e.stopImmediatePropagation();out.click();$('profileAvatarModal').classList.remove('open');return}
  if(target.id==='playerProfileNav'){e.preventDefault();e.stopImmediatePropagation();show();return}
