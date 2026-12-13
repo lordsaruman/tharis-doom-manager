@@ -1,0 +1,26 @@
+name: GitHub library administrator N3
+on:
+  push:
+    branches:
+      - preview/github-admin-library-20261212
+permissions:
+  contents: read
+jobs:
+  secure-admin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restricted owner and repository permissions
+        run: node --test tests/github-admin-access.test.mjs
+      - name: Prior publication and privacy contract
+        run: node --test library-integration/operational.test.mjs
+      - name: Browser dependency
+        run: npm install --no-save --package-lock=false playwright@1.51.1
+      - name: Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser admin login, denial and logout
+        run: node tests/github-admin-browser.mjs
