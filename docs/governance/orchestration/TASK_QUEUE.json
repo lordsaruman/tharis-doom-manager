@@ -4482,10 +4482,13 @@
       "progress": {
         "commit": "b41fba6050db5063368b94e18418449299ec30a0",
         "priorCI": 49120885732,
-        "oauthTests": "pending",
-        "deployment": false
+        "oauthTests": "passed",
+        "deployment": false,
+        "oauthRun": 49121236165,
+        "checkpoint": "4c567aaca9965c3f6bf73a3874ae063aa8b17a1e",
+        "realTokenVerified": false
       },
-      "next": "Verify OAuth CI and provider compatibility without production changes"
+      "next": "Validate isolated provider resource binding; default Supabase aud authenticated incompatible; no production changes"
     }
   ],
   "locks": [
