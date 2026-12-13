@@ -9,7 +9,7 @@ try{
  const page=await browser.newPage();
  await page.route('https://www.gstatic.com/firebasejs/**',async route=>{
  const name=route.request().url();
- const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{};`:`export const getFirestore=()=>({}),doc=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=()=>({}),query=()=>({}),orderBy=()=>({}),limit=()=>({}),getDocs=async()=>({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
+ const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=()=>({}),query=()=>({}),orderBy=()=>({}),limit=()=>({}),getDocs=async()=>({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
  await route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body});
  });
  const origin='http://127.0.0.1:'+server.address().port;
@@ -35,8 +35,14 @@ try{
  await page.evaluate(()=>document.querySelector('#tdHubClose').click());
  await page.evaluate(()=>document.querySelector('#headerAvatarButton').click());
  assert.equal(await page.locator('#profileAvatarModal').evaluate(e=>e.classList.contains('open')),true);
- assert.equal(await page.locator('#profileNameSave').isEnabled(),false);
- assert.equal(await page.locator('#profileAvatarSave').isEnabled(),false);
+ assert.equal(await page.locator('#profileNameSave').isEnabled(),true);
+ assert.equal(await page.locator('#profileAvatarSave').isEnabled(),true);
+ assert.equal(await page.locator('#profileAvatarFile').isEnabled(),false);
+ await page.evaluate(()=>{document.querySelector('#profileDisplayName').value='Nome Firebase';document.querySelector('#profileNameSave').click()});
+ await page.waitForFunction(()=>document.querySelector('#headerPlayerName').textContent==='Nome Firebase');
+ assert.equal(await page.locator('#headerPlayerGold').textContent(),'7');
+ await page.evaluate(()=>{document.querySelector('#profileAvatarUrl').value='http://untrusted.invalid/photo.png';document.querySelector('#profileAvatarSave').click()});
+ assert.match(await page.locator('#profileAvatarStatus').textContent(),/HTTPS/);
  await page.evaluate(()=>document.querySelector('#profileAvatarClose').click());
  await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
  await page.waitForFunction(()=>document.querySelector('#sector-admin').classList.contains('active'));
@@ -59,7 +65,7 @@ try{
  assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('open')),false);
  assert.equal(await page.locator('#playerDeckCreateForm').evaluate(e=>e.hidden),true);
  await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Fixture Admin');
- assert.equal(await page.locator('#headerPlayerName').textContent(),'Fixture Admin');
+ assert.equal(await page.locator('#headerPlayerName').textContent(),'Nome Firebase');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
  assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),false);
