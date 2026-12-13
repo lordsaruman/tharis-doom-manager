@@ -1,0 +1,3 @@
+# DEV-HUB-MVP-001
+Scope: isolated read-only MCP prototype; branch preview/development-hub-mvp; base d86f9693b80098775d2551d6e47f7805ada9f01f.
+Eight tools implemented in api/mcp.mjs. No write tools, no automation, no deployment, no credentials configured. Tests authored, execution pending. Central queue unchanged. N3 security and authenticated end-to-end verification required before remote exposure. Static bearer gate is not a verified ChatGPT OAuth integration. Verify library/cinema checkpoint paths and SDK compatibility. Next: install pinned dependencies, run tests, validate MCP discovery and all eight tools against fixtures, then authenticated GitHub reads. No main promotion.
