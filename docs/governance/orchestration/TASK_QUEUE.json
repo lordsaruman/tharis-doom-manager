@@ -4399,15 +4399,23 @@
         "correction": {
           "commit": "9c6857650195ecd796312291405303e2b7a22c0b",
           "level": "N1",
-          "status": "pending_visual_validation",
+          "status": "beta_deployed_human_review_pending",
           "scope": "Duplicate text, fixed transforms, hover masks and edge clip; original assets unchanged",
           "runs": [
             {
               "id": 49050921499,
-              "status": "in_progress",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             }
-          ]
+          ],
+          "validation": {
+            "sha256": 8,
+            "classify": "success",
+            "publish": "success",
+            "browser": "skipped",
+            "engine": "skipped"
+          },
+          "publicBrowserVerified": false
         }
       }
     }
