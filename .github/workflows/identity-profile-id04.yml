@@ -1,0 +1,18 @@
+name: ID04 profile browser gate
+on:
+  push:
+    branches: [preview/identity-profile-id04]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/identity-profile-browser.mjs
+      - run: node --test tests/github-admin-access.test.mjs

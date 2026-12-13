@@ -2,6 +2,7 @@ import {createIdentitySession} from './session.mjs';
 const $=id=>document.getElementById(id);
 const modal=$('authModal'), message=$('authMessage');
 const button=$('loginBtn').cloneNode(true);$('loginBtn').replaceWith(button);
+button.textContent='Entrar com Firebase';
 const out=$('logoutBtn').cloneNode(true);$('logoutBtn').replaceWith(out);
 const reset=document.createElement('button');reset.type='button';reset.textContent='Redefinir senha';
 const verify=document.createElement('button');verify.type='button';verify.textContent='Verificar e-mail';verify.hidden=true;
@@ -29,7 +30,7 @@ function paintAvatar(p){avatar.hidden=true;avatar.removeAttribute('src');const v
 const put=(id,value)=>{const e=$(id);if(e)e.textContent=String(value??'—')};
 const rows=(id,items,format)=>{const e=$(id);if(!e)return;e.replaceChildren();for(const item of items){const row=document.createElement('div');row.className='player-admin-row';row.textContent=format(item);e.append(row)}};
 const portal=$('playerPortal');
-const notice=document.createElement('p');notice.className='hint';notice.textContent='Perfil Firebase · consulta de dados. Edição e operações administrativas antigas ainda indisponíveis.';notice.hidden=true;$('tdProfileMain').prepend(notice);
+const notice=document.createElement('p');notice.className='hint';notice.textContent='Perfil Firebase · permissões conforme o cargo. Operações administrativas antigas permanecem indisponíveis.';notice.hidden=true;$('tdProfileMain').prepend(notice);
 function show(){
  if(!active)return;
  const p=active.profile;paintAvatar(p);
