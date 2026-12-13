@@ -4442,15 +4442,23 @@
           "upload": "c64e2383a45bbb7ab349718c319ab073e2cb6b3f",
           "blob": "a44b6a4208982b22a0306c4a1fe8909169f128df",
           "commit": "651a33de5e8a50a72f0d79168b6737c2c88aa0b8",
-          "status": "pending_ci",
+          "status": "beta_deployed_human_review_pending",
           "layout": "43% width, 7% top, centered, intrinsic ratio, inert image",
           "runs": [
             {
               "id": 49054957078,
-              "status": "pending",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             }
-          ]
+          ],
+          "validation": {
+            "sha256": 8,
+            "classify": "success",
+            "publish": "success",
+            "browser": "skipped",
+            "engine": "skipped"
+          },
+          "publicBrowserVerified": false
         }
       }
     }
