@@ -4395,6 +4395,19 @@
           "url": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
           "next": "Human check of deployed entrance; no new art or redundant tests",
           "publicBrowserVerified": false
+        },
+        "correction": {
+          "commit": "9c6857650195ecd796312291405303e2b7a22c0b",
+          "level": "N1",
+          "status": "pending_visual_validation",
+          "scope": "Duplicate text, fixed transforms, hover masks and edge clip; original assets unchanged",
+          "runs": [
+            {
+              "id": 49050921499,
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
         }
       }
     }
