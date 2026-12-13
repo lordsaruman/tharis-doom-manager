@@ -2326,7 +2326,11 @@ function tdAdminSelect(page){
   tdAdminPage=page;
   document.querySelectorAll('#tdAdminNav [data-td-admin-tab]').forEach(b=>{b.hidden=false;b.classList.toggle('active',b.dataset.tdAdminTab===page);b.setAttribute('aria-pressed',String(b.dataset.tdAdminTab===page))});
   document.querySelectorAll('#adminStaffView>[data-td-admin-page]').forEach(p=>{p.hidden=p.dataset.tdAdminPage!==page});
-  document.querySelectorAll('#adminStaffView [data-td-admin-only]').forEach(el=>{if(el.matches('button,input,select,textarea'))el.disabled=true});
+  // Firebase-only administrators may browse, but never invoke legacy Supabase actions.
+  document.querySelectorAll('#adminStaffView button,#adminStaffView input,#adminStaffView select,#adminStaffView textarea').forEach(el=>{
+   if(el.matches('#tdAdminNav [data-td-admin-tab],#tdAdmOverview [data-td-adm-go]'))return;
+   el.disabled=true;
+  });
   return;
  }
 

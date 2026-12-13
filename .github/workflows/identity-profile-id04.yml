@@ -1,7 +1,7 @@
 name: ID04 profile browser gate
 on:
   push:
-    branches: [preview/identity-profile-id04]
+    branches: [preview/identity-profile-id04, preview/ajustes-gerenciador]
 permissions:
   contents: read
 jobs:

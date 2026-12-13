@@ -31,7 +31,8 @@ try{
  assert.equal(await page.locator('#tdAdmOverview').isVisible(),true);
  await page.evaluate(()=>document.querySelector('#tdAdminNav [data-td-admin-tab="tools"]').click());
  assert.equal(await page.locator('#adminStaffView [data-td-admin-page="tools"]').isVisible(),true);
- assert.equal(await page.locator('#adminStaffView [data-td-admin-only] button:enabled').count(),0);
+ assert.equal(await page.locator('#tdAdminNav [data-td-admin-tab="tools"]').isEnabled(),true);
+ assert.equal(await page.locator('#adminStaffView button:not(#tdAdminNav [data-td-admin-tab]):not(#tdAdmOverview [data-td-adm-go]):enabled').count(),0);
  assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),true);
  await page.evaluate(()=>document.querySelector('[data-sector="library"]').click());
  assert.equal(await page.locator('#newBtn').isVisible(),true);
