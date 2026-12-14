@@ -4627,7 +4627,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "c7e7119143cd0c87cd4a3661188f0d10a418b253",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "owner": "codex/forge-library-restore",
       "scope": [
@@ -4637,14 +4637,27 @@
         "fluxo testado com dados simulados"
       ],
       "dependencies": [],
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "436c776713ccfe39a93df929a819224a15bfda2c",
+        "commits": [
+          "b324fb6",
+          "2400377",
+          "95e9b5f",
+          "436c776"
+        ],
+        "test": "144 passed, local full HTML normal/fallback, Chrome Firebase + synthetic import/authorize/one write and readback + logout. Private batch skipped. Existing distinct legacy HTML preserved (16 and 7 scripts parse).",
+        "ci": "Passed 49349058557, 49349058545, 49349052730. Inline authorization continues save and cancellation preserves draft.",
+        "live": "Verified restored label and separate authorization on GitHub Pages. No real credentials or catalog write tested. User 403 remains unconfirmed. No new backend.",
+        "review": "pending"
+      }
     },
     {
       "id": "PE-LIB-CENTRAL-001",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-pve",
       "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "owner": "codex/forge-library-restore",
       "scope": [
@@ -4655,7 +4668,14 @@
       ],
       "dependencies": [],
       "automationApproved": false,
-      "sourceBranch": "codex/library-central-sync"
+      "sourceBranch": "codex/library-central-sync",
+      "evidence": {
+        "commit": "7b3bb31b0025c9a259c2710168987e2bd65df52a",
+        "test": "70 passed. Real central catalog read 43 distinct IDs, Chromium gallery and same-browser synthetic creation handoff verified. No Arena gameplay changes.",
+        "ci": "49348186186 passed after rerun of Chromium profile timeout. Three local checks enabled entry.",
+        "live": "Verified Pages handoff control, live reader and 43 distinct official cards in Chrome.",
+        "review": "pending"
+      }
     }
   ],
   "locks": [
@@ -4700,22 +4720,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "FORJA-LIB-RESTORE-001",
-      "agent": "codex",
-      "owner": "codex/forge-library-restore",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "head": "c7e7119143cd0c87cd4a3661188f0d10a418b253"
-    },
-    {
-      "id": "PE-LIB-CENTRAL-001",
-      "agent": "codex",
-      "owner": "codex/forge-library-restore",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "head": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
     }
   ],
   "audit": [
@@ -7511,6 +7515,38 @@
       "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c",
       "owner": "codex/forge-library-restore",
       "scope": "Fast-forward tested gallery sync 7b3bb31 to Beta, previous isolated branch work complete"
+    },
+    {
+      "id": "FORJA-LIB-RESTORE-001",
+      "event": "review",
+      "owner": "codex/forge-library-restore",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "436c776713ccfe39a93df929a819224a15bfda2c",
+        "commits": [
+          "b324fb6",
+          "2400377",
+          "95e9b5f",
+          "436c776"
+        ],
+        "test": "144 passed, local full HTML normal/fallback, Chrome Firebase + synthetic import/authorize/one write and readback + logout. Private batch skipped. Existing distinct legacy HTML preserved (16 and 7 scripts parse).",
+        "ci": "Passed 49349058557, 49349058545, 49349052730. Inline authorization continues save and cancellation preserves draft.",
+        "live": "Verified restored label and separate authorization on GitHub Pages. No real credentials or catalog write tested. User 403 remains unconfirmed. No new backend.",
+        "review": "pending"
+      }
+    },
+    {
+      "id": "PE-LIB-CENTRAL-001",
+      "event": "review",
+      "owner": "codex/forge-library-restore",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "7b3bb31b0025c9a259c2710168987e2bd65df52a",
+        "test": "70 passed. Real central catalog read 43 distinct IDs, Chromium gallery and same-browser synthetic creation handoff verified. No Arena gameplay changes.",
+        "ci": "49348186186 passed after rerun of Chromium profile timeout. Three local checks enabled entry.",
+        "live": "Verified Pages handoff control, live reader and 43 distinct official cards in Chrome.",
+        "review": "pending"
+      }
     }
   ],
   "protectedBranches": [
