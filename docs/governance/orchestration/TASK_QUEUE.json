@@ -4512,6 +4512,21 @@
         "progress": "N2 Chrome 158 PASS mock, live state 1 with two network errors. CONTINUITY.md. PR #2. Executor stopped.",
         "commit": "278e5a9d0891a72702b48e0c0523eecb831206df"
       }
+    },
+    {
+      "id": "FORJA-INSIGNIA-FLAG-ALIGN-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "4662079728f0b5e1c28b05f782aa264d8c416f4b",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "N1: centralizar e baixar as insígnias da bandeira da Forja"
+      ],
+      "criteria": [
+        "Verificar eixo da esfera, faixa preta e layout com até três insígnias"
+      ],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4564,6 +4579,14 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-INSIGNIA-FLAG-ALIGN-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "head": "4662079728f0b5e1c28b05f782aa264d8c416f4b",
+      "owner": "codex/forja-insignia-flag-align",
       "agent": "codex"
     }
   ],
@@ -7223,6 +7246,12 @@
       "owner": "codex/library-github-001/arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "prior": "04ac7d7f61e5f67444ecd2c279577070aaf275e8"
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-INSIGNIA-FLAG-ALIGN-001",
+      "owner": "codex/forja-insignia-flag-align",
+      "head": "4662079728f0b5e1c28b05f782aa264d8c416f4b"
     }
   ],
   "protectedBranches": [
