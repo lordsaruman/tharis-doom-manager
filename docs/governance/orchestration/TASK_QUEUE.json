@@ -4489,6 +4489,21 @@
         "realTokenVerified": false
       },
       "next": "Validate isolated provider resource binding; default Supabase aud authenticated incompatible; no production changes"
+    },
+    {
+      "id": "PE-ARENA-SETTINGS-AUDIO-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-settings-audio",
+      "agent": "codex",
+      "owner": "codex/music-01a27489",
+      "head": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903",
+      "base": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903",
+      "state": "claimed",
+      "scope": "Menu, qualidade e YouTube jIxas0a-KgM",
+      "criteria": [
+        "N2 Chromium",
+        "Beta CAS após aprovação técnica"
+      ]
     }
   ],
   "locks": [
@@ -4542,6 +4557,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "PE-ARENA-SETTINGS-AUDIO-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-settings-audio",
+      "agent": "codex",
+      "owner": "codex/music-01a27489",
+      "head": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903"
     }
   ],
   "audit": [
