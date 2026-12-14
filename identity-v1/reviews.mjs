@@ -5,8 +5,8 @@ dialog.style.cssText='width:min(620px,92vw);max-height:80vh;overflow:auto;backgr
 const trigger=document.createElement('button')
 trigger.type='button'
 trigger.hidden=true
-trigger.textContent='Revisar cartas'
-$('cloudStatus').after(trigger)
+trigger.id='tdFirebaseReviews';trigger.textContent='Revisar cartas'
+$('newBtn').after(trigger)
 document.body.append(dialog)
 let session,selected
 function button(text,click){
@@ -58,7 +58,7 @@ async function refresh(){
    catch{item.textContent='Arquivo inválido'}
    if(data)item.textContent=data['Nome da Carta']+' '
    if(!current.admin)continue
-   if(data)item.append(button('Revisar na Forja',()=>{
+   if(data)item.append(button('Revisar e aprovar na Forja',()=>{
     if(!current.valid())return
     const opened=window.tdOpenMasterCard({id:row.id,forgeData:data,image:data.image,fieldImage:data.readyFieldImage})
     if(opened){selected=row.id;dialog.close()}

@@ -2736,13 +2736,13 @@ async function newIdentityDeck(name){
 }
 window.tdBindIdentity=session=>{
  identity=session;shopReady=decksReady=false;
- closeStoreEditor();closeDeckBuilder();$('playerDeckEditor').replaceChildren();$('playerDecksList').replaceChildren();
+ closeStoreEditor();closeDeckBuilder();$('tdVisualDeckBuilder').classList.remove('open');$('playerDeckEditor').replaceChildren();$('playerDecksList').replaceChildren();
  cachedPlayerDecks=[];activePlayerDeckId=null;playerCollection=new Map();libraryView='library';
  storeDraftRows=defaultStoreRows();storePublishedRows=defaultStoreRows();
  $('storeAdminStatus').textContent='';$('storeGoldBalance').textContent='—';
  $('storePublishBtn').hidden=!session?.admin;
  renderStoreRows();
- if(!session){render();return}
+ if(!session){$('storePublishBtn').hidden=false;render();return}
  const p=session.profile;
  $('storeGoldBalance').textContent=Number.isFinite(p.wallet?.balance)?coinFormat(p.wallet.balance):'—';
  if(Array.isArray(p.collection))playerCollection=new Map(p.collection.map(x=>[x.card_id,x.quantity]));
@@ -2914,7 +2914,7 @@ function selectStorePackage(id,category='geral'){
 }
 
 
-function canStaffSimulatePack(){return !!cloudUser&&(isAdmin||profileRole==='collaborator')&&!staffPlayerPreviewMode}
+function canStaffSimulatePack(){if(identity)return canManageShop()&&!staffPlayerPreviewMode;return !!cloudUser&&(isAdmin||profileRole==='collaborator')&&!staffPlayerPreviewMode}
 
 function packGsapEnabled(){return !!(window.gsap&&window.gsap.timeline)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function animatePackRupture(){

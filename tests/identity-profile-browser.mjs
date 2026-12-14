@@ -10,7 +10,7 @@ try{
 
  await page.route('https://www.gstatic.com/firebasejs/**',async route=>{
  const name=route.request().url();
- const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
+ const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:sessionStorage.getItem('testRole')||'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
  await route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body});
  });
  await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
@@ -36,16 +36,25 @@ try{
  assert.equal(await page.locator('#headerPlayerGold').textContent(),'7');
  assert.equal(await page.locator('#storeGoldBalance').textContent(),'7');
  await page.waitForFunction(()=>document.querySelector('#storeAdminToolbar').style.display==='flex');
- await page.evaluate(()=>document.querySelector('#storeAddRowBtn').click());
+ await page.locator('#storeBtn').click();
+ assert.ok(await page.locator('#storeAdminToolbar').isVisible());
+ assert.ok(await page.locator('#storeBuyButton').isEnabled());
+ await page.locator('[data-store-action="edit-row"]').first().click();
+ assert.ok(await page.locator('#storeEditorModal').isVisible());
+ await page.locator('#storeEditorCancel').click();
+ await page.locator('#storeAddRowBtn').click();
  await page.evaluate(()=>document.querySelector('#storeSaveDraftBtn').click());
  await page.waitForFunction(()=>sessionStorage.getItem('storefront/draft'));
+ await page.evaluate(()=>document.querySelector('#playerProfileNav').click());
  await page.waitForFunction(()=>document.querySelector('#tdReviewCount').textContent==='1');
- await page.getByText('Revisar cartas (1)',{exact:true}).evaluate(b=>b.click());
+ await page.evaluate(()=>document.querySelector('[data-sector="library"]').click());
+ await page.getByText('Revisar cartas (1)',{exact:true}).click();
  page.once('dialog',d=>d.accept());
  await page.getByText('Rejeitar carta',{exact:true}).click();
  await page.waitForFunction(()=>document.querySelector('#tdReviewCount').textContent==='0');
  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cardReviews/fixture')).status),'rejected');
  await page.locator('dialog[open]').getByText('Fechar',{exact:true}).click();
+ await page.evaluate(()=>document.querySelector('#playerProfileNav').click());
  assert.equal(await page.evaluate(()=>sessionStorage.getItem('storefront/published')),null);
  page.once('dialog',d=>d.accept());
  await page.evaluate(()=>document.querySelector('#storePublishBtn').click());
@@ -154,4 +163,16 @@ try{
  await page.reload();await page.waitForFunction(()=>document.querySelector('#loginBtn')?.parentElement.textContent.includes('Redefinir senha'));
  assert.notEqual(await page.locator('#playerWelcome').textContent(),'Fixture Admin');
  assert.equal(await page.locator('#newBtn').isVisible(),false);
+ for(const role of ['collaborator','player']){
+  await page.evaluate(value=>{sessionStorage.setItem('testRole',value);sessionStorage.setItem('fixture','1')},role);
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelector('#playerDecksList').textContent.includes('Novo'));
+  await page.locator('#storeBtn').click();
+  if(role==='collaborator')await page.waitForFunction(()=>document.querySelector('#storeAdminToolbar').style.display==='flex');
+  assert.equal(await page.locator('#storeAdminToolbar').isVisible(),role==='collaborator');
+  assert.equal(await page.locator('#storePublishBtn').isVisible(),false);
+  assert.equal(await page.locator('#storeBuyButton').isEnabled(),role==='collaborator');
+  assert.equal(await page.locator('#tdFirebaseForgeEntry').isVisible(),false);
+  assert.equal(await page.locator('#storeCategories [data-store-action=edit-row]').count(),role==='collaborator'?3:0);
+ }
 }finally{await browser.close()}
