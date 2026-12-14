@@ -4555,6 +4555,18 @@
         "pagesRun": 49337537333,
         "ciRun": 49337539406
       }
+    },
+    {
+      "id": "FORJA-ABILITY-TITLES-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "4a980e86fc5004324d16f1ceebdbe796a5121922",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "N2: capitalização e ornamentos nos títulos das duas habilidades da Forja do Mestre"
+      ],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4607,6 +4619,14 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-ABILITY-TITLES-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "head": "4a980e86fc5004324d16f1ceebdbe796a5121922",
+      "owner": "codex/forja-ability-titles",
       "agent": "codex"
     }
   ],
@@ -7306,6 +7326,12 @@
         "pagesRun": 49337537333,
         "ciRun": 49337539406
       }
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-ABILITY-TITLES-001",
+      "owner": "codex/forja-ability-titles",
+      "head": "4a980e86fc5004324d16f1ceebdbe796a5121922"
     }
   ],
   "protectedBranches": [
