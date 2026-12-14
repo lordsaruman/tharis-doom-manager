@@ -4676,6 +4676,23 @@
         "live": "Verified Pages handoff control, live reader and 43 distinct official cards in Chrome.",
         "review": "pending"
       }
+    },
+    {
+      "id": "ID-FIREBASE-PARITY-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firebase-parity",
+      "base": "436c776713ccfe39a93df929a819224a15bfda2c",
+      "state": "claimed",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "scope": [
+        "N3 Firebase parity: integrate ID06, profile, permissions, store, reviews, collection, decks and economy. No real migration or production changes."
+      ],
+      "criteria": [
+        "fluxo testado com dados simulados"
+      ],
+      "dependencies": [],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4720,6 +4737,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "ID-FIREBASE-PARITY-001",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firebase-parity",
+      "head": "436c776713ccfe39a93df929a819224a15bfda2c"
     }
   ],
   "audit": [
@@ -7547,6 +7572,12 @@
         "live": "Verified Pages handoff control, live reader and 43 distinct official cards in Chrome.",
         "review": "pending"
       }
+    },
+    {
+      "id": "ID-FIREBASE-PARITY-001",
+      "event": "claimed",
+      "owner": "codex/forge-library-restore",
+      "base": "436c776713ccfe39a93df929a819224a15bfda2c"
     }
   ],
   "protectedBranches": [
