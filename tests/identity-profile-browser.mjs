@@ -65,6 +65,7 @@ try{
  });
  await page.waitForFunction(()=>document.querySelector('#tdForge [role=status]').textContent.includes('importada'));
  await save.evaluate(b=>b.click());
+ await page.locator('dialog[open] button[value=cancel]').click();
  await page.waitForFunction(()=>!document.querySelector('[data-library-save]').disabled);
  assert.match(await page.locator('#tdForge [role=status]').textContent(),/autorizar|conecte|autorização/i);
  let head='a'.repeat(40),tree=[],writes=0;
@@ -90,11 +91,10 @@ try{
   if(entry?.sha)return route.fulfill({body:blobs.get(entry.sha),headers});
   return route.abort();
  });
- await page.getByText('Autorizar Biblioteca',{exact:true}).evaluate(b=>b.click());
+ await save.evaluate(b=>b.click());
  await page.locator('dialog input[type=password]').fill('synthetic');
  await page.locator('dialog[open] button[value=ok]').click();
- await page.waitForFunction(()=>document.querySelector('#tdForge [role=status]').textContent.includes('autorizada nesta sessão'));
- await save.evaluate(b=>b.click());
+
  await page.waitForFunction(()=>!document.querySelector('[data-library-save]').disabled);
  assert.match(await page.locator('#tdForge [role=status]').textContent(),/Carta salva na Biblioteca central/);
  assert.equal(writes,1);

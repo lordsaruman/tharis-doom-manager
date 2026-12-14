@@ -16,10 +16,16 @@ export function isAdminSession(){return adminVerified&&session?.login?.toLowerCa
 async function askToken(){
  const dialog=document.createElement('dialog'), form=document.createElement('form');
  form.method='dialog';
- const label=document.createElement('label');label.textContent='Autorização desta sessão · Token restrito a tharis-doom-library, Contents: Read and write. ';
- const input=document.createElement('input');input.type='password';input.autocomplete='off';label.append(input);
- const ok=document.createElement('button');ok.textContent='Conectar';ok.value='ok';
- const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.value='cancel';
+ dialog.style.cssText='box-sizing:border-box;width:min(92vw,440px);padding:24px;background:#201a1b;color:#f1d9a4;border:1px solid #a48147;border-radius:10px'
+ form.style.cssText='display:grid;gap:14px;line-height:1.45'
+ const title=document.createElement('strong');title.textContent='Autorizar Biblioteca';title.style.fontSize='21px'
+ const info=document.createElement('div');info.textContent='O rascunho está salvo. Para enviar, autorize a escrita no GitHub nesta aba. A autorização fica somente na memória até recarregar ou sair.'
+ const help=document.createElement('a');help.href='https://github.com/settings/personal-access-tokens';help.target='_blank';help.rel='noopener noreferrer';help.style.color='#f1d9a4';help.textContent='Conferir permissões no GitHub ↗'
+ const label=document.createElement('label');label.textContent='Token de lordsaruman · tharis-doom-library · Contents: Read and write'
+ form.append(title,info,help)
+ const input=document.createElement('input');input.type='password';input.autocomplete='off';input.style.cssText='box-sizing:border-box;width:100%;margin-top:8px;padding:10px';label.append(input);
+ const ok=document.createElement('button');ok.textContent='Autorizar e continuar';ok.style.cssText='padding:10px;background:#edce87;color:#271c13';ok.value='ok';
+ const cancel=document.createElement('button');cancel.textContent='Voltar à Forja';cancel.value='cancel';
  form.append(label,ok,cancel);dialog.append(form);document.body.append(dialog);
  try{
   return await new Promise(resolve=>{
@@ -33,7 +39,7 @@ export async function connectSession(){
  if(session)return session.login;
  if(!connecting)connecting=(async()=>{
   const token=await askToken();
-  if(!token)throw Error('Autenticação cancelada.');
+  if(!token)throw Error('Autorização cancelada. Rascunho preservado.');
   const adapter=githubAdapter(token), login=await adapter.verifyWriteAccess();
   session={adapter,login};
   return login;

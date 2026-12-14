@@ -10,6 +10,6 @@ export async function authorize(){
 }
 export async function sendToLibrary(draft,card){
  if(!canEditForge())throw Error('Acesso restrito ao administrador.')
- if(!isAdminSession())throw Error('Use “Autorizar Biblioteca” acima. Rascunho preservado.')
+ if(!isAdminSession())await authorize()
  return publishForgeCard(draft,card,{approved:true})
 }
