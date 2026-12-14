@@ -7434,7 +7434,9 @@ const readDrafts=async()=>{const rows=await draftTransaction('readonly',store=>s
 const persistDraft=async v=>{await draftTransaction('readwrite',store=>store.put(v))};
 const validData=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const envelope=()=>({format:'tharis-forge-card',version:1,stepLayout:2,id:draftId||uid(),step,data:JSON.parse(JSON.stringify(data))});
-const restore=v=>{if(!validData(v.data)||v.format!=='tharis-forge-card'||v.version!==1)throw Error('Formato incompatível');data=JSON.parse(JSON.stringify(v.data));for(const key of ['Nome da habilidade 1','Nome da habilidade 2'])if(Object.hasOwn(data,key))data[key]=normalizeAbilityName(data[key]);draftId=typeof v.id==='string'?v.id:uid();step=Number.isInteger(v.step)?Math.max(0,Math.min(steps.length-1,v.step+(v.stepLayout===2||v.step<4?0:1))):0;render()};
+const restore=v=>{if(!validData(v.data)||v.format!=='tharis-forge-card'||v.version!==1)throw Error('Formato incompatível');data=JSON.parse(JSON.stringify(v.data));
+// A assinatura da avaliação usa o nome salvo. Normalizar somente na exibição e na edição.
+draftId=typeof v.id==='string'?v.id:uid();step=Number.isInteger(v.step)?Math.max(0,Math.min(steps.length-1,v.step+(v.stepLayout===2||v.step<4?0:1))):0;render()};
 let deletedDrafts=new Set();
 async function draftApi(method='GET',id='',v){const r=await fetch('/api/drafts'+(id?'/'+encodeURIComponent(id):''),{method,credentials:'same-origin',cache:'no-store',...(v?{headers:{'Content-Type':'application/json'},body:JSON.stringify(v)}:{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||'Servidor HTTP '+r.status);return j}
 async function forgeGitSave(v){await draftApi('PUT',v.id,v);return true}
