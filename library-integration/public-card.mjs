@@ -1,6 +1,6 @@
 const common = [
  'name','type','faction','rarity','alignment','trait','traitLayout','cost','life','power','defense',
- 'effect','flavor','creationMode','creatureFrame','image','fieldImage','imageZoom','imageX','imageY','imageRotation',
+ 'effect','flavor','creationMode','creatureFrame','image','fieldImage','galleryImage','imageZoom','imageX','imageY','imageRotation',
  'imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation','imageSharpness',
  'nameOffsetY','nameFontScale','nameBold',
  'nameItalic','nameUnderline','flavorDividerOffsetY','magicGradientOffsetY','magicTextGradient',
@@ -34,7 +34,7 @@ export function publicForgeEnvelope(draft, card) {
  }
  const libraryCard = { id, ...select(card, common) };
  const data = { libraryCardId:id, ...select(draft.data,[...labels,...common,'fieldAppearance','fieldSource']) };
- for (const [record, keys] of [[libraryCard,['image','fieldImage']],[data,['image','fieldSource']]]) {
+ for (const [record, keys] of [[libraryCard,['image','fieldImage','galleryImage']],[data,['image','fieldSource']]]) {
   for (const key of keys) {
    if (record[key] && !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(record[key])) {
     throw Error('A publicação requer uma imagem incorporada em PNG, JPG ou WEBP.');

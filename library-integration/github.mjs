@@ -6,7 +6,15 @@ export function githubAdapter(token,fetcher=fetch){
  const branch='preview/library-v1';
  async function api(path,method='GET',body){
  const r=await fetcher(root+path,{method,redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
- if(!r.ok)throw Error('GitHub HTTP '+r.status);
+ if(!r.ok){
+  if(r.status===403){
+   if(r.headers?.get('x-ratelimit-remaining')==='0')throw Error('Limite de requisições GitHub atingido. Aguarde a renovação antes de tentar novamente.')
+   const stage=method==='GET'?'ler a Biblioteca':method==='PATCH'?'atualizar a branch preview/library-v1':'gravar os arquivos da carta'
+   throw Error('GitHub recusou '+stage+' (403). Verifique o acesso a tharis-doom-library e a permissão Contents de leitura e escrita.')
+  }
+  if(r.status===401)throw Error('Autorização da Biblioteca expirada ou inválida.')
+  throw Error('GitHub HTTP '+r.status)
+ }
  return r.json();
  }
  async function head(){return (await api('/git/ref/heads/'+branch)).object.sha}

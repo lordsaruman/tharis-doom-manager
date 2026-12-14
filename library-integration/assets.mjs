@@ -13,7 +13,7 @@ async function digest(bytes) {
 }
 
 function imageSlots(envelope) {
- return [[envelope.libraryCard,'image'],[envelope.libraryCard,'fieldImage'],[envelope.data,'fieldSource']];
+ return [[envelope.libraryCard,'image'],[envelope.libraryCard,'fieldImage'],[envelope.libraryCard,'galleryImage'],[envelope.data,'fieldSource']];
 }
 
 export async function externalizeAssets(envelope) {

@@ -16,7 +16,7 @@ export function isAdminSession(){return adminVerified&&session?.login?.toLowerCa
 async function askToken(){
  const dialog=document.createElement('dialog'), form=document.createElement('form');
  form.method='dialog';
- const label=document.createElement('label');label.textContent='Token GitHub restrito à biblioteca (somente nesta sessão)';
+ const label=document.createElement('label');label.textContent='Autorização desta sessão · Token restrito a tharis-doom-library, Contents: Read and write. ';
  const input=document.createElement('input');input.type='password';input.autocomplete='off';label.append(input);
  const ok=document.createElement('button');ok.textContent='Conectar';ok.value='ok';
  const cancel=document.createElement('button');cancel.textContent='Cancelar';cancel.value='cancel';

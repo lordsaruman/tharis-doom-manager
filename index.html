@@ -7487,7 +7487,6 @@ window.tdOpenMasterCard=card=>{
  location.hash='tdForge';
 };
 const publish=document.createElement('button');publish.type='button';publish.setAttribute('data-library-save','');publish.textContent='Salvar e enviar à biblioteca';save.after(publish);
-if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io')publish.textContent='Aprovar e publicar no GitHub';
 publish.onclick=async()=>{if(save.disabled||publish.disabled)return;save.disabled=publish.disabled=true;try{const card=masterLibraryCard();if(!card.name.trim())throw Error('Informe o nome da carta.');const v={...envelope(),updatedAt:new Date().toISOString()};draftId=v.id;if(!data.libraryCardId)data.libraryCardId=crypto.randomUUID();v.data.libraryCardId=data.libraryCardId;await persistDraft(v);status('Rascunho preservado. Enviando à biblioteca…');const source=v.data.fieldSource||(card.creationMode==='ready'?'':v.data.image);
 let fieldImage=card.creationMode==='ready'?v.data.readyFieldImage||'':'';
 if(source){
@@ -7496,11 +7495,12 @@ if(source){
  fieldImage=boundedFieldImage(output);
 }
 if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
- if(!confirm('Publicar esta carta e seus dados no repositório público GitHub?')){status('Rascunho preservado; publicação cancelada.');return;}
- const {publishForgeCard}=await import('./library-integration/session.mjs');
- const result=await publishForgeCard(v,{...card,id:v.data.libraryCardId,...(fieldImage?{fieldImage}:{})},{approved:true});
+ if(!confirm('Aprovar e enviar “'+card.name+'” à Biblioteca pública compartilhada?')){status('Rascunho preservado. Envio cancelado.');return;}
+ const {sendToLibrary}=await import('./library-integration/central.mjs');
+ const galleryImage=card.creationMode==='ready'?'':canvas.toDataURL('image/webp',.94);
+ const result=await sendToLibrary(v,{...card,id:v.data.libraryCardId,...(fieldImage?{fieldImage}:{}),galleryImage});
  window.tdRefreshPublishedLibraryCard(result.card);
- status('Carta publicada e relida no GitHub: '+result.sha.slice(0,7));return;
+ status('Carta salva na Biblioteca central · '+result.sha.slice(0,7));return;
  }
  await window.tdPersistLibraryCard({...card,id:v.data.libraryCardId,updated:Date.now(),...(fieldImage?{fieldImage}:{}),forgeData:{...v.data,image:undefined,readyFieldImage:undefined}});try{await forgeGitSave(v);status('Carta salva na biblioteca e rascunho sincronizado.')}catch(e){status('Carta salva na biblioteca. Rascunho local preservado.')}}catch(e){status('Não foi possível confirmar o envio: '+e.message)}finally{save.disabled=publish.disabled=false}};
 const modes=q('.modes'),existing=modes.children[1],fresh=modes.children[0];existing.disabled=false;
@@ -7511,8 +7511,29 @@ const transfer=document.createElement('div');transfer.className='td-draft-transf
 action('Exportar carta',()=>{try{const v=envelope();const url=URL.createObjectURL(new Blob([JSON.stringify(v,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=(String(data['Nome da Carta']||'carta').replace(/[^\\p{L}\\p{N}_-]+/gu,'-'))+'.tharis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Arquivo de carta exportado.')}catch(e){status(e.message)}});
 const importer=document.createElement('input');importer.type='file';importer.accept='.json,application/json';importer.hidden=true;transfer.append(importer);action('Importar carta',()=>importer.click());importer.onchange=async()=>{const f=importer.files[0];importer.value='';if(!f)return;try{const v=JSON.parse(await f.text());if(v.format!=='tharis-forge-card'||v.version!==1||!validData(v.data))throw Error('Formato de carta incompatível');if(!confirm('Importar e substituir a edição atual?'))return;restore(v);draftId=null;delete data.libraryCardId;status('Carta importada. Salve como rascunho para manter a cópia.')}catch(e){status('Importação recusada: '+e.message)}};
 if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
- action('Conectar ao GitHub',async()=>{try{const access=await import('./library-integration/session.mjs');status('GitHub · '+await access.connectSession());}catch(error){status(error.message)}});
- action('Desconectar do GitHub',async()=>{const access=await import('./library-integration/session.mjs');access.clearSession();status('Sessão GitHub encerrada.');});
+ action('Autorizar Biblioteca',async()=>{
+  try{const {authorize}=await import('./library-integration/central.mjs');await authorize();status('Biblioteca autorizada nesta sessão. Use Salvar e enviar à biblioteca.')}
+  catch(e){status(e.message)}
+ });
+ action('Desconectar Biblioteca',async()=>{const access=await import('./library-integration/session.mjs');access.clearSession();status('Biblioteca desconectada.')});
+}
+const experienceId=new URLSearchParams(location.search).get('experienceCard');
+if(location.hostname==='lordsaruman.github.io'&&/^[a-f0-9-]{36}$/.test(experienceId||'')){
+ let opening=false;
+ async function receiveCreation(){
+  if(opening||!window.tdFirebaseAdminVerified)return;
+  opening=true;
+  try{
+   const {readCreation}=await import('./library-integration/experience.mjs');
+   const record=await readCreation(experienceId);
+   if(!window.tdFirebaseAdminVerified||!confirm('Revisar “'+record.data['Nome da Carta']+'” na Forja? A edição atual será substituída.'))return;
+   restore(record);location.hash='tdForge';
+   history.replaceState(null,'',location.pathname+'#tdForge');
+   status('Revise a criação e use Salvar e enviar à Biblioteca.');
+  }catch(e){status('Criação não importada. '+e.message)}
+ }
+ window.addEventListener('td-firebase-profile-change',receiveCreation);
+ receiveCreation();
 }
 action('Rascunhos salvos',showDrafts);q('.layout>main.paper').prepend(transfer);window.addEventListener('hashchange',()=>{if(location.hash==='#tdForge')render()});q('#tdForgeMaster').addEventListener('click',()=>render());window.addEventListener('td-creature-frame-ready',()=>{if(!root.hidden)preview()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash==='#tdForge')location.hash='sector-development'});render()})();</script><style id="td-forge-modes-css">#tdForge:target{grid-template-rows:auto auto auto minmax(0,1fr) auto}#tdForge>.td-forge-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}#tdForge>.td-forge-mode-switch button{padding:7px}#tdForgeMasterReturn[hidden]{display:none!important}#modal.td-forge-artisan .dialog-head{gap:8px;flex-wrap:wrap}</style><style id="td-artisan-layout-v1">#modal.td-forge-artisan{padding:12px;background:#171411}#modal.td-forge-artisan>.dialog{width:100%;max-width:none;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);margin:0;padding:12px;border:1px solid #94703c;border-radius:6px;background:#211b16;display:flex;flex-direction:column;overflow:hidden}#modal.td-forge-artisan .dialog-head{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;border-bottom:1px solid #94703c;padding:8px;margin:0 0 8px}#modal.td-forge-artisan .dialog-head h2{color:#e8d6ad;font-family:Georgia,serif}#modal.td-forge-artisan #tdForgeMasterReturn{background:#49205d;border:1px solid #94703c;color:#e8d6ad;padding:8px}#modal.td-forge-artisan .editor{flex:1;min-height:0;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:10px;overflow:hidden}#modal.td-forge-artisan .editor>div{min-height:0;min-width:0;overflow:auto;border:1px solid #94703c;border-radius:5px;padding:12px;margin:0}#modal.td-forge-artisan .preview-wrap{background:#171411}#modal.td-forge-artisan .preview-wrap canvas{max-height:45dvh;object-fit:contain}#modal.td-forge-artisan .dialog-head button{white-space:normal}@media(max-width:800px){#modal.td-forge-artisan .editor{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#modal.td-forge-artisan .dialog-head{grid-template-columns:1fr auto}#modal.td-forge-artisan .dialog-head h2{grid-column:1/-1}}</style><style id="td-forge-local-fit-v2">
 #tdForge:target{display:grid!important;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100dvh!important;max-height:100dvh!important;grid-template-rows:auto auto auto minmax(0,1fr) auto!important;overflow:hidden!important;gap:8px!important;padding:12px!important}

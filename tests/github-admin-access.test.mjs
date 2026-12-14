@@ -32,10 +32,18 @@ test('hosted library has isolated administrative controls and preserves private 
  assert.match(html,/src="\.\/library-integration\/admin-ui\.mjs"/);
  assert.match(html,/access\.canEditForge\(\)/);
  assert.doesNotMatch(html,/await access\.connectAdminSession\(\)/);
- assert.match(html,/publish\.textContent='Aprovar e publicar no GitHub'/);
+ assert.match(html,/Salvar e enviar à biblioteca/);
+ assert.doesNotMatch(html,/publishForgeCard|Conectar ao GitHub/);
  assert.match(session,/await connectAdminSession\(\);[\s\S]*?publishVerified/);
  assert.match(html,/Rascunho privado salvo apenas neste dispositivo/);
  assert.match(ui,/canEditForge\(\)/);
  assert.doesNotMatch(ui,/connectAdminSession/);
  assert.doesNotMatch(ui,/\bisAdmin\s*=|\bprofileRole\s*=/);
 });
+
+test('403 diferencia limite de requisições de acesso negado',async()=>{
+ for(const [remaining,expected] of [['0',/Limite/],['20',/Contents/]]){
+  const adapter=githubAdapter('fixture',async()=>new Response('',{status:403,headers:{'x-ratelimit-remaining':remaining}}))
+  await assert.rejects(adapter.snapshot(),expected)
+ }
+})
