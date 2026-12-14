@@ -4582,12 +4582,19 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "N1: ajustar o tamanho da bandeira ao número de insígnias na moldura Completo"
       ],
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "c7e7119143cd0c87cd4a3661188f0d10a418b253",
+        "level": "N1",
+        "inlineSyntax": "passed",
+        "chromium": "inspected correctly growing flag with 0, 1, 2 and 3 insignias using approved Complete creature frame",
+        "pagesRun": 49340001668
+      }
     }
   ],
   "locks": [
@@ -4640,14 +4647,6 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "head": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f",
-      "owner": "codex/forja-flag-autofit",
       "agent": "codex"
     }
   ],
@@ -7374,6 +7373,19 @@
       "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
       "owner": "codex/forja-flag-autofit",
       "head": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f"
+    },
+    {
+      "event": "review",
+      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
+      "owner": "codex/forja-flag-autofit",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "c7e7119143cd0c87cd4a3661188f0d10a418b253",
+        "level": "N1",
+        "inlineSyntax": "passed",
+        "chromium": "inspected correctly growing flag with 0, 1, 2 and 3 insignias using approved Complete creature frame",
+        "pagesRun": 49340001668
+      }
     }
   ],
   "protectedBranches": [
