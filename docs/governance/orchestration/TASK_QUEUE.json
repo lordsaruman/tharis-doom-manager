@@ -4601,7 +4601,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-v1",
       "base": "baa9c1c4d5f10380076e7201211f1c70419a4675",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "owner": "codex/flow-session-v4",
       "scope": [
@@ -4611,7 +4611,16 @@
         "testes isolados e evidência sem alterar jogo ou automação"
       ],
       "dependencies": [],
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "8dbb82d6aa13a12527f29bce228a500aac687d03",
+        "level": "N2",
+        "test": "node session.test.mjs passed isolated sync, edit protection, syntax failure, loopback GET/404 and 5-task cap. Local sandbox EACCES on loopback, rerun approved.",
+        "preview": "c7e71191 inline syntax passed 16 and 7 scripts. Pre-existing divergence detected, files preserved.",
+        "pilot": "0/5, manual phase markers",
+        "ci": "unverified",
+        "review": "pending"
+      }
     }
   ],
   "locks": [
@@ -4665,14 +4674,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "FLOW-SESSION-V4-001",
-      "agent": "codex",
-      "owner": "codex/flow-session-v4",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "head": "baa9c1c4d5f10380076e7201211f1c70419a4675"
     }
   ],
   "audit": [
@@ -7417,6 +7418,21 @@
       "event": "claimed",
       "owner": "codex/flow-session-v4",
       "base": "baa9c1c4d5f10380076e7201211f1c70419a4675"
+    },
+    {
+      "id": "FLOW-SESSION-V4-001",
+      "event": "review",
+      "owner": "codex/flow-session-v4",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "8dbb82d6aa13a12527f29bce228a500aac687d03",
+        "level": "N2",
+        "test": "node session.test.mjs passed isolated sync, edit protection, syntax failure, loopback GET/404 and 5-task cap. Local sandbox EACCES on loopback, rerun approved.",
+        "preview": "c7e71191 inline syntax passed 16 and 7 scripts. Pre-existing divergence detected, files preserved.",
+        "pilot": "0/5, manual phase markers",
+        "ci": "unverified",
+        "review": "pending"
+      }
     }
   ],
   "protectedBranches": [
