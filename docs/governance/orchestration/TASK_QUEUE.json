@@ -4595,6 +4595,23 @@
         "chromium": "inspected correctly growing flag with 0, 1, 2 and 3 insignias using approved Complete creature frame",
         "pagesRun": 49340001668
       }
+    },
+    {
+      "id": "FLOW-SESSION-V4-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "base": "baa9c1c4d5f10380076e7201211f1c70419a4675",
+      "state": "claimed",
+      "agent": "codex",
+      "owner": "codex/flow-session-v4",
+      "scope": [
+        "N2: complemento V4, instruções, prévia local, validação, sincronização protegida e medição das próximas cinco tarefas"
+      ],
+      "criteria": [
+        "testes isolados e evidência sem alterar jogo ou automação"
+      ],
+      "dependencies": [],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4648,6 +4665,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "FLOW-SESSION-V4-001",
+      "agent": "codex",
+      "owner": "codex/flow-session-v4",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "head": "baa9c1c4d5f10380076e7201211f1c70419a4675"
     }
   ],
   "audit": [
@@ -7386,6 +7411,12 @@
         "chromium": "inspected correctly growing flag with 0, 1, 2 and 3 insignias using approved Complete creature frame",
         "pagesRun": 49340001668
       }
+    },
+    {
+      "id": "FLOW-SESSION-V4-001",
+      "event": "claimed",
+      "owner": "codex/flow-session-v4",
+      "base": "baa9c1c4d5f10380076e7201211f1c70419a4675"
     }
   ],
   "protectedBranches": [
