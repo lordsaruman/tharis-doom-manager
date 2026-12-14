@@ -16,3 +16,6 @@ Aplicar `DELIVERY_FLOW_V4.md` como rotina de execução, subordinada à polític
 
 ## Foco e caminho crítico — protocolo permanente
 Aplicar obrigatoriamente [FOCUS_PROTOCOL.md](FOCUS_PROTOCOL.md) a todos os agentes, módulos e conversas. Somente P0/P1 no caminho crítico; registrar e adiar P2/P3. Preservar V4, ERR-003 e controles existentes.
+
+## Sessões de ajustes V4
+Aplicar [SESSION_V4.md](SESSION_V4.md) para classificação automática N1 rápido, N2 normal e N3 crítico, reserva por lote, prévia local, comunicação de esperas e medição das próximas cinco tarefas pelo Codex.
