@@ -4621,6 +4621,23 @@
         "ci": "unverified",
         "review": "pending"
       }
+    },
+    {
+      "id": "FORJA-LIB-RESTORE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "c7e7119143cd0c87cd4a3661188f0d10a418b253",
+      "state": "claimed",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "scope": [
+        "Restaurar envio da Forja à Biblioteca sem solicitar token no botão, preservar autorização e dados"
+      ],
+      "criteria": [
+        "fluxo testado com dados simulados"
+      ],
+      "dependencies": [],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4674,6 +4691,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "FORJA-LIB-RESTORE-001",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "head": "c7e7119143cd0c87cd4a3661188f0d10a418b253"
     }
   ],
   "audit": [
@@ -7433,6 +7458,12 @@
         "ci": "unverified",
         "review": "pending"
       }
+    },
+    {
+      "id": "FORJA-LIB-RESTORE-001",
+      "event": "claimed",
+      "owner": "codex/forge-library-restore",
+      "base": "c7e7119143cd0c87cd4a3661188f0d10a418b253"
     }
   ],
   "protectedBranches": [
