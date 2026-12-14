@@ -4642,7 +4642,7 @@
     {
       "id": "PE-LIB-CENTRAL-001",
       "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/library-central-sync",
+      "branch": "preview/arena-pve",
       "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c",
       "state": "claimed",
       "agent": "codex",
@@ -4654,7 +4654,8 @@
         "fluxo testado com dados simulados"
       ],
       "dependencies": [],
-      "automationApproved": false
+      "automationApproved": false,
+      "sourceBranch": "codex/library-central-sync"
     }
   ],
   "locks": [
@@ -4693,15 +4694,6 @@
       "agent": "codex"
     },
     {
-      "id": "PE-ARENA-DYNAMIC-STATS-001",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-pve",
-      "agent": "chatgpt",
-      "owner": "chatgpt/arena-dynamic-stats-001",
-      "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
-      "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
-    },
-    {
       "id": "LIBRARY-GITHUB-001",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/library-github-001-arena-n3",
@@ -4722,7 +4714,7 @@
       "agent": "codex",
       "owner": "codex/forge-library-restore",
       "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/library-central-sync",
+      "branch": "preview/arena-pve",
       "head": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
     }
   ],
@@ -7495,6 +7487,30 @@
       "event": "claimed",
       "owner": "codex/forge-library-restore",
       "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
+    },
+    {
+      "id": "PE-ARENA-DYNAMIC-STATS-001",
+      "event": "administrative_release",
+      "priorLock": {
+        "id": "PE-ARENA-DYNAMIC-STATS-001",
+        "repo": "lordsaruman/tharis-doom-investor-experience",
+        "branch": "preview/arena-pve",
+        "agent": "chatgpt",
+        "owner": "chatgpt/arena-dynamic-stats-001",
+        "head": "403299580ad999a6200632b6af6269a3ed8eaf22",
+        "note": "Retained existing administrative owner and active claimed state; Beta advanced by authorized CAS promotion of independently tested indicators task, no reservation released."
+      },
+      "reason": "Thiago confirmed ChatGPT stopped editing Player Experience and explicitly authorized Beta promotion. Prior review preserved.",
+      "head": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
+    },
+    {
+      "id": "PE-LIB-CENTRAL-001",
+      "event": "transfer_claim",
+      "from": "codex/library-central-sync",
+      "branch": "preview/arena-pve",
+      "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c",
+      "owner": "codex/forge-library-restore",
+      "scope": "Fast-forward tested gallery sync 7b3bb31 to Beta, previous isolated branch work complete"
     }
   ],
   "protectedBranches": [
