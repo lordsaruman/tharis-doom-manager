@@ -3900,23 +3900,25 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  if(alignImg?.complete&&alignImg.naturalWidth)items.push(alignImg);
  if(factionImg?.complete&&factionImg.naturalWidth)items.push(factionImg);
  if(!items.length)return;
- const size=w*.088,gap=w*.012,pad=w*.012,flagWidth=w*.112;
- const flagX=w*(c.type==='Criatura'?.934:.95)-flagWidth/2,flagY=-h*.105;
- const flagTopWidth=flagWidth,flagTopX=flagX;
- // As insígnias permanecem na posição atual; somente a bandeira se estende para cima.
- const emblemTop=Math.max(flagY+pad,h*(c.type==='Criatura'?.063:.075));
- const flagHeight=(emblemTop-flagY)+pad+items.length*size+(items.length-1)*gap+items.length*w*.025;
+ const creature=typeKey==='Criatura';
+ const construction=typeKey==='Construção';
+ const approved=creature&&c.creatureFrame==='approved-v1'&&approvedCreatureFrame('complete');
+ const sphereX=w*(approved?.893:creature?.934-1/408:construction?.922:.95);
+ const size=w*.078,gap=w*.012,flagWidth=w*.098;
+ const flagX=sphereX-flagWidth/2,flagY=-h*.105;
+ const emblemTop=h*(approved?.101:creature?.097:construction?.103:.096);
+ const emblemBottom=emblemTop+items.length*size+(items.length-1)*gap;
+ const stripeBottom=emblemBottom+w*.012,flagTip=stripeBottom+w*.036;
  ctx.save();
  if(layer==='all'||layer==='background'){
   ctx.beginPath();
-  ctx.moveTo(flagTopX,flagY);ctx.lineTo(flagTopX+flagTopWidth,flagY);ctx.lineTo(flagX+flagWidth,flagY+flagHeight*.84);
-  ctx.lineTo(flagX+flagWidth/2,flagY+flagHeight);ctx.lineTo(flagX,flagY+flagHeight*.84);ctx.closePath();
+  ctx.moveTo(flagX,flagY);ctx.lineTo(flagX+flagWidth,flagY);
+  ctx.lineTo(flagX+flagWidth,stripeBottom);ctx.lineTo(sphereX,flagTip);
+  ctx.lineTo(flagX,stripeBottom);ctx.closePath();
   ctx.fillStyle='rgba(25,20,17,.94)';ctx.fill();ctx.strokeStyle='#c9a45c';ctx.lineWidth=Math.max(1,w*.003);ctx.stroke();
  }
  if(layer==='all'||layer==='emblems'){
-  // A bandeira é desenhada na camada de fundo, atrás da moldura e da esfera de custo.
-  // Não há recorte circular nesta camada; as insígnias mantêm suas posições.
-  items.forEach((img,index)=>ctx.drawImage(img,flagX+(flagWidth-size)/2,emblemTop+index*(size+gap),size,size));
+  items.forEach((img,index)=>ctx.drawImage(img,sphereX-size/2,emblemTop+index*(size+gap),size,size));
  }
  ctx.restore();
 }
