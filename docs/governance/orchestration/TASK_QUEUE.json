@@ -4703,6 +4703,24 @@
         "tests": "154 local tests passed, private batch skipped. Chrome staff, admin, player and logout with synthetic fixtures. Beta HTML + four identity modules matched. Existing divergent secondary HTML untouched.",
         "pending": "Independent review, real-account validation. Original economy, inventory mutations, historical data transfer, Storage and legacy nonintegrated administration are not enabled. See docs/identity/FIREBASE-PARITY.md."
       }
+    },
+    {
+      "id": "FORJA-TRAITS-MODES-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "823607bcf5e0b271de3662a3b325c1cce39196ce",
+      "dependencies": [],
+      "scope": [
+        "index.html",
+        "tharis-doom-manager-novo (1).html",
+        "tests/forge-modes*"
+      ],
+      "criteria": [
+        "Persistir características",
+        "Alternar edição e criar cópia na Forja"
+      ]
     }
   ],
   "locks": [
@@ -4746,6 +4764,12 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-TRAITS-MODES-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
