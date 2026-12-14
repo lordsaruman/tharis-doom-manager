@@ -4498,12 +4498,15 @@
       "owner": "codex/music-01a27489",
       "head": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903",
       "base": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903",
-      "state": "claimed",
+      "state": "review_pending",
       "scope": "Menu, qualidade e YouTube jIxas0a-KgM",
       "criteria": [
         "N2 Chromium",
         "Beta CAS após aprovação técnica"
-      ]
+      ],
+      "commit": "278e5a9d0891a72702b48e0c0523eecb831206df",
+      "progress": "N2 Chrome 158 PASS mock, live state 1 with two network errors. CONTINUITY.md. PR #2. Executor stopped.",
+      "next": "Independent technical approval then Beta CAS with lock reconciliation"
     }
   ],
   "locks": [
@@ -4557,14 +4560,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "PE-ARENA-SETTINGS-AUDIO-001",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "preview/arena-settings-audio",
-      "agent": "codex",
-      "owner": "codex/music-01a27489",
-      "head": "053c7f4bbd7d4bd89e4ef31570cd4b078cc36903"
     }
   ],
   "audit": [
