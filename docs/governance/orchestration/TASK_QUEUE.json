@@ -4540,12 +4540,21 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "89e074bf44cda7aa252b2a1aa0a610cbb5b687f3",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "N2: criação de característica por carta na Forja do Mestre; preservar regras oficiais"
       ],
-      "automationApproved": false
+      "automationApproved": false,
+      "evidence": {
+        "commit": "4a980e86fc5004324d16f1ceebdbe796a5121922",
+        "level": "N2",
+        "inlineSyntax": "passed",
+        "targetedBrowser": "passed",
+        "node": "passed",
+        "pagesRun": 49337537333,
+        "ciRun": 49337539406
+      }
     }
   ],
   "locks": [
@@ -4598,14 +4607,6 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-CARD-TRAIT-CREATE-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "head": "89e074bf44cda7aa252b2a1aa0a610cbb5b687f3",
-      "owner": "codex/forja-card-trait-create",
       "agent": "codex"
     }
   ],
@@ -7290,6 +7291,21 @@
       "id": "FORJA-CARD-TRAIT-CREATE-001",
       "owner": "codex/forja-card-trait-create",
       "head": "89e074bf44cda7aa252b2a1aa0a610cbb5b687f3"
+    },
+    {
+      "event": "review",
+      "id": "FORJA-CARD-TRAIT-CREATE-001",
+      "owner": "codex/forja-card-trait-create",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "4a980e86fc5004324d16f1ceebdbe796a5121922",
+        "level": "N2",
+        "inlineSyntax": "passed",
+        "targetedBrowser": "passed",
+        "node": "passed",
+        "pagesRun": 49337537333,
+        "ciRun": 49337539406
+      }
     }
   ],
   "protectedBranches": [
