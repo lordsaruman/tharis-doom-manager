@@ -3802,7 +3802,7 @@ function drawCreatureCard(canvas,c){
  const paint=()=>{
   // A haste da bandeira passa por trás da moldura e da esfera de custo.
   drawInsigniaFlag(ctx,c,w,h,'background');
-  const frame=approved||getCreatureRarityFrame(c.rarity);if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
+  const frame=approved||getCreatureRarityFrame(c.rarity);if(approved)drawCompleteCreatureFrame(ctx,approved,c,w,h);else if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
   if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
   drawInsigniaFlag(ctx,c,w,h,'emblems');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#29231b';
@@ -3855,7 +3855,7 @@ function drawCreatureCard(canvas,c){
   const img=new Image();img.crossOrigin='anonymous';
   const drawArt=()=>{
    // Cover sem deformar: mantém a proporção original e preenche a janela de ilustração.
-   ctx.save();ctx.beginPath();ctx.rect(ix,iy,iw,ih);ctx.clip();
+   ctx.save();ctx.beginPath();ctx.rect(ix,iy,iw,ih);if(approved)ctx.rect(w*.832,h*.103,w*.113,h*.156);ctx.clip();
    const zoom=Math.max(0,Number(c.imageZoom??100)/100);
    const baseScale=Math.max(iw/img.naturalWidth,ih/img.naturalHeight)*zoom;
    const dw=img.naturalWidth*baseScale*Math.max(.25,(+c.imageWidth||100)/100);
@@ -3890,7 +3890,7 @@ function drawTypeInsignia(ctx,type,cx,cy,size){
  ctx.drawImage(img,cx-size*.43,cy-size*.43,size*.86,size*.86);
  ctx.restore();
 }
-function drawInsigniaFlag(ctx,c,w,h,layer='all'){
+function flagInsignias(c){
  const typeKey=c.type==='Magias'?'Magias':c.type==='Construcao'?'Construção':c.type;
  const items=[];
  const typeImg=INSIGNIA_DRAW_IMAGES[typeKey];
@@ -3899,6 +3899,46 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  if(typeImg?.complete&&typeImg.naturalWidth)items.push(typeImg);
  if(alignImg?.complete&&alignImg.naturalWidth)items.push(alignImg);
  if(factionImg?.complete&&factionImg.naturalWidth)items.push(factionImg);
+ return items;
+}
+const completePennantFrames=new WeakMap();
+function drawCompleteCreatureFrame(ctx,frame,c,w,h){
+ const count=flagInsignias(c).length;
+ let variants=completePennantFrames.get(frame);
+ if(!variants){variants=new Map();completePennantFrames.set(frame,variants);}
+ if(!variants.has(count)){
+  const cv=document.createElement('canvas');
+  cv.width=frame.naturalWidth;cv.height=frame.naturalHeight;
+  const g=cv.getContext('2d');
+  const x=n=>n*cv.width/889,y=n=>n*cv.height/1770;
+  const polygon=points=>{
+   g.beginPath();
+   points.forEach(([a,b],i)=>i?g.lineTo(x(a),y(b)):g.moveTo(x(a),y(b)));
+   g.closePath();
+  };
+  g.drawImage(frame,0,0);
+  g.globalCompositeOperation='destination-out';
+  // Isola o estandarte embutido sem cortar a esfera ou o ornamento lateral.
+  polygon([[741,190],[838,190],[838,374],[795,445],[741,378]]);
+  g.fill();g.globalCompositeOperation='source-over';
+  if(count){
+   const first=.101*1770;
+   const shoulder=Math.max(199,first+889*(.078*count+.012*(count-1)+.013));
+   const tip=shoulder+47;
+   g.save();
+   polygon([[742,189],[837,189],[837,shoulder],[795,tip],[742,shoulder]]);
+   g.clip();
+   g.drawImage(frame,x(742),y(205),x(95),y(124),x(742),y(189),x(95),y(shoulder-188));
+   g.drawImage(frame,x(742),y(372),x(95),y(72),x(742),y(shoulder),x(95),y(47));
+   g.restore();
+  }
+  variants.set(count,cv);
+ }
+ ctx.drawImage(variants.get(count),0,0,w,h);
+}
+function drawInsigniaFlag(ctx,c,w,h,layer='all'){
+ const typeKey=c.type==='Magias'?'Magias':c.type==='Construcao'?'Construção':c.type;
+ const items=flagInsignias(c);
  if(!items.length)return;
  const creature=typeKey==='Criatura';
  const construction=typeKey==='Construção';
@@ -3910,7 +3950,7 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  const emblemBottom=emblemTop+items.length*size+(items.length-1)*gap;
  const stripeBottom=emblemBottom+w*.012,flagTip=stripeBottom+w*.036;
  ctx.save();
- if(layer==='all'||layer==='background'){
+ if(!approved&&(layer==='all'||layer==='background')){
   ctx.beginPath();
   ctx.moveTo(flagX,flagY);ctx.lineTo(flagX+flagWidth,flagY);
   ctx.lineTo(flagX+flagWidth,stripeBottom);ctx.lineTo(sphereX,flagTip);
