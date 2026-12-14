@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) {
+   return request.auth != null && request.auth.uid == uid
+    && request.auth.token.email_verified == true;
+  }
+  function role(roles) {
+   let uid = request.auth.uid;
+   let p = get(/databases/$(database)/documents/identityProfiles/$(uid)).data;
+   return owner(uid) && p.legacyId == uid && p.role in roles;
+  }
+  function staff() { return role(['admin','collaborator']); }
+  function admin() { return role(['admin']); }
+  function nextVersion() {
+   return request.resource.data.revision is int
+    && request.resource.data.revision == (resource == null ? 1 : resource.data.revision + 1);
+  }
+  function validPayload() {
+   let d = request.resource.data;
+   return d.keys().hasOnly(['payload','revision']) && d.payload is string
+    && d.payload.size() > 0 && d.payload.size() < 950000 && nextVersion();
+  }
+  match /identityProfiles/{uid} {
+   allow get: if owner(uid);
+   allow list, create, update, delete: if false;
+   match /notifications/{id} {
+    allow get, list: if owner(uid);
+    allow update: if owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
+     && request.resource.data.readAt == request.time;
+   }
+   match /preferences/decks {
+    allow get: if owner(uid);
+    allow create, update: if owner(uid) && validPayload();
+   }
+  }
+  match /storefront/draft {
+   allow get: if staff();
+   allow create, update: if staff() && validPayload();
+  }
+  match /storefront/published {
+   allow get: if request.auth != null && owner(request.auth.uid);
+   allow create, update: if admin() && validPayload()
+    && request.resource.data.payload == getAfter(/databases/$(database)/documents/storefront/draft).data.payload;
+  }
+  match /cardReviews/{id} {
+   allow get, list: if staff();
+   allow create: if staff() && id.matches('[a-zA-Z0-9_-]{1,128}')
+    && request.resource.data.keys().hasOnly(['payload','status','author'])
+    && request.resource.data.payload is string && request.resource.data.payload.size() < 950000
+    && request.resource.data.author == request.auth.uid && request.resource.data.status == 'pending';
+   allow update: if admin() && resource.data.status == 'pending'
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewer','sha'])
+    && request.resource.data.reviewer == request.auth.uid
+    && ((request.resource.data.status == 'approved' && request.resource.data.sha.matches('[a-f0-9]{40}'))
+     || (request.resource.data.status == 'rejected' && request.resource.data.sha == ''));
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
