@@ -4680,7 +4680,7 @@
     {
       "id": "ID-FIREBASE-PARITY-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/firebase-parity",
+      "branch": "preview/ajustes-gerenciador",
       "base": "436c776713ccfe39a93df929a819224a15bfda2c",
       "state": "claimed",
       "agent": "codex",
@@ -4692,7 +4692,8 @@
         "fluxo testado com dados simulados"
       ],
       "dependencies": [],
-      "automationApproved": false
+      "automationApproved": false,
+      "sourceBranch": "codex/firebase-parity"
     }
   ],
   "locks": [
@@ -4743,7 +4744,7 @@
       "agent": "codex",
       "owner": "codex/forge-library-restore",
       "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/firebase-parity",
+      "branch": "preview/ajustes-gerenciador",
       "head": "436c776713ccfe39a93df929a819224a15bfda2c"
     }
   ],
@@ -7578,6 +7579,15 @@
       "event": "claimed",
       "owner": "codex/forge-library-restore",
       "base": "436c776713ccfe39a93df929a819224a15bfda2c"
+    },
+    {
+      "id": "ID-FIREBASE-PARITY-001",
+      "event": "transfer_claim",
+      "from": "codex/firebase-parity",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "436c776713ccfe39a93df929a819224a15bfda2c",
+      "owner": "codex/forge-library-restore",
+      "scope": "Promote isolated 823607b to Beta after CI. Thiago explicitly authorized Firestore rule changes for shop, reviews, own decks and notification access after emulator checks; console re-read matched tested revision. No player data writes."
     }
   ],
   "protectedBranches": [
