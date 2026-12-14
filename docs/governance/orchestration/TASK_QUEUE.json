@@ -4715,7 +4715,8 @@
       "scope": [
         "index.html",
         "tharis-doom-manager-novo (1).html",
-        "tests/forge-modes*"
+        "tests/forge-modes*",
+        "library-integration/public-card.mjs"
       ],
       "criteria": [
         "Persistir características",
