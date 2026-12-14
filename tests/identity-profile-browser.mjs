@@ -10,7 +10,7 @@ try{
 
  await page.route('https://www.gstatic.com/firebasejs/**',async route=>{
  const name=route.request().url();
- const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=()=>({}),query=()=>({}),orderBy=()=>({}),limit=()=>({}),getDocs=async()=>({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
+ const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
  await route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body});
  });
  await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
@@ -35,6 +35,26 @@ try{
  assert.equal(await page.locator('#headerPlayerName').textContent(),'Fixture Admin');
  assert.equal(await page.locator('#headerPlayerGold').textContent(),'7');
  assert.equal(await page.locator('#storeGoldBalance').textContent(),'7');
+ await page.waitForFunction(()=>document.querySelector('#storeAdminToolbar').style.display==='flex');
+ await page.evaluate(()=>document.querySelector('#storeAddRowBtn').click());
+ await page.evaluate(()=>document.querySelector('#storeSaveDraftBtn').click());
+ await page.waitForFunction(()=>sessionStorage.getItem('storefront/draft'));
+ await page.waitForFunction(()=>document.querySelector('#tdReviewCount').textContent==='1');
+ await page.getByText('Revisar cartas (1)',{exact:true}).evaluate(b=>b.click());
+ page.once('dialog',d=>d.accept());
+ await page.getByText('Rejeitar carta',{exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('#tdReviewCount').textContent==='0');
+ assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('cardReviews/fixture')).status),'rejected');
+ await page.locator('dialog[open]').getByText('Fechar',{exact:true}).click();
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('storefront/published')),null);
+ page.once('dialog',d=>d.accept());
+ await page.evaluate(()=>document.querySelector('#storePublishBtn').click());
+ await page.waitForFunction(()=>sessionStorage.getItem('storefront/published'));
+ assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('storefront/published')).payload===JSON.parse(sessionStorage.getItem('storefront/draft')).payload),true);
+ await page.evaluate(()=>{const el=document.querySelector('#playerDeckName');el.value='Novo';el.form.requestSubmit()});
+ await page.waitForFunction(()=>sessionStorage.getItem('identityProfiles/fixture/preferences/decks'));
+ assert.equal(await page.evaluate(()=>JSON.parse(JSON.parse(sessionStorage.getItem('identityProfiles/fixture/preferences/decks')).payload).length),2);
+
  await page.waitForFunction(()=>document.querySelector('#tdNotificationsBtn').style.display==='inline-flex');
  await page.evaluate(()=>document.querySelector('#tdNotificationsBtn').click());
  await page.waitForFunction(()=>document.querySelector('#tdNotificationList').textContent.includes('Aviso seguro'));
@@ -117,7 +137,7 @@ try{
  assert.equal(await page.locator('dialog input[type=password]').count(),0);
  assert.equal(await page.locator('#tdProfileRole').textContent(),'Administrador');
  assert.equal(await page.locator('#authModal').evaluate(e=>e.classList.contains('open')),false);
- assert.equal(await page.locator('#playerDeckCreateForm').evaluate(e=>e.hidden),true);
+ assert.equal(await page.locator('#playerDeckCreateForm').evaluate(e=>e.hidden),false);
  await page.reload();await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='Nome Firebase');
  assert.equal(await page.locator('#headerPlayerName').textContent(),'Nome Firebase');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());

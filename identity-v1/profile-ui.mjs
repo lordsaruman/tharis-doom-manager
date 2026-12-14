@@ -1,3 +1,6 @@
+import {bindReviews} from './reviews.mjs';
+import {workspace} from './workspace.mjs';
+let account=null;
 import {createIdentitySession} from './session.mjs';
 import {createFirebaseIdentityBridge} from './service-bridge.mjs';
 const $=id=>document.getElementById(id);
@@ -49,7 +52,12 @@ function openFirebaseIdentityMenu(){
  $('profileAvatarModal').classList.add('open');
 }
 
-function setActive(result){active=result;announceForge()}
+function setActive(result){
+ active=result;
+ account=active?.status==='ready'?workspace(client,result,()=>active===result&&client.a.currentUser?.uid===result.uid):null;
+ announceForge();
+ window.tdBindIdentity(account);bindReviews(account);
+}
 
 async function saveFirebaseName(){
  const value=$('profileDisplayName').value.trim();
@@ -97,7 +105,7 @@ function renderFirebaseNotifications(){
 }
 async function refreshNotifications(){
  notificationsBtn.style.display=active?.status==='ready'?'inline-flex':'none';
- if(active?.status!=='ready'){notificationRows=[];renderFirebaseNotifications();return}
+ if(active?.status!=='ready'){notificationRows=[];renderFirebaseNotifications();$('tdHubModal').classList.remove('open');return}
  if(notificationLoading)return;
  notificationLoading=true;
  try{const identity=active.uid;const rows=await client.bridge.listNotifications({uid:identity});
@@ -109,7 +117,7 @@ async function refreshNotifications(){
 function openFirebaseNotifications(){
  $('tdHubModal').classList.add('open');
  $('tdAnnouncementForm').style.display='none';
- $('tdMarkAllRead').disabled=true;
+ $('tdMarkAllRead').disabled=!account;
  refreshNotifications();
 }
 
@@ -121,7 +129,7 @@ function paintAvatar(p){avatar.hidden=true;avatar.removeAttribute('src');const v
 const put=(id,value)=>{const e=$(id);if(e)e.textContent=String(value??'—')};
 const rows=(id,items,format)=>{const e=$(id);if(!e)return;e.replaceChildren();for(const item of items){const row=document.createElement('div');row.className='player-admin-row';row.textContent=format(item);e.append(row)}};
 const portal=$('playerPortal');
-const notice=document.createElement('p');notice.className='hint';notice.textContent='Perfil Firebase · permissões conforme o cargo. Operações administrativas antigas permanecem indisponíveis.';notice.hidden=true;$('tdProfileMain').prepend(notice);
+const notice=document.createElement('p');notice.className='hint';notice.textContent='Perfil Firebase · permissões conforme o cargo. Dados da conta autenticada.';notice.hidden=true;$('tdProfileMain').prepend(notice);
 function show(){
  if(!active)return;
  const p=active.profile;paintAvatar(p);
@@ -134,15 +142,22 @@ function show(){
  put('playerEarned',p.wallet?.total_earned);put('playerSpent',p.wallet?.total_spent);
  rows('playerDecksList',array(p.decks),d=>d.name||'Deck sem nome');
  rows('tdPv1MedalHint',array(p.medals),m=>[m.metric,m.rank].filter(Boolean).join(' · ')||'Medalha');
- put('playerTransactions','Histórico não disponível nesta integração.');
+ const history=array(p.transactions??p.walletTransactions);
+ if(history.length)rows('playerTransactions',history,t=>[t.reason||t.description,t.amount].join(' · '));
+ else put('playerTransactions','Nenhuma movimentação disponível no perfil Firebase.');
  put('tdPv1Activity','Atividades não disponíveis nesta integração.');
- $('playerDeckCreateForm').hidden=true;
+ $('playerDeckCreateForm').hidden=!account;window.tdShowIdentityDecks?.();
  modal.classList.remove('open');
 }
 document.addEventListener('click',e=>{
  if(!active)return;
  const target=e.target.closest('button');if(!target)return;
  if(target.id==='authBtn'){e.preventDefault();e.stopImmediatePropagation();message.textContent='Sessão Firebase conectada.';modal.classList.add('open');return}
+ if(target.id==='tdMarkAllRead'){
+  e.preventDefault();e.stopImmediatePropagation();
+  const session=account;target.disabled=true;
+  session.markRead(notificationRows).then(()=>{if(session.valid())refreshNotifications()}).catch(()=>{if(session.valid())notifList.textContent='Falha ao registrar a leitura.'}).finally(()=>{if(session.valid())target.disabled=false});return
+ }
  if(target.id==='tdNotificationsBtn'){e.preventDefault();e.stopImmediatePropagation();openFirebaseNotifications();return}
  if(target.id==='headerAvatarButton'){e.preventDefault();e.stopImmediatePropagation();openFirebaseIdentityMenu();return}
  if(target.id==='profileAvatarLogout'){e.preventDefault();e.stopImmediatePropagation();out.click();$('profileAvatarModal').classList.remove('open');return}

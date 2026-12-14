@@ -26,12 +26,12 @@ test('snapshot: absent and duplicate IDs are rejected',()=>{
  assert.throws(()=>verifySnapshot({source:{tables:table('cards',[{id:'x'},{id:'x'}])},
   target:{tables:all()},identityMap:{}}),/duplicate source key/);
 });
-test('draft rules are owner-read-only and Storage is denied',async()=>{
+test('profile and Storage remain protected with scoped workspace access',async()=>{
  const firestore=await readFile(new URL('../firebase/firestore.rules',import.meta.url),'utf8');
  const storage=await readFile(new URL('../firebase/storage.rules',import.meta.url),'utf8');
  assert.match(firestore,/request\.auth\.uid == uid/);
  assert.match(firestore,/request\.auth\.token\.email_verified == true/);
- assert.match(firestore,/allow create, update, delete: if false/);
+ assert.match(firestore,/allow list, create, update, delete: if false/);
  assert.match(firestore,/match \/\{document=\*\*\}/);
  assert.match(storage,/allow read, write: if false/);
  assert.doesNotMatch(firestore,/allow write: if true|request\.auth\.token\.admin/);

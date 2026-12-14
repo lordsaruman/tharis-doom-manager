@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   rules:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +20,7 @@ jobs:
       - run: npm install --no-save --package-lock=false firebase-tools@14 firebase@12 @firebase/rules-unit-testing@5
       - run: npx firebase emulators:exec --only firestore --project demo-tharis "node firebase/test-rules.mjs"
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
