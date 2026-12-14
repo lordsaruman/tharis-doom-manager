@@ -4576,6 +4576,18 @@
         "pagesRun": 49338924446,
         "ciRun": 49338927147
       }
+    },
+    {
+      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "N1: ajustar o tamanho da bandeira ao número de insígnias na moldura Completo"
+      ],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4628,6 +4640,14 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "head": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f",
+      "owner": "codex/forja-flag-autofit",
       "agent": "codex"
     }
   ],
@@ -7348,6 +7368,12 @@
         "pagesRun": 49338924446,
         "ciRun": 49338927147
       }
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
+      "owner": "codex/forja-flag-autofit",
+      "head": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f"
     }
   ],
   "protectedBranches": [
