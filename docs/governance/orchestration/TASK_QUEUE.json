@@ -4638,6 +4638,23 @@
       ],
       "dependencies": [],
       "automationApproved": false
+    },
+    {
+      "id": "PE-LIB-CENTRAL-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/library-central-sync",
+      "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c",
+      "state": "claimed",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "scope": [
+        "Integrar galeria e envio administrativo ao catálogo central, preservar Arena e criações privadas"
+      ],
+      "criteria": [
+        "fluxo testado com dados simulados"
+      ],
+      "dependencies": [],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4699,6 +4716,14 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "head": "c7e7119143cd0c87cd4a3661188f0d10a418b253"
+    },
+    {
+      "id": "PE-LIB-CENTRAL-001",
+      "agent": "codex",
+      "owner": "codex/forge-library-restore",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/library-central-sync",
+      "head": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
     }
   ],
   "audit": [
@@ -7464,6 +7489,12 @@
       "event": "claimed",
       "owner": "codex/forge-library-restore",
       "base": "c7e7119143cd0c87cd4a3661188f0d10a418b253"
+    },
+    {
+      "id": "PE-LIB-CENTRAL-001",
+      "event": "claimed",
+      "owner": "codex/forge-library-restore",
+      "base": "014575d12a78a85699e8bf8a1c73f8468f5b8f7c"
     }
   ],
   "protectedBranches": [
