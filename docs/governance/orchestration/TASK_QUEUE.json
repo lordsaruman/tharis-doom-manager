@@ -4498,14 +4498,14 @@
       "owner": "codex/music-01a27489",
       "head": "7cec8497122ec2b6dd77b6a0e79a2b0a46f49934",
       "base": "278e5a9d0891a72702b48e0c0523eecb831206df",
-      "state": "blocked",
+      "state": "claimed",
       "scope": "HTMLAudioElement MP3 local, controles existentes e N2",
       "criteria": [
         "N2 Chromium",
         "Beta CAS após aprovação técnica"
       ],
       "commit": "7cec8497122ec2b6dd77b6a0e79a2b0a46f49934",
-      "progress": "Stopped pending user MP3. N2 Chromium 158 PASS with synthetic MP3 only. Evidence in CONTINUITY.md. Beta unaffected.",
+      "progress": "MP3 received. Resume at 7cec849 for real N2",
       "next": "Reserve again for supplied MP3, repeat N2 with actual track, independent technical review then Beta CAS",
       "previous": {
         "branch": "preview/arena-settings-audio",
@@ -4564,6 +4564,14 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "PE-ARENA-SETTINGS-AUDIO-001",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-settings-mp3",
+      "owner": "codex/music-01a27489",
+      "head": "7cec8497122ec2b6dd77b6a0e79a2b0a46f49934",
       "agent": "codex"
     }
   ],
