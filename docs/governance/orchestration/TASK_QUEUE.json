@@ -4740,7 +4740,14 @@
         "publicCards": 57,
         "unknown": 14,
         "validation": "inline syntax and original-marker lookup passed",
-        "beta": "waiting for active FORJA-TRAITS-MODES-002 reservation"
+        "beta": "waiting for active FORJA-TRAITS-MODES-002 reservation",
+        "authorBackfill": {
+          "libraryCommit": "f6969838ab5987aa577b552dc2b40433eff1c535",
+          "interfaceCommit": "1089e588ab10afd6027d829e1c3d3fc7d7f2c4be",
+          "confirmedNewCards": 14,
+          "validations": "All 14 blobs match their prior records except creatorLogin. Catalog unchanged. Manager inline scripts and modules parse.",
+          "beta": "waiting for protected concurrent Forge reservation"
+        }
       }
     }
   ],
@@ -4791,22 +4798,6 @@
       "id": "FORJA-TRAITS-MODES-002",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-CREATOR-MARK-RESTORE-001",
-      "repo": "lordsaruman/tharis-doom-library",
-      "branch": "preview/library-v1",
-      "head": "70709ad536e5382d3d997a3e6da24864ef7aed9d",
-      "owner": "codex/forja-creator-owner-backfill",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-CREATOR-MARK-RESTORE-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/forja-creator-mark-restore",
-      "head": "724b80926701d4ea7f5f842146defcb6a2435e46",
-      "owner": "codex/forja-creator-owner-backfill",
       "agent": "codex"
     }
   ],
@@ -7709,6 +7700,19 @@
           "agent": "codex"
         }
       ]
+    },
+    {
+      "event": "review",
+      "id": "FORJA-CREATOR-MARK-RESTORE-001",
+      "owner": "codex/forja-creator-owner-backfill",
+      "reservationReleased": true,
+      "evidence": {
+        "libraryCommit": "f6969838ab5987aa577b552dc2b40433eff1c535",
+        "interfaceCommit": "1089e588ab10afd6027d829e1c3d3fc7d7f2c4be",
+        "confirmedNewCards": 14,
+        "validations": "All 14 blobs match their prior records except creatorLogin. Catalog unchanged. Manager inline scripts and modules parse.",
+        "beta": "waiting for protected concurrent Forge reservation"
+      }
     }
   ],
   "protectedBranches": [
