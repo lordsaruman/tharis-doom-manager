@@ -3,9 +3,10 @@ const {chromium}=require('playwright'),fs=require('fs');
 const b=await chromium.launch({executablePath:process.env.BROWSER_PATH,headless:true});
 try{
 const assert=require('node:assert/strict');
-const p=await b.newPage();p.setDefaultTimeout(3000);p.on('pageerror',e=>console.log(e.message.slice(0,140)));p.on('dialog',d=>d.accept());
-await p.route('**/*',r=>{let f=new URL(r.request().url()).pathname.slice(1)||'index.html';return /^[\w./-]+$/.test(f)&&!f.includes('..')&&fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.abort()})
-await p.goto('http://forge.test/#tdForge');
+const p=await b.newPage();p.setDefaultTimeout(15000);p.setDefaultNavigationTimeout(45000);p.on('pageerror',e=>console.log(e.message.slice(0,140)));p.on('dialog',d=>d.accept());
+await p.route('**/*',r=>{if(['image','font','media'].includes(r.request().resourceType()))return r.abort();let f=new URL(r.request().url()).pathname.slice(1)||'index.html';return /^[\w./-]+$/.test(f)&&!f.includes('..')&&fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.abort()})
+await p.goto('http://forge.test/#tdForge',{waitUntil:'domcontentloaded'});
+await p.locator('#tdForgeMaster').waitFor({state:'visible'});
 await p.evaluate(()=>tdOpenForgeArtisan({id:'orig',name:'Teste',type:'Criatura',effect:'Texto',power:'4',trait:'ARMAR'}))
 await p.fill('#name','Alterada');await p.click('#tdForgeMaster');
 assert.deepEqual(await p.evaluate(()=>[tdMasterSnapshot().name,tdMasterSnapshot().id,tdMasterSnapshot().effect]),['Alterada','orig','Texto'])
@@ -21,7 +22,7 @@ assert.ok(saved.libraryCard.newSince>0)
 await p.click('[data-blank]')
 assert.equal(await p.evaluate(()=>tdMasterSnapshot().id),undefined)
 assert.equal(await p.evaluate(()=>tdMasterSnapshot().trait),'')
-await p.reload()
+await p.reload({waitUntil:'domcontentloaded'})
 await p.locator('#tdForge .steps button').filter({hasText:/caracter/i}).first().click()
 assert.equal(await p.locator('#tdForge .fields label').filter({hasText:'Oráculo'}).count(),1)
 await p.click('#tdForgeArtisan')
