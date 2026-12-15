@@ -4802,7 +4802,7 @@
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
       "base": "1acdfba2d3fb915358418838eb9522904311cb2e",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
@@ -4816,11 +4816,11 @@
       "dependencies": [],
       "automationApproved": false,
       "evidence": {
-        "commit": "1acdfba2d3fb915358418838eb9522904311cb2e",
+        "commit": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3",
         "level": "N3",
-        "checkpoint": "docs/identity/ADMIN-FIREBASE-HTTP.md",
-        "tests": "156 passed. HTTP staging contract and demo on loopback, Auth and Firestore emulators, 8 sections in Chrome without images. HTML parity.",
-        "pending": "CI with images, independent review, homologation, approved isolated staging project and deployment. No Beta deployment."
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
+        "tests": "157 Node passed. Firebase console confirmed tharis-doom-staging Spark, Web app and enabled email sign-in.",
+        "pending": "Awaiting explicit Firestore region approval before creation. CI, independent review, staging API and homologation pending. No Beta changes."
       }
     }
   ],
@@ -4866,14 +4866,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "ADMIN-FIREBASE-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/admin-firebase-002",
-      "owner": "codex/admin-firebase-002",
-      "agent": "codex",
-      "head": "1acdfba2d3fb915358418838eb9522904311cb2e"
     }
   ],
   "audit": [
@@ -7870,6 +7862,19 @@
       "event": "claimed",
       "owner": "codex/admin-firebase-002",
       "base": "1acdfba2d3fb915358418838eb9522904311cb2e"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "review",
+      "owner": "codex/admin-firebase-002",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3",
+        "level": "N3",
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
+        "tests": "157 Node passed. Firebase console confirmed tharis-doom-staging Spark, Web app and enabled email sign-in.",
+        "pending": "Awaiting explicit Firestore region approval before creation. CI, independent review, staging API and homologation pending. No Beta changes."
+      }
     }
   ],
   "protectedBranches": [
