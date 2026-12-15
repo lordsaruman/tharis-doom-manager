@@ -6,6 +6,12 @@ No console Firebase foi criado Tharis Doom Staging, ID tharis-doom-staging, plan
 
 O serviço só aceita ADMIN_STAGING_PROJECT e GOOGLE_CLOUD_PROJECT iguais a tharis-doom-staging, com ADMIN_ENVIRONMENT=staging e origem independente da Beta. O cliente continua com adminEndpoint nulo. Nenhuma configuração privada foi copiada para o repositório.
 
-Firestore Standard (default) ainda não criado. O console avisou que a região não pode ser alterada e a revisão automática bloqueou a confirmação de São Paulo sem autorização explícita. Aguardar escolha de Thiago. Manter acesso inicial fechado. Também faltam regras de homologação, origem HTTPS isolada, integração do cliente e serviço, revisão independente, CI e homologação de ponta a ponta.
-
 Validação local de sintaxe do ponto de entrada e 157 testes Node aprovados, incluindo recusa do projeto da Beta mesmo quando ambas as variáveis têm o mesmo ID. Não houve implantação.
+
+## Firestore em São Paulo • 15/12/2026
+
+Thiago autorizou expressamente a região permanente southamerica-east1 (São Paulo). Na base 86edba7 foi criado o banco Standard (default) de tharis-doom-staging. O console confirmou a região, o banco pronto sem coleções e o plano Spark. Backups programados não foram ativados.
+
+Na aba Regras, a versão 2 publicada continha allow read, write: if false; para todos os documentos. A conferência foi feita pelo console, sem gravar dados ou executar consultas de cliente remoto. Nenhuma alteração em tharis-doom-identity ou na Beta.
+
+Pendentes a revisão das regras específicas de homologação, a origem HTTPS isolada, a integração do cliente e do serviço, CI, revisão independente e validação de ponta a ponta.
