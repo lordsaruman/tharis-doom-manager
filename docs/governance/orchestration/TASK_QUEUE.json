@@ -4776,7 +4776,8 @@
         ".github/scripts/",
         ".github/workflows/forja-regression.yml",
         "tests/validation-level.test.mjs",
-        "AGENTS.md"
+        "AGENTS.md",
+        "tests/forge-modes-browser.cjs"
       ],
       "criteria": [
         "Validacao proporcional e conservadora",
