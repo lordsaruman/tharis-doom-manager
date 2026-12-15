@@ -4802,7 +4802,7 @@
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
       "base": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção"
@@ -4813,11 +4813,11 @@
       "dependencies": [],
       "automationApproved": false,
       "evidence": {
-        "commit": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4",
+        "commit": "2d35bf3b576ce6d6334e90bbefb94915eee180b6",
         "level": "N3",
-        "checkpoint": "docs/identity/ADMIN-FIREBASE-002.md",
-        "tests": "153 passed, 16 scripts, HTML parity. Admin and Forge Chrome passed with images disabled after reload timeouts.",
-        "pending": "CI with images, independent review, homologation, remote integrations. No Beta deployment."
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-LAB.md",
+        "tests": "153 Node passed, original rules passed after emulator restart, synthetic transactions and 8 sections passed in Chrome with images off.",
+        "pending": "CI with images, independent review, homologation, production contracts, real authentication and homologation. No Beta deployment."
       }
     }
   ],
@@ -4863,14 +4863,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "ADMIN-FIREBASE-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/admin-firebase-002",
-      "owner": "codex/admin-firebase-002",
-      "agent": "codex",
-      "head": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4"
     }
   ],
   "audit": [
@@ -7810,6 +7802,19 @@
       "event": "claimed",
       "owner": "codex/admin-firebase-002",
       "base": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "review",
+      "owner": "codex/admin-firebase-002",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "2d35bf3b576ce6d6334e90bbefb94915eee180b6",
+        "level": "N3",
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-LAB.md",
+        "tests": "153 Node passed, original rules passed after emulator restart, synthetic transactions and 8 sections passed in Chrome with images off.",
+        "pending": "CI with images, independent review, homologation, production contracts, real authentication and homologation. No Beta deployment."
+      }
     }
   ],
   "protectedBranches": [
