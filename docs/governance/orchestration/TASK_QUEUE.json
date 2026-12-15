@@ -4824,6 +4824,30 @@
         "tests": "159 Node, 16 inline, HTML iguais, emulador Firestore, regras publicadas e conferidas, Opera Auth e permission-denied sem login em staging",
         "pending": "conta e perfil de homologacao, HTTPS e endpoint, E2E, CI, revisao independente"
       }
+    },
+    {
+      "id": "PE-ARENA-PORTAL-V2-001",
+      "state": "draft",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "preview/arena-portal-v2",
+      "base": "7b3bb31b0025c9a259c2710168987e2bd65df52a",
+      "dependencies": [],
+      "scope": [
+        "Integrar matriz WEBP homologada e prévia cinematográfica original; preservar composição, fluxos existentes, biblioteca e motor"
+      ],
+      "criteria": [
+        "Confirmar recursos remotos e integridade",
+        "Validar N2 navegador e regressões pertinentes",
+        "Publicar Beta por CAS somente após aprovação técnica e reconciliação concorrente"
+      ],
+      "humanApprovalRequired": true,
+      "blocker": "Transferência dos recursos originais ainda não comprovada",
+      "evidence": {
+        "issue": "https://github.com/lordsaruman/tharis-doom-investor-experience/issues/4",
+        "artApproval": "Thiago homologou matriz e prévia",
+        "executorChange": "Autorização explícita para ChatGPT, sem Codex ou serviços pagos"
+      }
     }
   ],
   "locks": [
@@ -7915,6 +7939,12 @@
         "tests": "159 Node, 16 inline, HTML iguais, emulador Firestore, regras publicadas e conferidas, Opera Auth e permission-denied sem login em staging",
         "pending": "conta e perfil de homologacao, HTTPS e endpoint, E2E, CI, revisao independente"
       }
+    },
+    {
+      "id": "PE-ARENA-PORTAL-V2-001",
+      "event": "draft",
+      "owner": "chatgpt",
+      "note": "Executor alterado por autorização de Thiago; reservas existentes preservadas; sem automação."
     }
   ],
   "protectedBranches": [
