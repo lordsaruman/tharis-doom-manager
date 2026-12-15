@@ -4794,6 +4794,23 @@
         "local": "5 classifier tests, Bash syntax, manual N3 fallback and Edge fixture passed",
         "notes": "First CI hit 3s navigation timeout. Corrected wait and omitted media in interaction fixture. N1/N2 covered by local classifier tests, not separate pushes. Final run observed within 129s of polling. No token metric."
       }
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/admin-firebase-002",
+      "owner": "codex/admin-firebase-002",
+      "agent": "codex",
+      "base": "ce1084510468f11044c26690d11cc06e8dafe23c",
+      "state": "claimed",
+      "scope": [
+        "N3 Administração Firebase, ferramentas e dependências remotas sem produção"
+      ],
+      "criteria": [
+        "Regressão de acesso e isolamento"
+      ],
+      "dependencies": [],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4838,6 +4855,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/admin-firebase-002",
+      "owner": "codex/admin-firebase-002",
+      "agent": "codex",
+      "head": "ce1084510468f11044c26690d11cc06e8dafe23c"
     }
   ],
   "audit": [
@@ -7752,6 +7777,12 @@
         "validations": "All 14 blobs match their prior records except creatorLogin. Catalog unchanged. Manager inline scripts and modules parse.",
         "beta": "waiting for protected concurrent Forge reservation"
       }
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "claimed",
+      "owner": "codex/admin-firebase-002",
+      "base": "ce1084510468f11044c26690d11cc06e8dafe23c"
     }
   ],
   "protectedBranches": [
