@@ -4769,7 +4769,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
-      "state": "claimed",
+      "state": "review",
       "base": "f1f3af939ef88d6acef03e6f3ca7e79bb6b23d15",
       "dependencies": [],
       "scope": [
@@ -4782,7 +4782,18 @@
       "criteria": [
         "Validacao proporcional e conservadora",
         "Evitar duplicacao sem retirar controles"
-      ]
+      ],
+      "evidence": {
+        "commit": "ce1084510468f11044c26690d11cc06e8dafe23c",
+        "implementation": "5248612b1c3310a2140ccf605c572b0419558563",
+        "level": "N3",
+        "ciRun": 49442566683,
+        "profileRun": 49442566525,
+        "pagesRun": 49442565421,
+        "result": "success",
+        "local": "5 classifier tests, Bash syntax, manual N3 fallback and Edge fixture passed",
+        "notes": "First CI hit 3s navigation timeout. Corrected wait and omitted media in interaction fixture. N1/N2 covered by local classifier tests, not separate pushes. Final run observed within 129s of polling. No token metric."
+      }
     }
   ],
   "locks": [
@@ -4826,12 +4837,6 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-VALIDATION-EFFICIENCY-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
