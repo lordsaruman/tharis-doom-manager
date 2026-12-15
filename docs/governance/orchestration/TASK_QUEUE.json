@@ -4722,6 +4722,18 @@
         "Persistir características",
         "Alternar edição e criar cópia na Forja"
       ]
+    },
+    {
+      "id": "FORJA-CREATOR-MARK-RESTORE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/forja-creator-mark-restore",
+      "base": "823607bcf5e0b271de3662a3b325c1cce39196ce",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "Restaurar marcadores históricos por identidade da carta, sem divulgar os IDs de autoria."
+      ],
+      "automationApproved": false
     }
   ],
   "locks": [
@@ -4771,6 +4783,14 @@
       "id": "FORJA-TRAITS-MODES-002",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-CREATOR-MARK-RESTORE-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/forja-creator-mark-restore",
+      "head": "823607bcf5e0b271de3662a3b325c1cce39196ce",
+      "owner": "codex/forja-creator-mark-restore",
       "agent": "codex"
     }
   ],
@@ -7629,6 +7649,13 @@
         "tests": "154 local tests passed, private batch skipped. Chrome staff, admin, player and logout with synthetic fixtures. Beta HTML + four identity modules matched. Existing divergent secondary HTML untouched.",
         "pending": "Independent review, real-account validation. Original economy, inventory mutations, historical data transfer, Storage and legacy nonintegrated administration are not enabled. See docs/identity/FIREBASE-PARITY.md."
       }
+    },
+    {
+      "event": "claim",
+      "id": "FORJA-CREATOR-MARK-RESTORE-001",
+      "owner": "codex/forja-creator-mark-restore",
+      "head": "823607bcf5e0b271de3662a3b325c1cce39196ce",
+      "note": "Branch isolada para preservar a reserva FORJA-TRAITS-MODES-002."
     }
   ],
   "protectedBranches": [
