@@ -25,11 +25,13 @@ export async function prepare(uid,verified=true){
   });
   if(!response.ok)throw Error('Emulator sign-in failed');
   const {idToken}=await response.json();
-  return async(op,data)=>{
+  const command=async(op,data)=>{
    const claims=await auth.verifyIdToken(idToken,true);
    if(claims.uid!==uid||claims.email_verified!==true)throw Error('Unverified session');
    return session(claims.uid,true)(op,data);
   };
+  command.getToken=()=>idToken;
+  return command;
  };
 }
 
@@ -41,6 +43,7 @@ export async function connectLogin(page){
   if(frame!==page.mainFrame()||typeof submitted!=='string'||!submitted||email!=='fixture@example.com')throw Error('Invalid fixture');
   call=await login(submitted);
  });
+ await page.exposeBinding('fixtureToken',({frame})=>frame===page.mainFrame()?call?.getToken():null);
  await page.exposeBinding('fixtureSignOut',()=>{call=null});
  return async(op,data)=>{
   if(!call)throw Error('Session closed');

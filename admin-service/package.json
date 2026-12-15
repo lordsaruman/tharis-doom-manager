@@ -1,0 +1,8 @@
+{
+  "name": "tharis-admin-staging",
+  "private": true,
+  "type": "module",
+  "scripts": {"start":"node start.mjs"},
+  "engines": {"node": ">=22"},
+  "dependencies": {"firebase-admin":"13.10.0"}
+}

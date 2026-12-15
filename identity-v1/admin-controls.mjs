@@ -1,5 +1,4 @@
-// Adapter installed only in the intercepted Manager page of the emulator suite.
-export async function mount(){
+export async function mount(call,{demo=false}={}){
  const byId=id=>document.getElementById(id);
  const nav=byId('tdAdminNav'),notice=byId('tdFirebaseAdminNotice');
  const pages={
@@ -8,7 +7,11 @@ export async function mount(){
   activity:{audit:'activityList'},inbox:{inbox:'adminInbox'},settings:{visuals:'tdAdmDesktopStatus'},
   tools:{imports:'tdImportPreview',posts:'dvEditorList'}
  };
- const call=(op,data)=>window.labCommand(op,data);
+ if(!demo){
+  delete pages.players.wallets;
+  pages.settings={directory:'tdAdmDesktopStatus'};
+ }
+ pages.team.directory='tdTeamList';
  const buttonIds=['importBtn','importFile','dvEditorOpen','tdAdminOpenMissions','tdAdminOpenMedals','tdTeamRefresh','tdAccessRefresh'];
  const slot=document.createElement('div');
  slot.id='tdImportPreview';
@@ -22,6 +25,7 @@ export async function mount(){
   parent.append(el);
   return el;
  }
+ let directory=[];
  const controls=enabled=>{
   for(const id of buttonIds)byId(id).disabled=!enabled;
  };
@@ -35,8 +39,9 @@ export async function mount(){
  }
  function fail(error){
   generation++;
+  directory=[];
   clear();
-  notice.textContent='Acesso suspenso no emulador. '+error.message;
+  notice.textContent='Operação interrompida. '+error.message;
  }
  async function save(op,data,requestId,control){
   if(control.disabled)return;
@@ -51,19 +56,20 @@ export async function mount(){
  function action(parent,op,title,fields){
   const form=add(parent,'form','');
   form.dataset.op=op;
-  const inputs=Object.entries(fields).map(([key,placeholder])=>{
+  Object.entries(fields).forEach(([key,placeholder])=>{
    const input=add(form,'input','');
    input.required=true;input.name=key;input.placeholder=placeholder;
    input.setAttribute('aria-label',placeholder);
    if(key==='amount'){input.type='number';input.min='1';input.max='10000'}
-   return input;
+
   });
   const button=add(form,'button',title);
   button.type='submit';
   const id=unique();
   form.onsubmit=e=>{
    e.preventDefault();
-   const data=Object.fromEntries(inputs.map(i=>[i.name,i.type==='number'?i.valueAsNumber:i.value]));
+   const data=Object.fromEntries(new FormData(form));
+   if('amount' in data)data.amount=Number(data.amount);
    save(op,{...form.payload,...data},id,button);
   };
   return form;
@@ -82,26 +88,28 @@ export async function mount(){
    add(row,'p',labels[table].filter(x=>x!=null).join(' · '));
    if(table==='posts'&&r.state==='draft')action(row,'publish','Publicar no teste',{}).payload={post:r.id};
    if(table==='inbox'&&r.state==='open')action(row,'reply','Responder',{body:'Resposta'}).payload={message:r.id};
-   if(table==='wallets'&&['alice','bob'].includes(r.target))
+   if(demo&&table==='wallets'&&['alice','bob'].includes(r.target))
     action(row,'grant','Creditar a '+r.target,{amount:'Ouro fictício'}).payload={target:r.target};
   }
-  if(table==='visuals')action(parent,'visual','Usar verso de exemplo',{}).payload={slot:'back',asset:'sample-a'};
+  if(demo&&table==='visuals')action(parent,'visual','Usar verso de exemplo',{}).payload={slot:'back',asset:'sample-a'};
  }
  async function show(page){
   const ticket=++generation;
   current=page;
   const editing=page==='tools'&&byId('dvEditor').open;
   clear();
-  if(!window.tdFirebaseAdminVerified||!pages[page])return;
-  notice.textContent='Consultando o emulador…';
+  if(!window.tdFirebaseAdminVerified||!Object.hasOwn(pages,page))return;
+  notice.textContent='Consultando o serviço administrativo…';
   try{
    const results=await Promise.all(Object.entries(pages[page]).map(async([table,id])=>[table,await call('list',{table}),id]));
    if(ticket!==generation)return;
-   for(const [table,rows,id] of results)render(table,rows,byId(id));
+   directory=results.find(([table])=>table==='directory')?.[1]||[];
+   for(const [table,rows,id] of results)if(page!=='settings'||demo)render(table,rows,byId(id));
+   if(page==='settings'&&!demo)byId('tdAdmDesktopStatus').textContent='Imagens compartilhadas ainda não habilitadas.';
    const container=document.querySelector('#adminStaffView>[data-td-admin-page="'+page+'"]');
    container.style.removeProperty('display');
    controls(true);
-   notice.textContent='Firebase local · registros fictícios · sem alterações na Beta';
+   notice.textContent=demo?'Firebase local · registros fictícios · sem alterações na Beta':'Homologação · até 50 registros · sem publicação externa';
    notice.dataset.ready=page;
    if(editing)byId('dvEditor').showModal();
   }catch(err){if(ticket===generation)fail(err)}
@@ -126,7 +134,14 @@ export async function mount(){
    const list=byId('tdTeamList');
    list.querySelector('form')?.remove();
    const form=action(list,op,mission?'Atribuir missão':'Conceder medalha',{label:mission?'Missão para Equipe Teste':'Medalha para Alice Teste'});
-   form.payload={target:mission?'writer':'alice'};
+   const recipient=add(form,'select','');
+   recipient.setAttribute('aria-label','Destinatário');
+   recipient.name='target';
+   const eligible=directory.filter(p=>!mission||p.role==='collaborator');
+   for(const p of eligible)add(recipient,'option',p.name).value=p.id;
+   form.prepend(recipient);
+   recipient.required=true;
+   if(!eligible.length){form.querySelector('button').disabled=true;add(form,'small','Nenhum destinatário disponível nesta lista.')}
    form.querySelector('input').focus();
   }
  },true);
@@ -138,12 +153,13 @@ export async function mount(){
    const data=JSON.parse(await file.text());
    const cards=Array.isArray(data)?data:data?.cards;
    if(!Array.isArray(cards)||!cards.length||cards.length>100)throw Error('Lote inválido');
-   if(ticket===generation)await save('stage',{cards},unique(),byId('importBtn'));
+   const preview=cards.map(card=>({id:card.id,name:card.name}));
+   if(ticket===generation)await save('stage',{cards:preview},unique(),byId('importBtn'));
   }catch{if(ticket===generation)notice.textContent='Escolha um JSON válido de até 1 MB.'}
   finally{e.target.value=''}
  };
  for(const name of ['cover_url','featured','summary','category','status'])byId('dvField_'+name).disabled=true;
- byId('dvEditorStatus').textContent='Somente título e conteúdo. Publicação restrita ao emulador.';
+ byId('dvEditorStatus').textContent='Somente título e conteúdo. Publicação restrita ao ambiente de teste.';
  byId('dvEditorNew').onclick=()=>byId('dvEditorForm').reset();
  byId('dvField_body').required=true;
  byId('dvField_title').maxLength=120;
@@ -152,8 +168,12 @@ export async function mount(){
   save('draft',{title:byId('dvField_title').value,body:byId('dvField_body').value},unique(),e.target.querySelector('[type=submit]'));
  };
  window.addEventListener('td-firebase-profile-change',()=>{
-  generation++;clear();
+  generation++;directory=[];clear();
   if(window.tdFirebaseAdminVerified)show(current);
  });
- await show('tools');
+ document.querySelector('[data-sector="admin"]').addEventListener('click',()=>{
+  const currentTab=nav.querySelector('[aria-pressed="true"]');
+  if(currentTab)show(currentTab.dataset.tdAdminTab);
+ });
+ await show(nav.querySelector('[aria-pressed="true"]')?.dataset.tdAdminTab||'overview');
 }

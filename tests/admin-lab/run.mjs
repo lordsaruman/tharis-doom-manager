@@ -8,7 +8,7 @@ if(process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:18487'||
  throw Error('Use the dedicated local emulators for demo-tharis.');
 }
 for(const file of ['firebase/test-rules.mjs','tests/admin-lab/test.mjs',
-                   'tests/admin-lab/auth-test.mjs','tests/identity-profile-browser.mjs']){
+                   'tests/admin-lab/auth-test.mjs','tests/admin-lab/http-test.mjs','tests/identity-profile-browser.mjs']){
  const result=spawnSync(process.execPath,[file],{
   cwd,stdio:'inherit',env:{...process.env,TD_ADMIN_LAB:'1'}
  });

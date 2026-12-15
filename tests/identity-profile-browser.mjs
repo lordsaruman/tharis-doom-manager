@@ -6,22 +6,27 @@ const inspect=process.env.TD_ADMIN_LAB==='1'&&process.env.TD_ADMIN_INSPECT==='1'
 const browser=await chromium.launch({headless:!inspect,executablePath:process.env.CHROME_BIN});
 try{
  const page=await browser.newPage();
+ let enableHttp=process.env.TD_ADMIN_LAB==='1';
  const adminCall=process.env.TD_ADMIN_LAB==='1'?await (await import('./admin-lab/auth.mjs')).connectLogin(page):null;
  await page.route('**/*',route=>route.abort());
  await page.route('https://api.github.com/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'{}'}));
 
  await page.route('https://www.gstatic.com/firebasejs/**',async route=>{
  const name=route.request().url();
- const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async(_,email,password)=>{await window.fixtureSignIn?.(email,password);a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{await window.fixtureSignOut?.();a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:sessionStorage.getItem('testRole')||'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
+ const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>await window.fixtureToken?.()||'',signInWithEmailAndPassword=async(_,email,password)=>{await window.fixtureSignIn?.(email,password);a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{await window.fixtureSignOut?.();a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:sessionStorage.getItem('testRole')||'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
  await route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body});
  });
  await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
   const path=decodeURIComponent(new URL(route.request().url()).pathname.slice('/tharis-doom-manager/'.length))||'index.html'
   if(process.env.TD_ADMIN_LAB==='1'&&route.request().resourceType()==='image')return route.abort();
-  const file=resolve(path)
+  const file=resolve(path.split('?')[0])
   if(!file.startsWith(process.cwd()+sep))return route.abort()
   const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}
-  const body=await readFile(file).catch(()=>null)
+  let body=await readFile(file).catch(()=>null)
+  if(enableHttp&&file.endsWith('profile-ui.mjs')){
+   const host=process.env.TD_ADMIN_STAGING_TEST==='1'?'staging.test.invalid':'admin.test.invalid';
+   body=body.toString().replace('const adminEndpoint=null',"const adminEndpoint='https://"+host+"/v1/admin'");
+  }
   return body?route.fulfill({body,contentType:types[extname(file)]||'application/octet-stream'}):route.fulfill({status:404,body:''})
  })
  await page.goto('https://lordsaruman.github.io/tharis-doom-manager/');
@@ -83,6 +88,7 @@ try{
  await page.evaluate(()=>{document.querySelector('#profileAvatarUrl').value='http://untrusted.invalid/photo.png';document.querySelector('#profileAvatarSave').click()});
  assert.match(await page.locator('#profileAvatarStatus').textContent(),/HTTPS/);
  await page.evaluate(()=>document.querySelector('#profileAvatarClose').click());
+ if(enableHttp)await (await import('./admin-lab/browser.mjs')).startHttp(page);
  await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
  await page.waitForFunction(()=>document.querySelector('#sector-admin').classList.contains('active'));
  assert.equal(await page.locator('#adminStaffView').isVisible(),true);
@@ -93,14 +99,17 @@ try{
  assert.equal(await page.locator('#adminStaffView [data-td-admin-page="tools"]').isVisible(),true);
  assert.equal(await page.locator('#tdAdminNav [data-td-admin-tab="tools"]').isEnabled(),true);
  const enabled=await page.locator('#adminStaffView button:not(#tdAdminNav [data-td-admin-tab]):not(#tdAdmOverview [data-td-adm-go]):enabled').evaluateAll(nodes=>nodes.map(n=>n.id).sort());
- assert.deepEqual(enabled,['cardVisualsBtn','codexBtn','exportBtn']);
+ if(!enableHttp)assert.deepEqual(enabled,['cardVisualsBtn','codexBtn','exportBtn']);
  if(process.env.TD_ADMIN_LAB==='1'){
   const {exercise}=await import('./admin-lab/browser.mjs');
   await exercise(page,adminCall,inspect);
+  enableHttp=false;
   await page.reload();
   await page.waitForFunction(()=>window.tdFirebaseAdminVerified===true);
   await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
   await page.evaluate(()=>document.querySelector('#tdAdminNav [data-td-admin-tab="tools"]').click());
+  assert.equal(await page.locator('#importBtn').isDisabled(),true);
+  assert.equal(await page.locator('#dvEditorOpen').isDisabled(),true);
  }
  await page.evaluate(()=>{window.tdRefreshPublishedLibraryCard({id:'backup-fixture',name:'Teste',faction:'Teste',type:'Criatura'})});
  await page.locator('#codexBtn').click();

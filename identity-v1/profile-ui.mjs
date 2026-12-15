@@ -181,3 +181,20 @@ out.onclick=run(async c=>{await c.session.signOut();setActive(null);paintAvatar(
 
 // Restore only a freshly verified owner profile, never cached roles.
 connect().then(async c=>{await c.a.authStateReady();if(c.a.currentUser&&!active){const result=await c.session.readProfile(c.a.currentUser);if(result?.status==='ready'){setActive(result);out.style.display='inline-block';show()}}}).catch(()=>{});
+
+// Disabled until the staging origin is independently approved.
+const adminEndpoint=null;
+let adminMount;
+export async function connectAdministration(){
+ if(!adminEndpoint||!canEditForge()||!$('tdFirebaseAdminNotice'))return;
+ if(!adminMount)adminMount=Promise.all([import('./admin-client.mjs'),import('./admin-controls.mjs')])
+  .then(([{adminClient},{mount}])=>{
+   const call=adminClient({endpoint:adminEndpoint,currentUser:()=>canEditForge()?client.a.currentUser:null,
+    getToken:user=>client.auth.getIdToken(user)});
+   return mount(call,{demo:adminEndpoint==='https://admin.test.invalid/v1/admin'});
+  }).catch(err=>{adminMount=null;throw err});
+ return adminMount;
+}
+if(adminEndpoint)document.querySelector('[data-sector="admin"]').addEventListener('click',()=>{
+ connectAdministration().catch(()=>{const note=$('tdFirebaseAdminNotice');if(note)note.textContent='Serviço administrativo indisponível.'});
+});
