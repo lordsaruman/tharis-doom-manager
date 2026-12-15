@@ -58,14 +58,16 @@ export async function connectAdminSession(){
  }catch(error){clearSession();throw error}
 }
 
-export async function publishVerified(adapter,draft,card,{approved=false}={}){
+const validCreatorLogin=value=>typeof value==='string'&&/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(value);
+export async function publishVerified(adapter,draft,card,{approved=false,creatorLogin,sourceSnapshot}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
  const envelope=publicForgeEnvelope(draft,card);
+ if(validCreatorLogin(creatorLogin))envelope.libraryCard.creatorLogin=creatorLogin.toLowerCase();
  const {stored,assets}=await externalizeAssets(envelope);
  if(new TextEncoder().encode(JSON.stringify(stored,null,2)).length>900000){
   throw Error('Os metadados da carta excedem 900 kB.');
  }
- const sha=await publishAtomic(adapter,stored,{approved,assets});
+ const sha=await publishAtomic(adapter,stored,{approved,assets,sourceSnapshot});
  const readback=await adapter.readPublished(envelope.data.libraryCardId,sha);
  if(JSON.stringify(readback)!==JSON.stringify(stored))throw Error('A releitura da carta publicada divergiu.');
  const reopened=await hydrateAssets(readback,path=>adapter.readAsset(path,sha));
@@ -75,6 +77,17 @@ export async function publishVerified(adapter,draft,card,{approved=false}={}){
 export async function publishForgeCard(v,card,{approved=false}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
  await connectAdminSession();
- try{return await publishVerified(session.adapter,v,card,{approved})}
+ try{
+  const {adapter,login}=session;
+  const sourceSnapshot=await adapter.snapshot();
+  const known=sourceSnapshot.catalog.cards.some(entry=>entry.id===card.id);
+  let creatorLogin;
+  if(known){
+   creatorLogin=(await adapter.readPublished(card.id,sourceSnapshot.head)).libraryCard?.creatorLogin;
+  }else if(typeof window!=='undefined'&&window.confirm('Você criou esta carta? Confirme para registrar @'+login+' como autor. Cancelar publica sem crédito.')){
+   creatorLogin=login;
+  }
+  return await publishVerified(adapter,v,card,{approved,creatorLogin,sourceSnapshot});
+ }
  catch(error){clearSession();throw error}
 }

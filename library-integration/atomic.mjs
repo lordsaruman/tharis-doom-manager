@@ -10,7 +10,7 @@ export function stagePublication(catalog,envelope,{approved=false}={}){
  return [p,{path:'catalogo.json',content:JSON.stringify({...catalog,cards},null,2)+'\n'}];
 }
 export async function publishAtomic(adapter,envelope,options){
- const snapshot=await adapter.snapshot();
+ const snapshot=options?.sourceSnapshot??await adapter.snapshot();
  const files=stagePublication(snapshot.catalog,envelope,options);
  return adapter.commit({expectedHead:snapshot.head,files:[...files,...(options?.assets??[])]});
 }
