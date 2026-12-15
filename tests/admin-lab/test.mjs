@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';
+import {getDoc,setDoc,doc} from 'firebase/firestore';
+import {seed,session,revoke,close,fixturePath,notificationId} from './service.mjs';
+const env=await initializeTestEnvironment({projectId:'demo-tharis',firestore:{host:'127.0.0.1',port:18487}});
+const admin=session('fixture'),writer=session('writer'),alice=session('alice'),bob=session('bob');
+const rows=(call,table)=>call('list',{table});
+const deny=promise=>assert.rejects(promise,/forbidden/);
+try{
+
+ await seed();
+ await deny(rows(session('fixture',false),'directory'));
+ const direct=env.authenticatedContext('alice',{email_verified:true}).firestore();
+ await assertFails(getDoc(doc(direct,fixturePath+'/wallets/bob')));
+ await assertFails(setDoc(doc(direct,fixturePath+'/wallets/alice'),{gold:10}));
+ await assertFails(setDoc(doc(direct,'identityProfiles/alice'),{role:'admin'}));
+ assert.equal((await rows(admin,'directory')).length,4);
+ for(const role of [writer,alice,bob]){
+  for(const table of ['directory','access','audit','imports','visuals'])await deny(rows(role,table));
+  for(const op of ['mission','medal','draft','publish','stage','visual','grant'])await deny(role(op,{id:'bad',target:'alice',role:'admin'}));
+ }
+ await alice('access',{id:'login',event:'enter'});
+ await alice('message',{id:'m',body:'Dúvida'});
+ await deny(bob('reply',{id:'reply-bad',message:'m',body:'teste'}));
+ await writer('reply',{id:'reply',message:'m',body:'Resposta'});
+ assert.equal((await rows(alice,'inbox'))[0].reply,'Resposta');
+ assert.deepEqual(await rows(bob,'inbox'),[]);
+ assert.equal((await getDoc(doc(direct,'identityProfiles/alice/notifications/'+notificationId('reply')))).exists(),true);
+ await assert.rejects(admin('reply',{id:'reply2',message:'m',body:'outra'}),/unavailable/);
+ await admin('mission',{id:'mis',target:'writer',label:'Revisar carta'});
+ await admin('medal',{id:'med',target:'alice',label:'Teste'});
+ assert.equal((await rows(writer,'missions')).length,1);
+ assert.equal((await rows(alice,'medals')).length,1);
+ assert.deepEqual(await rows(bob,'medals'),[]);
+ await admin('draft',{id:'d',title:'Diário',body:'Conteúdo'});
+ assert.deepEqual(await rows(alice,'posts'),[]);
+ await admin('publish',{id:'pub',post:'d'});
+ assert.equal((await rows(alice,'posts'))[0].title,'Diário');
+ const card={id:'fake',name:'Carta simulada',extra:'discard'};
+ await assert.rejects(admin('stage',{id:'dup',cards:[card,card]}),/duplicate card/);
+ await admin('stage',{id:'imp',cards:[card]});
+ assert.deepEqual((await rows(admin,'imports'))[0].preview,[{id:'fake',name:card.name}]);
+ await admin('visual',{id:'vis',slot:'back',asset:'sample-a'});
+ assert.equal((await rows(admin,'visuals'))[0].asset,'sample-a');
+ console.log('PASS isolation, messages, mission, medal, editorial, import preview and visual reference');
+ const credit={id:'credit',target:'alice',amount:10};
+ const buy={id:'buy',target:'alice',amount:5,item:'sample-pack'};
+ await deny(bob('purchase',buy));
+ await assert.rejects(alice('purchase',buy),/insufficient/);
+ assert.deepEqual((await Promise.all([admin('grant',credit),admin('grant',credit)])).sort(),['duplicate','saved']);
+ await assert.rejects(admin('grant',{...credit,amount:20}),/conflict/);
+ await assert.rejects(alice('purchase',{...buy,amount:1}),/price/);
+ assert.deepEqual((await Promise.all([alice('purchase',buy),alice('purchase',buy)])).sort(),['duplicate','saved']);
+ const wallet=(await rows(alice,'wallets'))[0];
+ assert.equal(wallet.gold,5);
+ assert.equal(wallet.revision,2);
+ assert.equal(wallet.inventory['sample-pack'],1);
+ assert.equal((await rows(bob,'wallets'))[0].gold,0);
+ await alice('access',{id:'logout',event:'exit'});
+ assert.equal((await rows(admin,'access')).length,2);
+ assert.equal((await rows(admin,'audit')).filter(r=>r.op==='purchase').length,1);
+ await revoke();
+ await deny(rows(admin,'directory'));
+ await deny(admin('grant',credit));
+ await deny(admin('grant',{...credit,id:'new'}));
+ console.log('PASS concurrent duplicates, balance, inventory, audit, revocation');
+}finally{await env.cleanup();await close()}

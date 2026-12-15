@@ -15,6 +15,7 @@ try{
  });
  await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
   const path=decodeURIComponent(new URL(route.request().url()).pathname.slice('/tharis-doom-manager/'.length))||'index.html'
+  if(process.env.TD_ADMIN_LAB==='1'&&route.request().resourceType()==='image')return route.abort();
   const file=resolve(path)
   if(!file.startsWith(process.cwd()+sep))return route.abort()
   const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}
@@ -91,6 +92,14 @@ try{
  assert.equal(await page.locator('#tdAdminNav [data-td-admin-tab="tools"]').isEnabled(),true);
  const enabled=await page.locator('#adminStaffView button:not(#tdAdminNav [data-td-admin-tab]):not(#tdAdmOverview [data-td-adm-go]):enabled').evaluateAll(nodes=>nodes.map(n=>n.id).sort());
  assert.deepEqual(enabled,['cardVisualsBtn','codexBtn','exportBtn']);
+ if(process.env.TD_ADMIN_LAB==='1'){
+  const {exercise}=await import('./admin-lab/browser.mjs');
+  await exercise(page);
+  await page.reload();
+  await page.waitForFunction(()=>window.tdFirebaseAdminVerified===true);
+  await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
+  await page.evaluate(()=>document.querySelector('#tdAdminNav [data-td-admin-tab="tools"]').click());
+ }
  await page.evaluate(()=>{window.tdRefreshPublishedLibraryCard({id:'backup-fixture',name:'Teste',faction:'Teste',type:'Criatura'})});
  await page.locator('#codexBtn').click();
  await page.locator('#codexContent .codex-metrics').waitFor({timeout:5000});
