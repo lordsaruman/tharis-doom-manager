@@ -4801,10 +4801,11 @@
       "branch": "codex/admin-firebase-002",
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
-      "base": "ce1084510468f11044c26690d11cc06e8dafe23c",
-      "state": "review",
+      "base": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4",
+      "state": "claimed",
       "scope": [
-        "N3 Administração Firebase, ferramentas e dependências remotas sem produção"
+        "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
+        "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção"
       ],
       "criteria": [
         "Regressão de acesso e isolamento"
@@ -4862,6 +4863,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/admin-firebase-002",
+      "owner": "codex/admin-firebase-002",
+      "agent": "codex",
+      "head": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4"
     }
   ],
   "audit": [
@@ -7795,6 +7804,12 @@
         "tests": "153 passed, 16 scripts, HTML parity. Admin and Forge Chrome passed with images disabled after reload timeouts.",
         "pending": "CI with images, independent review, homologation, remote integrations. No Beta deployment."
       }
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "claimed",
+      "owner": "codex/admin-firebase-002",
+      "base": "71942030cf1d9a0d8107116e37cf0cdf76fa7db4"
     }
   ],
   "protectedBranches": [
