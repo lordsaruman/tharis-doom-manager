@@ -38,3 +38,8 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 
 ## Governança transversal obrigatória
 Consultar `docs/governance/ERROR_PROTOCOL.md` e `docs/governance/ERROR_REGISTRY.json` em toda retomada e diante de erros; atualizar registros junto aos commits.
+
+## Validação econômica da Forja em preview
+- Aplicar SESSION_V4.md. Agrupar pedidos do mesmo escopo em uma reserva e um push por lote. Reutilizar leituras por SHA e resultados com entradas e ambiente equivalentes. Mostrar resumos e abrir logs detalhados apenas em falhas.
+- Antes do push conferir o diff completo, espelhos HTML e sintaxe. N1 exige inspeção visual se aplicável. N2 exige testes específicos e navegador para interação. N3 mantém regressão, controles independentes e homologação. Usar o maior risco. Para consolidação ou dúvida usar também workflow_dispatch completo.
+- Conferir Forja regression, ID04 e publicação pelo mesmo SHA. Uma execução não comprova as demais. Não repetir localmente a suíte integral já coberta no CI quando a verificação direcionada for suficiente. Registrar testes, omissões, falhas e duração no checkpoint do lote.

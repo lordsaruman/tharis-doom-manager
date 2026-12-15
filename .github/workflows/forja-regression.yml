@@ -15,10 +15,33 @@ jobs:
         with:
           fetch-depth: 0
       - id: diff
+        shell: bash
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          bash .github/scripts/classify-forja-validation.sh "$BEFORE" "$GITHUB_SHA" | tee -a "$GITHUB_OUTPUT"
+          bash .github/scripts/classify-forja-validation.sh "$BEFORE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Validate classifier
+        run: node --test tests/validation-level.test.mjs
+      - name: Record validation scope
+        env:
+          LEVEL: ${{ steps.diff.outputs.level }}
+        run: |
+          echo "Forja · $LEVEL · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+  focused:
+    needs: classify
+    if: needs.classify.outputs.level == 'N2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/forja-field-mode.test.mjs tests/ability-builder-draft.test.mjs
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/forge-modes-browser.cjs
+      - run: node tests/forja-full-html-integration.mjs
   library:
     needs: classify
     if: needs.classify.outputs.level != 'N1'
@@ -50,5 +73,15 @@ jobs:
         run: node tests/forja-browser-integration.mjs
       - name: Full Forge HTML integration
         run: node tests/forja-full-html-integration.mjs
+      - name: Forge editor modes and new card badge
+        run: node tests/forge-modes-browser.cjs
       - name: GitHub administrative card access in Chromium
-        run: node tests/github-admin-browser.mjs
+        run: |
+          # ID04 runs this exact fixture on every preview push. Fall back if either contract changes.
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/preview/ajustes-gerenciador &&
+                "$(git rev-parse HEAD:tests/github-admin-browser.mjs)" == a78cdef8596bbfc69abf4188e3f13f074b073c7b &&
+                "$(git rev-parse HEAD:.github/workflows/identity-profile-id04.yml)" == a329c67d5f62a525aee7e9ab0746ec872d593f28 ]]; then
+            echo 'Perfil verificado pelo workflow independente ID04. Conferir o resultado no mesmo SHA.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            node tests/github-admin-browser.mjs
+          fi
