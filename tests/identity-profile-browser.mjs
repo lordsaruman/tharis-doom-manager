@@ -2,15 +2,17 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {resolve,sep,extname} from 'node:path';
 import {readFile} from 'node:fs/promises';
-const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN});
+const inspect=process.env.TD_ADMIN_LAB==='1'&&process.env.TD_ADMIN_INSPECT==='1';
+const browser=await chromium.launch({headless:!inspect,executablePath:process.env.CHROME_BIN});
 try{
  const page=await browser.newPage();
+ const adminCall=process.env.TD_ADMIN_LAB==='1'?await (await import('./admin-lab/auth.mjs')).connectLogin(page):null;
  await page.route('**/*',route=>route.abort());
  await page.route('https://api.github.com/**',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'{}'}));
 
  await page.route('https://www.gstatic.com/firebasejs/**',async route=>{
  const name=route.request().url();
- const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async()=>{a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:sessionStorage.getItem('testRole')||'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
+ const body=name.endsWith('firebase-app.js')?'export const initializeApp=()=>({});':name.endsWith('firebase-auth.js')?`const user={uid:'fixture',email:'fixture@example.com',emailVerified:true};const a={currentUser:null,authStateReady:async()=>{user.displayName=sessionStorage.getItem('firebaseName')||null;user.photoURL=sessionStorage.getItem('firebasePhoto')||null;if(sessionStorage.getItem('fixture'))a.currentUser=user}};export const getAuth=()=>a,browserSessionPersistence={},setPersistence=async()=>{},reload=async()=>{},getIdToken=async()=>'',signInWithEmailAndPassword=async(_,email,password)=>{await window.fixtureSignIn?.(email,password);a.currentUser=user;sessionStorage.setItem('fixture','1');return {user}},signOut=async()=>{await window.fixtureSignOut?.();a.currentUser=null;sessionStorage.removeItem('fixture')},sendPasswordResetEmail=async()=>{},sendEmailVerification=async()=>{},updateProfile=async(user,fields)=>{Object.assign(user,fields);if('displayName'in fields)sessionStorage.setItem('firebaseName',fields.displayName||'');if('photoURL'in fields)sessionStorage.setItem('firebasePhoto',fields.photoURL||'')};`:`export const getFirestore=()=>({}),doc=(_, ...path)=>path.join('/'),getDocFromServer=async path=>{const data=JSON.parse(sessionStorage.getItem(path)||'null');return {exists:()=>!!data,data:()=>data}},runTransaction=async(_,fn)=>fn({get:getDocFromServer,set:(p,d)=>sessionStorage.setItem(p,JSON.stringify(d))}),where=()=>({}),getDoc=async()=>({exists:()=>true,data:()=>({legacyId:'fixture',role:sessionStorage.getItem('testRole')||'admin',displayName:'Fixture Admin',wallet:{balance:7},decks:[{name:'Deck A'}],medals:[{metric:'test',rank:'gold'}]})}),collection=(_, ...p)=>p.join('/'),query=path=>path,orderBy=()=>({}),limit=()=>({}),updateDoc=async(p,d)=>sessionStorage.setItem(p,JSON.stringify(d)),getDocs=async path=>path==='cardReviews'?{docs:sessionStorage.getItem('cardReviews/fixture')?[]:[{id:'fixture',data:()=>({payload:JSON.stringify({'Nome da Carta':'Pendente'})})}]} :({docs:[{id:'n1',data:()=>({title:'Aviso seguro',body:'Firebase',readAt:null})}]});`;
  await route.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body});
  });
  await page.route('https://lordsaruman.github.io/tharis-doom-manager/**',async route=>{
@@ -94,7 +96,7 @@ try{
  assert.deepEqual(enabled,['cardVisualsBtn','codexBtn','exportBtn']);
  if(process.env.TD_ADMIN_LAB==='1'){
   const {exercise}=await import('./admin-lab/browser.mjs');
-  await exercise(page);
+  await exercise(page,adminCall,inspect);
   await page.reload();
   await page.waitForFunction(()=>window.tdFirebaseAdminVerified===true);
   await page.evaluate(()=>document.querySelector('[data-sector="admin"]').click());
@@ -177,6 +179,7 @@ try{
  assert.equal(await page.locator('#headerPlayerName').textContent(),'Nome Firebase');
  await page.evaluate(()=>document.querySelector('#logoutBtn').click());
  await page.waitForFunction(()=>document.querySelector('#playerWelcome').textContent==='—');
+ if(adminCall)await assert.rejects(adminCall('list',{table:'directory'}),/Session closed/);
  assert.equal(await page.evaluate(()=>Boolean(window.tdFirebaseAdminVerified)),false);
  assert.equal(await page.locator('#headerPlayerProfile').isVisible(),false);
  assert.equal(await page.locator('#tdNotificationsBtn').isVisible(),false);

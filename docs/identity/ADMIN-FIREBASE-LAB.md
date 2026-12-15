@@ -1,3 +1,5 @@
+> Registro histórico do primeiro laboratório. Para executar a versão atual, consulte [Controles originais e autenticação](ADMIN-FIREBASE-CONTROLS.md).
+
 # ADMIN-FIREBASE-002 • laboratório de migração • 15/12/2026
 
 Base 71942030cf1d9a0d8107116e37cf0cdf76fa7db4. N3. Experimento restrito ao projeto demo-tharis no emulador local. Os HTML, as regras existentes e o site publicado não mudaram neste lote.
