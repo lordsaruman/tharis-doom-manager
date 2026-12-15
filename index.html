@@ -2204,7 +2204,7 @@ main:has(#playerPortal.active){padding-top:12px}
 </div>
 </div>
 </div>
-<div class="modal" id="cardVisualsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Aparência das cartas</h2><button id="cardVisualsCloseBtn">✕ Fechar</button></div><p class="hint">Escolha imagens padrão para o verso e para a ilustração das cartas. A ilustração específica enviada no editor sempre tem prioridade sobre a padrão.</p><div class="asset-grid"><div><div class="field"><label>Imagem padrão do verso</label><input id="cardBackFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Usada no verso de todas as cartas exibidas na pré-visualização lateral.</div><button type="button" id="clearCardBackBtn">Remover imagem do verso</button></div><div class="field"><label>Ilustração padrão de todas as cartas</label><input id="defaultCardArtFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Usada quando uma carta não possui uma ilustração própria. Você ainda pode enviar uma imagem diferente no editor de cada carta.</div><button type="button" id="clearDefaultCardArtBtn">Remover ilustração padrão</button></div><div class="hint">Estas preferências ficam salvas neste navegador e não são sincronizadas automaticamente entre colaboradores.</div><div class="asset-status" id="cardVisualsStatus" aria-live="polite"></div></div><div><label>Prévia do verso</label><div class="asset-preview"><img id="cardBackPreview" alt="Prévia do verso"></div><label style="margin-top:12px">Prévia da ilustração padrão</label><div class="asset-preview"><img id="defaultCardArtPreview" alt="Prévia da ilustração padrão"></div></div></div></div></div>
+<div class="modal" id="cardVisualsModal"><div class="dialog" style="width:min(760px,100%)"><div class="dialog-head"><h2>Aparência das cartas</h2><button id="cardVisualsCloseBtn">✕ Fechar</button></div><p class="hint">Escolha imagens padrão para o verso e para a ilustração das cartas. A ilustração específica enviada no editor sempre tem prioridade sobre a padrão.</p><div class="asset-grid"><div><div class="field"><label>Imagem padrão do verso</label><input id="cardBackFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Usada no verso de todas as cartas exibidas na pré-visualização lateral.</div><button type="button" id="clearCardBackBtn">Remover imagem do verso</button></div><div class="field"><label>Ilustração padrão de todas as cartas</label><input id="defaultCardArtFile" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Usada quando uma carta não possui uma ilustração própria. Você ainda pode enviar uma imagem diferente no editor de cada carta.</div><button type="button" id="clearDefaultCardArtBtn">Remover ilustração padrão</button></div><div class="hint">Confira o estado da alteração antes de fechar esta janela.</div><div class="asset-status" id="cardVisualsStatus" aria-live="polite"></div></div><div><label>Prévia do verso</label><div class="asset-preview"><img id="cardBackPreview" alt="Prévia do verso"></div><label style="margin-top:12px">Prévia da ilustração padrão</label><div class="asset-preview"><img id="defaultCardArtPreview" alt="Prévia da ilustração padrão"></div></div></div></div></div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -2296,6 +2296,13 @@ function tdSyncFirebaseHeader(){
 }
 window.addEventListener('td-firebase-profile-change',tdSyncFirebaseHeader);
 function tdSyncFirebaseAdminNavigation(){
+ if(tdFirebaseAdminNavigation&&!window.tdFirebaseAdminVerified&&!cloudUser){
+  for(const id of ['cardVisualsModal','codexModal'])$(id).classList.remove('open');
+  for(const id of ['cardVisualsBtn','exportBtn','codexBtn'])$(id).disabled=true;
+  cardBackArt=defaultCardArt='';
+  for(const id of ['cardBackPreview','defaultCardArtPreview'])$(id).removeAttribute('src');
+  for(const id of ['cardBackFile','defaultCardArtFile'])$(id).value='';
+ }
  tdFirebaseAdminNavigation=!!window.tdFirebaseAdminVerified;
  if(!tdFirebaseAdminNavigation&&$('sector-admin').classList.contains('active')&&!isAdmin&&!isStaff&&!isPlayer)setSector('library');
  else if(tdFirebaseAdminNavigation&&$('sector-admin').classList.contains('active'))setSector('admin');
@@ -2334,7 +2341,12 @@ function tdTeamRender(){
 async function tdTeamLoad(){if(!isStaff||staffPlayerPreviewMode)return;const uid=cloudUser?.id;const {data,error}=await sb.from('collaborator_directory').select('id,display_name,signature');if(!isStaff||staffPlayerPreviewMode||cloudUser?.id!==uid)return;if(error){$('tdTeamList').textContent='Não foi possível consultar a equipe.';return;}collaboratorDirectory=Object.fromEntries((data||[]).map(p=>[p.id,p]));tdTeamRender();}
 $('tdTeamSearch').oninput=tdTeamRender;
 $('tdTeamRefresh').onclick=tdTeamLoad;
+function tdLocalAdmin(){
+ return tdCanNavigateAdmin() && !!window.tdFirebaseAdminVerified && !isStaff && !cloudUser;
+}
 function tdAdminSelect(page){
+ const notice=$('tdFirebaseAdminNotice');
+ if(notice)notice.hidden=true;
  const firebaseOnly=tdCanNavigateAdmin()&&!isStaff;
  if((!isStaff&&!firebaseOnly)||staffPlayerPreviewMode)return;
  if(firebaseOnly){
@@ -2343,10 +2355,18 @@ function tdAdminSelect(page){
   tdAdminPage=page;
   document.querySelectorAll('#tdAdminNav [data-td-admin-tab]').forEach(b=>{b.hidden=false;b.classList.toggle('active',b.dataset.tdAdminTab===page);b.setAttribute('aria-pressed',String(b.dataset.tdAdminTab===page))});
   document.querySelectorAll('#adminStaffView>[data-td-admin-page]').forEach(p=>{p.hidden=p.dataset.tdAdminPage!==page});
-  // Firebase-only administrators may browse, but never invoke legacy Supabase actions.
+  const info=notice||document.createElement('p');
+  info.id='tdFirebaseAdminNotice';
+  info.className='hint';
+  info.hidden=false;
+  info.textContent=page==='tools'
+   ? 'O backup e o Códice usam as cartas carregadas. A aparência vale até sair ou recarregar a página. A importação compartilhada e a publicação editorial ainda dependem do Supabase.'
+   : 'A sessão Firebase não inclui acesso aos registros administrativos do Supabase. Os dados desta área podem estar incompletos.';
+  $('tdAdminNav').after(info);
+  // Only allow operations that work without a remote administrative session.
   document.querySelectorAll('#adminStaffView button,#adminStaffView input,#adminStaffView select,#adminStaffView textarea').forEach(el=>{
    if(el.matches('#tdAdminNav [data-td-admin-tab],#tdAdmOverview [data-td-adm-go]'))return;
-   el.disabled=true;
+   el.disabled=!(tdLocalAdmin()&&el.matches('#cardVisualsBtn,#exportBtn,#codexBtn'));
   });
   return;
  }
@@ -3530,6 +3550,7 @@ async function loadVisualSettings(){
  if($('cardBackPreview')){if(cardBackArt)$('cardBackPreview').src=cardBackArt;else $('cardBackPreview').removeAttribute('src')}
 }
 async function saveVisualSettings(){
+ if(tdLocalAdmin())return true;
  if(!cloudUser||!sb){$('cardVisualsStatus').textContent='Entre na conta para salvar configurações compartilhadas.';return false}
  try{
   if(defaultCardArt.startsWith('data:'))defaultCardArtPath=await uploadSharedVisual(defaultCardArt,'shared/visuals/default-card-art.'+(defaultCardArt.startsWith('data:image/png')?'png':'jpg'));
@@ -4702,13 +4723,13 @@ $('library').addEventListener('click',e=>{const tile=e.target.closest('[data-id]
 $('library').addEventListener('dblclick',e=>{const tile=e.target.closest('.cardtile[data-id]');if(!tile)return;const c=cards.find(card=>card.id===tile.dataset.id);if(c)window.tdOpenForgeArtisan(c)});
 $('editSelectedBtn').onclick=()=>{const c=cards.find(x=>x.id===selectedCardId);if(c)openEditor(c)};
 
-$('cardVisualsBtn').onclick=()=>{$('cardVisualsStatus').textContent='';if(cardBackArt)$('cardBackPreview').src=cardBackArt;else $('cardBackPreview').removeAttribute('src');if(defaultCardArt)$('defaultCardArtPreview').src=defaultCardArt;else $('defaultCardArtPreview').removeAttribute('src');$('cardVisualsModal').classList.add('open')};
+$('cardVisualsBtn').onclick=()=>{if(!cloudUser&&!tdLocalAdmin())return;$('cardVisualsStatus').textContent=tdLocalAdmin()?'Prévia local até sair ou recarregar. Nenhuma imagem será enviada.':'';if(cardBackArt)$('cardBackPreview').src=cardBackArt;else $('cardBackPreview').removeAttribute('src');if(defaultCardArt)$('defaultCardArtPreview').src=defaultCardArt;else $('defaultCardArtPreview').removeAttribute('src');$('cardVisualsModal').classList.add('open')};
 $('cardVisualsCloseBtn').onclick=()=>$('cardVisualsModal').classList.remove('open');
 function optimizeVisualFile(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.naturalWidth*scale));cv.height=Math.max(1,Math.round(img.naturalHeight*scale));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);resolve(cv.toDataURL('image/jpeg',.86))};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Não foi possível abrir a imagem selecionada.'))};img.src=url})}
-$('cardBackFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{cardBackArt=await optimizeVisualFile(f);const saved=await saveVisualSettings();if(saved){$('cardBackPreview').src=cardBackArt;$('cardVisualsStatus').textContent='Imagem do verso salva para todos os colaboradores.';if(selectedCardId)updateCardInspector()}}catch(err){$('cardVisualsStatus').textContent=err.message}};
-$('defaultCardArtFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{defaultCardArt=await optimizeVisualFile(f);const saved=await saveVisualSettings();if(saved){$('defaultCardArtPreview').src=defaultCardArt;$('cardVisualsStatus').textContent='Ilustração padrão salva para todos os colaboradores.';render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())}}catch(err){$('cardVisualsStatus').textContent=err.message}};
-$('clearCardBackBtn').onclick=async()=>{cardBackArt='';cardBackArtPath=null;$('cardBackFile').value='';if(await saveVisualSettings()){$('cardBackPreview').removeAttribute('src');$('cardVisualsStatus').textContent='Imagem do verso removida para todos os colaboradores.';if(selectedCardId)updateCardInspector()}};
-$('clearDefaultCardArtBtn').onclick=async()=>{defaultCardArt='';defaultCardArtPath=null;$('defaultCardArtFile').value='';if(await saveVisualSettings()){$('defaultCardArtPreview').removeAttribute('src');$('cardVisualsStatus').textContent='Ilustração padrão removida para todos os colaboradores.';render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())}};
+$('cardBackFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const local=tdLocalAdmin();const image=await optimizeVisualFile(f);if(local!==tdLocalAdmin()||(!local&&!cloudUser))return;cardBackArt=image;const saved=await saveVisualSettings();if(saved){$('cardBackPreview').src=cardBackArt;$('cardVisualsStatus').textContent=tdLocalAdmin()?'Prévia local atualizada até sair ou recarregar.':'Imagem do verso salva para todos os colaboradores.';if(selectedCardId)updateCardInspector()}}catch(err){$('cardVisualsStatus').textContent=err.message}};
+$('defaultCardArtFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const local=tdLocalAdmin();const image=await optimizeVisualFile(f);if(local!==tdLocalAdmin()||(!local&&!cloudUser))return;defaultCardArt=image;const saved=await saveVisualSettings();if(saved){$('defaultCardArtPreview').src=defaultCardArt;$('cardVisualsStatus').textContent=tdLocalAdmin()?'Prévia local atualizada até sair ou recarregar.':'Ilustração padrão salva para todos os colaboradores.';render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())}}catch(err){$('cardVisualsStatus').textContent=err.message}};
+$('clearCardBackBtn').onclick=async()=>{cardBackArt='';cardBackArtPath=null;$('cardBackFile').value='';if(await saveVisualSettings()){$('cardBackPreview').removeAttribute('src');$('cardVisualsStatus').textContent=tdLocalAdmin()?'Prévia local atualizada até sair ou recarregar.':'Imagem do verso removida para todos os colaboradores.';if(selectedCardId)updateCardInspector()}};
+$('clearDefaultCardArtBtn').onclick=async()=>{defaultCardArt='';defaultCardArtPath=null;$('defaultCardArtFile').value='';if(await saveVisualSettings()){$('defaultCardArtPreview').removeAttribute('src');$('cardVisualsStatus').textContent=tdLocalAdmin()?'Prévia local atualizada até sair ou recarregar.':'Ilustração padrão removida para todos os colaboradores.';render();if($('modal').classList.contains('open'))drawCard($('preview'),collect())}};
 const inspectorStage=$('inspectorCardStage');
 const inspectorFrame=inspectorStage.closest('.inspector-card-frame');
 const fullscreenOverlay=document.createElement('div');
@@ -4760,7 +4781,10 @@ inspectorStage.addEventListener('dblclick',e=>{e.preventDefault();e.stopPropagat
 inspectorStage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipInspectorCard()}});
 
 $('exportGifBtn').onclick=exportInspectorGIF;
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Tharis Doom Manager',version:2,exportedAt:new Date().toISOString(),cards},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tharis-doom-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('exportBtn').onclick=()=>{
+ if(!cloudUser&&!tdLocalAdmin())return;
+ if(tdLocalAdmin()&&!cards.length){$('tdFirebaseAdminNotice').textContent='Nenhuma carta carregada para exportar.';return}
+ const blob=new Blob([JSON.stringify({app:'Tharis Doom Manager',version:2,exportedAt:new Date().toISOString(),cards},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tharis-doom-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{if(!cloudUser)throw Error('Entre na conta antes de importar cartas.');const data=JSON.parse(r.result),incoming=Array.isArray(data)?data:data.cards;if(!Array.isArray(incoming))throw Error('Formato inválido');if(!confirm(`Importar ${incoming.length} cartas para a biblioteca compartilhada? Cartas com o mesmo ID serão atualizadas.`))return;for(const raw of incoming){const c={...raw,id:raw.id||crypto.randomUUID()};const {data:existing}=await sb.from('cards').select('created_by').eq('id',c.id).maybeSingle();const creatorId=existing?existing.created_by:(c.createdBy||cloudUser.id);const path=await uploadCardImage(c);const payload={id:c.id,name:c.name,faction:c.faction||null,card_type:c.type||null,rarity:c.rarity||null,card_data:{...c,image:'',imagePath:path,createdBy:creatorId},image_path:path,created_by:creatorId,updated_by:cloudUser.id,updated_at:new Date().toISOString()};const {error}=await sb.from('cards').upsert(payload);if(error)throw error;}await loadCloudCards();alert('Importação concluída na biblioteca compartilhada.')}catch(err){alert('Não foi possível importar: '+err.message)}finally{e.target.value=''}};r.readAsText(f)};
 
@@ -4863,7 +4887,7 @@ function codexTabs(){
  return '<div class="codex-tabs">'+
   '<button class="codex-tab '+(codexActiveTab==='overview'?'active':'')+'" data-codex-tab="overview">VISÃO GERAL</button>'+
   '<button class="codex-tab '+(codexActiveTab==='factions'?'active':'')+'" data-codex-tab="factions">FACÇÕES E BALANCEAMENTO</button>'+
-  '<button class="codex-tab '+(codexActiveTab==='production'?'active':'')+'" data-codex-tab="production">PRODUÇÃO</button>'+
+  (tdLocalAdmin()?'':'<button class="codex-tab '+(codexActiveTab==='production'?'active':'')+'" data-codex-tab="production">PRODUÇÃO</button>')+
   (tdCanViewUsage()?'<button class="codex-tab '+(codexActiveTab==='usage'?'active':'')+'" data-codex-tab="usage">MONITORAMENTO SUPABASE</button>':'')+
  '</div>';
 }
@@ -4947,7 +4971,8 @@ async function renderCodex(){
  creatures.forEach(c=>parseTraitNames(c.trait).map(canonicalTraitName).forEach(v=>traitMap.set(v,(traitMap.get(v)||0)+1)));
  const traitRows=[...traitMap.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR')).slice(0,15);
  let dateRows=[],dateError=null;
- const dateResult=await sb.from('cards').select('id,created_at').order('created_at',{ascending:true});
+ const local=tdLocalAdmin();
+ const dateResult=local?{data:[]}:await sb.from('cards').select('id,created_at').order('created_at',{ascending:true});
  dateRows=dateResult.data||[];dateError=dateResult.error;
  const dailyMap=new Map();
  dateRows.forEach(row=>{if(!row.created_at)return;const d=new Date(row.created_at);const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');dailyMap.set(key,(dailyMap.get(key)||0)+1)});
@@ -4990,6 +5015,7 @@ async function renderCodex(){
    (dateError?'<div class="codex-note">Não foi possível carregar as datas de criação: '+escapeHtml(dateError.message)+'</div>':'<div class="codex-note">As datas vêm de cards.created_at no Supabase. Para cartas importadas de uma biblioteca antiga, essa data pode representar o momento em que entraram no banco, não o dia em que foram originalmente desenhadas.</div>');
  }
  if(generation!==tdCodexRenderGeneration)return;
+ if(local){$('codexContent').innerHTML=codexTabs()+body+'<p class="codex-note">Indicadores das cartas carregadas. Histórico e datas de produção indisponíveis nesta sessão.</p>';return}
  const content=codexTabs()+body+
   '<section class="codex-panel" style="margin-top:12px"><h3>ALTERAÇÕES RECENTES</h3><div id="codexHistory" class="codex-history"><div class="hint">Carregando histórico…</div></div></section>';
  $('codexContent').innerHTML=content;
@@ -5005,6 +5031,8 @@ async function renderCodex(){
  }).join('');
 }
 async function openCodex(){
+ if(!cloudUser&&!tdLocalAdmin())return;
+ if(tdLocalAdmin()&&!['overview','factions'].includes(codexActiveTab))codexActiveTab='overview';
  $('codexModal').classList.add('open');
  $('codexContent').innerHTML=codexTabs()+'<div class="empty">Calculando indicadores da coleção…</div>';
  try{await renderCodex()}catch(error){$('codexContent').innerHTML='<div class="empty">Não foi possível montar o Códice: '+escapeHtml(error.message)+'</div>'}
