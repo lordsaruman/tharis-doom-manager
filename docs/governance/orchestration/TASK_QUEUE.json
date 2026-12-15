@@ -4802,7 +4802,7 @@
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
       "base": "2d35bf3b576ce6d6334e90bbefb94915eee180b6",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
@@ -4814,11 +4814,11 @@
       "dependencies": [],
       "automationApproved": false,
       "evidence": {
-        "commit": "2d35bf3b576ce6d6334e90bbefb94915eee180b6",
+        "commit": "76eb14808de1c7ea26d144837f449ffe5058169a",
         "level": "N3",
-        "checkpoint": "docs/identity/ADMIN-FIREBASE-LAB.md",
-        "tests": "153 Node passed, original rules passed after emulator restart, synthetic transactions and 8 sections passed in Chrome with images off.",
-        "pending": "CI with images, independent review, homologation, production contracts, real authentication and homologation. No Beta deployment."
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-CONTROLS.md",
+        "tests": "153 passed. Emulator suite exit 0, Auth and Firestore, eight native sections, revocation and logout. Manager images disabled. HTML identical.",
+        "pending": "CI with images, independent review, homologation, remote integrations. No Beta deployment."
       }
     }
   ],
@@ -4864,14 +4864,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "ADMIN-FIREBASE-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/admin-firebase-002",
-      "owner": "codex/admin-firebase-002",
-      "agent": "codex",
-      "head": "2d35bf3b576ce6d6334e90bbefb94915eee180b6"
     }
   ],
   "audit": [
@@ -7830,6 +7822,19 @@
       "event": "claimed",
       "owner": "codex/admin-firebase-002",
       "base": "2d35bf3b576ce6d6334e90bbefb94915eee180b6"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "review",
+      "owner": "codex/admin-firebase-002",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "76eb14808de1c7ea26d144837f449ffe5058169a",
+        "level": "N3",
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-CONTROLS.md",
+        "tests": "153 passed. Emulator suite exit 0, Auth and Firestore, eight native sections, revocation and logout. Manager images disabled. HTML identical.",
+        "pending": "CI with images, independent review, homologation, remote integrations. No Beta deployment."
+      }
     }
   ],
   "protectedBranches": [
