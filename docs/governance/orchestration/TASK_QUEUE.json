@@ -4802,7 +4802,7 @@
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
       "base": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
@@ -4817,11 +4817,11 @@
       "dependencies": [],
       "automationApproved": false,
       "evidence": {
-        "commit": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3",
+        "commit": "3ba3cef30cfcec628530bd7ca2562c79054878ef",
         "level": "N3",
         "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
-        "tests": "157 Node passed. Firebase console confirmed tharis-doom-staging Spark, Web app and enabled email sign-in.",
-        "pending": "Awaiting explicit Firestore region approval before creation. CI, independent review, staging API and homologation pending. No Beta changes."
+        "tests": "Console verified tharis-doom-staging Firestore (default), southamerica-east1, Spark, deny-all rules v2. git diff --check passed. No application changes.",
+        "pending": "Staging-specific rules, HTTPS service, client integration, CI, independent review and end-to-end validation."
       }
     }
   ],
@@ -4867,14 +4867,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "ADMIN-FIREBASE-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/admin-firebase-002",
-      "owner": "codex/admin-firebase-002",
-      "agent": "codex",
-      "head": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3"
     }
   ],
   "audit": [
@@ -7890,6 +7882,19 @@
       "event": "claimed",
       "owner": "codex/admin-firebase-002",
       "base": "86edba70b7d3d3ef2cfb8f0a4dcc0f8ef0bae6e3"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "review",
+      "owner": "codex/admin-firebase-002",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "3ba3cef30cfcec628530bd7ca2562c79054878ef",
+        "level": "N3",
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
+        "tests": "Console verified tharis-doom-staging Firestore (default), southamerica-east1, Spark, deny-all rules v2. git diff --check passed. No application changes.",
+        "pending": "Staging-specific rules, HTTPS service, client integration, CI, independent review and end-to-end validation."
+      }
     }
   ],
   "protectedBranches": [
