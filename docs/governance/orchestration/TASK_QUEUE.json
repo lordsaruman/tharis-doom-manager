@@ -4802,7 +4802,7 @@
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
       "base": "3ba3cef30cfcec628530bd7ca2562c79054878ef",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
@@ -4818,11 +4818,11 @@
       "dependencies": [],
       "automationApproved": false,
       "evidence": {
-        "commit": "3ba3cef30cfcec628530bd7ca2562c79054878ef",
+        "commit": "059e2212c255bbcd8dfa0a380211a980f061f587",
         "level": "N3",
         "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
-        "tests": "Console verified tharis-doom-staging Firestore (default), southamerica-east1, Spark, deny-all rules v2. git diff --check passed. No application changes.",
-        "pending": "Staging-specific rules, HTTPS service, client integration, CI, independent review and end-to-end validation."
+        "tests": "159 Node, 16 inline, HTML iguais, emulador Firestore, regras publicadas e conferidas, Opera Auth e permission-denied sem login em staging",
+        "pending": "conta e perfil de homologacao, HTTPS e endpoint, E2E, CI, revisao independente"
       }
     }
   ],
@@ -4868,14 +4868,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "ADMIN-FIREBASE-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/admin-firebase-002",
-      "owner": "codex/admin-firebase-002",
-      "agent": "codex",
-      "head": "3ba3cef30cfcec628530bd7ca2562c79054878ef"
     }
   ],
   "audit": [
@@ -7910,6 +7902,19 @@
       "event": "claimed",
       "owner": "codex/admin-firebase-002",
       "base": "3ba3cef30cfcec628530bd7ca2562c79054878ef"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "review",
+      "owner": "codex/admin-firebase-002",
+      "reservationReleased": true,
+      "evidence": {
+        "commit": "059e2212c255bbcd8dfa0a380211a980f061f587",
+        "level": "N3",
+        "checkpoint": "docs/identity/ADMIN-FIREBASE-STAGING.md",
+        "tests": "159 Node, 16 inline, HTML iguais, emulador Firestore, regras publicadas e conferidas, Opera Auth e permission-denied sem login em staging",
+        "pending": "conta e perfil de homologacao, HTTPS e endpoint, E2E, CI, revisao independente"
+      }
     }
   ],
   "protectedBranches": [
