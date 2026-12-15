@@ -33,3 +33,6 @@ Aplicar obrigatoriamente [FOCUS_PROTOCOL.md](FOCUS_PROTOCOL.md) a todos os agent
 
 ## Sessões de ajustes V4
 Aplicar [SESSION_V4.md](SESSION_V4.md) para classificação automática N1 rápido, N2 normal e N3 crítico, reserva por lote, prévia local, comunicação de esperas e medição das próximas cinco tarefas pelo Codex.
+
+## Eficiência operacional — PEO-001
+Aplicar [PEO-001.md](PEO-001.md) como complemento permanente da V4, sem reduzir controles, segurança, homologações ou autorizações existentes.
