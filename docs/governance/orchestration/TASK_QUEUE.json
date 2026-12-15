@@ -4801,12 +4801,13 @@
       "branch": "codex/admin-firebase-002",
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
-      "base": "2d35bf3b576ce6d6334e90bbefb94915eee180b6",
-      "state": "review",
+      "base": "76eb14808de1c7ea26d144837f449ffe5058169a",
+      "state": "claimed",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
-        "Ligar controles originais ao laboratório com Auth Emulator e Firestore local"
+        "Ligar controles originais ao laboratório com Auth Emulator e Firestore local",
+        "Preparar serviço HTTP e cliente Firebase com validação local, sem deploy ou dados reais"
       ],
       "criteria": [
         "Regressão de acesso e isolamento"
@@ -4864,6 +4865,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/admin-firebase-002",
+      "owner": "codex/admin-firebase-002",
+      "agent": "codex",
+      "head": "76eb14808de1c7ea26d144837f449ffe5058169a"
     }
   ],
   "audit": [
@@ -7835,6 +7844,12 @@
         "tests": "153 passed. Emulator suite exit 0, Auth and Firestore, eight native sections, revocation and logout. Manager images disabled. HTML identical.",
         "pending": "CI with images, independent review, homologation, remote integrations. No Beta deployment."
       }
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "claimed",
+      "owner": "codex/admin-firebase-002",
+      "base": "76eb14808de1c7ea26d144837f449ffe5058169a"
     }
   ],
   "protectedBranches": [
