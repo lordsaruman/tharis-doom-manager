@@ -4763,6 +4763,25 @@
           "beta": "waiting for protected concurrent Forge reservation"
         }
       }
+    },
+    {
+      "id": "FORJA-VALIDATION-EFFICIENCY-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "f1f3af939ef88d6acef03e6f3ca7e79bb6b23d15",
+      "dependencies": [],
+      "scope": [
+        ".github/scripts/",
+        ".github/workflows/forja-regression.yml",
+        "tests/validation-level.test.mjs",
+        "AGENTS.md"
+      ],
+      "criteria": [
+        "Validacao proporcional e conservadora",
+        "Evitar duplicacao sem retirar controles"
+      ]
     }
   ],
   "locks": [
@@ -4806,6 +4825,12 @@
       "branch": "codex/library-github-001-arena-n3",
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-VALIDATION-EFFICIENCY-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
