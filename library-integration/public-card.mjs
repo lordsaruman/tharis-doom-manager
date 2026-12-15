@@ -1,5 +1,5 @@
 const common = [
- 'name','type','faction','rarity','alignment','trait','traitLayout','cost','life','power','defense',
+ 'isNew','newSince','name','type','faction','rarity','alignment','trait','traitLayout','cost','life','power','defense',
  'effect','flavor','creationMode','creatureFrame','image','fieldImage','galleryImage','imageZoom','imageX','imageY','imageRotation',
  'imageWidth','imageHeight','imageContrast','imageBrightness','imageSaturation','imageSharpness',
  'nameOffsetY','nameFontScale','nameBold',
