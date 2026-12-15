@@ -4801,13 +4801,14 @@
       "branch": "codex/admin-firebase-002",
       "owner": "codex/admin-firebase-002",
       "agent": "codex",
-      "base": "76eb14808de1c7ea26d144837f449ffe5058169a",
-      "state": "review",
+      "base": "1acdfba2d3fb915358418838eb9522904311cb2e",
+      "state": "claimed",
       "scope": [
         "N3 Administração Firebase, ferramentas e dependências remotas sem produção",
         "Migração administrativa Firebase somente em teste com dados sintéticos, sem produção",
         "Ligar controles originais ao laboratório com Auth Emulator e Firestore local",
-        "Preparar serviço HTTP e cliente Firebase com validação local, sem deploy ou dados reais"
+        "Preparar serviço HTTP e cliente Firebase com validação local, sem deploy ou dados reais",
+        "Preparar somente Firebase de homologação gratuito separado, sem produção nem despesas"
       ],
       "criteria": [
         "Regressão de acesso e isolamento"
@@ -4865,6 +4866,14 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/admin-firebase-002",
+      "owner": "codex/admin-firebase-002",
+      "agent": "codex",
+      "head": "1acdfba2d3fb915358418838eb9522904311cb2e"
     }
   ],
   "audit": [
@@ -7855,6 +7864,12 @@
         "tests": "156 passed. HTTP staging contract and demo on loopback, Auth and Firestore emulators, 8 sections in Chrome without images. HTML parity.",
         "pending": "CI with images, independent review, homologation, approved isolated staging project and deployment. No Beta deployment."
       }
+    },
+    {
+      "id": "ADMIN-FIREBASE-002",
+      "event": "claimed",
+      "owner": "codex/admin-firebase-002",
+      "base": "1acdfba2d3fb915358418838eb9522904311cb2e"
     }
   ],
   "protectedBranches": [
