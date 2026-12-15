@@ -15,3 +15,13 @@ Thiago autorizou expressamente a região permanente southamerica-east1 (São Pau
 Na aba Regras, a versão 2 publicada continha allow read, write: if false; para todos os documentos. A conferência foi feita pelo console, sem gravar dados ou executar consultas de cliente remoto. Nenhuma alteração em tharis-doom-identity ou na Beta.
 
 Pendentes a revisão das regras específicas de homologação, a origem HTTPS isolada, a integração do cliente e do serviço, CI, revisão independente e validação de ponta a ponta.
+
+## Prévia local e regras publicadas • 15/12/2026
+
+Base 3ba3cef. Em tharis-doom-staging (default), publiquei firebase/staging.rules após testar com o emulador Firestore e firebase/test-staging.mjs em demo-tharis. Conferi o conteúdo após recarregar o console. O acesso direto a adminWorkspace continua bloqueado. Para voltar ao bloqueio integral, restaurar a revisão anterior no histórico do console de homologação.
+
+Execute `node staging/preview.mjs` e abra http://127.0.0.1:41873/setup. Cole apenas o exemplo do SDK Web de Gerenciador Staging. A configuração pública fica na sessão da aba. Use essa origem exclusivamente para homologação. O servidor adapta o HTML em memória e substitui a configuração do cliente. Feche a aba e encerre o processo ao terminar.
+
+No Opera, a prévia confirmou a identificação do projeto no Auth e recebeu permission-denied ao consultar adminWorkspace/staging sem login. Nenhuma escrita remota de documentos, criação de conta ou alteração da Beta. Os HTML permaneceram idênticos, 16 scripts clássicos inline passaram na análise sintática e 159 testes Node passaram.
+
+Faltam conta de teste verificada e perfil administrativo correspondente, serviço HTTPS autenticado, configuração do endpoint, testes administrativos de ponta a ponta, CI, revisão independente e homologação. A prévia não libera operações remotas por conta própria.
