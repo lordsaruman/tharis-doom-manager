@@ -4827,7 +4827,7 @@
     },
     {
       "id": "PE-ARENA-PORTAL-V2-001",
-      "state": "draft",
+      "state": "review",
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "preview/arena-portal-v2",
@@ -4842,11 +4842,20 @@
         "Publicar Beta por CAS somente após aprovação técnica e reconciliação concorrente"
       ],
       "humanApprovalRequired": true,
-      "blocker": "Transferência dos recursos originais ainda não comprovada",
+      "blocker": "Deployment público ainda não confirmado",
       "evidence": {
         "issue": "https://github.com/lordsaruman/tharis-doom-investor-experience/issues/4",
         "artApproval": "Thiago homologou matriz e prévia",
-        "executorChange": "Autorização explícita para ChatGPT, sem Codex ou serviços pagos"
+        "executorChange": "Autorização explícita para ChatGPT, sem Codex ou serviços pagos",
+        "implementation": "82e0ae9a69777e26e77ff9475e44228e2c839a14",
+        "functionalN2": 49672293111,
+        "visualDesktop": 49673255258,
+        "visualMobile": 49681552549,
+        "mobileArtifact": 16945312840,
+        "betaCommit": "a3b33fb9c84daf09af5514692fba78c84dd134b2",
+        "deploymentWorkflow": 49682240643,
+        "deploymentStatus": "in_progress",
+        "deploymentConclusion": null
       }
     }
   ],
@@ -7945,6 +7954,25 @@
       "event": "draft",
       "owner": "chatgpt",
       "note": "Executor alterado por autorização de Thiago; reservas existentes preservadas; sem automação."
+    },
+    {
+      "task": "PE-ARENA-PORTAL-V2-001",
+      "event": "review",
+      "agent": "chatgpt",
+      "evidence": {
+        "issue": "https://github.com/lordsaruman/tharis-doom-investor-experience/issues/4",
+        "artApproval": "Thiago homologou matriz e prévia",
+        "executorChange": "Autorização explícita para ChatGPT, sem Codex ou serviços pagos",
+        "implementation": "82e0ae9a69777e26e77ff9475e44228e2c839a14",
+        "functionalN2": 49672293111,
+        "visualDesktop": 49673255258,
+        "visualMobile": 49681552549,
+        "mobileArtifact": 16945312840,
+        "betaCommit": "a3b33fb9c84daf09af5514692fba78c84dd134b2",
+        "deploymentWorkflow": 49682240643,
+        "deploymentStatus": "in_progress",
+        "deploymentConclusion": null
+      }
     }
   ],
   "protectedBranches": [
