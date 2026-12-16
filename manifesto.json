@@ -1,170 +1,72 @@
 {
-  "id": "BRAND-001",
-  "date": "2026-12-16",
-  "status": "partial",
-  "files": [
-    {
-      "file": "01-prancha-original.webp",
-      "source": "Tharis_Doom_Identidade_Original/00_prancha_original.webp",
-      "sha256": "468447b97b7561815a361c6bf6e4c49ac6fc5ca61bb7008d92f4857a7a0be562",
-      "bytes": 213492,
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGB",
-      "dpi": null,
-      "alpha_zero": null,
-      "alpha_partial": null,
-      "alpha_opaque": null,
-      "print_cm_at_300dpi": [
-        13.0,
-        8.67
-      ]
-    },
-    {
-      "file": "02-logotipo-completo.png",
-      "source": "a_high_resolution_detailed_isolated_logo_on_a_tra.png",
-      "sha256": "4a702f153505a8381c2e1fd38f407915aa05f583cc229dc8ddae7af8aee9020d",
-      "bytes": 1938835,
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 934132,
-      "alpha_partial": 638732,
-      "alpha_opaque": 0,
-      "print_cm_at_300dpi": [
-        13.0,
-        8.67
-      ]
-    },
-    {
-      "file": "03-logotipo-horizontal.png",
-      "source": "a_clean_logo_on_a_transparent_checkerboard_backgro.png",
-      "sha256": "367473a3d82981da5c1143c2acd1dab93d478ca22e3f0bd0fd07724e0cf4e5da",
-      "bytes": 1382842,
-      "width": 2172,
-      "height": 724,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 743006,
-      "alpha_partial": 828986,
-      "alpha_opaque": 536,
-      "print_cm_at_300dpi": [
-        18.39,
-        6.13
-      ]
-    },
-    {
-      "file": "04-logotipo-vertical.png",
-      "source": "a_high_detail_glossy_gold_fantasy_logo_on_a_trans.png",
-      "sha256": "04bacef64ea36635d587838a4a6b93ca75a70678e55abc41bfa651df60b4d9da",
-      "bytes": 1797838,
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 988237,
-      "alpha_partial": 584627,
-      "alpha_opaque": 0,
-      "print_cm_at_300dpi": [
-        13.0,
-        8.67
-      ]
-    },
-    {
-      "file": "05-logotipo-monocromatico.png",
-      "source": "a_high_contrast_monochrome_metallic_logo_on_a_tran.png",
-      "sha256": "29e174ce9b635f05f6f5f72429618d028e160fec3836f61f754626e1684af33b",
-      "bytes": 1929654,
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 898083,
-      "alpha_partial": 674781,
-      "alpha_opaque": 0,
-      "print_cm_at_300dpi": [
-        13.0,
-        8.67
-      ]
-    },
-    {
-      "file": "07-icone-dourado-escuro.png",
-      "source": "a_detailed_ornate_fantasy_game_emblem_icon_a_squa.png",
-      "sha256": "0eb72ef60131c4af42587eeb7de8b6522bb91c19a0ffb8375954616792463b88",
-      "bytes": 2852244,
-      "width": 1254,
-      "height": 1254,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 52299,
-      "alpha_partial": 1520212,
-      "alpha_opaque": 5,
-      "print_cm_at_300dpi": [
-        10.62,
-        10.62
-      ]
-    },
-    {
-      "file": "08-icone-dourado-claro.png",
-      "source": "a_highly_detailed_ornate_golden_emblem_icon_a_sq.png",
-      "sha256": "c17b748143e7387c0c1d5cdc0f1747f30ac3114c965859f7a8ce0a3181497862",
-      "bytes": 3320706,
-      "width": 1254,
-      "height": 1254,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 47416,
-      "alpha_partial": 1525095,
-      "alpha_opaque": 5,
-      "print_cm_at_300dpi": [
-        10.62,
-        10.62
-      ]
-    },
-    {
-      "file": "09-icone-prateado.png",
-      "source": "a_highly_detailed_metallic_silver_gray_emblem_icon.png",
-      "sha256": "e4367dba16b59aa2ea677e429b5abb17d10dbbb3f8dfcd3221ab440ef4fa040f",
-      "bytes": 3270300,
-      "width": 1254,
-      "height": 1254,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 48197,
-      "alpha_partial": 1524310,
-      "alpha_opaque": 9,
-      "print_cm_at_300dpi": [
-        10.62,
-        10.62
-      ]
-    },
-    {
-      "file": "10-composicao-horizontal-adicional.png",
-      "source": "a_highly_detailed_cinematic_branding_graphic_the.png",
-      "sha256": "06fe7a7b6e113ef52c94d8b20ac8905c6bf641401d6201127b2fac88abbc8659",
-      "bytes": 2607045,
-      "width": 1672,
-      "height": 941,
-      "mode": "RGBA",
-      "dpi": null,
-      "alpha_zero": 0,
-      "alpha_partial": 1573352,
-      "alpha_opaque": 0,
-      "print_cm_at_300dpi": [
-        14.16,
-        7.97
-      ]
-    }
-  ],
-  "remote_symbol": {
-    "id": "BRAND-LOGO-06",
-    "status": "remote_only",
-    "repository": "lordsaruman/tharis-doom-manager",
-    "commit": "ce1084510468f11044c26690d11cc06e8dafe23c",
-    "path": "assets/tharis-doom-logo-oficial.png",
-    "git_blob_sha1": "118e68c444ac982c558b51e655ff8a2f18f7fb2d",
-    "sha256": null,
-    "url": "https://github.com/lordsaruman/tharis-doom-manager/blob/ce1084510468f11044c26690d11cc06e8dafe23c/assets/tharis-doom-logo-oficial.png"
+  "plaqueta-universal.webp": {
+    "dimensoes": [
+      1939,
+      434
+    ],
+    "bytes": 151660
+  },
+  "botao-ativo.webp": {
+    "dimensoes": [
+      1351,
+      232
+    ],
+    "bytes": 104186
+  },
+  "moldura-ilustracao.webp": {
+    "dimensoes": [
+      1665,
+      930
+    ],
+    "bytes": 143292
+  },
+  "cabecalho-variante.webp": {
+    "dimensoes": [
+      2172,
+      385
+    ],
+    "bytes": 318394
+  },
+  "botao-hover.webp": {
+    "dimensoes": [
+      1340,
+      240
+    ],
+    "bytes": 114700
+  },
+  "prancha-icones.webp": {
+    "dimensoes": [
+      1536,
+      1024
+    ],
+    "bytes": 690276
+  },
+  "botao-normal.webp": {
+    "dimensoes": [
+      1320,
+      233
+    ],
+    "bytes": 102852
+  },
+  "cabecalho-biblioteca.webp": {
+    "dimensoes": [
+      2172,
+      724
+    ],
+    "bytes": 160964
+  },
+  "moldura-painel.webp": {
+    "dimensoes": [
+      1024,
+      1536
+    ],
+    "bytes": 110282
+  },
+  "pergaminho-principal.webp": {
+    "dimensoes": [
+      1672,
+      941
+    ],
+    "bytes": 664818
   }
 }
