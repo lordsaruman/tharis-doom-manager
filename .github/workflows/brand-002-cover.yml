@@ -1,0 +1,57 @@
+name: BRAND-002 Cover
+on:
+  push:
+    branches: [preview/brand-002-cover]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 384e41890f0b1dfaa6e525481f85ea1b720dad1c
+      - run: pip install Pillow==11.3.0
+      - run: |
+          mkdir -p output
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          import hashlib,json
+          root=Path('assets/brand/institutional/v1')
+          manifest=json.loads((root/'manifesto.json').read_text())
+          for item in manifest['files']:
+              assert hashlib.sha256((root/item['file']).read_bytes()).hexdigest()==item['sha256'],item['file']
+          W,H=3508,2480
+          im=Image.new('RGB',(W,H))
+          d=ImageDraw.Draw(im)
+          for y in range(H):
+              t=1-abs(y-H/2)/(H/2)
+              d.line((0,y,W,y),fill=(int(12+13*t),int(12+10*t),int(14+8*t)))
+          gold=(167,132,71)
+          for m,w in [(65,5),(83,2),(110,1)]:
+              d.rectangle((m,m,W-m,H-m),outline=gold,width=w)
+          for x in (110,W-110):
+              for y in (110,H-110):
+                  d.polygon([(x,y-35),(x+35,y),(x,y+35),(x-35,y)],fill=gold)
+          logo=Image.open(root/'02-logotipo-completo.png').convert('RGBA')
+          logo=logo.crop(logo.getbbox())
+          logo.thumbnail((2200,1350),Image.Resampling.LANCZOS)
+          im.paste(logo,((W-logo.width)//2,850-logo.height//2),logo)
+          d=ImageDraw.Draw(im)
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
+          for label,y,size in [('B R A N D B O O K',1680,116),('IDENTIDADE VISUAL INSTITUCIONAL',1840,44),('THARIS DOOM TCG  •  VOLUME I',2220,34)]:
+              d.text((W//2,y),label,font=ImageFont.truetype(font,size),fill=gold,anchor='mm')
+          d.line((1000,1770,2508,1770),fill=gold,width=2)
+          p=Path('output/BRAND-002-cover.png')
+          im.save(p,dpi=(300,300))
+          assert Image.open(p).size==(3508,2480)
+          digest=hashlib.sha256(p.read_bytes()).hexdigest()
+          Path('output/SHA256SUMS.txt').write_text(digest+'  '+p.name+'\n')
+          print(digest)
+          PY
+          cd output && sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BRAND-002-cover
+          path: output/
