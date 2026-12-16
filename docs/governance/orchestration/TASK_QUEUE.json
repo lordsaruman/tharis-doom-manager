@@ -4842,7 +4842,7 @@
         "Publicar Beta por CAS somente após aprovação técnica e reconciliação concorrente"
       ],
       "humanApprovalRequired": true,
-      "blocker": "Deployment público ainda não confirmado",
+      "blocker": "Homologação humana pendente; acesso HTTP público independente não confirmado pelo conector.",
       "evidence": {
         "issue": "https://github.com/lordsaruman/tharis-doom-investor-experience/issues/4",
         "artApproval": "Thiago homologou matriz e prévia",
@@ -4852,10 +4852,23 @@
         "visualDesktop": 49673255258,
         "visualMobile": 49681552549,
         "mobileArtifact": 16945312840,
-        "betaCommit": "a3b33fb9c84daf09af5514692fba78c84dd134b2",
-        "deploymentWorkflow": 49682240643,
-        "deploymentStatus": "in_progress",
-        "deploymentConclusion": null
+        "betaCommit": "47cbd1be40f1b7f4973672e53758cd3c54977e11",
+        "deploymentWorkflow": 49687988357,
+        "deploymentStatus": "completed",
+        "deploymentConclusion": "success",
+        "deploymentJob": 153055838355,
+        "targetedChromium": {
+          "job": 153055257395,
+          "passed": 7,
+          "seconds": 26.2
+        },
+        "priorChromium": {
+          "workflow": 49682240643,
+          "passed": 40
+        },
+        "packaging": "Arena V2 static resources verified; legacy overlay not applied",
+        "publicUrl": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
+        "independentHttp": "Unavailable via web tool; not verified"
       }
     }
   ],
@@ -7973,6 +7986,12 @@
         "deploymentStatus": "in_progress",
         "deploymentConclusion": null
       }
+    },
+    {
+      "id": "PE-ARENA-PORTAL-V2-001",
+      "event": "review",
+      "owner": "chatgpt",
+      "note": "7 regressões corrigidas aprovadas; deploy Pages concluído; acesso HTTP independente indisponível; homologação humana pendente."
     }
   ],
   "protectedBranches": [
