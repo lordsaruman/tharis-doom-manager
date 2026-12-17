@@ -14,7 +14,8 @@
         "BRAND-CONV-20261217",
         "BRAND-DEC-20261217",
         "BRAND-APPROVAL-INVENTORY",
-        "BRAND-CHECKPOINT-20261217"
+        "BRAND-CHECKPOINT-20261217",
+        "BRAND-COVERAGE-20261217"
       ]
     }
   ],
@@ -62,6 +63,15 @@
       "path": "docs/governance/knowledge/checkpoints/BRAND-CHECKPOINT-20261217.md",
       "status": "pending",
       "source": "Conversa atual e relatórios anteriores",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-COVERAGE-20261217",
+      "module": "brandbook",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BRAND-COVERAGE-20261217.md",
+      "status": "proposal_pending",
+      "source": "Inspeção visual das 18 matrizes locais e planejamento original",
       "date": "2026-12-17"
     }
   ],
