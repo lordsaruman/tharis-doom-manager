@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "policy": "docs/governance/orchestration/PPC-001.md",
+  "modules": [
+    {
+      "id": "brandbook",
+      "aliases": [
+        "Brandbook",
+        "BRAND",
+        "identidade institucional"
+      ],
+      "records": [
+        "BRAND-PLAN-ORIGINAL-15",
+        "BRAND-CONV-20261217",
+        "BRAND-DEC-20261217",
+        "BRAND-APPROVAL-INVENTORY",
+        "BRAND-CHECKPOINT-20261217"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "BRAND-PLAN-ORIGINAL-15",
+      "module": "brandbook",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/BRAND-PLAN-ORIGINAL-15.md",
+      "status": "original_supplied",
+      "source": "Thiago, mensagem nesta conversa 2026-12-17",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-CONV-20261217",
+      "module": "brandbook",
+      "type": "conversation",
+      "path": "docs/governance/knowledge/conversations/BRAND-CONV-20261217.md",
+      "status": "summary",
+      "source": "Conversa atual, 2026-12-17",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-DEC-20261217",
+      "module": "brandbook",
+      "type": "decision",
+      "path": "docs/governance/knowledge/decisions/BRAND-DEC-20261217.md",
+      "status": "confirmed",
+      "source": "Instruções explícitas de Thiago nesta conversa",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-APPROVAL-INVENTORY",
+      "module": "brandbook",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/BRAND-APPROVAL-INVENTORY.md",
+      "status": "partial_evidence",
+      "source": "Relatórios anteriores e contexto de conversas; binários não verificados nesta operação",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-CHECKPOINT-20261217",
+      "module": "brandbook",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BRAND-CHECKPOINT-20261217.md",
+      "status": "pending",
+      "source": "Conversa atual e relatórios anteriores",
+      "date": "2026-12-17"
+    }
+  ],
+  "existingSources": [
+    {
+      "id": "task-queue",
+      "path": "docs/governance/orchestration/TASK_QUEUE.json"
+    },
+    {
+      "id": "technical-checkpoints",
+      "path": "docs/governance/orchestration/checkpoints/"
+    }
+  ],
+  "limitations": "Inventário inicial parcial; ausência de registro não prova ausência de trabalho."
+}

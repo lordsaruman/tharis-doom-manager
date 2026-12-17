@@ -1,0 +1,2 @@
+# Checkpoint Brandbook
+Objetivo: continuar planejamento detalhado original. Primeiro índice de 15 capítulos recuperado e registrado. 18 matrizes reportadas consolidadas localmente; persistência GitHub e evidências individuais pendentes. BRAND-019 não definida com fonte primária. Próxima ação: localizar sequência detalhada original em registros autorizados; não gerar BRAND-019 por suposição. Acervo institucional existente: preview/brand-001, commit 384e41890f0b1dfaa6e525481f85ea1b720dad1c. Preservar matrizes e reservas.

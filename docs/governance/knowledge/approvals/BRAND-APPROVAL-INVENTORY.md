@@ -1,0 +1,2 @@
+# Inventário de homologações — evidência parcial
+Acervo reportado: BRAND-002 a 012, 014, 015, 016, 017A/B, 018A/B (18 matrizes). ZIP anterior reportado como consolidado; não constitui prova de persistência GitHub. BRAND-017A/B e 018A/B aprovadas segundo contexto anterior; correspondência exata dos binários com mensagens de aprovação ainda pendente. Não inventar hashes nem atribuir aceite individual sem fonte. BRAND-013 standby. Registrar originais, hashes e evidências quando acessíveis.

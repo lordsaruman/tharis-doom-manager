@@ -36,3 +36,6 @@ Aplicar [SESSION_V4.md](SESSION_V4.md) para classificação automática N1 rápi
 
 ## Eficiência operacional — PEO-001
 Aplicar [PEO-001.md](PEO-001.md) como complemento permanente da V4, sem reduzir controles, segurança, homologações ou autorizações existentes.
+
+## Persistência obrigatória — PPC-001
+Consultar [PPC-001](PPC-001.md) e [índice central](../knowledge/INDEX.json) ao iniciar ou retomar qualquer módulo, e registrar decisões, planejamentos, homologações e checkpoints durante a sessão. Aplicação global, preservando ERR-003, CAS e reservas. Não substituir fontes originais por inferências.

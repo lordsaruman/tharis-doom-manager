@@ -1,0 +1,3 @@
+# Base central de conhecimento Tharis Doom
+Entrada obrigatória: [INDEX.json](INDEX.json). Política: [PPC-001](../orchestration/PPC-001.md).
+Categorias: plans (originais), conversations (trechos relevantes), decisions (decisões), approvals (homologações), checkpoints (continuidade). Cada registro possui ID, módulo, tipo, status, fonte e caminho no índice. Adicionar revisões sem apagar histórico. Referenciar artefatos existentes em vez de duplicar. Consultar fila e checkpoints técnicos canônicos existentes; esta base não substitui a fila. Não inserir dados privados ou segredos em repositório.

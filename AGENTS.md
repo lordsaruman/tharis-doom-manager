@@ -37,3 +37,6 @@ Desenvolver um TCG digital completo, competitivo, estável e divertido para um g
 
 ## Governança transversal obrigatória
 Aplicar o ERR-003 canônico na branch governance/multiagent-v1 diante de erro concreto; consultar registros pertinentes e atualizar evidências junto aos commits. Leituras não dependem de consultas preparatórias.
+
+## PPC-001
+Consultar protocolo e índice central na branch canônica governance/multiagent-v1: docs/governance/orchestration/PPC-001.md e docs/governance/knowledge/INDEX.json. Capturar decisões e checkpoints durante a sessão; preservar fontes e homologações.

@@ -1,0 +1,2 @@
+# Registro de conversa relevante — resumo, não transcrição
+Thiago recuperou o primeiro planejamento de 15 capítulos e rejeitou tratá-lo como novo planejamento. Relatou perda recorrente de continuidade entre conversas e solicitou persistência permanente. Autorizou implementação efetiva de PPC-001. A sequência detalhada antiga deve ser recuperada, não reconstruída como se original fosse. Propostas recentes de BRAND-019 (armas ou anatomia) não foram homologadas.
