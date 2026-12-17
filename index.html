@@ -3418,25 +3418,23 @@ const RARITY_METALS={
 function rarityKey(value){return ({Dark:'Platina',Esmeralda:'Platina',Rubi:'Cobre',Topázio:'Bronze'})[value]||(['Cobre','Bronze','Prata','Ouro','Platina'].includes(value)?value:'Bronze')}
 const creatureFrameBlobs={"Cobre":"2c14a370ca367047854e4b0950b017dce522e9dc","Bronze":"25140911f6bdda2c174391cb6ea2585342332b45","Prata":"077d78ac77cb4db96cec2eae61af8b681f55fea9","Ouro":"b29e775b713e1752998caf46d856ef66788049ef","Platina":"bb69e48bbd7db438ecfc7825e8775896c37259bf"};
 const creatureRarityFrames=Object.fromEntries(Object.keys(creatureFrameBlobs).map(key=>{const img=new Image();img.crossOrigin='anonymous';const path='assets/molduras/criaturas/criatura-'+key.toLowerCase()+'.png';const sources=['https://raw.githubusercontent.com/lordsaruman/tharis-doom-manager/preview/ajustes-gerenciador/'+path+'?v='+creatureFrameBlobs[key],new URL(path+'?v='+creatureFrameBlobs[key],document.baseURI).href];let attempt=0;const notify=()=>window.dispatchEvent(new Event('td-creature-frame-ready'));img.onload=()=>{notify();if($('modal')?.classList.contains('open'))drawCard($('preview'),collect());render()};img.onerror=async()=>{if(++attempt<sources.length){img.src=sources[attempt];return}if(attempt===sources.length){try{const response=await fetch('https://api.github.com/repos/lordsaruman/tharis-doom-manager/git/blobs/'+creatureFrameBlobs[key]);if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.json();if(blob.encoding!=='base64'||!blob.content)throw Error('Formato inesperado');img.src='data:image/png;base64,'+blob.content.replace(/\s/g,'');return}catch(error){console.error('Moldura '+key,error)}}img.dataset.failed='true';notify()};img.src=sources[0];return [key,img]}));
-const approvedCreatureFrames=Object.fromEntries([
- ['complete','14_49_41','4d10759861bebe7d66fb2ba222990788e6056c9a'],
- ['field','14_49_48','220cecb94791827711470c81e34afc235cbe021b']
-].map(([mode,time,hash])=>{
- const frame=new Image();
- frame.onload=()=>{render();window.dispatchEvent(new Event('td-creature-frame-ready'))};
- frame.src='assets/molduras/criaturas/criatura-'+mode+'-homologada.webp?v='+hash;
- return [mode,frame];
+const approvedCreatureManifest=[{"file":"Bronze_Campo.png","size":[889,1770],"centers":[[97.7,88,61.5],[792.3,88.4,61.5],[97.8,1644.6,61.5],[792.1,1644.5,61.5]],"sha256":"c6285e89765988d072a10f5718cd2baca46e33eec74a925487971987ff60681d"},{"file":"Bronze_Completo.png","size":[889,1770],"centers":[[97.7,88,61.5],[792.3,88.4,61.5],[97.7,1661.8,61.5],[792.4,1662.1,61.5]],"sha256":"ed088da8526f515b35e11db143ec48cf0f98d4db38ea5a93b652f46ab173b64d"},{"file":"Cobre_Campo.png","size":[889,1770],"centers":[[97.7,87.8,61.5],[792.3,88.4,61.5],[97.8,1662,61.5],[792.4,1662.5,61.5]],"sha256":"5ff441b2b5e55d1cf94cce787e83415fd9ba2de72eef20e906cfb7b4c1bb0d31"},{"file":"Cobre_Completo.png","size":[889,1770],"centers":[[97.7,87.7,61.5],[792.3,88.3,61.5],[97.8,1661.8,61.5],[792.4,1662.1,61.5]],"sha256":"c9bc2f2c48bce4c1359b1a1289cc8cd7b83ae3448f6799a9899fc569ad7f95e8"},{"file":"Ouro_Campo.png","size":[889,1770],"centers":[[97.7,87.9,61.5],[792.3,88.4,61],[97.8,1661.9,61.5],[792.2,1662.3,61.5]],"sha256":"849e83b3fc5bfffaac60409dcfa9d7490afd93d500046b141e4a9310740f4103"},{"file":"Ouro_Completo.png","size":[889,1769],"centers":[[97.7,87.9,61.5],[792.3,88.3,61],[97.8,1661.1,61],[792.3,1661.5,61.5]],"sha256":"dcd629fae3dc795e57c7e25deec1ac39e630c1d355a7e785e680576048878acc"},{"file":"Prata_Campo.png","size":[889,1770],"centers":[[97.7,87.8,61.5],[792.3,88.2,61.5],[97.8,1662.1,61.5],[792.2,1662.4,61.5]],"sha256":"4682059c29e05b16d26bafaf5203b4cd7d530357d2e241d2354bb54fe78c4a0a"},{"file":"Prata_Completo.png","size":[889,1770],"centers":[[97.7,87.9,61.5],[792.3,88.3,61.5],[97.8,1662,61.5],[792.3,1662.3,61.5]],"sha256":"ebc6d94d579ef3010425ad289f8751a76cc320ca1599c22fbc2748ef0d0e6911"},{"file":"Prismatica_Completo.png","size":[889,1769],"centers":[[97.7,89,61],[792.2,89,61],[97.7,1661.5,61],[792.3,1661,61]],"sha256":"9593e5ef3ccad067f1bf4d4cd7e51bdb7c2cf04d9e52a6f2135d720527e68df6"},{"file":"Prismatica_Campo.png","size":[1164,2316],"centers":[[128.3,116.5,78.6],[1035.7,116.5,78.6],[128.3,2174.7,78.6],[1035.7,2174.7,78.6]],"sha256":"a859a760bb31b72ed0041416ac9c56a987e06cd6f4626891a06388da3f007801"}];
+const approvedCreatureFrames=Object.fromEntries(approvedCreatureManifest.map(entry=>{
+ const frame=new Image();frame.onload=()=>{render();window.dispatchEvent(new Event('td-creature-frame-ready'))};
+ frame.src=entry.file+'?v='+entry.sha256;return [entry.file,frame];
 }));
-function approvedCreatureFrame(mode){
- const frame=approvedCreatureFrames[mode];
+function approvedCreatureEntry(mode,rarity){
+ const key=/^prism[aá]tica$/i.test(String(rarity))?'Prismatica':rarityKey(rarity)==='Platina'?'Prismatica':rarityKey(rarity);
+ return approvedCreatureManifest.find(e=>e.file===key+'_'+(mode==='field'?'Campo':'Completo')+'.png');
+}
+function approvedCreatureFrame(mode,rarity){
+ const frame=approvedCreatureFrames[approvedCreatureEntry(mode,rarity)?.file];
  return frame?.complete&&frame.naturalWidth?frame:null;
 }
-function drawApprovedCreatureStats(ctx,c,w,h){
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#17110d';
- ctx.font='bold '+(w*.102)+'px Georgia';
- for(const [value,x,y] of [[c.life,.111,.051],[c.cost??0,.893,.051],[c.power,.110,.939],[c.defense,.886,.939]]){
-  if(value!==null&&value!==undefined&&value!=='')ctx.fillText(String(value),w*x,h*y,w*.135);
- }
+function drawApprovedCreatureStats(ctx,c,w,h,mode='complete'){
+ const entry=approvedCreatureEntry(mode,c.rarity);if(!entry)return;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#000';ctx.font='bold '+(w*.102)+'px Georgia';
+ [c.life,c.cost??0,c.power,c.defense].forEach((value,i)=>{const [x,y]=entry.centers[i];if(value!==null&&value!==undefined&&value!=='')ctx.fillText(String(value),w*x/entry.size[0],h*y/entry.size[1],w*.135)});
  ctx.restore();
 }
 function getCreatureRarityFrame(rarity){const img=creatureRarityFrames[rarityKey(rarity)];return img?.complete&&img.naturalWidth?img:null}
@@ -3841,7 +3839,7 @@ function forgeTraitStyle(value={}){
 function drawCreatureCard(canvas,c){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const creatureTextColor='#76572f';
- const approved=c.creatureFrame==='approved-v1'?approvedCreatureFrame('complete'):null;
+ const approved=c.creatureFrame==='approved-v1'?approvedCreatureFrame('complete',c.rarity):null;
  const ix=w*(approved ? .077 : .061),iy=h*(approved ? .048 : .066);
  const iw=w*(approved ? .846 : .878),ih=h*(approved ? .531 : .622);
  // Quebra linhas respeitando linhas e parágrafos digitados no campo.
@@ -3895,10 +3893,10 @@ function drawCreatureCard(canvas,c){
  };
  const paint=()=>{
   // A haste da bandeira passa por trás da moldura e da esfera de custo.
-  drawInsigniaFlag(ctx,c,w,h,'background');
-  const frame=approved||getCreatureRarityFrame(c.rarity);if(approved)drawCompleteCreatureFrame(ctx,approved,c,w,h);else if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
-  if(rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
-  drawInsigniaFlag(ctx,c,w,h,'emblems');
+  if(!approved)drawInsigniaFlag(ctx,c,w,h,'background');
+  const frame=approved||getCreatureRarityFrame(c.rarity);if(approved)ctx.drawImage(approved,0,0,w,h);else if(frame)ctx.drawImage(frame,0,0,w,h);else{ctx.save();ctx.fillStyle='#e8d6ad';ctx.font='normal '+(w*.035)+'px Georgia';ctx.textAlign='center';ctx.fillText(creatureRarityFrames[rarityKey(c.rarity)]?.dataset.failed?'Falha ao carregar moldura '+rarityKey(c.rarity):'Carregando moldura '+rarityKey(c.rarity)+'…',w/2,h*.45,w*.9);ctx.restore()}
+  if(!approved&&rarityKey(c.rarity)==='Platina')drawPlatinumSparkles(ctx,w,h);
+  if(!approved)drawInsigniaFlag(ctx,c,w,h,'emblems');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#29231b';
   ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;
   const stat=(value,x,y,size)=>{if(value!==undefined&&value!==null&&value!==''){ctx.font='normal '+(w*size)+'px Georgia';ctx.fillText(String(value),w*x,h*y)}};
@@ -4036,7 +4034,7 @@ function drawInsigniaFlag(ctx,c,w,h,layer='all'){
  if(!items.length)return;
  const creature=typeKey==='Criatura';
  const construction=typeKey==='Construção';
- const approved=creature&&c.creatureFrame==='approved-v1'&&approvedCreatureFrame('complete');
+ const approved=creature&&c.creatureFrame==='approved-v1'&&approvedCreatureFrame('complete',c.rarity);
  const sphereX=w*(approved?.893:creature?.934-1/408:construction?.922:.95);
  const size=w*.078,gap=w*.012,flagWidth=w*.098;
  const flagX=sphereX-flagWidth/2,flagY=-h*.105;
@@ -4584,7 +4582,7 @@ window.tdReadArtisan=()=>{
  }
  card.id=editingId;
  return card;
-};window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterDrawFieldFrame=(canvas,card)=>{if(card.type!=='Criatura')return;const frame=approvedCreatureFrame('field');if(!frame)return;const ctx=canvas.getContext('2d');ctx.drawImage(frame,0,0,canvas.width,canvas.height);drawApprovedCreatureStats(ctx,card,canvas.width,canvas.height)};window.tdMasterTraitLayout={normalize:forgeTraitStyle,ranges:forgeTraitRanges};window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...forgeTraits(),...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
+};window.tdMasterSigil=f=>sigil(f,32);window.tdMasterDraw=(canvas,card)=>drawCard(canvas,card);window.tdMasterDrawFieldFrame=(canvas,card)=>{if(card.type!=='Criatura')return;const frame=approvedCreatureFrame('field',card.rarity);if(!frame)return;const ctx=canvas.getContext('2d');ctx.drawImage(frame,0,0,canvas.width,canvas.height);drawApprovedCreatureStats(ctx,card,canvas.width,canvas.height,'field')};window.tdMasterTraitLayout={normalize:forgeTraitStyle,ranges:forgeTraitRanges};window.tdMasterCatalog=()=>({factions:[...FACTIONS],traits:[...new Set([...tdOfficialTraits,...forgeTraits(),...traitCatalog.map(x=>x.name).filter(n=>!['sacar','mult-ataque'].includes(n.toLowerCase()))])].sort((a,b)=>a.localeCompare(b,'pt-BR'))});$('closeBtn').onclick=()=>$('modal').classList.remove('open');$('saveBtnBottom').onclick=save;$('saveBtnBottom').onclick=save;$('pngBtnBottom').onclick=exportPNG;
 
 $('deleteBtn').onclick=async()=>{if(tdHomeHost)return alert('Exclusão local ainda não habilitada.');if(!editingId||!confirm('Excluir esta carta?'))return;
  if(cloudUser){const c=cards.find(x=>x.id===editingId);try{const {error}=await sb.from('cards').delete().eq('id',editingId);if(error)throw error;if(c?.imagePath)await sb.storage.from('tharis-cartas').remove([c.imagePath]);cards=cards.filter(x=>x.id!==editingId);render();$('modal').classList.remove('open')}catch(error){alert('Não foi possível excluir online: '+error.message)}}

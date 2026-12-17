@@ -1,0 +1,29 @@
+name: Creature frame validation
+on:
+  push:
+    branches: [assets/creature-frames-peroladas]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          import json, hashlib
+          from PIL import Image
+          from pathlib import Path
+          entries=json.loads(Path('manifesto.json').read_text())
+          assert len(entries)==10
+          for e in entries:
+              p=Path(e['file'])
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==e['sha256'], p
+              with Image.open(p) as im:
+                  assert list(im.size)==e['size'], p
+                  assert 'A' in im.getbands(), p
+                  print(p, im.size, 'alpha extrema', im.getchannel('A').getextrema())
+                  assert im.getchannel('A').getextrema()[0]==0, p
+          PY
+      - run: node --test tests/forja-field-mode.test.mjs
