@@ -1,0 +1,2 @@
+# BRAND-019 — Homologação artística
+2026-12-17: Thiago aprovou explicitamente a segunda matriz, com bordas no padrão BRAND-004, após solicitar essa alteração. Referência da geração: 57bf6cc8-0ad4-404a-9383-5801e9a80b13. Arquivo reportado: a_richly_ornate_parchment_like_fantasy_brandbook.png. Binário e SHA-256 ainda não persistidos/verificados no GitHub. Proporção nominal 388:772; não certificada pixel a pixel na imagem gerada. Próxima lacuna editorial: raridades (proposta, não sequência original recuperada). Preservar matriz aprovada.
