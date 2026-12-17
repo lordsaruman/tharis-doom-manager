@@ -17,6 +17,7 @@ jobs:
           from pathlib import Path
           entries=json.loads(Path('manifesto.json').read_text())
           assert len(entries)==10
+          failures=[]
           for e in entries:
               p=Path(e['file'])
               assert hashlib.sha256(p.read_bytes()).hexdigest()==e['sha256'], p
@@ -24,6 +25,16 @@ jobs:
                   assert list(im.size)==e['size'], p
                   assert 'A' in im.getbands(), p
                   print(p, im.size, 'alpha extrema', im.getchannel('A').getextrema())
-                  assert im.getchannel('A').getextrema()[0]==0, p
+                  if im.getchannel('A').getextrema()[0]!=0: failures.append(str(p))
+          assert not failures, 'Opaque frames: '+', '.join(failures)
           PY
-      - run: node --test tests/forja-field-mode.test.mjs
+      - if: always()
+        run: node --test tests/forja-field-mode.test.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creature-frame-originals
+          path: |
+            *_Campo.png
+            *_Completo.png
+            manifesto.json
