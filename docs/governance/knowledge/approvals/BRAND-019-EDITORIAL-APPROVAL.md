@@ -1,0 +1,2 @@
+# BRAND-019 — Aprovação editorial
+Thiago aprovou explicitamente a proposta Anatomia funcional e proporções das cartas em 2026-12-17. A aprovação não abrange a matriz artística ainda não produzida. Usar carta oficial sem redesenhar. Fontes localizadas: preview/ajustes-gerenciador, ce1084510468f11044c26690d11cc06e8dafe23c, Modelo Carta Ouro.png e assets/molduras/criaturas/. Binários e dimensões ainda não inspecionados. Preservar matrizes anteriores.
