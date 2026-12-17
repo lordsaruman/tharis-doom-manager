@@ -16,7 +16,8 @@
         "BRAND-APPROVAL-INVENTORY",
         "BRAND-CHECKPOINT-20261217",
         "BRAND-COVERAGE-20261217",
-        "BRAND-019-EDITORIAL-APPROVAL"
+        "BRAND-019-EDITORIAL-APPROVAL",
+        "BRAND-019-REFERENCE-DECISION"
       ]
     }
   ],
@@ -82,6 +83,15 @@
       "path": "docs/governance/knowledge/approvals/BRAND-019-EDITORIAL-APPROVAL.md",
       "status": "editorial_approved",
       "source": "Aprovação explícita de Thiago nesta conversa",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "BRAND-019-REFERENCE-DECISION",
+      "module": "brandbook",
+      "type": "decision",
+      "path": "docs/governance/knowledge/decisions/BRAND-019-REFERENCE-DECISION.md",
+      "status": "confirmed",
+      "source": "Instrução explícita de Thiago nesta conversa",
       "date": "2026-12-17"
     }
   ],
