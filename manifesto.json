@@ -1,72 +1,342 @@
-{
-  "plaqueta-universal.webp": {
-    "dimensoes": [
-      1939,
-      434
+[
+  {
+    "file": "Bronze_Campo.png",
+    "source": "Bronze_Campo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 151660
+    "centers": [
+      [
+        97.7,
+        88.0,
+        61.5
+      ],
+      [
+        792.3,
+        88.4,
+        61.5
+      ],
+      [
+        97.8,
+        1644.6,
+        61.5
+      ],
+      [
+        792.1,
+        1644.5,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47401,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "c6285e89765988d072a10f5718cd2baca46e33eec74a925487971987ff60681d"
   },
-  "botao-ativo.webp": {
-    "dimensoes": [
-      1351,
-      232
+  {
+    "file": "Bronze_Completo.png",
+    "source": "Bronze_Completo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 104186
+    "centers": [
+      [
+        97.7,
+        88.0,
+        61.5
+      ],
+      [
+        792.3,
+        88.4,
+        61.5
+      ],
+      [
+        97.7,
+        1661.8,
+        61.5
+      ],
+      [
+        792.4,
+        1662.1,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47376,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "ed088da8526f515b35e11db143ec48cf0f98d4db38ea5a93b652f46ab173b64d"
   },
-  "moldura-ilustracao.webp": {
-    "dimensoes": [
-      1665,
-      930
+  {
+    "file": "Cobre_Campo.png",
+    "source": "Cobre_Campo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 143292
+    "centers": [
+      [
+        97.7,
+        87.8,
+        61.5
+      ],
+      [
+        792.3,
+        88.4,
+        61.5
+      ],
+      [
+        97.8,
+        1662.0,
+        61.5
+      ],
+      [
+        792.4,
+        1662.5,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47365,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "5ff441b2b5e55d1cf94cce787e83415fd9ba2de72eef20e906cfb7b4c1bb0d31"
   },
-  "cabecalho-variante.webp": {
-    "dimensoes": [
-      2172,
-      385
+  {
+    "file": "Cobre_Completo.png",
+    "source": "Cobre_Completo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 318394
+    "centers": [
+      [
+        97.7,
+        87.7,
+        61.5
+      ],
+      [
+        792.3,
+        88.3,
+        61.5
+      ],
+      [
+        97.8,
+        1661.8,
+        61.5
+      ],
+      [
+        792.4,
+        1662.1,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47411,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "c9bc2f2c48bce4c1359b1a1289cc8cd7b83ae3448f6799a9899fc569ad7f95e8"
   },
-  "botao-hover.webp": {
-    "dimensoes": [
-      1340,
-      240
+  {
+    "file": "Ouro_Campo.png",
+    "source": "Ouro_Campo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 114700
+    "centers": [
+      [
+        97.7,
+        87.9,
+        61.5
+      ],
+      [
+        792.3,
+        88.4,
+        61.0
+      ],
+      [
+        97.8,
+        1661.9,
+        61.5
+      ],
+      [
+        792.2,
+        1662.3,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47192,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "849e83b3fc5bfffaac60409dcfa9d7490afd93d500046b141e4a9310740f4103"
   },
-  "prancha-icones.webp": {
-    "dimensoes": [
-      1536,
-      1024
+  {
+    "file": "Ouro_Completo.png",
+    "source": "Ouro_Completo.png",
+    "size": [
+      889,
+      1769
     ],
-    "bytes": 690276
+    "centers": [
+      [
+        97.7,
+        87.9,
+        61.5
+      ],
+      [
+        792.3,
+        88.3,
+        61.0
+      ],
+      [
+        97.8,
+        1661.1,
+        61.0
+      ],
+      [
+        792.3,
+        1661.5,
+        61.5
+      ]
+    ],
+    "changed_pixels": 46986,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "dcd629fae3dc795e57c7e25deec1ac39e630c1d355a7e785e680576048878acc"
   },
-  "botao-normal.webp": {
-    "dimensoes": [
-      1320,
-      233
+  {
+    "file": "Prata_Campo.png",
+    "source": "Prata_Campo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 102852
+    "centers": [
+      [
+        97.7,
+        87.8,
+        61.5
+      ],
+      [
+        792.3,
+        88.2,
+        61.5
+      ],
+      [
+        97.8,
+        1662.1,
+        61.5
+      ],
+      [
+        792.2,
+        1662.4,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47408,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "4682059c29e05b16d26bafaf5203b4cd7d530357d2e241d2354bb54fe78c4a0a"
   },
-  "cabecalho-biblioteca.webp": {
-    "dimensoes": [
-      2172,
-      724
+  {
+    "file": "Prata_Completo.png",
+    "source": "Prata_Completo.png",
+    "size": [
+      889,
+      1770
     ],
-    "bytes": 160964
+    "centers": [
+      [
+        97.7,
+        87.9,
+        61.5
+      ],
+      [
+        792.3,
+        88.3,
+        61.5
+      ],
+      [
+        97.8,
+        1662.0,
+        61.5
+      ],
+      [
+        792.3,
+        1662.3,
+        61.5
+      ]
+    ],
+    "changed_pixels": 47407,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "ebc6d94d579ef3010425ad289f8751a76cc320ca1599c22fbc2748ef0d0e6911"
   },
-  "moldura-painel.webp": {
-    "dimensoes": [
-      1024,
-      1536
+  {
+    "file": "Prismatica_Completo.png",
+    "source": "Prismatica_Completo.png",
+    "size": [
+      889,
+      1769
     ],
-    "bytes": 110282
+    "centers": [
+      [
+        97.7,
+        89.0,
+        61.0
+      ],
+      [
+        792.2,
+        89.0,
+        61.0
+      ],
+      [
+        97.7,
+        1661.5,
+        61.0
+      ],
+      [
+        792.3,
+        1661.0,
+        61.0
+      ]
+    ],
+    "changed_pixels": 46584,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "9593e5ef3ccad067f1bf4d4cd7e51bdb7c2cf04d9e52a6f2135d720527e68df6"
   },
-  "pergaminho-principal.webp": {
-    "dimensoes": [
-      1672,
-      941
+  {
+    "file": "Prismatica_Campo.png",
+    "source": "Prismatica_Campo_corrigida.png",
+    "size": [
+      1164,
+      2316
     ],
-    "bytes": 664818
+    "centers": [
+      [
+        128.3,
+        116.5,
+        78.6
+      ],
+      [
+        1035.7,
+        116.5,
+        78.6
+      ],
+      [
+        128.3,
+        2174.7,
+        78.6
+      ],
+      [
+        1035.7,
+        2174.7,
+        78.6
+      ]
+    ],
+    "changed_pixels": 77401,
+    "outside_unchanged": true,
+    "alpha_unchanged": true,
+    "sha256": "a859a760bb31b72ed0041416ac9c56a987e06cd6f4626891a06388da3f007801"
   }
-}
+]
