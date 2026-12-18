@@ -4466,12 +4466,13 @@
       "id": "DEV-HUB-MVP-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/development-hub-mvp",
-      "base": "92cb7d7ce703b26644647296968161b44a4795ed",
-      "state": "review",
-      "agent": "chatgpt",
+      "base": "165c878d8bca0f8b9c1e7f557bc62e86709e85ae",
+      "state": "claimed",
+      "agent": "codex",
       "scope": [
         "Read-only eight MCP tools",
-        "Configurable OAuth resource adapter; no production changes or deployment"
+        "Configurable OAuth resource adapter; no production changes or deployment",
+        "Read-only policy paths, PPC-001 index, review_pending and local Codex stdio plugin; no exposure"
       ],
       "criteria": [
         "OAuth tests pass",
@@ -4486,9 +4487,17 @@
         "deployment": false,
         "oauthRun": 49121236165,
         "checkpoint": "4c567aaca9965c3f6bf73a3874ae063aa8b17a1e",
-        "realTokenVerified": false
+        "realTokenVerified": false,
+        "handoff": {
+          "from": "chatgpt",
+          "state": "review",
+          "priorBase": "92cb7d7ce703b26644647296968161b44a4795ed",
+          "priorNext": "Validate isolated provider resource binding; default Supabase aud authenticated incompatible; no production changes",
+          "checkpoint": "165c878d8bca0f8b9c1e7f557bc62e86709e85ae",
+          "reason": "User requested Codex continuation; prior chat idle, no matching lock, HEAD reconciled"
+        }
       },
-      "next": "Validate isolated provider resource binding; default Supabase aud authenticated incompatible; no production changes"
+      "next": "Test isolated local integration, preserve N3 pending"
     },
     {
       "id": "PE-ARENA-SETTINGS-AUDIO-001",
@@ -4914,6 +4923,13 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "DEV-HUB-MVP-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/development-hub-mvp",
+      "head": "165c878d8bca0f8b9c1e7f557bc62e86709e85ae"
     }
   ],
   "audit": [
