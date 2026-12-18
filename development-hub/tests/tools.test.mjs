@@ -5,7 +5,7 @@ import {InMemoryTransport} from "@modelcontextprotocol/sdk/inMemory.js";
 import {createServer} from "../api/mcp.mjs";
 test("all eight MCP tools via linked transport",async()=>{
  const original=globalThis.fetch, token=process.env.HUB_GITHUB_TOKEN;
- const sha="a".repeat(40), tasks=[{id:"done",state:"accepted"},{id:"next",state:"ready",dependencies:["done"],repo:"r",branch:"b"},{id:"locked",state:"ready",dependencies:[],repo:"r",branch:"locked"}];
+ const sha="a".repeat(40), tasks=[{id:"waiting",state:"review_pending"},{id:"done",state:"accepted"},{id:"next",state:"ready",dependencies:["done"],repo:"r",branch:"b"},{id:"locked",state:"ready",dependencies:[],repo:"r",branch:"locked"}];
  const locks=[{id:"locked",repo:"r",branch:"locked"}];
  const paths=[];
  process.env.HUB_GITHUB_TOKEN="fixture";
@@ -28,8 +28,10 @@ test("all eight MCP tools via linked transport",async()=>{
   await server.connect(a);await client.connect(b);
   const listed=await client.listTools();assert.equal(listed.tools.length,8);assert.ok(listed.tools.every(t=>t.annotations.readOnlyHint));
   const call=async(name,args={})=>{const x=await client.callTool({name,arguments:args});assert.ok(!x.isError,JSON.stringify(x));return JSON.parse(x.content[0].text);};
-  assert.equal((await call("project_status")).total,3);
-  assert.equal((await call("get_governance")).files.length,4);
+  assert.equal((await call("project_status")).total,4);
+  assert.equal((await call("get_governance")).files.length,7);
+  for(const path of ["ERROR_PROTOCOL.md","knowledge/INDEX.json","orchestration/PPC-001.md"]) assert.ok(paths.some(p=>p.endsWith("/docs/governance/"+path)));
+  assert.equal((await call("list_tasks",{state:"review_pending"})).tasks[0].id,"waiting");
   assert.equal((await call("get_head",{module:"forge"})).commit,sha);
   assert.equal((await call("get_checkpoint",{module:"library"})).sourceKind,"checkpoint");
   assert.equal((await call("get_checkpoint",{module:"cinema"})).sourceKind,"evidence_manifest");
