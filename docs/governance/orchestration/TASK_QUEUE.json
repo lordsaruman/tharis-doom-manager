@@ -4466,8 +4466,8 @@
       "id": "DEV-HUB-MVP-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/development-hub-mvp",
-      "base": "165c878d8bca0f8b9c1e7f557bc62e86709e85ae",
-      "state": "review",
+      "base": "ae358e17aeaff63fc5734dcac00950f34ac20157",
+      "state": "claimed",
       "agent": "codex",
       "scope": [
         "Read-only eight MCP tools",
@@ -4505,7 +4505,7 @@
           "released": true
         }
       },
-      "next": "N3 pending: verify isolated resource-bound OAuth token, owner, consent and ChatGPT connectivity before exposure. No production changes."
+      "next": "Isolated OAuth resource server verification, signed test tokens and MCP discovery. No credentials or exposure."
     },
     {
       "id": "PE-ARENA-SETTINGS-AUDIO-001",
@@ -4931,6 +4931,13 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "DEV-HUB-MVP-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/development-hub-mvp",
+      "head": "ae358e17aeaff63fc5734dcac00950f34ac20157"
     }
   ],
   "audit": [
