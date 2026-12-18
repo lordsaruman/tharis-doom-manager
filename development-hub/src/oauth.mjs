@@ -1,21 +1,50 @@
-// OAuth resource server; authorization server configuration is external.
+import {createRemoteJWKSet, jwtVerify} from "jose";
+
+export const scope="tharis.read";
 export function config(env=process.env){
- const issuer=env.HUB_OAUTH_ISSUER,resource=env.HUB_OAUTH_RESOURCE,owner=env.HUB_OWNER_SUB,client=env.HUB_OAUTH_CLIENT_ID;
- if(!issuer||!resource||!owner||!client)throw Error("OAuth configuration incomplete");
- for(const v of [issuer,resource]){const u=new URL(v);if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash)throw Error("Invalid OAuth URL");}
- return {issuer,resource,owner,client};
+ const issuer=env.HUB_OAUTH_ISSUER,resource=env.HUB_OAUTH_RESOURCE;
+ const owner=env.HUB_OWNER_SUB,client=env.HUB_OAUTH_CLIENT_ID;
+ const jwks=env.HUB_OAUTH_JWKS_URL;
+ if(!owner?.trim()||!client?.trim()) throw Error("OAuth configuration incomplete");
+ for(const v of [issuer,resource,jwks]){
+  const u=new URL(v);
+  if(u.protocol!=="https:"||u.username||u.password||u.search||u.hash||u.href!==v)
+   throw Error("Invalid OAuth URL");
+ }
+ if(new URL(jwks).origin!==new URL(issuer).origin||new URL(resource).pathname!=="/api/mcp")
+  throw Error("Invalid OAuth binding");
+ const supabase=new URL(issuer).pathname.replace(/\/$/,"")==="/auth/v1";
+ if(supabase&&!env.HUB_SUPABASE_PUBLISHABLE_KEY) throw Error("Missing Supabase configuration");
+ return {issuer,resource,owner,client,jwks,supabase};
 }
-export function metadata(c){return {resource:c.resource,authorization_servers:[c.issuer],bearer_methods_supported:["header"]};}
-export async function verify(header,c,fetcher=fetch){
- if(typeof header!=="string"||!/^Bearer [A-Za-z0-9._~-]+$/.test(header))return false;
+export function metadata(c){
+ return {resource:c.resource,authorization_servers:[c.issuer],bearer_methods_supported:["header"],scopes_supported:[scope]};
+}
+let cached;
+function keys(c){
+ if(cached?.url!==c.jwks)
+  cached={url:c.jwks,resolve:createRemoteJWKSet(new URL(c.jwks),{timeoutDuration:5000,cacheMaxAge:300000})};
+ return cached.resolve;
+}
+export async function verify(header,c,resolve,fetcher=fetch){
+ if(typeof header!=="string"||header.length>16384||!/^Bearer [A-Za-z0-9._-]+$/.test(header)) return false;
  const token=header.slice(7);
  try{
- const parts=token.split(".");if(parts.length!==3)return false;
- const claims=JSON.parse(Buffer.from(parts[1],"base64url").toString());
- if(claims.iss!==c.issuer||claims.sub!==c.owner||claims.client_id!==c.client||!([claims.aud].flat().includes(c.resource))||!Number.isFinite(claims.exp)||claims.exp<=Date.now()/1000)return false;
- const response=await fetcher(c.issuer+"/user",{headers:{Authorization:"Bearer "+token,apikey:process.env.HUB_SUPABASE_PUBLISHABLE_KEY||""},redirect:"error",signal:AbortSignal.timeout(10000)});
- if(!response.ok)return false;
- const user=await response.json();return user.id===c.owner;
+  const {payload}=await jwtVerify(token,resolve??keys(c),{
+   ...(c.supabase?{}:{typ:"at+jwt"}),issuer:c.issuer,audience:c.resource,subject:c.owner,algorithms:["RS256","ES256"],
+   requiredClaims:["exp","iat","client_id","scope"],maxTokenAge:3600
+  });
+  if(payload.client_id!==c.client||typeof payload.scope!=="string"||!payload.scope.split(" ").includes(scope)) return false;
+  if(!c.supabase) return true;
+  const response=await fetcher(c.issuer.replace(/\/$/,"")+"/user",{
+   headers:{Authorization:"Bearer "+token,apikey:process.env.HUB_SUPABASE_PUBLISHABLE_KEY},
+   redirect:"error",signal:AbortSignal.timeout(10000)
+  });
+  return response.ok&&(await response.json()).id===c.owner;
  }catch{return false;}
 }
-export function challenge(c){const u=new URL(c.resource);return 'Bearer resource_metadata="'+u.origin+'/.well-known/oauth-protected-resource'+u.pathname+'"';}
+export function challenge(c){
+ const u=new URL(c.resource);
+ return 'Bearer resource_metadata="'+u.origin+'/.well-known/oauth-protected-resource'+u.pathname+'", scope="'+scope+'"';
+}
+

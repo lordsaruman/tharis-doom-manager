@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
-import { config, verify, challenge } from "../src/oauth.mjs";
+import { config, verify, challenge, scope } from "../src/oauth.mjs";
 const manager="lordsaruman/tharis-doom-manager";
 const governance="governance/multiagent-v1";
 const root="docs/governance/orchestration/";
@@ -26,7 +26,7 @@ async function file(repo,ref,path){
  if(f.encoding!=="base64"||typeof f.content!=="string")throw Error("Unsupported file");
  return {sha:f.sha,source:f.html_url,content:Buffer.from(f.content,"base64").toString("utf8")};
 }
-export function createServer(source={head,file,github}){
+export function createServer(source={head,file,github},protectedHttp=false){
  const {head:readHead,file:readFile,github:readGithub}=source;
 async function queue(){
  const commit=await readHead(manager,governance);
@@ -38,7 +38,7 @@ async function queue(){
 const taskView=t=>({id:t.id,state:t.state,repo:t.repo,branch:t.branch,agent:t.agent,dependencies:t.dependencies});
 
  const s=new McpServer({name:"tharis-doom-development-hub",version:"0.1.0"});
- const add=(name,description,schema,fn)=>s.registerTool(name,{description,inputSchema:schema,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true}},async args=>{
+ const add=(name,description,schema,fn)=>s.registerTool(name,{description,...(protectedHttp?{_meta:{securitySchemes:[{type:'oauth2',scopes:[scope]}]}}:{}),inputSchema:schema,annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:true}},async args=>{
  try{return {content:[{type:"text",text:JSON.stringify(await fn(args))}]};}
  catch(e){return {isError:true,content:[{type:"text",text:e.message}]};}
  });
@@ -56,7 +56,7 @@ export default async function handler(req,res){
  let c;try{c=config();}catch{res.status(503).end();return;}
  if(!await verify(req.headers.authorization,c)){res.setHeader("WWW-Authenticate",challenge(c));res.status(401).end();return;}
  if(req.method!=="POST"){res.status(405).end();return;}
- const server=createServer();
+ const server=createServer(undefined,true);
  const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
  try{await server.connect(transport);await transport.handleRequest(req,res,req.body);}
  finally{await transport.close();await server.close();}
