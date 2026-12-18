@@ -4467,7 +4467,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/development-hub-mvp",
       "base": "ae358e17aeaff63fc5734dcac00950f34ac20157",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "Read-only eight MCP tools",
@@ -4503,9 +4503,18 @@
           "tests": "5/5 local; isolated and installed stdio smoke at ac921a6: 66 tasks, 7 files, one review_pending; offline CI and external modules denied",
           "plugin": "tharis-doom-hub 0.2.0 installed and enabled via CLI; desktop activation not verified",
           "released": true
+        },
+        "oauthHttp": {
+          "commit": "621ddcbc652fe3623233f698be47b8dcba9565ad",
+          "ci": 50389479194,
+          "result": "success",
+          "local": "9/9 including 401/200 loopback MCP tools/list, simulated JWKS and ephemeral keys. Stdio smoke passed.",
+          "realTokenVerified": false,
+          "exposed": false,
+          "released": true
         }
       },
-      "next": "Isolated OAuth resource server verification, signed test tokens and MCP discovery. No credentials or exposure."
+      "next": "N3 pending isolated provider, authorized tunnel, PKCE, owner consent, real token verification and ChatGPT testing. No production changes."
     },
     {
       "id": "PE-ARENA-SETTINGS-AUDIO-001",
@@ -4931,13 +4940,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-MVP-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/development-hub-mvp",
-      "head": "ae358e17aeaff63fc5734dcac00950f34ac20157"
     }
   ],
   "audit": [
