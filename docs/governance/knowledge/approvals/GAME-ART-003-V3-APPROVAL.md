@@ -6,3 +6,6 @@ GAME-ART-001 identidade e GAME-ART-002 matriz mestre aprovadas anteriormente. V3
 
 ## Encerramento verificado
 Workflow 50544567639 completed/success. Oito ativos extraídos e manifesto presentes em assets/game/menu/v3/ no commit 43f0f6753adc9e8e07697ee21abce2da6ebc7856, branch assets/game-art-003-v3. ZIP original preservado. Validação SHA-256 executada pelo workflow. GAME-ART-003 encerrado quanto à persistência; código reproduzível da animação continua ausente. Próxima etapa autorizada: GAME-ART-004.1, oito botões de navegação, preservando matriz mestre. GAME-001 permanece em espera.
+
+## Encerramento — 2026-12-19
+Workflow 50544567639 completed/success. Oito ativos extraídos e manifesto persistidos em assets/game/menu/v3/ no commit 43f0f6753adc9e8e07697ee21abce2da6ebc7856, branch assets/game-art-003-v3. Registro anterior de transferência pendente superado. GAME-ART-004.1: oito botões de navegação, preservar matriz; GAME-001 em espera.
