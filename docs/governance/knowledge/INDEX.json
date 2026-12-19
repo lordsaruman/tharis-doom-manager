@@ -29,7 +29,8 @@
       ],
       "records": [
         "GAME-ART-003-V3-APPROVAL",
-        "GAME-ART-004-1-APPROVAL"
+        "GAME-ART-004-1-APPROVAL",
+        "GAME-ART-004-2-APPROVAL"
       ]
     }
   ],
@@ -130,6 +131,15 @@
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-1-APPROVAL.md",
+      "status": "approved_binary_pending",
+      "source": "Aprovação explícita de Thiago",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "GAME-ART-004-2-APPROVAL",
+      "module": "game-art",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/GAME-ART-004-2-APPROVAL.md",
       "status": "approved_binary_pending",
       "source": "Aprovação explícita de Thiago",
       "date": "2026-12-19"
