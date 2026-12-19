@@ -1,0 +1,87 @@
+{
+  "id": "GAME-ART-003",
+  "revision": "V3",
+  "approval": "Aprovo visualmente GAME-ART-003 V3. Consolide os ativos, valide PPC-001 e ERR-003 e registre a produção no GitHub, preservando a matriz mestre.",
+  "status": "homologacao visual; persistencia remota pendente",
+  "limitations": [
+    "Simulacao 2D; fundo oculto aproximado",
+    "WEBP do simbolo recebido, equivalencia binaria ao PNG institucional nao verificada",
+    "Codigo fonte da animacao nao incluido; pacote de ativos e evidencia"
+  ],
+  "files": {
+    "matriz-mestre.webp": {
+      "sha256": "fcfdb1495257fd4629f26f5bc34724e1e71ba7e66696b9fda0ed23c0bf24dc6d",
+      "bytes": 342132,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    "identidade-visual.png": {
+      "sha256": "bc7e894f86f47293842ee80acbd3b4361f85efb26ea6c09a3ae07b1e9a973be8",
+      "bytes": 2891423,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGB"
+    },
+    "simbolo-recebido.webp": {
+      "sha256": "63e206b8b74b71f5512beb3f7d61de9d144edc70d2022bb929ac61f8b5a4a50d",
+      "bytes": 299010,
+      "dimensions": [
+        1262,
+        1246
+      ],
+      "mode": "RGBA"
+    },
+    "bandeira-esquerda.png": {
+      "sha256": "f2f9f75145372636a38566bf4a626a9fd17f36e69e5ff6407c6314fdd6151cf8",
+      "bytes": 88959,
+      "dimensions": [
+        99,
+        470
+      ],
+      "mode": "RGBA"
+    },
+    "bandeira-direita.png": {
+      "sha256": "8e509ccdd8c65aa300ef49c07a79d19a0b4e4516e0e94bd4cd5aece3f78d6962",
+      "bytes": 91616,
+      "dimensions": [
+        92,
+        508
+      ],
+      "mode": "RGBA"
+    },
+    "fundo-v3.png": {
+      "sha256": "3aeb13fa8bef2939cb4b6c7cbaf4e59b82b7e46c971a04c04a1274c1a48d33ab",
+      "bytes": 2989115,
+      "dimensions": [
+        1672,
+        941
+      ],
+      "mode": "RGB"
+    },
+    "previa-v3.mp4": {
+      "sha256": "7377e506ad594f93d58947bffdecb2dbb1169bdbfe51f0717e53aabd8305eb5a",
+      "bytes": 972576,
+      "video": {
+        "width": 1672,
+        "height": 942,
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_frames": "144"
+      }
+    },
+    "inspecao-v3.jpg": {
+      "sha256": "073101b57c81d26d26d4ab4e6c81863f26065f07c377237fc0a6341332108847",
+      "bytes": 1320542,
+      "dimensions": [
+        2508,
+        1880
+      ],
+      "mode": "RGB"
+    }
+  }
+}
