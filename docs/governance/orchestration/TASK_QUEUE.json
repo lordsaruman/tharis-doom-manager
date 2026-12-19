@@ -4467,7 +4467,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/development-hub-mvp",
       "base": "621ddcbc652fe3623233f698be47b8dcba9565ad",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "Read-only eight MCP tools",
@@ -4512,9 +4512,18 @@
           "realTokenVerified": false,
           "exposed": false,
           "released": true
+        },
+        "localHttp": {
+          "commit": "8b0dc4e80addb8bb33e24ff7c356fa2953544880",
+          "ci": 50415742710,
+          "result": "success",
+          "local": "11/11 including isolated SDK PKCE and rejected replay. Doctor server reachable, OAuth metadata absent. Health 200, protected routes 503.",
+          "realTokenVerified": false,
+          "exposed": false,
+          "released": true
         }
       },
-      "next": "Local loopback HTTP host, OAuth discovery and isolated validation, no remote exposure or production changes."
+      "next": "N3 pending provider selection (Auth0 sandbox proposed), authorized tunnel, PKCE, owner consent, real token verification and ChatGPT testing. No production changes."
     },
     {
       "id": "PE-ARENA-SETTINGS-AUDIO-001",
@@ -4940,13 +4949,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-MVP-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/development-hub-mvp",
-      "head": "621ddcbc652fe3623233f698be47b8dcba9565ad"
     }
   ],
   "audit": [
