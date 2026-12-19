@@ -20,6 +20,16 @@
         "BRAND-019-REFERENCE-DECISION",
         "BRAND-019-ART-APPROVAL"
       ]
+    },
+    {
+      "id": "game-art",
+      "aliases": [
+        "Tharis Doom Game",
+        "GAME-ART"
+      ],
+      "records": [
+        "GAME-ART-003-V3-APPROVAL"
+      ]
     }
   ],
   "records": [
@@ -103,6 +113,15 @@
       "status": "approved_binary_pending",
       "source": "Aprovação explícita de Thiago nesta conversa",
       "date": "2026-12-17"
+    },
+    {
+      "id": "GAME-ART-003-V3-APPROVAL",
+      "module": "game-art",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/GAME-ART-003-V3-APPROVAL.md",
+      "status": "approved_binary_pending",
+      "source": "Aprovação explícita de Thiago na conversa GAME-ART-003",
+      "date": "2026-12-19"
     }
   ],
   "existingSources": [
