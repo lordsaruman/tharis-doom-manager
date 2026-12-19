@@ -1,0 +1,35 @@
+name: GAME-ART-003 import
+on:
+  push:
+    branches: [assets/game-art-003-v3]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract approved assets
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile,pathlib
+          p=pathlib.Path('assets/game/menu/v3/GAME-ART-003_V3_consolidado.zip')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='55c8b775a5bb58ce958bf7e7762260a2ad07931dda30171dac529dd3eec5f95c'
+          with zipfile.ZipFile(p) as z:
+              m=json.loads(z.read('manifesto.json'))
+              assert set(z.namelist())==set(m['files'])|{'manifesto.json'}
+              for n,v in m['files'].items():
+                  assert pathlib.Path(n).name==n
+                  b=z.read(n)
+                  assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256']
+                  (p.parent/n).write_bytes(b)
+              (p.parent/'manifesto.json').write_bytes(z.read('manifesto.json'))
+          PY
+      - name: Persist without force
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/game/menu/v3
+          git diff --cached --quiet && exit 0
+          git commit -m "GAME-ART-003: persist verified approved assets"
+          git push origin HEAD:refs/heads/assets/game-art-003-v3
