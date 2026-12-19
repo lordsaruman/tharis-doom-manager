@@ -24,3 +24,6 @@ Node 26.14, 9/9 passed including loopback tools/list (wrong audience 401, valid 
 
 ## 2026-12-18 | DEV-HUB-MVP-001 | local HTTP | N3 pending
 Base 621ddcb, lock 7656ea6. Local Node test suite 11/11 including SDK S256 code exchange, wrong verifier and audience, rejected replay and HTTP 503 without OAuth. Test issuer is synthetic. Runtime profile doctor: mcp_server_reachable PASS, oauth_metadata FAIL (no issuer). Verified local health 200 and both protected endpoints 503. No tunnel daemon started, no real provider or external data access. Proposed Auth0 sandbox pending owner decision and entitlement checks. Next verify resource URI, owner consent, approved credentials, workspace and end-to-end access. See queue for CI.
+
+## DEV-HUB-MVP-001 | N3 pending | tunnel resource
+Base 8b0dc4e, reservation a830484. Auth0 tenant discovery and S256 verified, callback saved per owner. Separate upstream discovery and pinned tunnel audience. Node tests 12/12 including rejection of other tunnel and other origin. No daemon activation or real grant. Confirm external resource before immutable API registration, then validate real owner, consent and GitHub reads. CI in queue.

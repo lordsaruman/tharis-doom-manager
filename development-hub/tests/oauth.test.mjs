@@ -172,3 +172,16 @@ test("unconfigured local host only serves health",async()=>{
   if(issuer!==undefined)process.env.HUB_OAUTH_ISSUER=issuer;
  }
 });
+
+test("tunnel verifies only the configured external audience while preserving local discovery",async()=>{
+ const local={...env,HUB_TUNNEL_ID:"tunnel_example",HUB_OAUTH_TUNNEL_RESOURCE:"https://relay.example/v1/mcp/tunnel_example"};
+ const cfg=config(local);
+ assert.equal(metadata(cfg).resource,c.resource);
+ assert.equal(challenge(cfg),challenge(c));
+ assert.equal(await verify(await token({aud:cfg.audience}),cfg,publicKey),true);
+ for(const aud of [c.resource,"https://relay.example/v1/mcp/tunnel_other","https://other.example/v1/mcp/tunnel_example"]){
+  assert.equal(await verify(await token({aud}),cfg,publicKey),false);
+ }
+ for(const invalid of [{HUB_TUNNEL_ID:"tunnel_other"},{HUB_TUNNEL_ID:undefined},{HUB_OAUTH_TUNNEL_RESOURCE:""},{HUB_OAUTH_TUNNEL_RESOURCE:"http://relay.example/v1/mcp/tunnel_example"}])
+  assert.throws(()=>config({...local,...invalid}));
+});
