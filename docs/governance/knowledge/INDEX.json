@@ -35,7 +35,9 @@
         "GAME-ART-004-4-APPROVAL",
         "GAME-ART-004-5-APPROVAL",
         "GAME-ART-004-6-APPROVAL",
-        "GAME-ART-004-7-APPROVAL"
+        "GAME-ART-004-7-APPROVAL",
+        "GAME-ART-004-8-APPROVAL",
+        "GAME-MENU-001-HANDOFF"
       ]
     }
   ],
@@ -192,6 +194,24 @@
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-7-APPROVAL.md",
       "status": "approved_binary_pending",
       "source": "Aprovação explícita de Thiago",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "GAME-ART-004-8-APPROVAL",
+      "module": "game-art",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/GAME-ART-004-8-APPROVAL.md",
+      "status": "approved_binary_pending",
+      "source": "Aprovação explícita de Thiago",
+      "date": "2026-12-19"
+    },
+    {
+      "id": "GAME-MENU-001-HANDOFF",
+      "module": "game-art",
+      "type": "plan",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-HANDOFF.md",
+      "status": "draft",
+      "source": "Preparação autorizada por Thiago",
       "date": "2026-12-19"
     }
   ],
