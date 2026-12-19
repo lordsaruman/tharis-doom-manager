@@ -119,9 +119,10 @@
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-003-V3-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago na conversa GAME-ART-003",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "43f0f6753adc9e8e07697ee21abce2da6ebc7856"
     }
   ],
   "existingSources": [
