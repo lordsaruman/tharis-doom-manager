@@ -39,3 +39,7 @@ Aplicar [PEO-001.md](PEO-001.md) como complemento permanente da V4, sem reduzir 
 
 ## Persistência obrigatória — PPC-001
 Consultar [PPC-001](PPC-001.md) e [índice central](../knowledge/INDEX.json) ao iniciar ou retomar qualquer módulo, e registrar decisões, planejamentos, homologações e checkpoints durante a sessão. Aplicação global, preservando ERR-003, CAS e reservas. Não substituir fontes originais por inferências.
+
+
+## Execução contínua — PEC-001
+Aplicar obrigatoriamente [PEC-001.md](PEC-001.md) a todos os agentes, módulos e repositórios atuais e futuros. Autorizações de entrega abrangem as etapas rotineiras no escopo, sem confirmações intermediárias redundantes. Preservar V4, ERR-003, CAS, reservas e demais proteções.
