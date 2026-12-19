@@ -61,15 +61,12 @@ test("OAuth annotations limited to HTTP tools",async()=>{
 });
 
 test("loopback MCP HTTP call with simulated issuer JWKS and signed access token",async()=>{
- const {createServer:listen}=await import("node:http");
+ const {createLoopback}=await import("../src/loopback.mjs");
  const {exportJWK}=await import("jose");
  const {once}=await import("node:events");
  const jwk=await exportJWK(publicKey);
  const saved={...process.env},request=globalThis.fetch;
- const server=listen((req,res)=>{
-  res.status=code=>{res.statusCode=code;return res};
-  handler(req,res).catch(()=>{res.statusCode=500;res.end()});
- });
+ const server=createLoopback();
  let requests=0;
  try{
   Object.assign(process.env,env);
@@ -80,6 +77,10 @@ test("loopback MCP HTTP call with simulated issuer JWKS and signed access token"
   };
   server.listen(0,"127.0.0.1");
   await once(server,"listening");
+  const base="http://127.0.0.1:"+server.address().port;
+  const discovery=await request(base+"/.well-known/oauth-protected-resource/api/mcp");
+  assert.deepEqual(await discovery.json(),metadata(c));
+  assert.equal((await request(base+"/api/mcp",{headers:{origin:"https://other.example"}})).status,403);
   const call=async auth=>request("http://127.0.0.1:"+server.address().port+"/api/mcp",{
    method:"POST",headers:{authorization:auth,"content-type":"application/json",accept:"application/json, text/event-stream"},
    body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/list",params:{}})
@@ -92,5 +93,82 @@ test("loopback MCP HTTP call with simulated issuer JWKS and signed access token"
  }finally{
   server.close();server.closeAllConnections();globalThis.fetch=request;
   for(const k of Object.keys(env)) if(saved[k]===undefined) delete process.env[k];else process.env[k]=saved[k];
+ }
+});
+
+test("OAuth SDK flow: S256, resource binding, one-time authorization code",async()=>{
+ const {default:express}=await import("express");
+ const {mcpAuthRouter}=await import("@modelcontextprotocol/sdk/server/auth/router.js");
+ const {InvalidGrantError}=await import("@modelcontextprotocol/sdk/server/auth/errors.js");
+ const {randomBytes,createHash}=await import("node:crypto");
+ const {once}=await import("node:events");
+ const callback="https://client.example/callback";
+ const random=()=>randomBytes(32).toString("base64url");
+ const codes=new Map();
+ // A pre-approved synthetic user only. No login service or real credentials.
+ const provider={
+  clientsStore:{getClient:id=>id===c.client?{client_id:id,redirect_uris:[callback],token_endpoint_auth_method:"none"}:undefined},
+  authorize(client,p,res){
+   if(p.resource?.href!==c.resource||p.scopes?.join(" ")!==scope)return res.sendStatus(400);
+   const code=random();
+   codes.set(code,{...p,client:client.client_id});
+   res.redirect(callback+"?"+new URLSearchParams({code,state:p.state}));
+  },
+  challengeForAuthorizationCode(client,code){
+   if(!codes.has(code))throw new InvalidGrantError();
+   return codes.get(code).codeChallenge;
+  },
+  async exchangeAuthorizationCode(client,code,unused,redirect,resource){
+   const p=codes.get(code);
+   codes.delete(code);
+   if(!p||client.client_id!==p.client||redirect!==p.redirectUri||resource?.href!==p.resource.href)
+    throw new InvalidGrantError();
+   return {access_token:(await token()).slice(7),token_type:"Bearer",expires_in:600,scope};
+  }
+ };
+ const app=express();
+ app.use(mcpAuthRouter({provider,issuerUrl:new URL(c.issuer),scopesSupported:[scope]}));
+ const server=app.listen(0,"127.0.0.1");
+ try{
+  await once(server,"listening");
+  const base="http://127.0.0.1:"+server.address().port;
+  const verifier=random(),state=random();
+  const params={client_id:c.client,redirect_uri:callback,resource:c.resource};
+  const authorize=async()=>{
+   const query=new URLSearchParams({...params,scope,state,response_type:"code",code_challenge_method:"S256",
+    code_challenge:createHash("sha256").update(verifier).digest("base64url")});
+   const response=await fetch(base+"/authorize?"+query,{redirect:"manual"});
+   assert.equal(response.status,302);
+   const returned=new URL(response.headers.get("location"));
+   assert.equal(returned.searchParams.get("state"),state);
+   assert.ok(returned.searchParams.get("code"));
+   return returned.searchParams.get("code");
+  };
+  const exchange=(code,extra={})=>fetch(base+"/token",{method:"POST",
+   body:new URLSearchParams({...params,code,grant_type:"authorization_code",code_verifier:verifier,...extra})});
+  assert.equal((await exchange(await authorize(),{code_verifier:random()})).status,400);
+  assert.equal((await exchange(await authorize(),{resource:"https://other.example/api/mcp"})).status,400);
+  const code=await authorize();
+  const result=await exchange(code);
+  assert.equal(result.status,200);
+  assert.equal(await verify("Bearer "+(await result.json()).access_token,c,publicKey),true);
+  assert.equal((await exchange(code)).status,400);
+ }finally{server.close();server.closeAllConnections()}
+});
+
+test("unconfigured local host only serves health",async()=>{
+ const {createLoopback}=await import("../src/loopback.mjs");
+ const {once}=await import("node:events");
+ const server=createLoopback(),issuer=process.env.HUB_OAUTH_ISSUER;
+ delete process.env.HUB_OAUTH_ISSUER;
+ try{
+  server.listen(0,"127.0.0.1");
+  await once(server,"listening");
+  const base="http://127.0.0.1:"+server.address().port;
+  for(const [path,status] of [["/healthz",200],["/api/mcp",503],["/.well-known/oauth-protected-resource/api/mcp",503],["/other",404]])
+   assert.equal((await fetch(base+path)).status,status);
+ }finally{
+  server.close();server.closeAllConnections();
+  if(issuer!==undefined)process.env.HUB_OAUTH_ISSUER=issuer;
  }
 });
