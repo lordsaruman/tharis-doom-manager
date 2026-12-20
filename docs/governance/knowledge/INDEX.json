@@ -314,6 +314,15 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-20"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-04",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-04.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para melhorar leitura e integração das recompensas",
+      "date": "2026-12-20"
     }
   ],
   "existingSources": [

@@ -4937,7 +4937,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4957,8 +4957,8 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-03.md",
-      "head": "c79d74a2cac9fcee954f2edab724f24171dc59b4"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-04.md",
+      "head": "cc0809737c9112379c6bcab80b06adce29e7e29a"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5127,12 +5127,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
       "agent": "codex"
     },
     {
@@ -8362,6 +8356,14 @@
         "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
         "result": "BLOCKED - CI base only. First deployment assigned production even with staging. Removed first, cancelled second."
       }
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-MENU-001",
+      "date": "2026-12-20",
+      "sha": "cc0809737c9112379c6bcab80b06adce29e7e29a",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-04.md"
     }
   ],
   "protectedBranches": [
