@@ -4916,7 +4916,7 @@
     },
     {
       "id": "GAME-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4931,11 +4931,13 @@
         "CAS",
         "No production or new costs"
       ],
-      "humanApprovalRequired": false
+      "humanApprovalRequired": false,
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-01.md",
+      "head": "c362b6b58d0bfc1cb3236faedc3d176f660bc760"
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4954,7 +4956,9 @@
         "CAS",
         "No production or new costs"
       ],
-      "humanApprovalRequired": false
+      "humanApprovalRequired": false,
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-01.md",
+      "head": "c362b6b58d0bfc1cb3236faedc3d176f660bc760"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5015,12 +5019,6 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -8124,6 +8122,17 @@
       "head": "9b434d6fdc2aa87bc901886ae9448bc043d5c50d",
       "previousBlob": "44ff3e039afd152cd032601a187ce67091c69d99",
       "reason": "Thiago encerrou etapa de relatório com GPT e autorizou transferência para continuidade exclusiva com Codex. N2 50559543967 concluído."
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "tasks": [
+        "GAME-001",
+        "GAME-MENU-001"
+      ],
+      "date": "2026-12-20",
+      "sha": "c362b6b58d0bfc1cb3236faedc3d176f660bc760",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-01.md"
     }
   ],
   "protectedBranches": [

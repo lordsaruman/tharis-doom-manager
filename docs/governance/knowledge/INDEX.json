@@ -230,6 +230,15 @@
       "status": "active",
       "source": "Autorização explícita de Thiago",
       "date": "2026-12-19"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-01",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-01.md",
+      "status": "review",
+      "source": "Codex / transferência autorizada por Thiago",
+      "date": "2026-12-20"
     }
   ],
   "existingSources": [
