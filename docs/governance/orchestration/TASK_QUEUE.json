@@ -5020,6 +5020,23 @@
       "dependencies": [],
       "commit": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
       "test": "N2 local Node 26.14.0: 74/74 (69 Arena + 5 PvP), demo 15 rounds. CI and independent review pending."
+    },
+    {
+      "id": "PE-PVP-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-001",
+      "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
+      "state": "claimed",
+      "scope": [
+        "Lobby e sala local no portal, simulador sem Supabase"
+      ],
+      "criteria": [
+        "Dois jogadores locais, decks sintéticos e retorno ao portal"
+      ],
+      "dependencies": [
+        "PE-PVP-000"
+      ]
     }
   ],
   "locks": [
@@ -5076,6 +5093,13 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex"
+    },
+    {
+      "id": "PE-PVP-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-001",
+      "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2"
     }
   ],
   "audit": [
@@ -8258,6 +8282,13 @@
       "base": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
       "reason": "Thiago solicitou legibilidade e integração visual das recompensas ao pergaminho",
       "date": "2026-12-20T22:03:35.617Z"
+    },
+    {
+      "id": "PE-PVP-001",
+      "agent": "codex",
+      "date": "2026-12-20T22:04:37.310Z",
+      "event": "claim",
+      "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2"
     }
   ],
   "protectedBranches": [
