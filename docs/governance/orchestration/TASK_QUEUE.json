@@ -4937,7 +4937,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4957,8 +4957,8 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-04.md",
-      "head": "cc0809737c9112379c6bcab80b06adce29e7e29a"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-05.md",
+      "head": "552a8747622580b89477b428a07f1ed80099a86d"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5153,12 +5153,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -8411,6 +8405,14 @@
       "base": "cc0809737c9112379c6bcab80b06adce29e7e29a",
       "reason": "Thiago solicitou refinamento do perfil e contadores conforme matriz V2",
       "date": "2026-12-20T22:15:41.888Z"
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-MENU-001",
+      "date": "2026-12-20",
+      "sha": "552a8747622580b89477b428a07f1ed80099a86d",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-05.md"
     }
   ],
   "protectedBranches": [
