@@ -5037,6 +5037,23 @@
       "dependencies": [
         "PE-PVP-000"
       ]
+    },
+    {
+      "id": "DEV-HUB-VERCEL-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001",
+      "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "Vercel Hobby isolated Preview only. No production, costs, Player Beta or code changes."
+      ],
+      "criteria": [
+        "Mandatory OAuth, read-only, verify runtime and report residual gates"
+      ],
+      "dependencies": [],
+      "humanApprovalRequired": true,
+      "next": "Stage N3 commit only"
     }
   ],
   "locks": [
@@ -5100,6 +5117,12 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/arena-pvp-001",
       "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2"
+    },
+    {
+      "id": "DEV-HUB-VERCEL-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8289,6 +8312,12 @@
       "date": "2026-12-20T22:04:37.310Z",
       "event": "claim",
       "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2"
+    },
+    {
+      "event": "claim",
+      "id": "DEV-HUB-VERCEL-001",
+      "agent": "codex",
+      "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
     }
   ],
   "protectedBranches": [
