@@ -5010,14 +5010,16 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/arena-pvp-v1",
       "base": "d1e678041a26044ca554dc9fb431a36fb637a44f",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Contratos e simulador local de duelo privado com decks sintéticos. Sem Supabase."
       ],
       "criteria": [
         "Duas perspectivas, privacidade, turnos, repetição e resultado"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "commit": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
+      "test": "N2 local Node 26.14.0: 74/74 (69 Arena + 5 PvP), demo 15 rounds. CI and independent review pending."
     }
   ],
   "locks": [
@@ -5068,13 +5070,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PE-PVP-000",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/arena-pvp-v1",
-      "base": "d1e678041a26044ca554dc9fb431a36fb637a44f"
     }
   ],
   "audit": [
@@ -8240,6 +8235,15 @@
         "tests": "17/17, npm audit --omit=dev 0, HTTPS local 8 tools (simulated upstreams), 401/403/413",
         "review": "ChatGPT N3 3, 6b28097a-2b5c-83af-86d7-c8266583616a. Test branch favorable. Isolated validation conditional. Publication blocked."
       }
+    },
+    {
+      "id": "PE-PVP-000",
+      "date": "2026-12-20T22:02:28.677Z",
+      "agent": "codex",
+      "event": "review",
+      "commit": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
+      "test": "N2 local Node 26.14.0: 74/74 (69 Arena + 5 PvP), demo 15 rounds. CI and independent review pending.",
+      "released": true
     }
   ],
   "protectedBranches": [
