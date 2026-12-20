@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "cc0809737c9112379c6bcab80b06adce29e7e29a",
+      "base": "552a8747622580b89477b428a07f1ed80099a86d",
       "dependencies": [
         "GAME-001"
       ],
@@ -5153,6 +5153,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8413,6 +8419,14 @@
       "date": "2026-12-20",
       "sha": "552a8747622580b89477b428a07f1ed80099a86d",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-05.md"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "552a8747622580b89477b428a07f1ed80099a86d",
+      "reason": "Thiago solicitou integração dos três atalhos ao cenário da matriz V2",
+      "date": "2026-12-20T22:41:26.135Z"
     }
   ],
   "protectedBranches": [
