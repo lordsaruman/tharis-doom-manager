@@ -1,8 +1,20 @@
 // Only server-to-server MCP is supported. Keep the same policy on every host.
 export const maxBytes = 65536;
-export function checkRequest(req,res) {
+export function checkRequest(req,res,allowed=process.env.HUB_ALLOWED_ORIGIN) {
+  // Support native Node responses when NODEJS_HELPERS=0.
+  if (!res.status) res.status=code=>{res.statusCode=code;return res};
+  if (!res.json) res.json=data=>{
+    res.setHeader("Content-Type","application/json");
+    res.end(JSON.stringify(data));
+  };
   res.setHeader("Cache-Control","no-store");
-  if (req.headers.origin !== undefined) return 403;
+  if (req.headers.origin !== undefined) {
+    if (!allowed || req.headers.origin !== allowed) return 403;
+    try {
+      const u=new URL(allowed);
+      if(u.protocol!=="https:" || u.origin!==allowed || u.hostname.includes("*")) return 403;
+    } catch { return 403; }
+  }
   const length = req.headers["content-length"];
   if (length !== undefined) {
     if (!/^\d+$/.test(length)) return 400;
@@ -27,7 +39,9 @@ export async function readMessage(req) {
       raw=Buffer.concat(chunks);
     } else {
       const body=req.body;
-      raw=Buffer.isBuffer(body)||typeof body==="string" ? body : JSON.stringify(body);
+      // Pre-parsed JSON loses the original byte count. Fail closed.
+      if(!Buffer.isBuffer(body) && typeof body!=="string") return {error:400};
+      raw=body;
     }
     if (Buffer.byteLength(raw)>maxBytes) return {error:413};
     const message=JSON.parse(raw.toString());
