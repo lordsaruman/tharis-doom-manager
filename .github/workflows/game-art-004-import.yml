@@ -1,0 +1,45 @@
+name: GAME-ART-004 import
+on:
+  push:
+    branches: [assets/game-art-004]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and verify
+        run: |
+          python - <<'PY'
+          import hashlib, zipfile, pathlib, json, io
+          dest=pathlib.Path('assets/game/menu/components/v1')
+          dest.mkdir(parents=True,exist_ok=True)
+          chunks=[]
+          for i in range(1,5):
+              with zipfile.ZipFile(f'GAME-ART-004_parte_{i:02}.zip') as z:
+                  chunks.append(z.read(f'acervo.fragmento.{i:02}'))
+          raw=b''.join(chunks)
+          assert hashlib.sha256(raw).hexdigest()=='e47f08d006dfeda6e92216cac849ddab089079f1c3120f9800d89838f623e547'
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              m=json.loads(z.read('manifesto.json'))
+              assert len(m)==8 and set(z.namelist())==set(m)|{'manifesto.json'}
+              for n,v in m.items():
+                  assert pathlib.Path(n).name==n
+                  b=z.read(n)
+                  assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256']
+                  if n.endswith('.zip'):
+                      with zipfile.ZipFile(io.BytesIO(b)) as inner:
+                          assert inner.testzip() is None
+                  (dest/n).write_bytes(b)
+              (dest/'manifesto.json').write_bytes(z.read('manifesto.json'))
+          print('Verified original SHA-256 and eight entries')
+          PY
+      - name: Persist verified assets
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/game/menu/components/v1
+          git diff --cached --quiet && exit 0
+          git commit -m "GAME-ART-004: persist eight verified approved assets"
+          git push origin HEAD:refs/heads/assets/game-art-004
