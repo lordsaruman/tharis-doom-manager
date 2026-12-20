@@ -267,6 +267,15 @@
       "status": "claimed",
       "source": "Thiago / Codex — revisão independente N3 do Hub",
       "date": "2026-12-20"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-03",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-03.md",
+      "status": "review",
+      "source": "Codex / solicitação de Thiago para dinamizar painéis e restaurar animação V3",
+      "date": "2026-12-20"
     }
   ],
   "existingSources": [

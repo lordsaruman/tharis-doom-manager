@@ -4937,7 +4937,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4957,8 +4957,8 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md",
-      "head": "342e27cfa09c8fba4014cf60cb77f74a697c6edc"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-03.md",
+      "head": "c79d74a2cac9fcee954f2edab724f24171dc59b4"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5066,12 +5066,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
-      "agent": "codex"
     },
     {
       "id": "PE-PVP-000",
@@ -8224,6 +8218,14 @@
       "date": "2026-12-20T21:59:18.347Z",
       "event": "claim",
       "base": "d1e678041a26044ca554dc9fb431a36fb637a44f"
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-MENU-001",
+      "date": "2026-12-20",
+      "sha": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-03.md"
     }
   ],
   "protectedBranches": [

@@ -1,0 +1,7 @@
+# GAME-MENU-001-BETA-03 · PPC-001
+Codex · revisão de Thiago pendente. Continuidade da Beta 02 em lordsaruman/tharis-doom-game preview/game-menu-001, base 342e27c. Reserva 53751b0. Após interrupção, confirmado HEAD remoto c79d74a2cac9fcee954f2edab724f24171dc59b4 e CI aprovado antes do deploy.
+
+Missões e eventos em public/panels.json, textos, progresso, prazo e recompensas demonstrativos sem operações econômicas. Três missões, até duas recompensas por missão e quatro no evento. Molduras GAME-ART-004.8 V2 preservadas. Recorte 892x742 em (392,0) de previa-v3.mp4 do commit 43f0f6753adc9e8e07697ee21abce2da6ebc7856. VP9 CRF 17, 6 s, 24 fps, SSIM 0,995559 contra o recorte. SHA-256 WebM 313fa0acf6af23fd8ef068c898cd45571e9c020f2ee5a26563b8b9df02a39954.
+
+Build e quatro testes locais aprovados. [N2 Chromium](https://github.com/lordsaruman/tharis-doom-game/actions/runs/50655039430) aprovado, incluindo troca de dados, expiração, vídeo, movimento reduzido e navegação. [Capturas](https://github.com/lordsaruman/tharis-doom-game/actions/runs/50655039430/artifacts/17378255423) desktop e mobile inspecionadas.
+Preview dpl_CtiAHXuy8jzFU5Yqce8589NHe29D READY https://tharis-doom-game-beta-lqy7ywvkx-thilord10-1225.vercel.app com HTTP 200 autenticado para HTML e JSON, referências JS/CSS conferidas. Reserva liberada. Próximo passo é revisão visual e do movimento por Thiago. Sem alteração de main ou produção.
