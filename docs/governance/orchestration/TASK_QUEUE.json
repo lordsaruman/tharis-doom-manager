@@ -4955,6 +4955,22 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false
+    },
+    {
+      "id": "DEV-HUB-ASSETS-001",
+      "branch": "codex/dev-hub-assets-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "b5942dd83557f8e52bb01a7bf517a8b25b4c044f",
+      "scope": [
+        "Etapa A isolada, leitura binária GitHub e imagem MCP, sem ativação ou mudanças no Hub instalado"
+      ],
+      "criteria": [
+        "Teste sintético MCP e regressão das oito ferramentas",
+        "Sem escrita de assets, OAuth ou deploy"
+      ],
+      "dependencies": []
     }
   ],
   "locks": [
@@ -5005,6 +5021,12 @@
       "agent": "chatgpt",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001"
+    },
+    {
+      "id": "DEV-HUB-ASSETS-001",
+      "branch": "codex/dev-hub-assets-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8083,6 +8105,12 @@
       "event": "review",
       "owner": "chatgpt",
       "note": "7 regressões corrigidas aprovadas; deploy Pages concluído; acesso HTTP independente indisponível; homologação humana pendente."
+    },
+    {
+      "id": "DEV-HUB-ASSETS-001",
+      "event": "claimed",
+      "owner": "codex",
+      "note": "CAS blob ab7c4bbd697968bbe586abefc02e932e78c3d3b2. Autorização direta de Thiago."
     }
   ],
   "protectedBranches": [
