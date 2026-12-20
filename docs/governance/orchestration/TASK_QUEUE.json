@@ -4917,10 +4917,10 @@
     {
       "id": "GAME-001",
       "state": "claimed",
-      "agent": "chatgpt",
+      "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "33649731179f86be56585cce8ff0231417178f54",
+      "base": "9b434d6fdc2aa87bc901886ae9448bc043d5c50d",
       "dependencies": [],
       "scope": [
         "React/TypeScript foundation",
@@ -4936,10 +4936,10 @@
     {
       "id": "GAME-MENU-001",
       "state": "claimed",
-      "agent": "chatgpt",
+      "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "33649731179f86be56585cce8ff0231417178f54",
+      "base": "9b434d6fdc2aa87bc901886ae9448bc043d5c50d",
       "dependencies": [
         "GAME-001"
       ],
@@ -5018,7 +5018,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "agent": "chatgpt",
+      "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001"
     },
@@ -8111,6 +8111,19 @@
       "event": "claimed",
       "owner": "codex",
       "note": "CAS blob ab7c4bbd697968bbe586abefc02e932e78c3d3b2. Autorização direta de Thiago."
+    },
+    {
+      "event": "handoff",
+      "date": "2026-12-20",
+      "tasks": [
+        "GAME-001",
+        "GAME-MENU-001"
+      ],
+      "from": "chatgpt",
+      "agent": "codex",
+      "head": "9b434d6fdc2aa87bc901886ae9448bc043d5c50d",
+      "previousBlob": "44ff3e039afd152cd032601a187ce67091c69d99",
+      "reason": "Thiago encerrou etapa de relatório com GPT e autorizou transferência para continuidade exclusiva com Codex. N2 50559543967 concluído."
     }
   ],
   "protectedBranches": [
