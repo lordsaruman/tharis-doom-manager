@@ -5045,7 +5045,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001",
       "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "Vercel Hobby isolated Preview only. No production, costs, Player Beta or code changes."
@@ -5055,7 +5055,12 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true,
-      "next": "Stage N3 commit only"
+      "next": "Blocked: verify preview-only provisioning before retry. No release.",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "result": "BLOCKED - CI base only. First deployment assigned production even with staging. Removed first, cancelled second."
+      }
     },
     {
       "id": "PE-PVP-007-LOCAL",
@@ -5129,12 +5134,6 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-VERCEL-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/dev-hub-n3-001"
     },
     {
       "id": "PE-PVP-007-LOCAL",
@@ -8353,6 +8352,16 @@
       "date": "2026-12-20T22:10:05.326Z",
       "event": "claim",
       "base": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c"
+    },
+    {
+      "event": "review",
+      "id": "DEV-HUB-VERCEL-001",
+      "agent": "codex",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "result": "BLOCKED - CI base only. First deployment assigned production even with staging. Removed first, cancelled second."
+      }
     }
   ],
   "protectedBranches": [

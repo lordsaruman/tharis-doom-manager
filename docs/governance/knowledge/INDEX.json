@@ -302,7 +302,7 @@
       "module": "development-hub",
       "type": "checkpoint",
       "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-001.md",
-      "status": "claimed",
+      "status": "review",
       "source": "Thiago / Codex - Vercel Preview",
       "date": "2026-12-20"
     },
