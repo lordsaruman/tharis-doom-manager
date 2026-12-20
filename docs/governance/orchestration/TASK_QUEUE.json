@@ -4937,7 +4937,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4957,8 +4957,8 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-01.md",
-      "head": "c362b6b58d0bfc1cb3236faedc3d176f660bc760"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md",
+      "head": "342e27cfa09c8fba4014cf60cb77f74a697c6edc"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5024,12 +5024,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
       "agent": "codex"
     }
   ],
@@ -8147,6 +8141,14 @@
       "base": "c362b6b58d0bfc1cb3236faedc3d176f660bc760",
       "reason": "Thiago solicitou refinamento de fidelidade GAME-ART-004.8 V2 após revisão da Beta 01",
       "date": "2026-12-20T16:56:35.955Z"
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-MENU-001",
+      "date": "2026-12-20",
+      "sha": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md"
     }
   ],
   "protectedBranches": [

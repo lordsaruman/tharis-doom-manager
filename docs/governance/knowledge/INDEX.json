@@ -239,6 +239,15 @@
       "status": "review",
       "source": "Codex / transferência autorizada por Thiago",
       "date": "2026-12-20"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-02",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md",
+      "status": "review",
+      "source": "Codex / refinamento visual solicitado por Thiago",
+      "date": "2026-12-20"
     }
   ],
   "existingSources": [
