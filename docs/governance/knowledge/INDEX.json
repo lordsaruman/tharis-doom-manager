@@ -138,72 +138,80 @@
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-1-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-2-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-2-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-3-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-3-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-4-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-4-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-5-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-5-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-6-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-6-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-7-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-7-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-ART-004-8-APPROVAL",
       "module": "game-art",
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/GAME-ART-004-8-APPROVAL.md",
-      "status": "approved_binary_pending",
+      "status": "approved",
       "source": "Aprovação explícita de Thiago",
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "assetCommit": "af2f61a58ce99c3038219c9f54b799d5d554ac0c"
     },
     {
       "id": "GAME-MENU-001-HANDOFF",
