@@ -22,7 +22,9 @@ export function config(env=process.env){
  }
  const supabase=new URL(issuer).pathname.replace(/\/$/,"")==="/auth/v1";
  if(supabase&&!env.HUB_SUPABASE_PUBLISHABLE_KEY) throw Error("Missing Supabase configuration");
- return {issuer,resource,audience,owner,client,jwks,supabase};
+ const cutoff=env.HUB_OAUTH_REVOKED_THROUGH;
+ if(cutoff!==undefined&&(!/^\d+$/.test(cutoff)||!Number.isSafeInteger(Number(cutoff))))throw Error("Invalid revocation cutoff");
+ return {issuer,resource,audience,owner,client,jwks,supabase,revokedThrough:Number(cutoff??0)};
 }
 export function metadata(c){
  return {resource:c.resource,authorization_servers:[c.issuer],bearer_methods_supported:["header"],scopes_supported:[scope]};
@@ -41,6 +43,7 @@ export async function verify(header,c,resolve,fetcher=fetch){
    ...(c.supabase?{}:{typ:"at+jwt"}),issuer:c.issuer,audience:c.audience,subject:c.owner,algorithms:["RS256","ES256"],
    requiredClaims:["exp","iat","client_id","scope"],maxTokenAge:3600
   });
+  if(payload.iat<=c.revokedThrough)return false;
   if(payload.client_id!==c.client||typeof payload.scope!=="string"||!payload.scope.split(" ").includes(scope)) return false;
   if(!c.supabase) return true;
   const response=await fetcher(c.issuer.replace(/\/$/,"")+"/user",{

@@ -27,3 +27,5 @@ Base 621ddcb, lock 7656ea6. Local Node test suite 11/11 including SDK S256 code 
 
 ## DEV-HUB-MVP-001 | N3 pending | tunnel resource
 Base 8b0dc4e, reservation a830484. Auth0 tenant discovery and S256 verified, callback saved per owner. Separate upstream discovery and pinned tunnel audience. Node tests 12/12 including rejection of other tunnel and other origin. No daemon activation or real grant. Confirm external resource before immutable API registration, then validate real owner, consent and GitHub reads. CI in queue.
+## DEV-HUB-N3-001 | 2026-12-20 | Independent review pending
+Governance claim 88c4335. Base b5942dd. N3 candidate isolated from assets and Player Beta. Local npm ci, 16 tests passed and runtime npm audit clean. The staged package passed local TLS with mock JWKS, identity and GitHub, including all eight tools. No provider, platform or ChatGPT homologation. Do not publish or enable automation before independent review and owner approval.

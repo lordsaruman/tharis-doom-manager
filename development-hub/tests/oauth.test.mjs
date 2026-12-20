@@ -185,3 +185,10 @@ test("tunnel verifies only the configured external audience while preserving loc
  for(const invalid of [{HUB_TUNNEL_ID:"tunnel_other"},{HUB_TUNNEL_ID:undefined},{HUB_OAUTH_TUNNEL_RESOURCE:""},{HUB_OAUTH_TUNNEL_RESOURCE:"http://relay.example/v1/mcp/tunnel_example"}])
   assert.throws(()=>config({...local,...invalid}));
 });
+
+test("operator cutoff rejects older signed tokens without disabling signature verification",async()=>{
+ assert.throws(()=>config({...env,HUB_OAUTH_REVOKED_THROUGH:"invalid"}));
+ const cfg=config({...env,HUB_OAUTH_REVOKED_THROUGH:String(now-1)});
+ assert.equal(await verify(await token({iat:now-1}),cfg,publicKey),false);
+ assert.equal(await verify(await token({iat:now}),cfg,publicKey),true);
+});

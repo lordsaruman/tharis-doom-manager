@@ -1,3 +1,4 @@
+import {checkRequest,readMessage} from "../src/http-policy.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
@@ -53,11 +54,13 @@ const taskView=t=>({id:t.id,state:t.state,repo:t.repo,branch:t.branch,agent:t.ag
  return s;
 }
 export default async function handler(req,res){
+ const status=checkRequest(req,res);if(status)return res.status(status).end();
  let c;try{c=config();}catch{res.status(503).end();return;}
  if(!await verify(req.headers.authorization,c)){res.setHeader("WWW-Authenticate",challenge(c));res.status(401).end();return;}
  if(req.method!=="POST"){res.status(405).end();return;}
+ const {message,error}=await readMessage(req);if(error)return res.status(error).end();
  const server=createServer(undefined,true);
  const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
- try{await server.connect(transport);await transport.handleRequest(req,res,req.body);}
+ try{await server.connect(transport);await transport.handleRequest(req,res,message);}
  finally{await transport.close();await server.close();}
 }
