@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
+      "base": "cc0809737c9112379c6bcab80b06adce29e7e29a",
       "dependencies": [
         "GAME-001"
       ],
@@ -5153,6 +5153,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8397,6 +8403,14 @@
       "commit": "f1dbb5a62c5c14f0daf52af2d989d6664c74dc5a",
       "test": "N2 Node 74/74. Chrome local index iframe 1280x720 + 844x390: 15 rounds, hands, summon, attack, move, swap, host victory. CI and independent review pending.",
       "released": true
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "cc0809737c9112379c6bcab80b06adce29e7e29a",
+      "reason": "Thiago solicitou refinamento do perfil e contadores conforme matriz V2",
+      "date": "2026-12-20T22:15:41.888Z"
     }
   ],
   "protectedBranches": [
