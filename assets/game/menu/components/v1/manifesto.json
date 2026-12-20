@@ -1,0 +1,34 @@
+{
+  "GAME-ART-004.1_botoes.zip": {
+    "bytes": 8406304,
+    "sha256": "0e53cc611239c5f74a3375f4fce7dc2590f59999c5fe6d41072c91bf7a474316"
+  },
+  "GAME-ART-004.2_camadas.zip": {
+    "bytes": 20996564,
+    "sha256": "0d0e1cc100795a8701e79be1062791a1d327c4c991c6b5f13b8319c2cf792b5f"
+  },
+  "GAME-ART-004.3_contadores.zip": {
+    "bytes": 4333354,
+    "sha256": "3362938485e19088af962a1f42a8a52b04fae73363164842df4ff7cde9d20c13"
+  },
+  "GAME-ART-004.4_camadas.zip": {
+    "bytes": 8412166,
+    "sha256": "7536b40ce31dcda35fbfa1a98b7ca49415016aae98006a0847a16f3fcab74d6e"
+  },
+  "GAME-ART-004.5_camadas.zip": {
+    "bytes": 9852570,
+    "sha256": "8cfc59a032f92316220454c9b5feb08584c73cb299db93f01ca2a20a4f1bfa41"
+  },
+  "GAME-ART-004.6_camadas.zip": {
+    "bytes": 11228224,
+    "sha256": "6a267b1897beb5a231a15f6d3b3af5c1c6eb96be33b20a988797dca978c6dcce"
+  },
+  "GAME-ART-004.8_V2.png": {
+    "bytes": 2831918,
+    "sha256": "10945ce11f3a7ebf094488ae353e36b6189976248219aeeb6f5d4717c298e320"
+  },
+  "a_high_detail_game_ui_style_poster_guide_in_dark_m.png": {
+    "bytes": 2404433,
+    "sha256": "95170e101c03e491a91155898816cd08618a6f9230ac1be800ba7c2e327ea22a"
+  }
+}
