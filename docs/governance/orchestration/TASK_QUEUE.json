@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "c362b6b58d0bfc1cb3236faedc3d176f660bc760",
+      "base": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
       "dependencies": [
         "GAME-001"
       ],
@@ -5051,6 +5051,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8181,6 +8187,14 @@
       "id": "DEV-HUB-N3-001",
       "agent": "codex",
       "head": "b5942dd83557f8e52bb01a7bf517a8b25b4c044f"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
+      "reason": "Thiago solicitou textos e recompensas dinâmicos e animação homologada V3 na composição V2",
+      "date": "2026-12-20T17:07:13.697Z"
     }
   ],
   "protectedBranches": [
