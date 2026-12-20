@@ -4995,6 +4995,21 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true
+    },
+    {
+      "id": "PE-PVP-000",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-v1",
+      "base": "d1e678041a26044ca554dc9fb431a36fb637a44f",
+      "state": "claimed",
+      "scope": [
+        "Contratos e simulador local de duelo privado com decks sintéticos. Sem Supabase."
+      ],
+      "criteria": [
+        "Duas perspectivas, privacidade, turnos, repetição e resultado"
+      ],
+      "dependencies": []
     }
   ],
   "locks": [
@@ -5057,6 +5072,13 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex"
+    },
+    {
+      "id": "PE-PVP-000",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-v1",
+      "base": "d1e678041a26044ca554dc9fb431a36fb637a44f"
     }
   ],
   "audit": [
@@ -8195,6 +8217,13 @@
       "base": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
       "reason": "Thiago solicitou textos e recompensas dinâmicos e animação homologada V3 na composição V2",
       "date": "2026-12-20T17:07:13.697Z"
+    },
+    {
+      "id": "PE-PVP-000",
+      "agent": "codex",
+      "date": "2026-12-20T21:59:18.347Z",
+      "event": "claim",
+      "base": "d1e678041a26044ca554dc9fb431a36fb637a44f"
     }
   ],
   "protectedBranches": [
