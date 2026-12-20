@@ -39,6 +39,16 @@
         "GAME-ART-004-8-APPROVAL",
         "GAME-MENU-001-HANDOFF"
       ]
+    },
+    {
+      "id": "development-hub",
+      "aliases": [
+        "Tharis Doom Development Hub",
+        "DEV-HUB"
+      ],
+      "records": [
+        "DEV-HUB-N3-001"
+      ]
     }
   ],
   "records": [
@@ -247,6 +257,15 @@
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md",
       "status": "review",
       "source": "Codex / refinamento visual solicitado por Thiago",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "DEV-HUB-N3-001",
+      "module": "development-hub",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/DEV-HUB-N3-001.md",
+      "status": "claimed",
+      "source": "Thiago / Codex — revisão independente N3 do Hub",
       "date": "2026-12-20"
     }
   ],

@@ -4975,6 +4975,26 @@
         "Sem escrita de assets, OAuth ou deploy"
       ],
       "dependencies": []
+    },
+    {
+      "id": "DEV-HUB-N3-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001",
+      "base": "b5942dd83557f8e52bb01a7bf517a8b25b4c044f",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "development-hub HTTP security, packaging and dependencies",
+        ".github/workflows/development-hub-mvp.yml isolated CI",
+        "Independent N3 review only. No deploy, production, secrets or assets."
+      ],
+      "criteria": [
+        "Regression and CI on isolated commit",
+        "Evidence for security and unresolved external gates",
+        "Independent ChatGPT review and Thiago approval before release"
+      ],
+      "dependencies": [],
+      "humanApprovalRequired": true
     }
   ],
   "locks": [
@@ -5025,6 +5045,12 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "DEV-HUB-N3-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8149,6 +8175,12 @@
       "date": "2026-12-20",
       "sha": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-02.md"
+    },
+    {
+      "event": "claim",
+      "id": "DEV-HUB-N3-001",
+      "agent": "codex",
+      "head": "b5942dd83557f8e52bb01a7bf517a8b25b4c044f"
     }
   ],
   "protectedBranches": [
