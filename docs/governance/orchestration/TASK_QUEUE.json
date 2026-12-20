@@ -4913,6 +4913,48 @@
         "publicUrl": "https://lordsaruman.github.io/tharis-doom-investor-experience/",
         "independentHttp": "Unavailable via web tool; not verified"
       }
+    },
+    {
+      "id": "GAME-001",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "base": "33649731179f86be56585cce8ff0231417178f54",
+      "dependencies": [],
+      "scope": [
+        "React/TypeScript foundation",
+        "isolated Beta"
+      ],
+      "criteria": [
+        "Build and browser tests",
+        "CAS",
+        "No production or new costs"
+      ],
+      "humanApprovalRequired": false
+    },
+    {
+      "id": "GAME-MENU-001",
+      "state": "claimed",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "base": "33649731179f86be56585cce8ff0231417178f54",
+      "dependencies": [
+        "GAME-001"
+      ],
+      "scope": [
+        "approved menu assets",
+        "navigation",
+        "mock data",
+        "N2"
+      ],
+      "criteria": [
+        "Build and browser tests",
+        "CAS",
+        "No production or new costs"
+      ],
+      "humanApprovalRequired": false
     }
   ],
   "locks": [
@@ -4957,6 +4999,12 @@
       "head": "2c395e9d5714488d87472ba86fc5d7d67fc6fdf6",
       "owner": "codex/library-github-001/arena-n3",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "chatgpt",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001"
     }
   ],
   "audit": [

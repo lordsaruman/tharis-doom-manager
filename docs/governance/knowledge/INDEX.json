@@ -221,6 +221,15 @@
       "status": "draft",
       "source": "Preparação autorizada por Thiago",
       "date": "2026-12-19"
+    },
+    {
+      "id": "GAME-001-REPOSITORY",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-001-REPOSITORY.md",
+      "status": "active",
+      "source": "Autorização explícita de Thiago",
+      "date": "2026-12-19"
     }
   ],
   "existingSources": [
