@@ -323,6 +323,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para melhorar leitura e integração das recompensas",
       "date": "2026-12-20"
+    },
+    {
+      "id": "DEV-HUB-VERCEL-002",
+      "module": "development-hub",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-002.md",
+      "status": "claimed",
+      "source": "Thiago / Codex - Vercel Preview",
+      "date": "2026-12-20"
     }
   ],
   "existingSources": [
