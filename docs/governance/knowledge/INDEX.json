@@ -58,7 +58,8 @@
       ],
       "records": [
         "PE-PVP-000",
-        "PE-PVP-001"
+        "PE-PVP-001",
+        "PE-PVP-007-LOCAL"
       ]
     }
   ],
@@ -331,6 +332,15 @@
       "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-002.md",
       "status": "claimed",
       "source": "Thiago / Codex - Vercel Preview",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "PE-PVP-007-LOCAL",
+      "module": "arena-pvp",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/PE-PVP-007-LOCAL.md",
+      "status": "review",
+      "source": "Thiago / Codex",
       "date": "2026-12-20"
     }
   ],
