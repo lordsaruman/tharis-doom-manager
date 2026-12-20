@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "342e27cfa09c8fba4014cf60cb77f74a697c6edc",
+      "base": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
       "dependencies": [
         "GAME-001"
       ],
@@ -5069,6 +5069,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
       "agent": "codex"
     }
   ],
@@ -8244,6 +8250,14 @@
       "commit": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
       "test": "N2 local Node 26.14.0: 74/74 (69 Arena + 5 PvP), demo 15 rounds. CI and independent review pending.",
       "released": true
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
+      "reason": "Thiago solicitou legibilidade e integração visual das recompensas ao pergaminho",
+      "date": "2026-12-20T22:03:35.617Z"
     }
   ],
   "protectedBranches": [
