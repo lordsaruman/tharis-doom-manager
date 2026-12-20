@@ -4981,7 +4981,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001",
       "base": "b5942dd83557f8e52bb01a7bf517a8b25b4c044f",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "development-hub HTTP security, packaging and dependencies",
@@ -4994,7 +4994,15 @@
         "Independent ChatGPT review and Thiago approval before release"
       ],
       "dependencies": [],
-      "humanApprovalRequired": true
+      "humanApprovalRequired": true,
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "conclusion": "success",
+        "tests": "17/17, npm audit --omit=dev 0, HTTPS local 8 tools (simulated upstreams), 401/403/413",
+        "review": "ChatGPT N3 3, 6b28097a-2b5c-83af-86d7-c8266583616a. Test branch favorable. Isolated validation conditional. Publication blocked."
+      },
+      "next": "Aguardar Thiago para homologacao isolada Vercel. Publicacao bloqueada."
     },
     {
       "id": "PE-PVP-000",
@@ -5060,12 +5068,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-N3-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/dev-hub-n3-001"
     },
     {
       "id": "PE-PVP-000",
@@ -8226,6 +8228,18 @@
       "date": "2026-12-20",
       "sha": "c79d74a2cac9fcee954f2edab724f24171dc59b4",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-03.md"
+    },
+    {
+      "event": "review",
+      "id": "DEV-HUB-N3-001",
+      "agent": "codex",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "conclusion": "success",
+        "tests": "17/17, npm audit --omit=dev 0, HTTPS local 8 tools (simulated upstreams), 401/403/413",
+        "review": "ChatGPT N3 3, 6b28097a-2b5c-83af-86d7-c8266583616a. Test branch favorable. Isolated validation conditional. Publication blocked."
+      }
     }
   ],
   "protectedBranches": [
