@@ -5027,7 +5027,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/arena-pvp-001",
       "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Lobby e sala local no portal, simulador sem Supabase"
       ],
@@ -5036,7 +5036,9 @@
       ],
       "dependencies": [
         "PE-PVP-000"
-      ]
+      ],
+      "commit": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c",
+      "test": "N2 Node 74/74. Chrome local portal 1280x720 + 844x390: code rejection, join, decks, start, close. Full iframe spec syntax only. CI and review pending."
     },
     {
       "id": "DEV-HUB-VERCEL-001",
@@ -5110,13 +5112,6 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex"
-    },
-    {
-      "id": "PE-PVP-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/arena-pvp-001",
-      "base": "44e2961dbab05f9226eaa577a3d2d525d8ceada2"
     },
     {
       "id": "DEV-HUB-VERCEL-001",
@@ -8318,6 +8313,15 @@
       "id": "DEV-HUB-VERCEL-001",
       "agent": "codex",
       "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
+    },
+    {
+      "id": "PE-PVP-001",
+      "date": "2026-12-20T22:08:37.027Z",
+      "agent": "codex",
+      "event": "review",
+      "commit": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c",
+      "test": "N2 Node 74/74. Chrome local portal 1280x720 + 844x390: code rejection, join, decks, start, close. Full iframe spec syntax only. CI and review pending.",
+      "released": true
     }
   ],
   "protectedBranches": [

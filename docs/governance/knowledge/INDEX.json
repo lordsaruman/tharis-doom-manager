@@ -57,7 +57,8 @@
         "Player Experience PvP"
       ],
       "records": [
-        "PE-PVP-000"
+        "PE-PVP-000",
+        "PE-PVP-001"
       ]
     }
   ],
@@ -303,6 +304,15 @@
       "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-001.md",
       "status": "claimed",
       "source": "Thiago / Codex - Vercel Preview",
+      "date": "2026-12-20"
+    },
+    {
+      "id": "PE-PVP-001",
+      "module": "arena-pvp",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/PE-PVP-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
       "date": "2026-12-20"
     }
   ],
