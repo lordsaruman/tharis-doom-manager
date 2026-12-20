@@ -5056,6 +5056,23 @@
       "dependencies": [],
       "humanApprovalRequired": true,
       "next": "Stage N3 commit only"
+    },
+    {
+      "id": "PE-PVP-007-LOCAL",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-007-local",
+      "base": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c",
+      "state": "claimed",
+      "scope": [
+        "Campo PvP local no portal sem rede ou Supabase"
+      ],
+      "criteria": [
+        "Partida completa com passagem privada"
+      ],
+      "dependencies": [
+        "PE-PVP-001"
+      ]
     }
   ],
   "locks": [
@@ -5118,6 +5135,13 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "PE-PVP-007-LOCAL",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/arena-pvp-007-local",
+      "base": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c"
     }
   ],
   "audit": [
@@ -8322,6 +8346,13 @@
       "commit": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c",
       "test": "N2 Node 74/74. Chrome local portal 1280x720 + 844x390: code rejection, join, decks, start, close. Full iframe spec syntax only. CI and review pending.",
       "released": true
+    },
+    {
+      "id": "PE-PVP-007-LOCAL",
+      "agent": "codex",
+      "date": "2026-12-20T22:10:05.326Z",
+      "event": "claim",
+      "base": "0f5982cae1fec5cb08b420c3fc2d50ec00608a2c"
     }
   ],
   "protectedBranches": [
