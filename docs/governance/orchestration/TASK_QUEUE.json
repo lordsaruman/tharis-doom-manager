@@ -5086,7 +5086,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001",
       "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "Vercel Hobby isolated static Production bootstrap then Preview only. No data, real credentials, costs, Player Beta or code changes."
@@ -5096,7 +5096,14 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true,
-      "next": "Stage N3 commit only"
+      "next": "Review access protection before external OAuth. No production API or real credentials authorized.",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "production": "dpl_5uGBZ1Q6nzDJ9fVsqWZcCrbqKa4H static index only",
+        "preview": "dpl_6CuSXnpY5tsd6Xkue12UwfGjhf5y",
+        "result": "Partial. External OAuth discovery 302 to vercel.com. No credentials or data."
+      }
     },
     {
       "id": "PE-PVP-004-005",
@@ -5209,12 +5216,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-VERCEL-002",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/dev-hub-n3-001"
     },
     {
       "id": "PE-CONSOLIDATION-001",
@@ -8649,6 +8650,18 @@
       "date": "2026-12-21T15:03:50.379Z",
       "event": "claim",
       "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4"
+    },
+    {
+      "event": "review",
+      "id": "DEV-HUB-VERCEL-002",
+      "agent": "codex",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "production": "dpl_5uGBZ1Q6nzDJ9fVsqWZcCrbqKa4H static index only",
+        "preview": "dpl_6CuSXnpY5tsd6Xkue12UwfGjhf5y",
+        "result": "Partial. External OAuth discovery 302 to vercel.com. No credentials or data."
+      }
     }
   ],
   "protectedBranches": [
