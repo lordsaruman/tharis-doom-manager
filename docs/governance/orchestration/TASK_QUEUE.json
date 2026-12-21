@@ -5264,7 +5264,7 @@
       "dependencies": [
         "LIB-004"
       ],
-      "state": "review",
+      "state": "claimed",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "94c6da2",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
@@ -5457,6 +5457,14 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "id": "LIB-005",
+      "agent": "codex",
+      "base": "da5b5f1eb9e969d91989254aed7a6cccb374c760",
+      "scope": "Responsividade, livros, detalhes e compatibilidade Opera"
     }
   ],
   "audit": [
