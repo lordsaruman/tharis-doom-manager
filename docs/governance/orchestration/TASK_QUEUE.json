@@ -5243,7 +5243,11 @@
       "dependencies": [
         "LIB-003"
       ],
-      "state": "claimed"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "6e57add",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5260,7 +5264,11 @@
       "dependencies": [
         "LIB-004"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "94c6da2",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5277,7 +5285,11 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "677ce3f",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5294,7 +5306,11 @@
       "dependencies": [
         "LIB-006"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "4f38bd9",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5311,7 +5327,11 @@
       "dependencies": [
         "LIB-007"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "cee6478",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5328,7 +5348,11 @@
       "dependencies": [
         "LIB-008"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "a6984df",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5345,7 +5369,11 @@
       "dependencies": [
         "LIB-009"
       ],
-      "state": "draft"
+      "state": "review",
+      "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "commit": "e1e73ef",
+      "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
     }
   ],
   "locks": [
@@ -5409,14 +5437,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "agent": "codex",
-      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
-      "id": "LIB-004",
-      "scope": "LIB-004..LIB-010 autorização explícita Thiago"
     }
   ],
   "audit": [

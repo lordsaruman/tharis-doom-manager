@@ -521,6 +521,15 @@
       "status": "art_approved_spec_proposed_binary_transfer_pending",
       "source": "Thiago / ChatGPT, conversa 2026-12-21",
       "date": "2026-12-21"
+    },
+    {
+      "id": "LIB-010",
+      "module": "game-library",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/LIB-010.md",
+      "status": "partial_review_pending",
+      "source": "Codex / Thiago LIB-004..010",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [
