@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "3bfaaecabfac83c294538eaf182fc93b974fd5c4",
+      "base": "f12a6f925a3f678fa01803776edafce06052d585",
       "dependencies": [
         "GAME-001"
       ],
@@ -5172,6 +5172,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8528,6 +8534,14 @@
       "date": "2026-12-21",
       "sha": "f12a6f925a3f678fa01803776edafce06052d585",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-10.md"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "f12a6f925a3f678fa01803776edafce06052d585",
+      "reason": "Thiago solicitou botões transparentes e bandeiras opacas",
+      "date": "2026-12-21T03:44:43.694Z"
     }
   ],
   "protectedBranches": [
