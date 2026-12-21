@@ -5172,7 +5172,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001",
       "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "Only tharis-doom-hub-staging external protection; OAuth mandatory, no real credentials, data or costs"
@@ -5182,7 +5182,14 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true,
-      "next": "Check preview alias"
+      "next": "Before authenticated tests review alias exception and authorize isolated test identity. No real data.",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "preview": "dpl_6CuSXnpY5tsd6Xkue12UwfGjhf5y",
+        "alias": "tharis-doom-hub-staging-thilord10-1225.vercel.app",
+        "result": "External discovery 200, missing/invalid bearer 401, invalid origin 403, oversized 413. No real credentials or data."
+      }
     }
   ],
   "locks": [
@@ -5240,12 +5247,6 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/player-beta",
       "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4"
-    },
-    {
-      "id": "DEV-HUB-VERCEL-003",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8691,6 +8692,18 @@
       "id": "DEV-HUB-VERCEL-003",
       "agent": "codex",
       "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
+    },
+    {
+      "event": "review",
+      "id": "DEV-HUB-VERCEL-003",
+      "agent": "codex",
+      "evidence": {
+        "commit": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+        "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/50685339032",
+        "preview": "dpl_6CuSXnpY5tsd6Xkue12UwfGjhf5y",
+        "alias": "tharis-doom-hub-staging-thilord10-1225.vercel.app",
+        "result": "External discovery 200, missing/invalid bearer 401, invalid origin 403, oversized 413. No real credentials or data."
+      }
     }
   ],
   "protectedBranches": [
