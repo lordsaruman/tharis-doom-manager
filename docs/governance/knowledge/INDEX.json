@@ -442,6 +442,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para integrar perfil e avatar da Forja",
       "date": "2026-12-21"
+    },
+    {
+      "id": "DEV-HUB-VERCEL-003",
+      "module": "development-hub",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-003.md",
+      "status": "claimed",
+      "source": "Thiago / Codex - Preview OAuth",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [

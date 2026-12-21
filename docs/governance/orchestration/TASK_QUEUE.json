@@ -5166,6 +5166,23 @@
       "dependencies": [
         "PE-PVP-004-005"
       ]
+    },
+    {
+      "id": "DEV-HUB-VERCEL-003",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001",
+      "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "Only tharis-doom-hub-staging external protection; OAuth mandatory, no real credentials, data or costs"
+      ],
+      "criteria": [
+        "External discovery and denial tests"
+      ],
+      "dependencies": [],
+      "humanApprovalRequired": true,
+      "next": "Check preview alias"
     }
   ],
   "locks": [
@@ -5223,6 +5240,12 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/player-beta",
       "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4"
+    },
+    {
+      "id": "DEV-HUB-VERCEL-003",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8662,6 +8685,12 @@
         "preview": "dpl_6CuSXnpY5tsd6Xkue12UwfGjhf5y",
         "result": "Partial. External OAuth discovery 302 to vercel.com. No credentials or data."
       }
+    },
+    {
+      "event": "claim",
+      "id": "DEV-HUB-VERCEL-003",
+      "agent": "codex",
+      "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
     }
   ],
   "protectedBranches": [
