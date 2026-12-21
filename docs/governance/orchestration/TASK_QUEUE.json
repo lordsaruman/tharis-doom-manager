@@ -4937,11 +4937,11 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "review",
+      "state": "claimed",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
-      "base": "007d23fc0aa83bb3b95e815eb5bc8f73491f4c72",
+      "base": "3bfaaecabfac83c294538eaf182fc93b974fd5c4",
       "dependencies": [
         "GAME-001"
       ],
@@ -5172,6 +5172,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8512,6 +8518,14 @@
       "date": "2026-12-21",
       "sha": "3bfaaecabfac83c294538eaf182fc93b974fd5c4",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-09.md"
+    },
+    {
+      "id": "GAME-MENU-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "3bfaaecabfac83c294538eaf182fc93b974fd5c4",
+      "reason": "Thiago solicitou avaliar ciclos contínuos e recortes",
+      "date": "2026-12-21T03:37:15.397Z"
     }
   ],
   "protectedBranches": [
