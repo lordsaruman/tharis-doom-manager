@@ -1,0 +1,4 @@
+# GAME-AUTH-001-BETA-14 · PPC-001
+Continuidade da Beta 13 em lordsaruman/tharis-doom-game preview/game-menu-001, base 876915a. Reserva 0e2d5df. HEAD 08394c3e583ae2832fb026f4cce3d450d3422156.
+Thiago confirmou acesso e nome na Beta 13. N3. Firebase ce10845. Avatar HTTPS seguindo prioridade do gerenciador, nome, papel, saldo, totais e quantidade de baralhos no perfil próprio. Valores ausentes com traço. Sem escrita, produção ou alteração de regras. Atualização ao entrar ou restaurar sessão. Revisão independente e homologação real do avatar e saldo pendentes.
+Build e 32 testes locais aprovados com fixtures. Dois cenários reexecutados com fallback de foto. [CI](https://github.com/lordsaruman/tharis-doom-game/actions/runs/50828329438) concluída com sucesso. Preview dpl_G8k8zXpJdGHRuLdbWMzV6YwvDtwK READY https://tharis-doom-game-beta-31otcliz2-thilord10-1225.vercel.app com HTTP 200 e modo Firebase verificado. Reserva liberada.

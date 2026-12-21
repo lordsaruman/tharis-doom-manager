@@ -5122,9 +5122,9 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex",
-      "state": "claimed",
+      "state": "review",
       "base": "876915a55ecebff1a0a577d10967d70e4e1861f7",
-      "head": "876915a55ecebff1a0a577d10967d70e4e1861f7",
+      "head": "08394c3e583ae2832fb026f4cce3d450d3422156",
       "scope": [
         "Interface de acesso do jogador",
         "Configuração de identidade compartilhada",
@@ -5141,7 +5141,7 @@
         "Firebase Web público autorizado por Thiago apenas no Preview para login e perfil próprio"
       ],
       "humanApprovalRequired": true,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-13.md"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-14.md"
     }
   ],
   "locks": [
@@ -5198,12 +5198,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "id": "GAME-AUTH-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -8616,6 +8610,14 @@
       "base": "876915a55ecebff1a0a577d10967d70e4e1861f7",
       "reason": "Thiago confirmou entrada e nome e pediu dados e avatar da Forja",
       "date": "2026-12-21T14:57:24.621Z"
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-AUTH-001",
+      "date": "2026-12-21",
+      "sha": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "path": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-14.md"
     }
   ],
   "protectedBranches": [
