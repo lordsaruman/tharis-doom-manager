@@ -74,6 +74,17 @@
       "records": [
         "PE-CONSOLIDATION-001"
       ]
+    },
+    {
+      "id": "board",
+      "aliases": [
+        "Board V6",
+        "Arena Board",
+        "BOARD-V6"
+      ],
+      "records": [
+        "BOARD-V6-001"
+      ]
     }
   ],
   "records": [
@@ -480,6 +491,15 @@
       "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-004.md",
       "status": "claimed",
       "source": "Thiago / Codex - Preview OAuth",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "BOARD-V6-001",
+      "module": "board",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/BOARD-V6-001.md",
+      "status": "conceptually_approved_experimental",
+      "source": "Thiago, conversa 2026-12-21",
       "date": "2026-12-21"
     }
   ],
