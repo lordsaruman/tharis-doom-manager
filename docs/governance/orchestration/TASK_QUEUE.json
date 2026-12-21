@@ -5116,6 +5116,30 @@
       ],
       "commit": "8cb6ac5e33767726a91776000a317f7a34a84ec4",
       "test": "N2 Node 79/79, Chrome 1/1 two isolated clients both modes, local second tab confirmed. CI and independent review pending."
+    },
+    {
+      "id": "GAME-AUTH-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6",
+      "head": "bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6",
+      "scope": [
+        "Interface de acesso do jogador",
+        "Configuração de identidade compartilhada",
+        "Preview N3"
+      ],
+      "dependencies": [
+        "GAME-MENU-001"
+      ],
+      "criteria": [
+        "Chromium",
+        "Sem Supabase, produção, credenciais ou custos",
+        "Revisão independente e homologação"
+      ],
+      "humanApprovalRequired": true,
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-11.md"
     }
   ],
   "locks": [
@@ -5172,6 +5196,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-AUTH-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8544,6 +8574,14 @@
       "date": "2026-12-21",
       "sha": "bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-11.md"
+    },
+    {
+      "id": "GAME-AUTH-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6",
+      "reason": "Thiago solicitou login compartilhado no cliente",
+      "date": "2026-12-21T04:10:59.128Z"
     }
   ],
   "protectedBranches": [
