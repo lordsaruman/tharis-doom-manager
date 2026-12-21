@@ -85,6 +85,17 @@
       "records": [
         "BOARD-V6-001"
       ]
+    },
+    {
+      "id": "game-library",
+      "aliases": [
+        "Biblioteca Real",
+        "LIB-V02",
+        "LIB-003"
+      ],
+      "records": [
+        "LIB-003"
+      ]
     }
   ],
   "records": [
@@ -500,6 +511,15 @@
       "path": "docs/governance/knowledge/plans/BOARD-V6-001.md",
       "status": "conceptually_approved_experimental",
       "source": "Thiago, conversa 2026-12-21",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "LIB-003",
+      "module": "game-library",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/LIB-003.md",
+      "status": "art_approved_spec_proposed_binary_transfer_pending",
+      "source": "Thiago / ChatGPT, conversa 2026-12-21",
       "date": "2026-12-21"
     }
   ],
