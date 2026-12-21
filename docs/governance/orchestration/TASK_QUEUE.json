@@ -5264,11 +5264,16 @@
       "dependencies": [
         "LIB-004"
       ],
-      "state": "claimed",
+      "state": "review",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "94c6da2",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
-      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730",
+      "visualRevision": {
+        "head": "c9f10238cc3b66aee1a4198bf1e0932a010e1c8c",
+        "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50860771035",
+        "base": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a"
+      }
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5437,14 +5442,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "id": "LIB-005",
-      "agent": "codex",
-      "base": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
-      "scope": "Refinamento visual LIB-V02"
     }
   ],
   "audit": [
