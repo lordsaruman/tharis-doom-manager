@@ -5210,6 +5210,23 @@
       "dependencies": [
         "PE-CONSOLIDATION-001"
       ]
+    },
+    {
+      "id": "DEV-HUB-VERCEL-004",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001",
+      "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": [
+        "Only tharis-doom-hub-staging Auth0 isolated test identity and ChatGPT OAuth, no project data or costs"
+      ],
+      "criteria": [
+        "Verify login and MCP discovery"
+      ],
+      "dependencies": [],
+      "humanApprovalRequired": true,
+      "next": "Check preview alias"
     }
   ],
   "locks": [
@@ -5267,6 +5284,12 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/player-beta",
       "base": "c50f7bbd9fa5d539f4c6f2f73b80d7e39d72399c"
+    },
+    {
+      "id": "DEV-HUB-VERCEL-004",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8740,6 +8763,12 @@
       "date": "2026-12-21T15:14:18.227Z",
       "event": "claim",
       "base": "c50f7bbd9fa5d539f4c6f2f73b80d7e39d72399c"
+    },
+    {
+      "event": "claim",
+      "id": "DEV-HUB-VERCEL-004",
+      "agent": "codex",
+      "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
     }
   ],
   "protectedBranches": [
