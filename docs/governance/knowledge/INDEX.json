@@ -360,6 +360,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para integrar atalhos inferiores ao cenário",
       "date": "2026-12-21"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-07",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-07.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para remover duplicações de interface indicadas em captura de tela",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [

@@ -4937,7 +4937,7 @@
     },
     {
       "id": "GAME-MENU-001",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
@@ -4957,8 +4957,8 @@
         "No production or new costs"
       ],
       "humanApprovalRequired": false,
-      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-06.md",
-      "head": "85f3688b93272f901ea246f7bd95884631f78d7a"
+      "checkpoint": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-07.md",
+      "head": "b1997dd79c64a8b5ce8118234dd51d72f2bc73bb"
     },
     {
       "id": "DEV-HUB-ASSETS-001",
@@ -5153,12 +5153,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "id": "GAME-MENU-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "preview/game-menu-001",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -8443,6 +8437,14 @@
       "base": "85f3688b93272f901ea246f7bd95884631f78d7a",
       "reason": "Thiago identificou sobreposição no fundo, navegação, recursos e molduras laterais",
       "date": "2026-12-21T03:08:14.697Z"
+    },
+    {
+      "event": "review_and_release",
+      "agent": "codex",
+      "id": "GAME-MENU-001",
+      "date": "2026-12-21",
+      "sha": "b1997dd79c64a8b5ce8118234dd51d72f2bc73bb",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-07.md"
     }
   ],
   "protectedBranches": [
