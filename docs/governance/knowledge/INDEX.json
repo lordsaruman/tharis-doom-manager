@@ -62,6 +62,18 @@
         "PE-PVP-007-LOCAL",
         "PE-PVP-004-005"
       ]
+    },
+    {
+      "id": "player-beta",
+      "aliases": [
+        "Player Experience",
+        "CONS-01",
+        "CONS-02",
+        "CONS-03"
+      ],
+      "records": [
+        "PE-CONSOLIDATION-001"
+      ]
     }
   ],
   "records": [
@@ -450,6 +462,15 @@
       "path": "docs/governance/knowledge/checkpoints/DEV-HUB-VERCEL-003.md",
       "status": "review",
       "source": "Thiago / Codex - Preview OAuth",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "PE-CONSOLIDATION-001",
+      "module": "player-beta",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/PE-CONSOLIDATION-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
       "date": "2026-12-21"
     }
   ],
