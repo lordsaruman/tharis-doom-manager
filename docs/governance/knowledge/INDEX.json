@@ -388,6 +388,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para reconstruir o cenário lateral",
       "date": "2026-12-21"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-09",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-09.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para integrar V3 e rever botões",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [
