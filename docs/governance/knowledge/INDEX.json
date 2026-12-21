@@ -59,7 +59,8 @@
       "records": [
         "PE-PVP-000",
         "PE-PVP-001",
-        "PE-PVP-007-LOCAL"
+        "PE-PVP-007-LOCAL",
+        "PE-PVP-004-005"
       ]
     }
   ],
@@ -368,6 +369,15 @@
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-07.md",
       "status": "review",
       "source": "Codex / pedido de Thiago para remover duplicações de interface indicadas em captura de tela",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "PE-PVP-004-005",
+      "module": "arena-pvp",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/PE-PVP-004-005.md",
+      "status": "review",
+      "source": "Thiago / Codex",
       "date": "2026-12-21"
     }
   ],
