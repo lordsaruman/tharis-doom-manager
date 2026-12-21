@@ -1,0 +1,6 @@
+# GAME-MENU-001-BETA-11 · PPC-001
+Codex · revisão visual por Thiago pendente. Continuidade da Beta 10 em lordsaruman/tharis-doom-game preview/game-menu-001, base f12a6f9. Reserva e9919f9. HEAD bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6.
+
+N2. public/navigation-v1.png reúne oito artes novas geradas com referência nos botões V2. main.tsx exibe cada botão com intervalo independente. Rótulos incorporados e nomes acessíveis preservados. scenery.css remove o recorte poligonal e preserva a opacidade do tecido nas bordas da vista animada. Originais preservados. tests/menu.spec.ts verifica transparência lateral e centro opaco. Três ciclos locais com 17, 16 e 17 amostras intermediárias.
+
+Build e 12 testes locais aprovados. [N2 Chromium](https://github.com/lordsaruman/tharis-doom-game/actions/runs/50723447862) aprovado. [Capturas](https://github.com/lordsaruman/tharis-doom-game/actions/runs/50723447862/artifacts/17404594853) em desktop, celular, 1147 × 739 e sem controles para revisão de sobreposições. Preview dpl_F1ZTKQFefSyp5RNCnBwaS1TXENxN READY https://tharis-doom-game-beta-ia4683eip-thilord10-1225.vercel.app com HTTP 200 autenticado e referências JS/CSS conferidas. Reserva liberada. Sem alteração de main ou produção.

@@ -406,6 +406,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para medir ciclos e corrigir recortes",
       "date": "2026-12-21"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-11",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-11.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para recriar botões transparentes e corrigir bandeiras",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [
