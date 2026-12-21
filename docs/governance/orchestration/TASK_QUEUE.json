@@ -5097,6 +5097,23 @@
       "dependencies": [],
       "humanApprovalRequired": true,
       "next": "Stage N3 commit only"
+    },
+    {
+      "id": "PE-PVP-004-005",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/pvp-lobby",
+      "base": "f1dbb5a62c5c14f0daf52af2d989d6664c74dc5a",
+      "state": "claimed",
+      "scope": [
+        "Sala privada e fila casual em servidor de teste, sem combate ou Supabase"
+      ],
+      "criteria": [
+        "Dois clientes independentes até confirmação mútua"
+      ],
+      "dependencies": [
+        "PE-PVP-001"
+      ]
     }
   ],
   "locks": [
@@ -5153,6 +5170,13 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "PE-PVP-004-005",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/pvp-lobby",
+      "base": "f1dbb5a62c5c14f0daf52af2d989d6664c74dc5a"
     }
   ],
   "audit": [
@@ -8445,6 +8469,13 @@
       "date": "2026-12-21",
       "sha": "b1997dd79c64a8b5ce8118234dd51d72f2bc73bb",
       "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-07.md"
+    },
+    {
+      "id": "PE-PVP-004-005",
+      "agent": "codex",
+      "date": "2026-12-21T03:17:54.461Z",
+      "event": "claim",
+      "base": "f1dbb5a62c5c14f0daf52af2d989d6664c74dc5a"
     }
   ],
   "protectedBranches": [
