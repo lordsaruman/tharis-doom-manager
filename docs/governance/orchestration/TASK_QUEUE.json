@@ -5227,6 +5227,125 @@
       "dependencies": [],
       "humanApprovalRequired": true,
       "next": "Check preview alias"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-004",
+      "scope": [
+        "Reconciliação de fontes e hashes"
+      ],
+      "criteria": [
+        "LIB-003 Reconciliação de fontes e hashes com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-003"
+      ],
+      "state": "claimed"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-005",
+      "scope": [
+        "Interface responsiva"
+      ],
+      "criteria": [
+        "LIB-003 Interface responsiva com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-004"
+      ],
+      "state": "draft"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-006",
+      "scope": [
+        "Catálogo versionado"
+      ],
+      "criteria": [
+        "LIB-003 Catálogo versionado com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-005"
+      ],
+      "state": "draft"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-007",
+      "scope": [
+        "Coleção e favoritos"
+      ],
+      "criteria": [
+        "LIB-003 Coleção e favoritos com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-006"
+      ],
+      "state": "draft"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-008",
+      "scope": [
+        "Aquisição isolada"
+      ],
+      "criteria": [
+        "LIB-003 Aquisição isolada com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-007"
+      ],
+      "state": "draft"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-009",
+      "scope": [
+        "Integração com validador de baralhos"
+      ],
+      "criteria": [
+        "LIB-003 Integração com validador de baralhos com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-008"
+      ],
+      "state": "draft"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-010",
+      "scope": [
+        "Consolidação e regressão"
+      ],
+      "criteria": [
+        "LIB-003 Consolidação e regressão com testes e evidências"
+      ],
+      "dependencies": [
+        "LIB-009"
+      ],
+      "state": "draft"
     }
   ],
   "locks": [
@@ -5290,6 +5409,14 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "agent": "codex",
+      "base": "08394c3e583ae2832fb026f4cce3d450d3422156",
+      "id": "LIB-004",
+      "scope": "LIB-004..LIB-010 autorização explícita Thiago"
     }
   ],
   "audit": [
