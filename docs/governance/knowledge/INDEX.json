@@ -397,6 +397,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para integrar V3 e rever botões",
       "date": "2026-12-21"
+    },
+    {
+      "id": "GAME-MENU-001-BETA-10",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-MENU-001-BETA-10.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para medir ciclos e corrigir recortes",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [
