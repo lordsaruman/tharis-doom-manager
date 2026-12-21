@@ -5122,13 +5122,14 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "preview/game-menu-001",
       "agent": "codex",
-      "state": "review",
-      "base": "bb2e343c1c1eb9d9bd6ac408f3688b9153b5d1f6",
+      "state": "claimed",
+      "base": "99c2c887ac3f11246c7e6e0595b62a7187ac60da",
       "head": "99c2c887ac3f11246c7e6e0595b62a7187ac60da",
       "scope": [
         "Interface de acesso do jogador",
         "Configuração de identidade compartilhada",
-        "Preview N3"
+        "Preview N3",
+        "Firebase identity-v1 do gerenciador, acesso e perfil próprio"
       ],
       "dependencies": [
         "GAME-MENU-001"
@@ -5196,6 +5197,12 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "GAME-AUTH-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "preview/game-menu-001",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -8584,6 +8591,14 @@
       "date": "2026-12-21",
       "sha": "99c2c887ac3f11246c7e6e0595b62a7187ac60da",
       "path": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-12.md"
+    },
+    {
+      "id": "GAME-AUTH-001",
+      "agent": "codex",
+      "event": "claim",
+      "base": "99c2c887ac3f11246c7e6e0595b62a7187ac60da",
+      "reason": "Thiago solicitou identidade Firebase do gerenciador. Ativação real condicionada a autorização.",
+      "date": "2026-12-21T11:29:03.870Z"
     }
   ],
   "protectedBranches": [
