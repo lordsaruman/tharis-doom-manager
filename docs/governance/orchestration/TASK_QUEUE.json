@@ -5142,6 +5142,23 @@
       ],
       "humanApprovalRequired": true,
       "checkpoint": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-14.md"
+    },
+    {
+      "id": "PE-CONSOLIDATION-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/player-beta",
+      "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4",
+      "state": "claimed",
+      "scope": [
+        "Beta único Player Experience, portal e salas. Sem combate, main, Supabase ou produção."
+      ],
+      "criteria": [
+        "Preservar referências, validar dois jogadores e publicar preview"
+      ],
+      "dependencies": [
+        "PE-PVP-004-005"
+      ]
     }
   ],
   "locks": [
@@ -5198,6 +5215,13 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "PE-CONSOLIDATION-001",
+      "agent": "codex",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/player-beta",
+      "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4"
     }
   ],
   "audit": [
@@ -8618,6 +8642,13 @@
       "date": "2026-12-21",
       "sha": "08394c3e583ae2832fb026f4cce3d450d3422156",
       "path": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-14.md"
+    },
+    {
+      "id": "PE-CONSOLIDATION-001",
+      "agent": "codex",
+      "date": "2026-12-21T15:03:50.379Z",
+      "event": "claim",
+      "base": "8cb6ac5e33767726a91776000a317f7a34a84ec4"
     }
   ],
   "protectedBranches": [
