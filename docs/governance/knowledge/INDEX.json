@@ -424,6 +424,15 @@
       "status": "review",
       "source": "Codex / pedido de Thiago para preparar login central e retorno futuro ao Supabase",
       "date": "2026-12-21"
+    },
+    {
+      "id": "GAME-AUTH-001-BETA-13",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/approvals/GAME-AUTH-001-BETA-13.md",
+      "status": "review",
+      "source": "Codex / pedido de Thiago para conectar Firebase do gerenciador no Preview",
+      "date": "2026-12-21"
     }
   ],
   "existingSources": [
