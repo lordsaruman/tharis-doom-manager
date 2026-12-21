@@ -5264,7 +5264,7 @@
       "dependencies": [
         "LIB-004"
       ],
-      "state": "claimed",
+      "state": "review",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "94c6da2",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
@@ -5278,6 +5278,11 @@
         "head": "01f8ad959058f7bb53e1e0c1dafbb6db4aff8586",
         "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50862519961",
         "base": "c9f10238cc3b66aee1a4198bf1e0932a010e1c8c"
+      },
+      "gridRevision": {
+        "head": "053dc82cc0c687abf25cbb419f210fa00a3a0d9a",
+        "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50864415452",
+        "base": "01f8ad959058f7bb53e1e0c1dafbb6db4aff8586"
       }
     },
     {
@@ -5447,14 +5452,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "id": "LIB-005",
-      "agent": "codex",
-      "base": "01f8ad959058f7bb53e1e0c1dafbb6db4aff8586",
-      "scope": "Grade dupla e acesso no menu Biblioteca"
     }
   ],
   "audit": [
