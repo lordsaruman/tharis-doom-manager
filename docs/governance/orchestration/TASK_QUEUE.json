@@ -5264,7 +5264,7 @@
       "dependencies": [
         "LIB-004"
       ],
-      "state": "claimed",
+      "state": "review",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "94c6da2",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
@@ -5283,6 +5283,11 @@
         "head": "053dc82cc0c687abf25cbb419f210fa00a3a0d9a",
         "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50864415452",
         "base": "01f8ad959058f7bb53e1e0c1dafbb6db4aff8586"
+      },
+      "inspectionRevision": {
+        "head": "da5b5f1eb9e969d91989254aed7a6cccb374c760",
+        "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50866197425",
+        "base": "053dc82cc0c687abf25cbb419f210fa00a3a0d9a"
       }
     },
     {
@@ -5452,14 +5457,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "id": "LIB-005",
-      "agent": "codex",
-      "base": "053dc82cc0c687abf25cbb419f210fa00a3a0d9a",
-      "scope": "Prévia, seleção, tela cheia e inclinação da carta"
     }
   ],
   "audit": [
