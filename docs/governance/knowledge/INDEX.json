@@ -110,7 +110,8 @@
         "CBT-002-001",
         "CBT-002-FINAL",
         "CBT-001-VIDA-001",
-        "CBT-001-VIDA"
+        "CBT-001-VIDA",
+        "CBT-001-DEFESA"
       ]
     }
   ],
@@ -598,6 +599,15 @@
       "type": "approval",
       "path": "docs/governance/knowledge/approvals/CBT-001-VIDA.md",
       "status": "experimental_approved",
+      "source": "Thiago, conversa 2026-12-23",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "CBT-001-DEFESA",
+      "module": "combat",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/CBT-001-DEFESA.md",
+      "status": "approved_baseline_implementation_pending",
       "source": "Thiago, conversa 2026-12-23",
       "date": "2026-12-23"
     }
