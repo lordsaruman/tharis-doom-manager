@@ -105,7 +105,8 @@
         "CBT-018"
       ],
       "records": [
-        "COMBAT-V1"
+        "COMBAT-V1",
+        "CBT-001-002"
       ]
     }
   ],
@@ -549,6 +550,15 @@
       "path": "docs/governance/knowledge/plans/COMBAT-V1.md",
       "status": "chronicles_concept_approved_implementation_pending",
       "source": "Thiago / ChatGPT, conversa 2026-12-23",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "CBT-001-002",
+      "module": "combat",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/CBT-001-002.md",
+      "status": "concept_proposed_pending_homologation",
+      "source": "Thiago / ChatGPT, 2026-12-23; Manual V4.5",
       "date": "2026-12-23"
     }
   ],
