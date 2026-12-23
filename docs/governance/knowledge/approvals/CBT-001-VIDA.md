@@ -1,0 +1,3 @@
+# CBT-001 — Vida experimental homologada
+2026-12-23. Thiago: "Homologo experimentalmente 50 PV como Vida inicial do Castelo Padrão V0.1. Preserve a possibilidade de recalibração após os playtests. Registre conforme PPC-001, preserve ERR-003 e prossiga para a análise da Defesa dos castelos."
+Vida inicial 50 PV para Castelo Padrão V0.1, parametrizável e recalibrável após playtests. Não homologa outros castelos, Defesa, matriz de 12000 partidas ou metas estatísticas. Complementa CBT-001-002 e preserva CBT-002-FINAL. Próxima etapa: análise conceitual de Defesa. Base 2190536efd8d4c986dd031406f10a0830d1ab948; fila blob 6181a431a8c075fae36615a5ea8168baf95efde5; sem reserva conflitante observada. Sem alteração de código, main, ERR-003, fila ou reservas. Sem testes funcionais.

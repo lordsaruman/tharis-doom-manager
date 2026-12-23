@@ -109,7 +109,8 @@
         "CBT-001-002",
         "CBT-002-001",
         "CBT-002-FINAL",
-        "CBT-001-VIDA-001"
+        "CBT-001-VIDA-001",
+        "CBT-001-VIDA"
       ]
     }
   ],
@@ -589,6 +590,15 @@
       "path": "docs/governance/knowledge/plans/CBT-001-VIDA-001.md",
       "status": "experimental_analysis_pending_approval",
       "source": "ChatGPT, 2026-12-23",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "CBT-001-VIDA",
+      "module": "combat",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/CBT-001-VIDA.md",
+      "status": "experimental_approved",
+      "source": "Thiago, conversa 2026-12-23",
       "date": "2026-12-23"
     }
   ],
