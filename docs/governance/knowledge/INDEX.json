@@ -111,7 +111,8 @@
         "CBT-002-FINAL",
         "CBT-001-VIDA-001",
         "CBT-001-VIDA",
-        "CBT-001-DEFESA"
+        "CBT-001-DEFESA",
+        "CBT-003"
       ]
     }
   ],
@@ -609,6 +610,15 @@
       "path": "docs/governance/knowledge/approvals/CBT-001-DEFESA.md",
       "status": "approved_baseline_implementation_pending",
       "source": "Thiago, conversa 2026-12-23",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "CBT-003",
+      "module": "combat",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/CBT-003.md",
+      "status": "concept_proposed_pending_approval",
+      "source": "Manual V4.5 e conversa 2026-12-23",
       "date": "2026-12-23"
     }
   ],
