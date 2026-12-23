@@ -96,6 +96,17 @@
       "records": [
         "LIB-003"
       ]
+    },
+    {
+      "id": "combat",
+      "aliases": [
+        "COMBAT-V1",
+        "Crônicas da Batalha",
+        "CBT-018"
+      ],
+      "records": [
+        "COMBAT-V1"
+      ]
     }
   ],
   "records": [
@@ -530,6 +541,15 @@
       "status": "partial_review_pending",
       "source": "Codex / Thiago LIB-004..010",
       "date": "2026-12-21"
+    },
+    {
+      "id": "COMBAT-V1",
+      "module": "combat",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/COMBAT-V1.md",
+      "status": "chronicles_concept_approved_implementation_pending",
+      "source": "Thiago / ChatGPT, conversa 2026-12-23",
+      "date": "2026-12-23"
     }
   ],
   "existingSources": [
