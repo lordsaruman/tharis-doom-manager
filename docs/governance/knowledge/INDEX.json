@@ -114,6 +114,16 @@
         "CBT-001-DEFESA",
         "CBT-003"
       ]
+    },
+    {
+      "id": "governance",
+      "aliases": [
+        "Governança",
+        "PEO-001"
+      ],
+      "records": [
+        "PEO-001-V2"
+      ]
     }
   ],
   "records": [
@@ -620,6 +630,15 @@
       "status": "concept_proposed_pending_approval",
       "source": "Manual V4.5 e conversa 2026-12-23",
       "date": "2026-12-23"
+    },
+    {
+      "id": "PEO-001-V2",
+      "module": "governance",
+      "type": "decision",
+      "path": "docs/governance/orchestration/PEO-001.md",
+      "status": "confirmed",
+      "source": "Instruções permanentes homologadas por Thiago; meta experimental pendente de medição",
+      "date": "2026-12-24"
     }
   ],
   "existingSources": [
