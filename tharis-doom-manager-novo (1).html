@@ -4258,6 +4258,10 @@ async function galleryPNG(card){
 window.tdCardRenderer=Object.freeze({version:'td-card-v1',width:388,height:772,galleryPNG})
 function drawCard(canvas,c){
  syncPlatinumSparkles(canvas,c);
+ if(c.approvalStatus==='approved'&&c.renderVersion==='td-card-v1'&&c.galleryImage?.startsWith('data:image/png;base64,')&&c.forgeData){
+  drawReadyCard(canvas,{image:c.galleryImage})
+  return
+ }
  if(c.creationMode==='ready'){drawReadyCard(canvas,c);return}
  if(!c.image&&defaultCardArt&&canvas.id!=='preview')c={...c,image:defaultCardArt};
  if(c.type==='Criatura'){drawCreatureCard(canvas,c);return}
