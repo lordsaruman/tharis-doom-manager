@@ -5310,7 +5310,7 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "review",
+      "state": "claimed",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "677ce3f",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
@@ -5462,6 +5462,14 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "id": "LIB-006",
+      "agent": "codex",
+      "base": "88950aede0a9c77585f87f4de24cc50da44aeb2a",
+      "scope": "Leitura automática de publicações aprovadas da Forja"
     }
   ],
   "audit": [
