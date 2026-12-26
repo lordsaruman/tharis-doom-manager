@@ -5310,7 +5310,7 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "review",
+      "state": "claimed",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "677ce3f",
       "head": "368a5b9879523a94f4b53e5de054cbc1a08b86f0",
@@ -5462,6 +5462,14 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "id": "LIB-006",
+      "agent": "codex",
+      "base": "368a5b9879523a94f4b53e5de054cbc1a08b86f0",
+      "scope": "Encaixe curvo das bandeiras"
     }
   ],
   "audit": [
