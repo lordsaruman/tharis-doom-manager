@@ -5310,11 +5310,11 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "claimed",
+      "state": "review",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "677ce3f",
-      "head": "30dc0bffa5537a33a3f6820fc8e2167d2365c350",
-      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/51994819219"
+      "head": "0f9594c31a560fa57d9f4c1423fc0b784a3ff880",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/51998166068"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5462,14 +5462,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "id": "LIB-006",
-      "agent": "codex",
-      "base": "30dc0bffa5537a33a3f6820fc8e2167d2365c350",
-      "scope": "Insígnias e teste integrado de publicação da Forja"
     }
   ],
   "audit": [
