@@ -706,10 +706,10 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-26",
-      "preview": "https://tharis-doom-game-beta-gzos01v4l-thilord10-1225.vercel.app",
-      "deployment": "dpl_6ZLV1teB4dGMKzxLdnG3zKirfFso",
-      "head": "12c60ee979ec068adc4e79767c2e21f5bb874615",
-      "activation": "pending_firebase_access"
+      "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
+      "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
+      "head": "8f8838d494fb2cce0d217789b77e70cb781bbb50",
+      "activation": "preview"
     },
     {
       "id": "PE-PVP-ONLINE-001",
