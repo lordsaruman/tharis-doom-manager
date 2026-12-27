@@ -5408,14 +5408,16 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Perfil autenticado e motor experimental"
       ],
       "criteria": [
         "PROFILE-001-003"
       ],
-      "checkpoint": "docs/governance/knowledge/approvals/PROFILE-001-003.md"
+      "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
+      "head": "97511a8fe723aaa59e1e362fd248bb2ab02258bd",
+      "commit": "97511a8"
     }
   ],
   "locks": [
@@ -5479,13 +5481,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "id": "PROFILE-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/profile-003",
-      "agent": "codex",
-      "base": "47f727ee589f5bec95215c7a15690fa8f4daba01"
     }
   ],
   "audit": [

@@ -697,6 +697,14 @@
       "status": "approved",
       "source": "Thiago · anexo PROFILE-003",
       "date": "2026-12-26"
+    },
+    {
+      "id": "PROFILE-003-checkpoint",
+      "module": "profile",
+      "path": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
+      "status": "review",
+      "source": "Codex",
+      "date": "2026-12-26"
     }
   ],
   "existingSources": [
