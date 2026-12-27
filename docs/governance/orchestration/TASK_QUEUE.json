@@ -5221,7 +5221,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001",
       "base": "8297d873bb08c8abd3da83ba8eb0c3131f005340",
-      "state": "claimed",
+      "state": "blocked",
       "agent": "codex",
       "scope": [
         "Only tharis-doom-hub-staging Auth0 isolated test identity and ChatGPT OAuth, no project data or costs"
@@ -5231,7 +5231,7 @@
       ],
       "dependencies": [],
       "humanApprovalRequired": true,
-      "next": "Check preview alias"
+      "next": "Pausa solicitada por Thiago. Sem retomada automática. Após nova instrução, reservar e seguir checkpoint PPC em economia reforçada."
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5477,12 +5477,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "DEV-HUB-VERCEL-004",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/dev-hub-n3-001"
     }
   ],
   "audit": [
@@ -8971,6 +8965,13 @@
       "commit": "7a530f3fe03003def9a02daf70ed1948e3bf0e8a",
       "test": "Node 81/81. Beta 3ab4f53: two browser sessions confirmed private and casual via private Vercel Blob. 7a530f3: click during sync regression OK, same branch preview dpl_CMdXhjZVsWGA78ivNns7sAyhwmJ3 READY. CI and independent review pending.",
       "released": true
+    },
+    {
+      "event": "blocked",
+      "id": "DEV-HUB-VERCEL-004",
+      "agent": "codex",
+      "at": "2026-12-27T12:34:45.242Z",
+      "reason": "Thiago pausou a implantação. Executor parado, reserva liberada, sem homologação."
     }
   ],
   "protectedBranches": [
