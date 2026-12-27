@@ -5312,7 +5312,7 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "review",
+      "state": "claimed",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "677ce3f",
       "head": "47f727ee589f5bec95215c7a15690fa8f4daba01",
@@ -5493,6 +5493,14 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "12c60ee979ec068adc4e79767c2e21f5bb874615"
+    },
+    {
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/lib-real",
+      "id": "LIB-006",
+      "agent": "codex",
+      "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
+      "scope": "Beta Vercel com perfil 97511a8 e acervo atualizado"
     }
   ],
   "audit": [
