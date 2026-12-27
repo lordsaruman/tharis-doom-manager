@@ -5202,7 +5202,7 @@
       "repo": "lordsaruman/tharis-doom-investor-experience",
       "branch": "codex/player-beta",
       "base": "c50f7bbd9fa5d539f4c6f2f73b80d7e39d72399c",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Pareamento online e salas privadas no Beta, sem combate"
       ],
@@ -5211,7 +5211,10 @@
       ],
       "dependencies": [
         "PE-CONSOLIDATION-001"
-      ]
+      ],
+      "commit": "7a530f3fe03003def9a02daf70ed1948e3bf0e8a",
+      "test": "Node 81/81. Beta 3ab4f53: two browser sessions confirmed private and casual via private Vercel Blob. 7a530f3: click during sync regression OK, same branch preview dpl_CMdXhjZVsWGA78ivNns7sAyhwmJ3 READY. CI and independent review pending.",
+      "url": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app/"
     },
     {
       "id": "DEV-HUB-VERCEL-004",
@@ -5473,13 +5476,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PE-PVP-ONLINE-001",
-      "agent": "codex",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/player-beta",
-      "base": "c50f7bbd9fa5d539f4c6f2f73b80d7e39d72399c"
     },
     {
       "id": "DEV-HUB-VERCEL-004",
@@ -8980,6 +8976,15 @@
       "id": "DEV-HUB-VERCEL-004",
       "agent": "codex",
       "head": "8297d873bb08c8abd3da83ba8eb0c3131f005340"
+    },
+    {
+      "id": "PE-PVP-ONLINE-001",
+      "date": "2026-12-27T01:35:36.789Z",
+      "agent": "codex",
+      "event": "review",
+      "commit": "7a530f3fe03003def9a02daf70ed1948e3bf0e8a",
+      "test": "Node 81/81. Beta 3ab4f53: two browser sessions confirmed private and casual via private Vercel Blob. 7a530f3: click during sync regression OK, same branch preview dpl_CMdXhjZVsWGA78ivNns7sAyhwmJ3 READY. CI and independent review pending.",
+      "released": true
     }
   ],
   "protectedBranches": [

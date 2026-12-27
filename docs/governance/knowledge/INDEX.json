@@ -60,7 +60,8 @@
         "PE-PVP-000",
         "PE-PVP-001",
         "PE-PVP-007-LOCAL",
-        "PE-PVP-004-005"
+        "PE-PVP-004-005",
+        "PE-PVP-ONLINE-001"
       ]
     },
     {
@@ -709,6 +710,15 @@
       "deployment": "dpl_6ZLV1teB4dGMKzxLdnG3zKirfFso",
       "head": "12c60ee979ec068adc4e79767c2e21f5bb874615",
       "activation": "pending_firebase_access"
+    },
+    {
+      "id": "PE-PVP-ONLINE-001",
+      "module": "arena-pvp",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/PE-PVP-ONLINE-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-27"
     }
   ],
   "existingSources": [
