@@ -4231,7 +4231,7 @@ function drawReadyCard(canvas,c){const ctx=canvas.getContext('2d'),w=canvas.widt
 function drawAdjustableCardName(ctx,c,w,y,base){const size=base*(Number(c.nameFontScale)||100)/100;ctx.save();ctx.font=(c.nameItalic?'italic ':'')+(c.nameBold?'bold ':'normal ')+size+'px Georgia';ctx.textAlign='center';const t=String(c.name||'NOVA CARTA').toUpperCase();ctx.fillText(t,w*.5,y,w*.79);if(c.nameUnderline){const tw=Math.min(w*.79,ctx.measureText(t).width);ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=Math.max(1,size*.06);ctx.beginPath();ctx.moveTo(w*.5-tw/2,y+size*.48);ctx.lineTo(w*.5+tw/2,y+size*.48);ctx.stroke()}ctx.restore()}
 // Complete-card contract shared by the editor, public gallery and headless clients.
 async function galleryPNG(card){
- if(!card.image)throw Error('Imagem ausente na carta.')
+ if(!card.image&&card.creationMode==='ready')throw Error('Imagem ausente na carta.')
  const assets=card.creationMode==='ready'?[]:[
   card.type==='Criatura'?(card.creatureFrame==='approved-v1'?approvedCreatureFrames.complete:creatureRarityFrames[rarityKey(card.rarity)]):card.type==='Construção'?constructionFrame:magicFrame
  ]
@@ -4242,7 +4242,8 @@ async function galleryPNG(card){
    const canvas=document.createElement('canvas')
    canvas.width=388;canvas.height=772
    const ctx=canvas.getContext('2d'),original=ctx.drawImage
-   let painted=false
+   let painted=!card.image
+   if(!card.image)canvas.id='preview'
    ctx.drawImage=function(img,...rest){
     original.call(this,img,...rest)
     if(img.src===card.image)painted=true
