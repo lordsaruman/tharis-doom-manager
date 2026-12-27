@@ -688,6 +688,15 @@
       "status": "planned",
       "source": "Thiago / conversa Tela de perfil no cliente",
       "date": "2026-12-26"
+    },
+    {
+      "id": "PROFILE-V01-original",
+      "module": "profile",
+      "path": "docs/governance/knowledge/approvals/PROFILE-V01.png",
+      "sha256": "6bdccd6218e2983700429e6603d10a610c0f492247c527b55935fd31e34f554f",
+      "status": "approved",
+      "source": "Thiago · anexo PROFILE-003",
+      "date": "2026-12-26"
     }
   ],
   "existingSources": [

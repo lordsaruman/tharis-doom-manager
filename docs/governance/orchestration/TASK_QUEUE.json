@@ -5401,6 +5401,21 @@
       "commit": "e1e73ef",
       "head": "e1e73ef7bc956e51f531cd86eb2578ae7830ad0a",
       "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/50855421730"
+    },
+    {
+      "id": "PROFILE-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/profile-003",
+      "agent": "codex",
+      "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
+      "state": "claimed",
+      "scope": [
+        "Perfil autenticado e motor experimental"
+      ],
+      "criteria": [
+        "PROFILE-001-003"
+      ],
+      "checkpoint": "docs/governance/knowledge/approvals/PROFILE-001-003.md"
     }
   ],
   "locks": [
@@ -5464,6 +5479,13 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
+    },
+    {
+      "id": "PROFILE-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/profile-003",
+      "agent": "codex",
+      "base": "47f727ee589f5bec95215c7a15690fa8f4daba01"
     }
   ],
   "audit": [
