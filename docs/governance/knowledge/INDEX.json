@@ -707,7 +707,8 @@
       "date": "2026-12-26",
       "preview": "https://tharis-doom-game-beta-gzos01v4l-thilord10-1225.vercel.app",
       "deployment": "dpl_6ZLV1teB4dGMKzxLdnG3zKirfFso",
-      "head": "12c60ee979ec068adc4e79767c2e21f5bb874615"
+      "head": "12c60ee979ec068adc4e79767c2e21f5bb874615",
+      "activation": "pending_firebase_access"
     }
   ],
   "existingSources": [
