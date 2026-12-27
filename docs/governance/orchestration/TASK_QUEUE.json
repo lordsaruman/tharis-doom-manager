@@ -5427,6 +5427,20 @@
       "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
       "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
       "activation": "preview"
+    },
+    {
+      "id": "GAME-CASTLE-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/castle-001",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "8f8838d494fb2cce0d217789b77e70cb781bbb50",
+      "scope": [
+        "Menu do cliente, vídeo do castelo e testes"
+      ],
+      "criteria": [
+        "Loop silencioso e alternativa estática"
+      ]
     }
   ],
   "locks": [
@@ -5476,6 +5490,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-CASTLE-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/castle-001",
       "agent": "codex"
     }
   ],
