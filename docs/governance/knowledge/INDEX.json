@@ -708,9 +708,21 @@
       "date": "2026-12-26",
       "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
       "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
-      "head": "8f8838d494fb2cce0d217789b77e70cb781bbb50",
+      "head": "fc69d873db9a2787a26060e7951019342e7cfee7",
       "activation": "preview",
-      "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00"
+      "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
+      "negativeReview": {
+        "deployment": "dpl_4E5MY7w8DBoW3JmLWVkokAq5YvLj",
+        "sha": "74a3174cd056021e8d01664efcee7032eaecd991",
+        "simulatedRoles": [
+          "player",
+          "collaborator",
+          "admin"
+        ],
+        "serviceStatus": 403,
+        "auditAllowed": false,
+        "xpEnabled": false
+      }
     },
     {
       "id": "PE-PVP-ONLINE-001",
