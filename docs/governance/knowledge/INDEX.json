@@ -708,7 +708,7 @@
       "date": "2026-12-26",
       "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
       "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
-      "head": "fc69d873db9a2787a26060e7951019342e7cfee7",
+      "head": "cd55893f111eeb95fa0e175d7d1a9654217b59e2",
       "activation": "preview",
       "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
       "negativeReview": {
@@ -722,6 +722,14 @@
         "serviceStatus": 403,
         "auditAllowed": false,
         "xpEnabled": false
+      },
+      "progressionReview": {
+        "deployment": "dpl_8dgTUPW5qU71hGBsF9nCRRPwYs26",
+        "sha": "a08aa804246f77c17ab1dce4c2ba48b4b71d37c9",
+        "simulatedAccounts": 2,
+        "realXp": false,
+        "preview": "https://tharis-doom-game-beta-27g2l3g57-thilord10-1225.vercel.app",
+        "status": "passed"
       }
     },
     {

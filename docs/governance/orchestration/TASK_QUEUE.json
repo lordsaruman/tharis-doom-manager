@@ -5411,7 +5411,7 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Perfil autenticado e motor experimental",
         "N3 Firebase e Painel do Criador isolados, XP inativo",
@@ -5423,8 +5423,8 @@
         "PROFILE-001-003"
       ],
       "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
-      "head": "fc69d873db9a2787a26060e7951019342e7cfee7",
-      "commit": "fc69d87",
+      "head": "cd55893f111eeb95fa0e175d7d1a9654217b59e2",
+      "commit": "cd55893",
       "previewScope": "Thiago autorizou envio privado somente a tharis-doom-game-beta Preview, sem produção",
       "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
       "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
@@ -5440,6 +5440,14 @@
         "serviceStatus": 403,
         "auditAllowed": false,
         "xpEnabled": false
+      },
+      "progressionReview": {
+        "deployment": "dpl_8dgTUPW5qU71hGBsF9nCRRPwYs26",
+        "sha": "a08aa804246f77c17ab1dce4c2ba48b4b71d37c9",
+        "simulatedAccounts": 2,
+        "realXp": false,
+        "preview": "https://tharis-doom-game-beta-27g2l3g57-thilord10-1225.vercel.app",
+        "status": "passed"
       }
     },
     {
@@ -5523,13 +5531,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PROFILE-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/profile-003",
-      "agent": "codex",
-      "base": "fc69d873db9a2787a26060e7951019342e7cfee7"
     }
   ],
   "audit": [
