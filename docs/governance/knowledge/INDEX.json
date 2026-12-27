@@ -124,6 +124,19 @@
       "records": [
         "PEO-001-V2"
       ]
+    },
+    {
+      "id": "player-profile",
+      "aliases": [
+        "Perfil do jogador",
+        "PROFILE"
+      ],
+      "records": [
+        "PROFILE-001",
+        "PROFILE-002",
+        "PROFILE-V01",
+        "PROFILE-003"
+      ]
     }
   ],
   "records": [
@@ -639,6 +652,42 @@
       "status": "confirmed",
       "source": "Instruções permanentes homologadas por Thiago; meta experimental pendente de medição",
       "date": "2026-12-24"
+    },
+    {
+      "id": "PROFILE-001",
+      "module": "player-profile",
+      "type": "specification",
+      "path": "docs/governance/knowledge/approvals/PROFILE-001-003.md",
+      "status": "confirmed",
+      "source": "Thiago / conversa Tela de perfil no cliente",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "PROFILE-002",
+      "module": "player-profile",
+      "type": "specification",
+      "path": "docs/governance/knowledge/approvals/PROFILE-001-003.md",
+      "status": "confirmed",
+      "source": "Thiago / conversa Tela de perfil no cliente",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "PROFILE-V01",
+      "module": "player-profile",
+      "type": "art-approval",
+      "path": "docs/governance/knowledge/approvals/PROFILE-001-003.md",
+      "status": "confirmed",
+      "source": "Thiago / conversa Tela de perfil no cliente",
+      "date": "2026-12-26"
+    },
+    {
+      "id": "PROFILE-003",
+      "module": "player-profile",
+      "type": "specification",
+      "path": "docs/governance/knowledge/approvals/PROFILE-001-003.md",
+      "status": "planned",
+      "source": "Thiago / conversa Tela de perfil no cliente",
+      "date": "2026-12-26"
     }
   ],
   "existingSources": [
