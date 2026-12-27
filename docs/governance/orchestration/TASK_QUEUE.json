@@ -5443,6 +5443,20 @@
       ],
       "localCommit": "f4e7f6cd5e4f6f0f3b00b4fb9ff5188e8138dc14",
       "evidence": "Local PROFILE-003. Build OK, Chrome menu 14/14, 3 ciclos 18/17/17 quadros mistos. Marca Kling parcial mobile. Sem deploy ou CI. PEO 09h44 BRT 18 a 23 semanal, mínimo 5pp, rotina. Incidente ao reservar: ref governança removida por SHA vazio e restaurada ao c688ab6 verificado antes da reserva."
+    },
+    {
+      "id": "GAME-CASTLE-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/castle-001",
+      "agent": "codex",
+      "state": "claimed",
+      "base": "f4e7f6cd5e4f6f0f3b00b4fb9ff5188e8138dc14",
+      "scope": [
+        "Retirar MP4 e exportar fundo original"
+      ],
+      "criteria": [
+        "Prévia estática e PNG"
+      ]
     }
   ],
   "locks": [
@@ -5492,6 +5506,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-CASTLE-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/castle-001",
       "agent": "codex"
     }
   ],
