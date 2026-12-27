@@ -706,9 +706,9 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-26",
-      "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
-      "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
-      "head": "cd55893f111eeb95fa0e175d7d1a9654217b59e2",
+      "preview": "https://tharis-doom-game-beta-g550lgqy6-thilord10-1225.vercel.app",
+      "deployment": "dpl_AB5ZqKTFR9v4Tww72EJ2SwcnFNcn",
+      "head": "ee95bde2839ba189762e1053024edb2c52c11087",
       "activation": "preview",
       "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
       "negativeReview": {
@@ -730,7 +730,9 @@
         "realXp": false,
         "preview": "https://tharis-doom-game-beta-27g2l3g57-thilord10-1225.vercel.app",
         "status": "passed"
-      }
+      },
+      "simulationUI": "opt-in",
+      "realXp": false
     },
     {
       "id": "PE-PVP-ONLINE-001",
