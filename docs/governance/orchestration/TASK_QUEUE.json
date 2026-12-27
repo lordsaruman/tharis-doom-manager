@@ -5449,14 +5449,16 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "codex/castle-001",
       "agent": "codex",
-      "state": "claimed",
+      "state": "review",
       "base": "f4e7f6cd5e4f6f0f3b00b4fb9ff5188e8138dc14",
       "scope": [
         "Retirar MP4 e exportar fundo original"
       ],
       "criteria": [
         "Prévia estática e PNG"
-      ]
+      ],
+      "localCommit": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e",
+      "evidence": "Build local OK, Chrome menu 12/12, PNG 1672x941 e 892x742, MP4 removido, sem deploy. PEO 10h17 BRT 23 semanal, mínimo diário 5pp, rotina."
     }
   ],
   "locks": [
@@ -5506,12 +5508,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-CASTLE-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/castle-001",
       "agent": "codex"
     }
   ],
