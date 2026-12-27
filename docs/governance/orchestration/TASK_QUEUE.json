@@ -4625,7 +4625,7 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "base": "4c69e24e0ec1b089e64dc7b62c90610e6ac5478f",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": [
         "N1: ajustar o tamanho da bandeira ao número de insígnias na moldura Completo"
@@ -4637,7 +4637,9 @@
         "inlineSyntax": "passed",
         "chromium": "inspected correctly growing flag with 0, 1, 2 and 3 insignias using approved Complete creature frame",
         "pagesRun": 49340001668
-      }
+      },
+      "head": "222b2beb7c1205191ef399c0066c5dd2637e54ac",
+      "ci": "https://github.com/lordsaruman/tharis-doom-manager/actions/runs/52033889681"
     },
     {
       "id": "FLOW-SESSION-V4-001",
@@ -5310,11 +5312,11 @@
       "dependencies": [
         "LIB-005"
       ],
-      "state": "claimed",
+      "state": "review",
       "checkpoint": "docs/governance/knowledge/checkpoints/LIB-010.md",
       "commit": "677ce3f",
-      "head": "a7adc2d2437f0cc23336f357b4b17366cb478f62",
-      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/52005788197"
+      "head": "47f727ee589f5bec95215c7a15690fa8f4daba01",
+      "ci": "https://github.com/lordsaruman/tharis-doom-game/actions/runs/52033961722"
     },
     {
       "repo": "lordsaruman/tharis-doom-game",
@@ -5462,22 +5464,6 @@
       "agent": "codex",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "codex/dev-hub-n3-001"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/lib-real",
-      "id": "LIB-006",
-      "agent": "codex",
-      "base": "a7adc2d2437f0cc23336f357b4b17366cb478f62",
-      "scope": "Renderização única Forja e galeria central para Game e Arena"
-    },
-    {
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "id": "FORJA-INSIGNIA-FLAG-AUTOFIT-001",
-      "agent": "codex",
-      "base": "ce1084510468f11044c26690d11cc06e8dafe23c",
-      "scope": "Renderização única Forja e galeria central para Game e Arena"
     }
   ],
   "audit": [
