@@ -704,7 +704,10 @@
       "path": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
       "status": "review",
       "source": "Codex",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "preview": "https://tharis-doom-game-beta-i5x5pwm5c-thilord10-1225.vercel.app",
+      "deployment": "dpl_4TxmauxMsfsrGKvZxFvhSMDDiakP",
+      "head": "97511a8fe723aaa59e1e362fd248bb2ab02258bd"
     }
   ],
   "existingSources": [
