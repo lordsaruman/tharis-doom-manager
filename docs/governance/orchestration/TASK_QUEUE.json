@@ -5411,11 +5411,12 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "review",
+      "state": "claimed",
       "scope": [
         "Perfil autenticado e motor experimental",
         "N3 Firebase e Painel do Criador isolados, XP inativo",
-        "Ativação proprietária exclusivamente Beta, sem alterar projetos Identity e Staging"
+        "Ativação proprietária exclusivamente Beta, sem alterar projetos Identity e Staging",
+        "Revisão de bloqueio por identidade em Preview"
       ],
       "criteria": [
         "PROFILE-001-003"
@@ -5509,6 +5510,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "PROFILE-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/profile-003",
+      "agent": "codex",
+      "base": "8f8838d494fb2cce0d217789b77e70cb781bbb50"
     }
   ],
   "audit": [
