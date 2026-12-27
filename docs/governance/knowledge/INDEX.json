@@ -709,7 +709,8 @@
       "preview": "https://tharis-doom-game-beta-2m9mdj9ym-thilord10-1225.vercel.app",
       "deployment": "dpl_D2dG3CKW8xbDWQasvtY7i2F3cYJL",
       "head": "8f8838d494fb2cce0d217789b77e70cb781bbb50",
-      "activation": "preview"
+      "activation": "preview",
+      "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00"
     },
     {
       "id": "PE-PVP-ONLINE-001",
