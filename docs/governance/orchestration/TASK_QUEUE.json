@@ -5565,6 +5565,23 @@
       ],
       "localCommit": "8f417cefc7cc348c924be7e984785e68c887c905",
       "evidence": "N3 local, GAME-PVP-NATIVE-001.md. Build OK, Node lobby 3/3, Chrome desktop/mobile 58/58 com duas sessões, perfis simulados. Fila, salas, confirmação e seleção. Servidor em memória no Vite, sem Player Experience, combate, validação de posse, produção ou deploy. CI, revisão independente e homologação pendentes. PEO 28/12 09:25 BRT semanal 27%, mínimo diário 26pp, essenciais."
+    },
+    {
+      "id": "GAME-PVP-LAN-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "8f417cefc7cc348c924be7e984785e68c887c905",
+      "state": "claimed",
+      "scope": [
+        "N3 duelo de teste em LAN com modelo experimental da Arena portado para cliente independente, sem regras oficiais nem produção"
+      ],
+      "criteria": [
+        "Fila, salas, confirmação e baralhos, testes em dois clientes e build"
+      ],
+      "dependencies": [
+        "GAME-PVP-NATIVE-001"
+      ]
     }
   ],
   "locks": [
@@ -5614,6 +5631,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-PVP-LAN-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
