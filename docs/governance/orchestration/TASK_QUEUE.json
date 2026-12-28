@@ -5511,6 +5511,20 @@
       "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
       "realXp": false,
       "commit": "ccdf6b5"
+    },
+    {
+      "id": "GAME-MODES-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e",
+      "state": "claimed",
+      "scope": [
+        "Menu PvP e PvE nativo e preparação local sem Player Experience"
+      ],
+      "criteria": [
+        "N2 menu desktop/mobile e build, sem combate ou produção"
+      ]
     }
   ],
   "locks": [
@@ -5561,6 +5575,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-MODES-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e"
     }
   ],
   "audit": [
@@ -9056,6 +9077,13 @@
       "agent": "codex",
       "at": "2026-12-27T12:34:45.242Z",
       "reason": "Thiago pausou a implantação. Executor parado, reserva liberada, sem homologação."
+    },
+    {
+      "id": "GAME-MODES-001",
+      "agent": "codex",
+      "event": "claim",
+      "date": "2026-12-28T11:05:09.051Z",
+      "base": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e"
     }
   ],
   "protectedBranches": [
