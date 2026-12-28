@@ -5698,6 +5698,23 @@
       "dependencies": [
         "GAME-PVP-PREP-001"
       ]
+    },
+    {
+      "id": "GAME-SHOP-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "53b8e9bf3fe924f875fdcb5372434e40a75a896e",
+      "state": "claimed",
+      "scope": [
+        "Loja desktop, faixa de ofertas, janela de cartas, logo oficial e molduras"
+      ],
+      "criteria": [
+        "Catálogo de cada facção e testes desktop"
+      ],
+      "dependencies": [
+        "GAME-SHOP-003"
+      ]
     }
   ],
   "locks": [
@@ -5755,6 +5772,12 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "head": "62312e0eb7f186cdef98a058c6072dbe012cdfdb"
+    },
+    {
+      "id": "GAME-SHOP-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex"
     }
   ],
   "audit": [
