@@ -5681,6 +5681,23 @@
       ],
       "localCommit": "53b8e9bf3fe924f875fdcb5372434e40a75a896e",
       "evidence": "Build OK, Chrome desktop 5188 3/3. Recursos compartilhados, quadro SVG. Quadro/pacote em 1920x1080: 240x410/128x254, 1440x900: 180x342/107x212, 1366x768: 171x292/91x181. Sem CI ou produção. PEO 14:46 BRT semanal 44%, mínimo diário 43pp, essenciais."
+    },
+    {
+      "id": "GAME-DECK-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "62312e0eb7f186cdef98a058c6072dbe012cdfdb",
+      "state": "running",
+      "scope": [
+        "N2 Editor desktop lista B e análises homologadas por Thiago, metal envelhecido"
+      ],
+      "criteria": [
+        "Build e testes desktop"
+      ],
+      "dependencies": [
+        "GAME-PVP-PREP-001"
+      ]
     }
   ],
   "locks": [
@@ -5731,6 +5748,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-DECK-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "62312e0eb7f186cdef98a058c6072dbe012cdfdb"
     }
   ],
   "audit": [
