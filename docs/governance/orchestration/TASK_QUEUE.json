@@ -5705,7 +5705,7 @@
       "branch": "codex/shop-factions-001",
       "agent": "codex",
       "base": "53b8e9bf3fe924f875fdcb5372434e40a75a896e",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Loja desktop, faixa de ofertas, janela de cartas, logo oficial e molduras"
       ],
@@ -5714,7 +5714,9 @@
       ],
       "dependencies": [
         "GAME-SHOP-003"
-      ]
+      ],
+      "localCommit": "0bf986acc079df3032a17cf585b132c6d564e11e",
+      "evidence": "Build OK, Chrome desktop 5188 3/3, catálogo das oito facções, Escape e foco. Símbolo conforme docs/LOGOTIPO_OFICIAL_V1.md, assets/tharis-doom-logo-oficial.png SHA256 525F5AE32860E1DA4546781B770857629483614473F0CB65F3905ED6D8E59927. Ofertas em prévia. Sem CI ou produção. PEO 14:53 BRT semanal 45%, mínimo diário 44pp, essenciais."
     }
   ],
   "locks": [
@@ -5772,12 +5774,6 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "head": "62312e0eb7f186cdef98a058c6072dbe012cdfdb"
-    },
-    {
-      "id": "GAME-SHOP-004",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/shop-factions-001",
-      "agent": "codex"
     }
   ],
   "audit": [

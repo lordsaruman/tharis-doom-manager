@@ -1,0 +1,2 @@
+# GAME-SHOP-004
+Revisão de GAME-SHOP-003. Thiago: “A visualização das cartas deve abrir em uma janela ao clicar em Ver cartas.” 0bf986acc079df3032a17cf585b132c6d564e11e Build OK, Chrome desktop 5188 3/3, catálogo das oito facções, Escape e foco. Símbolo conforme docs/LOGOTIPO_OFICIAL_V1.md, assets/tharis-doom-logo-oficial.png SHA256 525F5AE32860E1DA4546781B770857629483614473F0CB65F3905ED6D8E59927. Ofertas em prévia. Sem CI ou produção. PEO 14:53 BRT semanal 45%, mínimo diário 44pp, essenciais. Próxima etapa: revisão da Loja desktop.
