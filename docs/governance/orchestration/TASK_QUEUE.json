@@ -5662,6 +5662,23 @@
       ],
       "localCommit": "c6e65ba3f1252a4b509c5ac1dc13029ad609e93d",
       "evidence": "Build OK, Chrome desktop local 5188 2/2, oito facções, perfil único e proporção 388x772 em 1366x768, 1920x1080 e 1280x960. Arte provisória. Sem CI ou produção. PEO 14:42 BRT 43% semanal mínimo diário 42pp, essenciais."
+    },
+    {
+      "id": "GAME-SHOP-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "c6e65ba3f1252a4b509c5ac1dc13029ad609e93d",
+      "state": "claimed",
+      "scope": [
+        "Loja desktop, recursos compartilhados e quadros de facção"
+      ],
+      "criteria": [
+        "Paridade de recursos, quadro completo, teste desktop"
+      ],
+      "dependencies": [
+        "GAME-SHOP-002"
+      ]
     }
   ],
   "locks": [
@@ -5711,6 +5728,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-SHOP-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],
