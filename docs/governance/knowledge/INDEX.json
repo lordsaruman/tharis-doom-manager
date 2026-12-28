@@ -749,7 +749,22 @@
         "head": "8c82cb9c0e4aaf81ed881c6bf5c9c432125fd606",
         "deployment": "dpl_Ap59g5x89VhySQvUfb2r7uXXH9nD",
         "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
-        "realXp": false
+        "realXp": false,
+        "ownerSession": {
+          "date": "2026-12-28",
+          "base": "3be3723",
+          "events": [
+            "PvE",
+            "PvP",
+            "PvE",
+            "PvP"
+          ],
+          "receipts": 4,
+          "limitConfirmed": true,
+          "simulatedXp": 400,
+          "profileRestoredAfterReload": true,
+          "dialogWidth": 401
+        }
       },
       "bridgeReview": {
         "base": "9f7bf53",
