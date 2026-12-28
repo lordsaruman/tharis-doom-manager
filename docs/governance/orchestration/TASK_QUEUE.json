@@ -5534,7 +5534,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "7f91de0280532fa842e94313d618566f9522aae2",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N2 arte PvP-V02 cliente nativo local"
       ],
@@ -5543,7 +5543,9 @@
       ],
       "dependencies": [
         "GAME-MODES-001"
-      ]
+      ],
+      "localCommit": "d20f40a9fcfbd9d6b4cac514bd55f9c973b1ebcc",
+      "evidence": "PvP-V02 local. N2 npm run build e menu.spec.ts Chrome 14/14 Vite separado. Ajuste CSS final 390px e reteste salões 2/2 + build. HUD nativo e escolha preservados. Sem rede de combate, deploy ou CI, revisão pendente. PEO 28/12 09:15 BRT última leitura disponível semanal 24% mínimo diário 23pp, essenciais."
     }
   ],
   "locks": [
@@ -5593,12 +5595,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-PVP-UI-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
