@@ -706,9 +706,9 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-28",
-      "preview": "https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app",
-      "deployment": "dpl_4yxq85GxrnPKGadrEP1YAHJQWyLt",
-      "head": "2b53e49d06b4a918dae56dbb45566d75e3af1ab8",
+      "preview": "https://tharis-doom-game-beta-futqd523e-thilord10-1225.vercel.app",
+      "deployment": "dpl_AwwXuJuHAxyiKihiQZ3XnaKrSorm",
+      "head": "1e9a6b5930e03171ea075b4d7e85ef51a8ff9bcd",
       "activation": "preview",
       "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
       "negativeReview": {
@@ -746,25 +746,10 @@
       },
       "matchSimulation": "Ponte automática em janela vinculada. PvE livre e simulações locais. Sem combate PvP online.",
       "arenaBridge": {
-        "head": "8c82cb9c0e4aaf81ed881c6bf5c9c432125fd606",
-        "deployment": "dpl_Ap59g5x89VhySQvUfb2r7uXXH9nD",
+        "head": "ccdf6b5560f41a8c5d9361c2cdafc080d93cce45",
+        "deployment": "dpl_BDqSFTzgeBXTcCXLyKyDnApYcd2w",
         "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
-        "realXp": false,
-        "ownerSession": {
-          "date": "2026-12-28",
-          "base": "3be3723",
-          "events": [
-            "PvE",
-            "PvP",
-            "PvE",
-            "PvP"
-          ],
-          "receipts": 4,
-          "limitConfirmed": true,
-          "simulatedXp": 400,
-          "profileRestoredAfterReload": true,
-          "dialogWidth": 401
-        }
+        "realXp": false
       },
       "bridgeReview": {
         "base": "9f7bf53",
@@ -780,6 +765,31 @@
           ],
           "simulatedXp": 400,
           "profileRestoredAfterReload": true
+        }
+      },
+      "responsiveImport": {
+        "widths": [
+          320,
+          375,
+          390,
+          401,
+          1440
+        ],
+        "base": "6cd4aa3",
+        "previousSession": {
+          "date": "2026-12-28",
+          "base": "3be3723",
+          "events": [
+            "PvE",
+            "PvP",
+            "PvE",
+            "PvP"
+          ],
+          "receipts": 4,
+          "limitConfirmed": true,
+          "simulatedXp": 400,
+          "profileRestoredAfterReload": true,
+          "dialogWidth": 401
         }
       }
     },
