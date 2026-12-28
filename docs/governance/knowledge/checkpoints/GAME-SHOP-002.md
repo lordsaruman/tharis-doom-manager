@@ -1,0 +1,2 @@
+# GAME-SHOP-002
+Revisão de GAME-SHOP-001. Thiago: “não faça uma nova versão do resumo do perfil no canto superior esquerdo, use o mesmo.” Loja em tela inteira desktop, pacotes verticais. c6e65ba3f1252a4b509c5ac1dc13029ad609e93d Build OK, Chrome desktop local 5188 2/2, oito facções, perfil único e proporção 388x772 em 1366x768, 1920x1080 e 1280x960. Arte provisória. Sem CI ou produção. PEO 14:42 BRT 43% semanal mínimo diário 42pp, essenciais. Próxima etapa: revisão por Thiago.
