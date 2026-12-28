@@ -5518,13 +5518,15 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Menu PvP e PvE nativo e preparação local sem Player Experience"
       ],
       "criteria": [
         "N2 menu desktop/mobile e build, sem combate ou produção"
-      ]
+      ],
+      "localCommit": "7f91de0280532fa842e94313d618566f9522aae2",
+      "evidence": "Menu nativo, preparo PvP casual/privado e PvE campanhas/desafios. N2 build OK. Chrome local 14/14 menu.spec.ts desktop e mobile em 39.5s, Vite com um worker e servidor separado após timeout do webServer. Restaurado public/menu ignorado a partir de castle-client. Sem combate, rede, CI ou deploy. Revisão pendente. 28/12 08:07 BRT PEO semanal 16, mínimo diário 15pp, essenciais."
     }
   ],
   "locks": [
@@ -5575,13 +5577,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-MODES-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e"
     }
   ],
   "audit": [
@@ -9084,6 +9079,15 @@
       "event": "claim",
       "date": "2026-12-28T11:05:09.051Z",
       "base": "505266eea7eddb1e8e14f3ff02b1cfa322d0470e"
+    },
+    {
+      "id": "GAME-MODES-001",
+      "agent": "codex",
+      "event": "review",
+      "date": "2026-12-28T11:14:34.620Z",
+      "commit": "7f91de0280532fa842e94313d618566f9522aae2",
+      "test": "Menu nativo, preparo PvP casual/privado e PvE campanhas/desafios. N2 build OK. Chrome local 14/14 menu.spec.ts desktop e mobile em 39.5s, Vite com um worker e servidor separado após timeout do webServer. Restaurado public/menu ignorado a partir de castle-client. Sem combate, rede, CI ou deploy. Revisão pendente. 28/12 08:07 BRT PEO semanal 16, mínimo diário 15pp, essenciais.",
+      "released": true
     }
   ],
   "protectedBranches": [
