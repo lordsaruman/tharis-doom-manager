@@ -5624,6 +5624,23 @@
       ],
       "localCommit": "62312e0eb7f186cdef98a058c6072dbe012cdfdb",
       "evidence": "N3 local. Login Firebase existente em loopback + convidado LAN, montagem de baralho da coleção sem gravação. Build OK, Node 5/5, navegador 58/58 e integração final dos dois endereços 2/2 Chrome com perfil simulado. Sem verificação de conta real ou segundo aparelho. Posse validada apenas no cliente de teste. Sem deploy, CI ou produção. Revisão e homologação pendentes. PEO 28/12 13:25 BRT semanal 36%, mínimo diário 35pp, essenciais."
+    },
+    {
+      "id": "GAME-SHOP-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "62312e0eb7f186cdef98a058c6072dbe012cdfdb",
+      "state": "claimed",
+      "scope": [
+        "N2 Loja do cliente, aba Pacotes Temáticos isolada, sem compras"
+      ],
+      "criteria": [
+        "8 facções do catálogo, navegação e build"
+      ],
+      "dependencies": [
+        "GAME-PVP-PREP-001"
+      ]
     }
   ],
   "locks": [
@@ -5673,6 +5690,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-SHOP-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],

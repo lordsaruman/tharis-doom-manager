@@ -818,6 +818,15 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-27"
+    },
+    {
+      "id": "GAME-SHOP-001",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-SHOP-001.md",
+      "status": "claimed",
+      "source": "Thiago / Codex",
+      "date": "2026-12-28"
     }
   ],
   "existingSources": [
