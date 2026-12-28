@@ -5643,6 +5643,23 @@
       ],
       "localCommit": "9ea5d9f28c89c3cb6c689ac372f57a7928df336e",
       "evidence": "Build OK. Playwright Chrome registrou sucesso nos testes da Loja desktop e móvel, oito facções e navegação. Prévias locais captures/shop-{desktop,mobile}.png. Matriz como fundo e recortes CSS com insígnias existentes. Sem compras, deploy, CI ou homologação. PEO 14:07 BRT 40% semanal, mínimo diário 39pp, essenciais."
+    },
+    {
+      "id": "GAME-SHOP-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "9ea5d9f28c89c3cb6c689ac372f57a7928df336e",
+      "state": "claimed",
+      "scope": [
+        "Loja desktop em tela inteira com perfil do cliente e artes verticais"
+      ],
+      "criteria": [
+        "Perfil único, proporção do catálogo, teste desktop local"
+      ],
+      "dependencies": [
+        "GAME-SHOP-001"
+      ]
     }
   ],
   "locks": [
@@ -5692,6 +5709,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-SHOP-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],
