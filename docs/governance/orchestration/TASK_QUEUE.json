@@ -5527,6 +5527,23 @@
       ],
       "localCommit": "7f91de0280532fa842e94313d618566f9522aae2",
       "evidence": "Menu nativo, preparo PvP casual/privado e PvE campanhas/desafios. N2 build OK. Chrome local 14/14 menu.spec.ts desktop e mobile em 39.5s, Vite com um worker e servidor separado após timeout do webServer. Restaurado public/menu ignorado a partir de castle-client. Sem combate, rede, CI ou deploy. Revisão pendente. 28/12 08:07 BRT PEO semanal 16, mínimo diário 15pp, essenciais."
+    },
+    {
+      "id": "GAME-PVP-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "7f91de0280532fa842e94313d618566f9522aae2",
+      "state": "claimed",
+      "scope": [
+        "N2 arte PvP-V02 cliente nativo local"
+      ],
+      "criteria": [
+        "Preservar preparo, menu desktop/mobile e build"
+      ],
+      "dependencies": [
+        "GAME-MODES-001"
+      ]
     }
   ],
   "locks": [
@@ -5576,6 +5593,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-PVP-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
