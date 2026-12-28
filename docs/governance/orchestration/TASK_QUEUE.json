@@ -5669,7 +5669,7 @@
       "branch": "codex/shop-factions-001",
       "agent": "codex",
       "base": "c6e65ba3f1252a4b509c5ac1dc13029ad609e93d",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Loja desktop, recursos compartilhados e quadros de facção"
       ],
@@ -5678,7 +5678,9 @@
       ],
       "dependencies": [
         "GAME-SHOP-002"
-      ]
+      ],
+      "localCommit": "53b8e9bf3fe924f875fdcb5372434e40a75a896e",
+      "evidence": "Build OK, Chrome desktop 5188 3/3. Recursos compartilhados, quadro SVG. Quadro/pacote em 1920x1080: 240x410/128x254, 1440x900: 180x342/107x212, 1366x768: 171x292/91x181. Sem CI ou produção. PEO 14:46 BRT semanal 44%, mínimo diário 43pp, essenciais."
     }
   ],
   "locks": [
@@ -5728,12 +5730,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-SHOP-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],

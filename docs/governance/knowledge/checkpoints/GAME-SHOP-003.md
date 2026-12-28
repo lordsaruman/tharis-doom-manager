@@ -1,0 +1,2 @@
+# GAME-SHOP-003
+Revisão de GAME-SHOP-002. Thiago: “Crie quadros ao redor de toda a área de onde estarão os pacotes”. 53b8e9bf3fe924f875fdcb5372434e40a75a896e Build OK, Chrome desktop 5188 3/3. Recursos compartilhados, quadro SVG. Quadro/pacote em 1920x1080: 240x410/128x254, 1440x900: 180x342/107x212, 1366x768: 171x292/91x181. Sem CI ou produção. PEO 14:46 BRT semanal 44%, mínimo diário 43pp, essenciais. Próxima etapa: ajustes e revisão antes das artes oficiais.
