@@ -706,9 +706,9 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-28",
-      "preview": "https://tharis-doom-game-beta-gqlu2eghs-thilord10-1225.vercel.app",
-      "deployment": "dpl_Kt6rB5Vjype1EJKaoQDQe9Z4oZyh",
-      "head": "e15c47e84986c9675d2e29a86bf83bdc293676df",
+      "preview": "https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app",
+      "deployment": "dpl_F7s65QXyaa6LofT155JdiH3MjbKr",
+      "head": "9bfc434ea4734a1a442245368c35d20bd1d48f9d",
       "activation": "preview",
       "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
       "negativeReview": {
@@ -744,7 +744,13 @@
         "restoredAfterReload": true,
         "realXp": false
       },
-      "matchSimulation": "Eventos locais PvP/PvE e importação de histórico Arena v1. Sem transmissão automática entre aplicações. Revisão pendente."
+      "matchSimulation": "Ponte automática em janela vinculada. PvE livre e simulações locais. Sem combate PvP online.",
+      "arenaBridge": {
+        "head": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4",
+        "deployment": "dpl_936FPMMU84nMvMn68BFGkySYp5YW",
+        "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
+        "realXp": false
+      }
     },
     {
       "id": "PE-PVP-ONLINE-001",
