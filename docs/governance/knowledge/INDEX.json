@@ -706,9 +706,9 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-28",
-      "preview": "https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app",
-      "deployment": "dpl_F7s65QXyaa6LofT155JdiH3MjbKr",
-      "head": "9bfc434ea4734a1a442245368c35d20bd1d48f9d",
+      "preview": "https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app",
+      "deployment": "dpl_4yxq85GxrnPKGadrEP1YAHJQWyLt",
+      "head": "2b53e49d06b4a918dae56dbb45566d75e3af1ab8",
       "activation": "preview",
       "ownerSessionVerifiedAt": "2026-12-27T09:35:03-03:00",
       "negativeReview": {
@@ -746,11 +746,15 @@
       },
       "matchSimulation": "Ponte automática em janela vinculada. PvE livre e simulações locais. Sem combate PvP online.",
       "arenaBridge": {
-        "head": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4",
-        "deployment": "dpl_936FPMMU84nMvMn68BFGkySYp5YW",
+        "head": "8c82cb9c0e4aaf81ed881c6bf5c9c432125fd606",
+        "deployment": "dpl_Ap59g5x89VhySQvUfb2r7uXXH9nD",
         "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
-        "realXp": false,
-        "ownerSession": {
+        "realXp": false
+      },
+      "bridgeReview": {
+        "base": "9f7bf53",
+        "status": "Revisão técnica independente sem homologação",
+        "ownerSessionPrevious": {
           "date": "2026-12-28",
           "base": "5b7f0a2",
           "events": [

@@ -5411,7 +5411,7 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Perfil autenticado e motor experimental",
         "N3 Firebase e Painel do Criador isolados, XP inativo",
@@ -5427,11 +5427,11 @@
         "PROFILE-001-003"
       ],
       "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
-      "head": "9bfc434ea4734a1a442245368c35d20bd1d48f9d",
-      "commit": "9bfc434",
+      "head": "2b53e49d06b4a918dae56dbb45566d75e3af1ab8",
+      "commit": "2b53e49",
       "previewScope": "Thiago autorizou envio privado somente a tharis-doom-game-beta Preview, sem produção",
-      "preview": "https://tharis-doom-game-beta-csrgtcnql-thilord10-1225.vercel.app",
-      "deployment": "dpl_F7s65QXyaa6LofT155JdiH3MjbKr",
+      "preview": "https://tharis-doom-game-beta-pdmh4ljxr-thilord10-1225.vercel.app",
+      "deployment": "dpl_4yxq85GxrnPKGadrEP1YAHJQWyLt",
       "activation": "preview",
       "negativeReview": {
         "deployment": "dpl_4E5MY7w8DBoW3JmLWVkokAq5YvLj",
@@ -5503,12 +5503,12 @@
         "Somente Preview, sem XP real"
       ],
       "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
-      "state": "claimed",
-      "head": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4",
-      "deployment": "dpl_936FPMMU84nMvMn68BFGkySYp5YW",
+      "state": "review",
+      "head": "8c82cb9c0e4aaf81ed881c6bf5c9c432125fd606",
+      "deployment": "dpl_Ap59g5x89VhySQvUfb2r7uXXH9nD",
       "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
       "realXp": false,
-      "commit": "0d1a200"
+      "commit": "8c82cb9"
     }
   ],
   "locks": [
@@ -5559,20 +5559,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PROFILE-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/profile-003",
-      "agent": "codex",
-      "base": "9bfc434ea4734a1a442245368c35d20bd1d48f9d"
-    },
-    {
-      "id": "PROFILE-003-ARENA",
-      "repo": "lordsaruman/tharis-doom-investor-experience",
-      "branch": "codex/player-beta",
-      "agent": "codex",
-      "base": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4"
     }
   ],
   "audit": [
