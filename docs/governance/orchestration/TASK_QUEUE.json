@@ -5411,7 +5411,7 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Perfil autenticado e motor experimental",
         "N3 Firebase e Painel do Criador isolados, XP inativo",
@@ -5425,11 +5425,11 @@
         "PROFILE-001-003"
       ],
       "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
-      "head": "ee95bde2839ba189762e1053024edb2c52c11087",
-      "commit": "ee95bde",
+      "head": "e15c47e84986c9675d2e29a86bf83bdc293676df",
+      "commit": "e15c47e",
       "previewScope": "Thiago autorizou envio privado somente a tharis-doom-game-beta Preview, sem produção",
-      "preview": "https://tharis-doom-game-beta-g550lgqy6-thilord10-1225.vercel.app",
-      "deployment": "dpl_AB5ZqKTFR9v4Tww72EJ2SwcnFNcn",
+      "preview": "https://tharis-doom-game-beta-gqlu2eghs-thilord10-1225.vercel.app",
+      "deployment": "dpl_Kt6rB5Vjype1EJKaoQDQe9Z4oZyh",
       "activation": "preview",
       "negativeReview": {
         "deployment": "dpl_4E5MY7w8DBoW3JmLWVkokAq5YvLj",
@@ -5452,7 +5452,8 @@
         "status": "passed"
       },
       "simulationUI": "opt-in",
-      "realXp": false
+      "realXp": false,
+      "matchSimulation": "Eventos locais PvP/PvE e importação de histórico Arena v1. Sem transmissão automática entre aplicações. Revisão pendente."
     },
     {
       "id": "GAME-CASTLE-001",
@@ -5535,13 +5536,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PROFILE-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/profile-003",
-      "agent": "codex",
-      "base": "ee95bde2839ba189762e1053024edb2c52c11087"
     }
   ],
   "audit": [
