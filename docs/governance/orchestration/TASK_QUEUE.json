@@ -5411,7 +5411,7 @@
       "branch": "codex/profile-003",
       "agent": "codex",
       "base": "47f727ee589f5bec95215c7a15690fa8f4daba01",
-      "state": "review",
+      "state": "claimed",
       "scope": [
         "Perfil autenticado e motor experimental",
         "N3 Firebase e Painel do Criador isolados, XP inativo",
@@ -5420,7 +5420,8 @@
         "Validação simulada do motor de progressão em Preview",
         "Interface de progressão simulada em Preview",
         "Eventos simulados de partidas PvP e PvE no perfil Beta",
-        "Recepção automática de resultados da Arena Beta"
+        "Recepção automática de resultados da Arena Beta",
+        "Revisão e acabamento visual PROFILE-V01"
       ],
       "criteria": [
         "PROFILE-001-003"
@@ -5495,13 +5496,14 @@
       "agent": "codex",
       "base": "7a530f3fe03003def9a02daf70ed1948e3bf0e8a",
       "scope": [
-        "Emissor de partidas para simulação do Perfil Beta"
+        "Emissor de partidas para simulação do Perfil Beta",
+        "Compatibilidade da origem do Perfil após revisão"
       ],
       "criteria": [
         "Somente Preview, sem XP real"
       ],
       "checkpoint": "docs/governance/knowledge/checkpoints/PROFILE-003.md",
-      "state": "review",
+      "state": "claimed",
       "head": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4",
       "deployment": "dpl_936FPMMU84nMvMn68BFGkySYp5YW",
       "preview": "https://tharis-doom-player-beta-git-codex-player-beta-thilord10-1225.vercel.app",
@@ -5557,6 +5559,20 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "PROFILE-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/profile-003",
+      "agent": "codex",
+      "base": "9bfc434ea4734a1a442245368c35d20bd1d48f9d"
+    },
+    {
+      "id": "PROFILE-003-ARENA",
+      "repo": "lordsaruman/tharis-doom-investor-experience",
+      "branch": "codex/player-beta",
+      "agent": "codex",
+      "base": "0d1a2006c514b608b45acceb9ff76a2c4aaab2b4"
     }
   ],
   "audit": [
