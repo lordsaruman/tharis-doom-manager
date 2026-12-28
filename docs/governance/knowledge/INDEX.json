@@ -732,7 +732,18 @@
         "status": "passed"
       },
       "simulationUI": "opt-in",
-      "realXp": false
+      "realXp": false,
+      "simulationSession": {
+        "date": "2026-12-28",
+        "deployment": "dpl_AB5ZqKTFR9v4Tww72EJ2SwcnFNcn",
+        "account": "owner",
+        "steps": 4,
+        "simulatedXP": 400,
+        "cosmetics": 3,
+        "reset": true,
+        "restoredAfterReload": true,
+        "realXp": false
+      }
     },
     {
       "id": "PE-PVP-ONLINE-001",
