@@ -5593,7 +5593,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "bbf3093ec6be46170aef88595901cbeb996a2f5a",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 tabuleiro Arena PvE ccdf6b5 no cliente PvP LAN independente, dois humanos sem IA"
       ],
@@ -5602,7 +5602,9 @@
       ],
       "dependencies": [
         "GAME-PVP-LAN-001"
-      ]
+      ],
+      "localCommit": "67aede52496686cb69ff42f80b1d85d91886f9b6",
+      "evidence": "N3 cliente local, Arena panorâmica ccdf6b5 em PvP sem IA ou dependência do PE. Retomado após interrupção com mesma base e reserva. Build OK, Node 4/4, Chrome 58/58, LAN 2/2 + ataque e revide 3/3 sincronizados em duas sessões locais. Dispositivos físicos, CI, revisão e homologação pendentes. Sem deploy. PEO 28/12 13:13 BRT semanal 33%, mínimo diário 32pp, essenciais."
     }
   ],
   "locks": [
@@ -5652,12 +5654,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-PVP-BOARD-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
