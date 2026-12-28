@@ -5572,7 +5572,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "8f417cefc7cc348c924be7e984785e68c887c905",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 duelo de teste em LAN com modelo experimental da Arena portado para cliente independente, sem regras oficiais nem produção"
       ],
@@ -5581,7 +5581,9 @@
       ],
       "dependencies": [
         "GAME-PVP-NATIVE-001"
-      ]
+      ],
+      "localCommit": "bbf3093ec6be46170aef88595901cbeb996a2f5a",
+      "evidence": "N3 GAME-PVP-NATIVE-001.md. Motor experimental local adaptado de Arena ccdf6b5. Build OK, Node 4/4 com partida até rodada 15, Chrome desktop/mobile 58/58, prévia LAN com dois contextos 2/2 na mesma máquina. Segundo dispositivo pendente. Sem regras oficiais, dados reais, deploy ou CI. Revisão independente e homologação pendentes. PEO 28/12 09:35 BRT semanal 29%, mínimo diário 28pp, essenciais."
     }
   ],
   "locks": [
@@ -5631,12 +5633,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-PVP-LAN-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
