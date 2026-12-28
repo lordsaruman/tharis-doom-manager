@@ -5612,7 +5612,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "67aede52496686cb69ff42f80b1d85d91886f9b6",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "N3 preparação PvP, baralho da coleção, login existente local e convidado LAN, sem escrita em contas"
       ],
@@ -5621,7 +5621,9 @@
       ],
       "dependencies": [
         "GAME-PVP-BOARD-001"
-      ]
+      ],
+      "localCommit": "62312e0eb7f186cdef98a058c6072dbe012cdfdb",
+      "evidence": "N3 local. Login Firebase existente em loopback + convidado LAN, montagem de baralho da coleção sem gravação. Build OK, Node 5/5, navegador 58/58 e integração final dos dois endereços 2/2 Chrome com perfil simulado. Sem verificação de conta real ou segundo aparelho. Posse validada apenas no cliente de teste. Sem deploy, CI ou produção. Revisão e homologação pendentes. PEO 28/12 13:25 BRT semanal 36%, mínimo diário 35pp, essenciais."
     }
   ],
   "locks": [
@@ -5671,12 +5673,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-PVP-PREP-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
       "agent": "codex"
     }
   ],
