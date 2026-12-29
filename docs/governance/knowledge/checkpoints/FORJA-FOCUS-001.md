@@ -1,0 +1,2 @@
+# FORJA-FOCUS-001
+Ponto focal deckFocus por versão de carta, prévia de lista. preview/ajustes-gerenciador cbcb8f8ba10885b91affb94cc5def37b0e380cf9 Desktop local: Forja 4293 editor mestre, arraste/zoom 100-400%, aplicar e salvar. Cliente 4292 lista com e sem detalhes. HTMLs iguais, Node 8 passaram e 1 omitido sem lote privado, Chrome Forja foco e modos OK, build cliente e Playwright 3/3. Projeção do catálogo local OK. Sem publicação, CI ou revisão independente. PEO 29/12 04:53 BRT indisponível, essenciais.

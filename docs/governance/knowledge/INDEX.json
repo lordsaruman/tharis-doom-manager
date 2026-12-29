@@ -881,6 +881,24 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-29"
+    },
+    {
+      "id": "FORJA-FOCUS-001",
+      "module": "manager",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/FORJA-FOCUS-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-FOCUS-001",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-FOCUS-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
     }
   ],
   "existingSources": [

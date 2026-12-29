@@ -5764,7 +5764,7 @@
       "branch": "preview/ajustes-gerenciador",
       "base": "222b2beb7c1205191ef399c0066c5dd2637e54ac",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "scope": [
         "Ponto focal por carta e prévia desktop, sem publicação"
       ],
@@ -5773,7 +5773,9 @@
       ],
       "dependencies": [
         "GAME-DECK-003"
-      ]
+      ],
+      "localCommit": "cbcb8f8ba10885b91affb94cc5def37b0e380cf9",
+      "evidence": "Desktop local: Forja 4293 editor mestre, arraste/zoom 100-400%, aplicar e salvar. Cliente 4292 lista com e sem detalhes. HTMLs iguais, Node 8 passaram e 1 omitido sem lote privado, Chrome Forja foco e modos OK, build cliente e Playwright 3/3. Projeção do catálogo local OK. Sem publicação, CI ou revisão independente. PEO 29/12 04:53 BRT indisponível, essenciais."
     },
     {
       "id": "GAME-FOCUS-001",
@@ -5781,7 +5783,7 @@
       "branch": "codex/client-modes-001",
       "base": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "scope": [
         "Ponto focal por carta e prévia desktop, sem publicação"
       ],
@@ -5790,7 +5792,9 @@
       ],
       "dependencies": [
         "GAME-DECK-003"
-      ]
+      ],
+      "localCommit": "beb48663e4926ed5f9410201003300b68f7866d0",
+      "evidence": "Desktop local: Forja 4293 editor mestre, arraste/zoom 100-400%, aplicar e salvar. Cliente 4292 lista com e sem detalhes. HTMLs iguais, Node 8 passaram e 1 omitido sem lote privado, Chrome Forja foco e modos OK, build cliente e Playwright 3/3. Projeção do catálogo local OK. Sem publicação, CI ou revisão independente. PEO 29/12 04:53 BRT indisponível, essenciais."
     }
   ],
   "locks": [
@@ -5841,22 +5845,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "FORJA-FOCUS-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "base": "222b2beb7c1205191ef399c0066c5dd2637e54ac",
-      "agent": "codex",
-      "head": "222b2beb7c1205191ef399c0066c5dd2637e54ac"
-    },
-    {
-      "id": "GAME-FOCUS-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "base": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
-      "agent": "codex",
-      "head": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b"
     }
   ],
   "audit": [
