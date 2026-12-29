@@ -5745,7 +5745,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "8104a6b135ad7eb70b9d81af076676a1210aacfe",
-      "state": "running",
+      "state": "review",
       "scope": [
         "N2 Minha coleção desktop, rolagem contínua e espaçamento"
       ],
@@ -5754,7 +5754,9 @@
       ],
       "dependencies": [
         "GAME-DECK-002"
-      ]
+      ],
+      "localCommit": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
+      "evidence": "Build OK, Chrome desktop 2/2 editor e duelo, rolagem, teclado, filtros e retorno da análise. Preview 4292 index-BCLyt134.js. Sem CI, produção ou revisão independente. PEO 29/12 BRT indisponível, essenciais."
     }
   ],
   "locks": [
@@ -5805,13 +5807,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-DECK-003",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "8104a6b135ad7eb70b9d81af076676a1210aacfe"
     }
   ],
   "audit": [
