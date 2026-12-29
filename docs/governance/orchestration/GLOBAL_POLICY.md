@@ -43,3 +43,6 @@ Consultar [PPC-001](PPC-001.md) e [índice central](../knowledge/INDEX.json) ao 
 
 ## Execução contínua — PEC-001
 Aplicar obrigatoriamente [PEC-001.md](PEC-001.md) a todos os agentes, módulos e repositórios atuais e futuros. Autorizações de entrega abrangem as etapas rotineiras no escopo, sem confirmações intermediárias redundantes. Preservar V4, ERR-003, CAS, reservas e demais proteções.
+
+## PEO-001 V3 — Tharis Doom TCG
+Aplicar em todas as conversas do projeto o [PEO-001 V3](PEO-001.md), incluindo as faixas de 5h de 40%, 60%, 75%, 85% e 95%, em conjunto com o regime diário. Consultas sob demanda, sem interromper entregas ou validações obrigatórias.

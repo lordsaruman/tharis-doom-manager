@@ -124,6 +124,7 @@
         "PEO-001"
       ],
       "records": [
+        "PEO-001-V3",
         "PEO-001-V2"
       ]
     },
@@ -962,6 +963,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-BOARD-V6-001.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "PEO-001-V3",
+      "module": "governance",
+      "type": "decision",
+      "path": "docs/governance/orchestration/PEO-001.md",
+      "status": "confirmed",
+      "source": "Thiago aprovou controle permanente da janela de cinco horas com produtividade preservada",
       "date": "2026-12-29"
     }
   ],
