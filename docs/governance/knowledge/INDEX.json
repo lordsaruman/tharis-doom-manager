@@ -854,6 +854,15 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-28"
+    },
+    {
+      "id": "GAME-DECK-001",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-DECK-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
     }
   ],
   "existingSources": [

@@ -1,0 +1,3 @@
+# GAME-DECK-001
+
+Thiago homologou as matrizes Lista B (expandir ao ocultar detalhes), Análise e Análise expandida. Implementação desktop local em codex/client-modes-001 5059b993ba45dc54d8217ca113905db5d94cdf7d. Bordas douradas e cantos SVG. Preservados limites da sessão e criaturas. Habilidades identificadas pelo título entre losangos. Recorte geral, sem ajuste individual. Capturas locais captures/deck-*.png. N2 build OK. Chrome desktop 9/9 deck, duels e firebase simulado. Vite local 43789 com encerramento direto. Sem CI, deploy ou revisão independente. PEO 29/12 04:15 BRT indicador indisponível, essenciais. Próxima etapa: revisão visual da implementação.
