@@ -5871,6 +5871,23 @@
       ],
       "localCommit": "78f8cb32f19e3272ba2420251bac065c6ebdde46",
       "evidence": "Build VITE_HOME_PRACTICE=1. Chrome desktop 10/10 padrão, 1/1 treino Firebase simulado vazio + convidado até Arena, Node 5/5, conferência de 216 cópias e 12 baralhos jogáveis. Prévia 4290/4291/4292 index-DFqotv_o.js. Sem inventário real, segundo aparelho, CI ou revisão independente. PEO 29/12 10:46 BRT indisponível, essenciais."
+    },
+    {
+      "id": "GAME-SPELLS-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "78f8cb32f19e3272ba2420251bac065c6ebdde46",
+      "state": "running",
+      "scope": [
+        "N3 PvP local, análise e resolução de magias e construções conforme Forja"
+      ],
+      "criteria": [
+        "Build, motor e sala desktop"
+      ],
+      "dependencies": [
+        "GAME-DECK-005"
+      ]
     }
   ],
   "locks": [
@@ -5921,6 +5938,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-SPELLS-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "78f8cb32f19e3272ba2420251bac065c6ebdde46"
     }
   ],
   "audit": [
