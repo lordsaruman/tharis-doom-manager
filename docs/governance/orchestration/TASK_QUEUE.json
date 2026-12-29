@@ -5859,7 +5859,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "b80b5093398278703a6629a33c9ea0eddf667479",
-      "state": "running",
+      "state": "review",
       "scope": [
         "Teste desktop doméstico: três cópias e baralhos prontos sem alterar economia ou regras"
       ],
@@ -5868,7 +5868,9 @@
       ],
       "dependencies": [
         "GAME-DECK-004"
-      ]
+      ],
+      "localCommit": "78f8cb32f19e3272ba2420251bac065c6ebdde46",
+      "evidence": "Build VITE_HOME_PRACTICE=1. Chrome desktop 10/10 padrão, 1/1 treino Firebase simulado vazio + convidado até Arena, Node 5/5, conferência de 216 cópias e 12 baralhos jogáveis. Prévia 4290/4291/4292 index-DFqotv_o.js. Sem inventário real, segundo aparelho, CI ou revisão independente. PEO 29/12 10:46 BRT indisponível, essenciais."
     }
   ],
   "locks": [
@@ -5919,13 +5921,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-DECK-005",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "b80b5093398278703a6629a33c9ea0eddf667479"
     }
   ],
   "audit": [

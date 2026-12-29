@@ -1,0 +1,2 @@
+# GAME-DECK-005
+Treino doméstico desktop 3 cópias das 72 cartas, Treino 1 pré-selecionado. codex/client-modes-001 78f8cb32f19e3272ba2420251bac065c6ebdde46 Build VITE_HOME_PRACTICE=1. Chrome desktop 10/10 padrão, 1/1 treino Firebase simulado vazio + convidado até Arena, Node 5/5, conferência de 216 cópias e 12 baralhos jogáveis. Prévia 4290/4291/4292 index-DFqotv_o.js. Sem inventário real, segundo aparelho, CI ou revisão independente. PEO 29/12 10:46 BRT indisponível, essenciais.
