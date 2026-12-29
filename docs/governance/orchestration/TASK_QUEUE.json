@@ -5933,7 +5933,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "19aefce732b0296d17e413e6253ed1b7d4401184",
-      "state": "running",
+      "state": "review",
       "scope": [
         "N3 magias rápidas e janela de respostas PvP V6 desktop"
       ],
@@ -5942,7 +5942,9 @@
       ],
       "dependencies": [
         "GAME-BOARD-V6-001"
-      ]
+      ],
+      "localCommit": "ae96aacd86726f7c6e09ba7731cff5605b2b3324",
+      "evidence": "V6 defensor primeiro, passes e FIFO. Node 33/33, tsc e build, 2 navegadores com passes OK. Ativações simuladas, sem rápidas no catálogo. Efeitos novos exigem registro. Crônicas pendentes. Local, sem CI ou produção. PEO 12h04 BRT faixa 95, segurança e checkpoint."
     },
     {
       "id": "FORJA-QUICK-001",
@@ -5950,7 +5952,7 @@
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
       "base": "cbcb8f8ba10885b91affb94cc5def37b0e380cf9",
-      "state": "running",
+      "state": "review",
       "scope": [
         "Forja desktop local marcar Magia rápida no editor e envelope"
       ],
@@ -5959,7 +5961,9 @@
       ],
       "dependencies": [
         "FORJA-FOCUS-001"
-      ]
+      ],
+      "localCommit": "99cc3b082fc051e4bb6a5b1e304821c0cc847cbf",
+      "evidence": "Editor Magias quickMagic opcional, HTML iguais, 16 scripts, Node 5 e 4 casos envelope OK. Sem teste visual de reabertura. Local, sem CI ou produção. PEO 12h04 BRT faixa 95, segurança e checkpoint."
     }
   ],
   "locks": [
@@ -6010,20 +6014,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-QUICK-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "19aefce732b0296d17e413e6253ed1b7d4401184"
-    },
-    {
-      "id": "FORJA-QUICK-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex",
-      "head": "cbcb8f8ba10885b91affb94cc5def37b0e380cf9"
     }
   ],
   "audit": [

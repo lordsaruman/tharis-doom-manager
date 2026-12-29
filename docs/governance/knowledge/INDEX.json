@@ -973,6 +973,24 @@
       "status": "confirmed",
       "source": "Thiago aprovou controle permanente da janela de cinco horas com produtividade preservada",
       "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-QUICK-001",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-QUICK-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "FORJA-QUICK-001",
+      "module": "forja",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/FORJA-QUICK-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
     }
   ],
   "existingSources": [
