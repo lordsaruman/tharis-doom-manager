@@ -5926,6 +5926,23 @@
       "dependencies": [],
       "localCommit": "78f6e0135640274b11acdfbeb85ece3eed0b152c",
       "evidence": "PEO V3 aprovado por Thiago. Instruções locais instaladas e verificadas. Node 5 testes de janela e 2 da fila. Aviso repetido suprimido, prioridades essenciais. Sem automação, CI ou comprovação de economia. Adoção externa depende de contexto atualizado."
+    },
+    {
+      "id": "GAME-QUICK-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "19aefce732b0296d17e413e6253ed1b7d4401184",
+      "state": "running",
+      "scope": [
+        "N3 magias rápidas e janela de respostas PvP V6 desktop"
+      ],
+      "criteria": [
+        "FIFO, privacidade, revalidação e dois clientes"
+      ],
+      "dependencies": [
+        "GAME-BOARD-V6-001"
+      ]
     }
   ],
   "locks": [
@@ -5976,6 +5993,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-QUICK-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "19aefce732b0296d17e413e6253ed1b7d4401184"
     }
   ],
   "audit": [
