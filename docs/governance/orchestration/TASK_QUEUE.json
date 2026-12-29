@@ -5964,6 +5964,23 @@
       ],
       "localCommit": "99cc3b082fc051e4bb6a5b1e304821c0cc847cbf",
       "evidence": "Editor Magias quickMagic opcional, HTML iguais, 16 scripts, Node 5 e 4 casos envelope OK. Sem teste visual de reabertura. Local, sem CI ou produção. PEO 12h04 BRT faixa 95, segurança e checkpoint."
+    },
+    {
+      "id": "GAME-UXB-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "ae96aacd86726f7c6e09ba7731cff5605b2b3324",
+      "state": "running",
+      "scope": [
+        "UXB V1 P0/P1 N3 cliente nativo desktop, reutilização Arena PE 34bbc86"
+      ],
+      "criteria": [
+        "Mulligan, runas, eventos, indicadores, inspeção, animações e sessões"
+      ],
+      "dependencies": [
+        "GAME-QUICK-001"
+      ]
     }
   ],
   "locks": [
@@ -6014,6 +6031,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-UXB-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "ae96aacd86726f7c6e09ba7731cff5605b2b3324"
     }
   ],
   "audit": [
