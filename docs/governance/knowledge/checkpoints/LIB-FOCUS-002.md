@@ -1,0 +1,2 @@
+# LIB-FOCUS-002
+Pontos focais das cartas aprovadas. preview/library-v1 8193fd2d9826737f0a4f31dfc5d71b71f8b9f5ff Thiago autorizou publicar 72 recortes em preview/library-v1. HEAD remoto 8193fd2 confirmado. 72 pares data/libraryCard, hashes originais preservados sem deckFocus, 72 assets conferidos, testes Biblioteca 2/2, build e GET 4292 com 72 pontos. Cliente local, sem CI verificada ou revisão independente. PEO 29/12 05:00 BRT indisponível, essenciais.

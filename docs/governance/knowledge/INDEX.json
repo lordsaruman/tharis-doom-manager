@@ -899,6 +899,24 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-29"
+    },
+    {
+      "id": "LIB-FOCUS-002",
+      "module": "library",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/LIB-FOCUS-002.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-FOCUS-002",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-FOCUS-002.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-29"
     }
   ],
   "existingSources": [
