@@ -113,7 +113,8 @@
         "CBT-001-VIDA-001",
         "CBT-001-VIDA",
         "CBT-001-DEFESA",
-        "CBT-003"
+        "CBT-003",
+        "CBT-003-001"
       ]
     },
     {
@@ -944,6 +945,15 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-29"
+    },
+    {
+      "id": "CBT-003-001",
+      "module": "combat",
+      "type": "approval",
+      "path": "docs/governance/knowledge/approvals/CBT-003-001.md",
+      "status": "approved_partial_implementation_pending",
+      "source": "Thiago, conversa 2026-12-26",
+      "date": "2026-12-26"
     }
   ],
   "existingSources": [
