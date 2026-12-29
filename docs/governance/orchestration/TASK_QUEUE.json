@@ -5943,6 +5943,23 @@
       "dependencies": [
         "GAME-BOARD-V6-001"
       ]
+    },
+    {
+      "id": "FORJA-QUICK-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "base": "cbcb8f8ba10885b91affb94cc5def37b0e380cf9",
+      "state": "running",
+      "scope": [
+        "Forja desktop local marcar Magia rápida no editor e envelope"
+      ],
+      "criteria": [
+        "HTML iguais e persistência"
+      ],
+      "dependencies": [
+        "FORJA-FOCUS-001"
+      ]
     }
   ],
   "locks": [
@@ -6000,6 +6017,13 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "head": "19aefce732b0296d17e413e6253ed1b7d4401184"
+    },
+    {
+      "id": "FORJA-QUICK-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "head": "cbcb8f8ba10885b91affb94cc5def37b0e380cf9"
     }
   ],
   "audit": [
