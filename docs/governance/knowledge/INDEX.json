@@ -140,6 +140,17 @@
         "PROFILE-V01",
         "PROFILE-003"
       ]
+    },
+    {
+      "id": "combat-ux",
+      "aliases": [
+        "UXB",
+        "Experiência de combate",
+        "UXB-001 a UXB-008"
+      ],
+      "records": [
+        "UXB-V1"
+      ]
     }
   ],
   "records": [
@@ -990,6 +1001,15 @@
       "path": "docs/governance/knowledge/checkpoints/FORJA-QUICK-001.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "UXB-V1",
+      "module": "combat-ux",
+      "type": "plan",
+      "path": "docs/governance/knowledge/plans/UXB-V1.md",
+      "status": "conceptually_approved",
+      "source": "Thiago / ChatGPT",
       "date": "2026-12-29"
     }
   ],
