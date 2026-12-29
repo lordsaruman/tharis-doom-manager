@@ -5719,6 +5719,23 @@
       ],
       "localCommit": "0bf986acc079df3032a17cf585b132c6d564e11e",
       "evidence": "Build OK, Chrome desktop 5188 3/3, catálogo das oito facções, Escape e foco. Símbolo conforme docs/LOGOTIPO_OFICIAL_V1.md, assets/tharis-doom-logo-oficial.png SHA256 525F5AE32860E1DA4546781B770857629483614473F0CB65F3905ED6D8E59927. Ofertas em prévia. Sem CI ou produção. PEO 14:53 BRT semanal 45%, mínimo diário 44pp, essenciais."
+    },
+    {
+      "id": "GAME-DECK-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "5059b993ba45dc54d8217ca113905db5d94cdf7d",
+      "state": "running",
+      "scope": [
+        "N2 PvP e editor desktop, largura e acabamento"
+      ],
+      "criteria": [
+        "Build e testes desktop"
+      ],
+      "dependencies": [
+        "GAME-DECK-001"
+      ]
     }
   ],
   "locks": [
@@ -5769,6 +5786,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-DECK-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "5059b993ba45dc54d8217ca113905db5d94cdf7d"
     }
   ],
   "audit": [
