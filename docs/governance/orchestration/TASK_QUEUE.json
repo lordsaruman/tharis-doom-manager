@@ -5971,7 +5971,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "ae96aacd86726f7c6e09ba7731cff5605b2b3324",
-      "state": "running",
+      "state": "review",
       "scope": [
         "UXB V1 P0/P1 N3 cliente nativo desktop, reutilização Arena PE 34bbc86"
       ],
@@ -5980,7 +5980,9 @@
       ],
       "dependencies": [
         "GAME-QUICK-001"
-      ]
+      ],
+      "localCommit": "3cb7f86a24bcb2c0ab101490b96d04e90a13f792",
+      "evidence": "N3 Node 49/49, tsc e build, 3 cenários desktop, SHA e pendências no checkpoint GAME-UXB-001. Sem publicação do jogo ou CI."
     }
   ],
   "locks": [
@@ -6031,13 +6033,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-UXB-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "ae96aacd86726f7c6e09ba7731cff5605b2b3324"
     }
   ],
   "audit": [

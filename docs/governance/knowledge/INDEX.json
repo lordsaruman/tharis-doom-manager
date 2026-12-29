@@ -149,7 +149,8 @@
         "UXB-001 a UXB-008"
       ],
       "records": [
-        "UXB-V1"
+        "UXB-V1",
+        "GAME-UXB-001"
       ]
     }
   ],
@@ -1010,6 +1011,15 @@
       "path": "docs/governance/knowledge/plans/UXB-V1.md",
       "status": "conceptually_approved",
       "source": "Thiago / ChatGPT",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-UXB-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-UXB-001.md",
+      "status": "review",
+      "source": "Thiago / Codex, UXB-V1",
       "date": "2026-12-29"
     }
   ],
