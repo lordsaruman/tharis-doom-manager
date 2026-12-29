@@ -1,0 +1,2 @@
+# GAME-DECK-004
+Coleção completa no editor, preferences/decks da conta, seleção no PvP. Motor local ainda só executa criaturas. codex/client-modes-001 b80b5093398278703a6629a33c9ea0eddf667479 N3 build OK. Chrome desktop 10/10 com Firebase simulado, recarga, seleção, conflito de revisão e duelo. Node 5/5. 4291 Firebase, 4290 e 4292 demo index-C-la0Zet.js. Sem gravação em conta real, alteração de políticas, deploy, CI ou revisão independente. PEO 29/12 05:08 BRT indisponível, essenciais.

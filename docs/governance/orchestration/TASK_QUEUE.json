@@ -5840,7 +5840,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "61c2b3dfa272461090d47b2c14083e30e499119d",
-      "state": "running",
+      "state": "review",
       "scope": [
         "N3 Editor desktop, coleção completa e preferences/decks da conta sem alterar políticas"
       ],
@@ -5849,7 +5849,9 @@
       ],
       "dependencies": [
         "GAME-FOCUS-002"
-      ]
+      ],
+      "localCommit": "b80b5093398278703a6629a33c9ea0eddf667479",
+      "evidence": "N3 build OK. Chrome desktop 10/10 com Firebase simulado, recarga, seleção, conflito de revisão e duelo. Node 5/5. 4291 Firebase, 4290 e 4292 demo index-C-la0Zet.js. Sem gravação em conta real, alteração de políticas, deploy, CI ou revisão independente. PEO 29/12 05:08 BRT indisponível, essenciais."
     }
   ],
   "locks": [
@@ -5900,13 +5902,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-DECK-004",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "61c2b3dfa272461090d47b2c14083e30e499119d"
     }
   ],
   "audit": [
