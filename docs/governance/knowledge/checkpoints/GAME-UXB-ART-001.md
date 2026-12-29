@@ -1,0 +1,2 @@
+# GAME-UXB-ART-001
+codex/client-modes-001 cedafc78793301cba78bf22f6c814af17bb579c4 Thiago homologou as artes UXB-ART-001 a 005. 41 PNG verificados e integrados. Previsão antes de respostas e efeitos de magia determinísticos. Node 50/50, build e tsc, Playwright dois jogadores e ruptura 50 a 40 com 15 camadas simulada em navegador OK. Prévia LAN no host. Sem CI, homologação funcional ou publicação do código. PEO 16h49 BRT essenciais.

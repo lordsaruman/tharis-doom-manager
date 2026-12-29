@@ -5990,7 +5990,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "3cb7f86a24bcb2c0ab101490b96d04e90a13f792",
-      "state": "running",
+      "state": "review",
       "scope": [
         "UXB artes homologadas, animações e previsão PvP desktop"
       ],
@@ -5999,7 +5999,9 @@
       ],
       "dependencies": [
         "GAME-UXB-001"
-      ]
+      ],
+      "localCommit": "cedafc78793301cba78bf22f6c814af17bb579c4",
+      "evidence": "Thiago homologou as artes UXB-ART-001 a 005. 41 PNG verificados e integrados. Previsão antes de respostas e efeitos de magia determinísticos. Node 50/50, build e tsc, Playwright dois jogadores e ruptura 50 a 40 com 15 camadas simulada em navegador OK. Prévia LAN no host. Sem CI, homologação funcional ou publicação do código. PEO 16h49 BRT essenciais."
     }
   ],
   "locks": [
@@ -6050,13 +6052,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-UXB-ART-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "3cb7f86a24bcb2c0ab101490b96d04e90a13f792"
     }
   ],
   "audit": [
