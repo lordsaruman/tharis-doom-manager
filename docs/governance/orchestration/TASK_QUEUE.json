@@ -5795,6 +5795,40 @@
       ],
       "localCommit": "beb48663e4926ed5f9410201003300b68f7866d0",
       "evidence": "Desktop local: Forja 4293 editor mestre, arraste/zoom 100-400%, aplicar e salvar. Cliente 4292 lista com e sem detalhes. HTMLs iguais, Node 8 passaram e 1 omitido sem lote privado, Chrome Forja foco e modos OK, build cliente e Playwright 3/3. Projeção do catálogo local OK. Sem publicação, CI ou revisão independente. PEO 29/12 04:53 BRT indisponível, essenciais."
+    },
+    {
+      "id": "LIB-FOCUS-002",
+      "repo": "lordsaruman/tharis-doom-library",
+      "branch": "preview/library-v1",
+      "base": "074ca18d389751c74b87a2ada202710c1e616940",
+      "agent": "codex",
+      "state": "running",
+      "scope": [
+        "Pontos focais das cartas aprovadas, catálogo desktop"
+      ],
+      "criteria": [
+        "Validar recortes e integridade"
+      ],
+      "dependencies": [
+        "GAME-FOCUS-001"
+      ]
+    },
+    {
+      "id": "GAME-FOCUS-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "base": "beb48663e4926ed5f9410201003300b68f7866d0",
+      "agent": "codex",
+      "state": "running",
+      "scope": [
+        "Pontos focais das cartas aprovadas, catálogo desktop"
+      ],
+      "criteria": [
+        "Validar recortes e integridade"
+      ],
+      "dependencies": [
+        "GAME-FOCUS-001"
+      ]
     }
   ],
   "locks": [
@@ -5845,6 +5879,22 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "LIB-FOCUS-002",
+      "repo": "lordsaruman/tharis-doom-library",
+      "branch": "preview/library-v1",
+      "base": "074ca18d389751c74b87a2ada202710c1e616940",
+      "agent": "codex",
+      "head": "074ca18d389751c74b87a2ada202710c1e616940"
+    },
+    {
+      "id": "GAME-FOCUS-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "base": "beb48663e4926ed5f9410201003300b68f7866d0",
+      "agent": "codex",
+      "head": "beb48663e4926ed5f9410201003300b68f7866d0"
     }
   ],
   "audit": [
