@@ -58,7 +58,9 @@ function run(){
    }
   }finally{fs.closeSync(fd)}
  }
- const file=path.join(os.tmpdir(),'tharis-peo-v3-avisos.json')
+ // A sandbox do Windows pode trocar TEMP entre comandos.
+ const shared=process.platform==='win32'?path.join(os.homedir(),'AppData','Local','Temp'):os.tmpdir()
+ const file=path.join(shared,'tharis-peo-v3-avisos.json')
  let seen=[]
  try{seen=JSON.parse(fs.readFileSync(file,'utf8')).filter(x=>x.reset*1000>now)}catch{seen=[]}
  const result=evaluate(readings,now,seen)
