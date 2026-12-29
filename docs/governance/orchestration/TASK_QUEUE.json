@@ -5757,6 +5757,40 @@
       ],
       "localCommit": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
       "evidence": "Build OK, Chrome desktop 2/2 editor e duelo, rolagem, teclado, filtros e retorno da análise. Preview 4292 index-BCLyt134.js. Sem CI, produção ou revisão independente. PEO 29/12 BRT indisponível, essenciais."
+    },
+    {
+      "id": "FORJA-FOCUS-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "222b2beb7c1205191ef399c0066c5dd2637e54ac",
+      "agent": "codex",
+      "state": "running",
+      "scope": [
+        "Ponto focal por carta e prévia desktop, sem publicação"
+      ],
+      "criteria": [
+        "Testes locais Forja e cliente"
+      ],
+      "dependencies": [
+        "GAME-DECK-003"
+      ]
+    },
+    {
+      "id": "GAME-FOCUS-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "base": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
+      "agent": "codex",
+      "state": "running",
+      "scope": [
+        "Ponto focal por carta e prévia desktop, sem publicação"
+      ],
+      "criteria": [
+        "Testes locais Forja e cliente"
+      ],
+      "dependencies": [
+        "GAME-DECK-003"
+      ]
     }
   ],
   "locks": [
@@ -5807,6 +5841,22 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "FORJA-FOCUS-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "base": "222b2beb7c1205191ef399c0066c5dd2637e54ac",
+      "agent": "codex",
+      "head": "222b2beb7c1205191ef399c0066c5dd2637e54ac"
+    },
+    {
+      "id": "GAME-FOCUS-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "base": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b",
+      "agent": "codex",
+      "head": "02c88bcfee410c2f8f1d766c775a9daea7e9de1b"
     }
   ],
   "audit": [
