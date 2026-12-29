@@ -5916,14 +5916,16 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "1e37f629d8cd24bcbcf4aa3ec9bae623088290f6",
-      "state": "running",
+      "state": "review",
       "scope": [
         "PEO V3 permanente, governança, instruções Codex e medição local por janela"
       ],
       "criteria": [
         "Faixas, renovação, privacidade e validação local"
       ],
-      "dependencies": []
+      "dependencies": [],
+      "localCommit": "78f6e0135640274b11acdfbeb85ece3eed0b152c",
+      "evidence": "PEO V3 aprovado por Thiago. Instruções locais instaladas e verificadas. Node 5 testes de janela e 2 da fila. Aviso repetido suprimido, prioridades essenciais. Sem automação, CI ou comprovação de economia. Adoção externa depende de contexto atualizado."
     }
   ],
   "locks": [
@@ -5974,13 +5976,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "PEO-001-V3",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "1e37f629d8cd24bcbcf4aa3ec9bae623088290f6"
     }
   ],
   "audit": [
