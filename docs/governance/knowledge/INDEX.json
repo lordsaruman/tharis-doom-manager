@@ -151,7 +151,8 @@
       "records": [
         "UXB-V1",
         "GAME-UXB-001",
-        "GAME-UXB-ART-001"
+        "GAME-UXB-ART-001",
+        "GAME-PVE-HALL-001"
       ]
     }
   ],
@@ -1028,6 +1029,15 @@
       "module": "combat-ux",
       "type": "checkpoint",
       "path": "docs/governance/knowledge/checkpoints/GAME-UXB-ART-001.md",
+      "status": "review",
+      "source": "Thiago e Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-PVE-HALL-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-PVE-HALL-001.md",
       "status": "review",
       "source": "Thiago e Codex",
       "date": "2026-12-29"
