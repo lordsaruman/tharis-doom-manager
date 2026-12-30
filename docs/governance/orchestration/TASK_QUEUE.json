@@ -6301,7 +6301,7 @@
       "branch": "codex/firestore-player-001",
       "agent": "codex",
       "base": "e454dd292eedd47a9b3b0a8bcea4e8041df6539b",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Publicar somente firestore:rules de tharis-doom-identity, autorizado por Thiago"
       ],
@@ -6311,7 +6311,9 @@
       "dependencies": [
         "FIRESTORE-PLAYER-001",
         "GAME-AUTH-004"
-      ]
+      ],
+      "commit": "e454dd292eedd47a9b3b0a8bcea4e8041df6539b",
+      "evidence": "Thiago autorizou a regra restrita após testes. CLI login confirmado. Base ativa b5c73bc4-e418-450c-bd23-f1b46fed3668 igual a aaf13c77. Deploy somente firestore:rules em tharis-doom-identity e leitura da release c1202dea-0eb6-4e7f-afdc-7b3d06a7e7e8 igual a e454dd29. Evidências anteriores reutilizadas: emulador duas sessões, 14 testes desktop. HTTP 200 e Chrome confirmou cadastro Firebase em 5191 cliente 6cdd3e0b. Sem conta real criada, CI ou deploy do cliente. PEO 30/12 05h34 BRT 32% ciclo 1798632322, semanal 20% ciclo 1799199610, dia >=9pp, economia reforçada."
     }
   ],
   "locks": [
@@ -6361,12 +6363,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "FIRESTORE-PLAYER-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/firestore-player-001",
       "agent": "codex"
     }
   ],

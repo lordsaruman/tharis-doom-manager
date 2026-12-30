@@ -1182,6 +1182,15 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-30"
+    },
+    {
+      "id": "FIRESTORE-PLAYER-002",
+      "module": "manager",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/FIRESTORE-PLAYER-002.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-30"
     }
   ],
   "existingSources": [
