@@ -6662,6 +6662,21 @@
         "BCP-001-P1"
       ],
       "evidence": "P2 incremental agendado e testado. Conferir checkpoint."
+    },
+    {
+      "id": "BCP-001-W1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "base": "2c7c9fa72c24d6950ee538a8fce695623deda1f3",
+      "state": "running",
+      "scope": "Cópia semanal independente e teste de recuperação",
+      "criteria": [
+        "Cofre separado e restauração"
+      ],
+      "dependencies": [
+        "BCP-001-P2"
+      ]
     }
   ],
   "locks": [
@@ -6712,6 +6727,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "BCP-001-W1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "2c7c9fa72c24d6950ee538a8fce695623deda1f3"
     }
   ],
   "audit": [
