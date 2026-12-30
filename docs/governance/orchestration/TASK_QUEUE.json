@@ -6385,6 +6385,21 @@
       "dependencies": [
         "GAME-ROOM-PROFILES-001"
       ]
+    },
+    {
+      "id": "GAME-GUARD-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-guard-ui-001",
+      "agent": "codex",
+      "base": "ecf5bc7e32e2e161af456766768360beb4ee6def",
+      "state": "claimed",
+      "scope": "Guarnição desktop, matriz aprovada e hover dourado",
+      "criteria": [
+        "Três modos e seleção PvP"
+      ],
+      "dependencies": [
+        "GAME-ROOM-PROFILES-001"
+      ]
     }
   ],
   "locks": [
@@ -6440,6 +6455,13 @@
       "id": "GAME-HOME-AUTH-001",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "ecf5bc7e32e2e161af456766768360beb4ee6def"
+    },
+    {
+      "id": "GAME-GUARD-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-guard-ui-001",
       "agent": "codex",
       "head": "ecf5bc7e32e2e161af456766768360beb4ee6def"
     }
