@@ -6559,6 +6559,21 @@
       "evidence": [
         "Galeria 4313/caracteristicas.html Chrome 14 amostras 23 selos reduced motion. Tabuleiro com evento simulado HEALED 8 particulas limpeza clique OK. TSC build 75 pass 1 skip. Sem CI/deploy. PEO 15:08 BRT 22% ate 19:34 normal diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-STATUS-FX-006",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "b47b9dd1fc957c2907b8d9d6e354d4b3372033be",
+      "state": "claimed",
+      "scope": "Restaurar amostras anteriores de Sombras",
+      "criteria": [
+        "Sombras e combinacao"
+      ],
+      "dependencies": [
+        "GAME-STATUS-FX-005"
+      ]
     }
   ],
   "locks": [
@@ -6609,6 +6624,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-STATUS-FX-006",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "b47b9dd1fc957c2907b8d9d6e354d4b3372033be"
     }
   ],
   "audit": [
