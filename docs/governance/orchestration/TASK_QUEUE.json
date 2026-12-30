@@ -6391,9 +6391,9 @@
     {
       "id": "GAME-GUARD-UI-001",
       "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/game-guard-ui-001",
+      "branch": "codex/client-modes-001",
       "agent": "codex",
-      "base": "ecf5bc7e32e2e161af456766768360beb4ee6def",
+      "base": "9d33ada3bd9f1d7912cfa70c7d7301e6689032ec",
       "state": "claimed",
       "scope": "Guarnição desktop, matriz aprovada e hover dourado",
       "criteria": [
@@ -6401,7 +6401,8 @@
       ],
       "dependencies": [
         "GAME-ROOM-PROFILES-001"
-      ]
+      ],
+      "isolatedCommit": "daf275b51c2676808707e2ce3c68081f79395e53"
     }
   ],
   "locks": [
@@ -6456,9 +6457,9 @@
     {
       "id": "GAME-GUARD-UI-001",
       "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/game-guard-ui-001",
+      "branch": "codex/client-modes-001",
       "agent": "codex",
-      "head": "ecf5bc7e32e2e161af456766768360beb4ee6def"
+      "head": "9d33ada3bd9f1d7912cfa70c7d7301e6689032ec"
     }
   ],
   "audit": [
