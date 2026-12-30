@@ -6108,6 +6108,23 @@
       ],
       "localCommit": "758d9603b1030284e22192599664a3c0ef55cd99",
       "evidence": "Build OK, Chrome desktop 5188 3/3, quatro recortes Ofertas V1 em três resoluções, sem compra, CI ou produção. PEO 22:45 BRT semanal 49%, mínimo diário 48pp, 22:47 5h 6% ciclo 1798612810, essenciais."
+    },
+    {
+      "id": "GAME-SHOP-007",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "758d9603b1030284e22192599664a3c0ef55cd99",
+      "state": "claimed",
+      "scope": [
+        "Cartas Avulsas desktop"
+      ],
+      "criteria": [
+        "Filtros, ampliação, paginação, servidor local"
+      ],
+      "dependencies": [
+        "GAME-SHOP-006"
+      ]
     }
   ],
   "locks": [
@@ -6157,6 +6174,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-SHOP-007",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],
