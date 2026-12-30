@@ -1,0 +1,2 @@
+# GAME-AUTH-002
+12b85ed7a1092ed198631b8538007835d4a3b61c Firebase escolhido por Thiago. Desktop playerRegistration, cadastro isolado e reenvio. TypeScript e build local OK, 12 testes desktop com fixtures, Chrome local 5189 Criar conta OK via captures/local-accounts.mjs. Sem cadastro real, migração, CI ou deploy. Falta provisionamento por administrador de identityProfiles após verificação. Manter regras e login de perfis existentes. PEO 30/12 01h24 BRT 97% ciclo 1798612810, semanal 15% ciclo 1799199610, dia parcial, segurança e checkpoint. Revisão pendente.

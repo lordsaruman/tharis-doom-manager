@@ -6224,7 +6224,7 @@
       "branch": "codex/game-auth-002",
       "agent": "codex",
       "base": "47132b54f5b3ea26684b81b43606c8cd0d0ca9a4",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Cadastro e login no cliente desktop local"
       ],
@@ -6234,7 +6234,9 @@
       "dependencies": [
         "GAME-SHOP-008",
         "GAME-AUTH-001"
-      ]
+      ],
+      "localCommit": "12b85ed7a1092ed198631b8538007835d4a3b61c",
+      "evidence": "Firebase escolhido por Thiago. Desktop playerRegistration, cadastro isolado e reenvio. TypeScript e build local OK, 12 testes desktop com fixtures, Chrome local 5189 Criar conta OK via captures/local-accounts.mjs. Sem cadastro real, migração, CI ou deploy. Falta provisionamento por administrador de identityProfiles após verificação. Manter regras e login de perfis existentes. PEO 30/12 01h24 BRT 97% ciclo 1798612810, semanal 15% ciclo 1799199610, dia parcial, segurança e checkpoint."
     }
   ],
   "locks": [
@@ -6284,12 +6286,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-AUTH-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/game-auth-002",
       "agent": "codex"
     }
   ],
