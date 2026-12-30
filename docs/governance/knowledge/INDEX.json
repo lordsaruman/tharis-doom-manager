@@ -1257,7 +1257,7 @@
       "module": "governance",
       "type": "checkpoint",
       "path": "docs/governance/knowledge/checkpoints/BCP-001-P1.md",
-      "status": "blocked",
+      "status": "review",
       "source": "Codex",
       "date": "2026-12-30"
     }

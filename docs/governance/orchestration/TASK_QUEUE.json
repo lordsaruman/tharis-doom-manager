@@ -6618,7 +6618,7 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "0d8ab43de7da7ded474eaaee944c7fb707a262ce",
-      "state": "running",
+      "state": "review",
       "scope": "Preservação privada P1",
       "criteria": [
         "Backup criptografado e verificação"
@@ -6626,7 +6626,7 @@
       "dependencies": [
         "BCP-001"
       ],
-      "evidence": "Cofre local criptografado verificado. Cópia externa pendente de login no Google Drive."
+      "evidence": "Drive com 276 arquivos conciliados. Leitura integral e restauração amostral pela unidade montada passaram."
     },
     {
       "id": "GAME-BETA-002",
@@ -6694,13 +6694,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "BCP-001-P1",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "0d8ab43de7da7ded474eaaee944c7fb707a262ce"
     },
     {
       "id": "GAME-BETA-002",
