@@ -6087,6 +6087,23 @@
       "dependencies": [
         "GAME-BOARD-LIGHT-001"
       ]
+    },
+    {
+      "id": "GAME-SHOP-006",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "fcff143af4e83d8ff4e9274877fd126cbbc7b3e9",
+      "state": "claimed",
+      "scope": [
+        "Quatro ofertas desktop da Loja"
+      ],
+      "criteria": [
+        "Conferir as quatro artes no servidor local"
+      ],
+      "dependencies": [
+        "GAME-SHOP-005"
+      ]
     }
   ],
   "locks": [
@@ -6144,6 +6161,12 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "head": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94"
+    },
+    {
+      "id": "GAME-SHOP-006",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex"
     }
   ],
   "audit": [
