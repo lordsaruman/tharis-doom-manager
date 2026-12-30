@@ -6377,14 +6377,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "ecf5bc7e32e2e161af456766768360beb4ee6def",
-      "state": "running",
+      "state": "review",
       "scope": "HTTPS e login Firebase doméstico desktop",
       "criteria": [
         "Conta e convidado"
       ],
       "dependencies": [
         "GAME-ROOM-PROFILES-001"
-      ]
+      ],
+      "localCommit": "9d33ada3bd9f1d7912cfa70c7d7301e6689032ec",
+      "evidence": "Prévia desktop HTTPS Firebase com configuração pública verificada e sala comum aos convidados. TSC, build, TLS com certificado explícito, bloqueio de origem externa e Edge isolado até criar sala OK. Pendente confiança no certificado e login humano. Sem mudança de produção ou CI. PEO 09h39 BRT 26% até 14h11."
     },
     {
       "id": "GAME-GUARD-UI-001",
@@ -6450,13 +6452,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-HOME-AUTH-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "ecf5bc7e32e2e161af456766768360beb4ee6def"
     },
     {
       "id": "GAME-GUARD-UI-001",

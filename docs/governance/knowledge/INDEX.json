@@ -160,7 +160,8 @@
         "GAME-FIELD-FX-001",
         "GAME-CASTLE-HEAL-001",
         "GAME-PRIVATE-HALL-001",
-        "GAME-ROOM-PROFILES-001"
+        "GAME-ROOM-PROFILES-001",
+        "GAME-HOME-AUTH-001"
       ]
     }
   ],
@@ -1217,6 +1218,15 @@
       "module": "combat-ux",
       "type": "checkpoint",
       "path": "docs/governance/knowledge/checkpoints/GAME-ROOM-PROFILES-001.md",
+      "status": "review",
+      "source": "Thiago e Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "GAME-HOME-AUTH-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-HOME-AUTH-001.md",
       "status": "review",
       "source": "Thiago e Codex",
       "date": "2026-12-30"
