@@ -6072,6 +6072,21 @@
       ],
       "localCommit": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94",
       "evidence": "Arte homologada por Thiago. V6 desktop compartilhado PvE e PvP, encaixes e iluminação CSS. Build OK. Edge PvE captures/boardlight.png 20 animações, 0 com movimento reduzido. PvP não repetido, sem CI. PEO 22h40 BRT 11% janela 03h25."
+    },
+    {
+      "id": "GAME-BOARD-PVP-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94",
+      "state": "running",
+      "scope": "Pilhas V6 e PvP desktop",
+      "criteria": [
+        "Dois jogadores"
+      ],
+      "dependencies": [
+        "GAME-BOARD-LIGHT-001"
+      ]
     }
   ],
   "locks": [
@@ -6122,6 +6137,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-BOARD-PVP-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94"
     }
   ],
   "audit": [
