@@ -6171,14 +6171,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "0d9145ae4d45ec6cc6c9e48e008fefd62327d830",
-      "state": "running",
+      "state": "review",
       "scope": "Campo Forja e tempos FX desktop",
       "criteria": [
         "PvP e PvE"
       ],
       "dependencies": [
         "GAME-CASTLE-ART-001"
-      ]
+      ],
+      "localCommit": "cd6a4e07f2b0866947d7bffef9f25ab36f928262",
+      "evidence": "Desktop. PE moldura 220cecb9 e 4 atributos ao vivo. Biblioteca 8193fd2: 31 imagens de campo e 36 geradas com parâmetros da Forja, 5 magias prontas sem arte isolada. Velocidade normal 30%, avisos 3,33s. TSC e build OK. captures/fx5.mjs Edge replay de cerco do motor nos dois lados de PvP e PvE, ruptura 15 partes e cura +2 simulada. Sem ação real de cura de castelo ou CI. PEO 23h36 70% até 03h40."
     }
   ],
   "locks": [
@@ -6229,13 +6231,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-FIELD-FX-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "0d9145ae4d45ec6cc6c9e48e008fefd62327d830"
     }
   ],
   "audit": [

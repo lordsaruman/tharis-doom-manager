@@ -156,7 +156,8 @@
         "GAME-UXB-FIX-002",
         "GAME-BOARD-LIGHT-001",
         "GAME-BOARD-PVP-002",
-        "GAME-CASTLE-ART-001"
+        "GAME-CASTLE-ART-001",
+        "GAME-FIELD-FX-001"
       ]
     }
   ],
@@ -1116,6 +1117,15 @@
       "path": "docs/governance/knowledge/checkpoints/FORJA-COLECAO-001.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-FIELD-FX-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-FIELD-FX-001.md",
+      "status": "review",
+      "source": "Thiago e Codex",
       "date": "2026-12-29"
     }
   ],
