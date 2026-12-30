@@ -6394,7 +6394,7 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "9d33ada3bd9f1d7912cfa70c7d7301e6689032ec",
-      "state": "claimed",
+      "state": "review",
       "scope": "Guarnição desktop, matriz aprovada e hover dourado",
       "criteria": [
         "Três modos e seleção PvP"
@@ -6402,7 +6402,11 @@
       "dependencies": [
         "GAME-ROOM-PROFILES-001"
       ],
-      "isolatedCommit": "daf275b51c2676808707e2ce3c68081f79395e53"
+      "isolatedCommit": "daf275b51c2676808707e2ce3c68081f79395e53",
+      "localCommit": "a9b54aa49c2773c5965c80d3a51ab1f6e9e8920a",
+      "evidence": [
+        "TSC, build OK. Chrome BattleBoard fixture 3 hover + guardHand e Escape OK. captures/guard-desktop.png. PvP completo inconclusivo (timeout e abertura). Sem CI/deploy. PEO 09:45 BRT 33% ate 14:11 normal, diario indisponivel."
+      ]
     }
   ],
   "locks": [
@@ -6453,13 +6457,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-GUARD-UI-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "9d33ada3bd9f1d7912cfa70c7d7301e6689032ec"
     }
   ],
   "audit": [
