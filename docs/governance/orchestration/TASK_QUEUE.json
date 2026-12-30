@@ -6198,6 +6198,21 @@
       "dependencies": [
         "GAME-SHOP-007"
       ]
+    },
+    {
+      "id": "GAME-CASTLE-HEAL-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "cd6a4e07f2b0866947d7bffef9f25ab36f928262",
+      "state": "running",
+      "scope": "Cura e indicadores de combate",
+      "criteria": [
+        "PvP e PvE"
+      ],
+      "dependencies": [
+        "GAME-FIELD-FX-001"
+      ]
     }
   ],
   "locks": [
@@ -6254,6 +6269,13 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "codex/shop-factions-001",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-CASTLE-HEAL-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "cd6a4e07f2b0866947d7bffef9f25ab36f928262"
     }
   ],
   "audit": [
