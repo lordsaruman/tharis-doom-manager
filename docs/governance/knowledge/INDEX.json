@@ -158,7 +158,8 @@
         "GAME-BOARD-PVP-002",
         "GAME-CASTLE-ART-001",
         "GAME-FIELD-FX-001",
-        "GAME-CASTLE-HEAL-001"
+        "GAME-CASTLE-HEAL-001",
+        "GAME-PRIVATE-HALL-001"
       ]
     }
   ],
@@ -1199,6 +1200,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-BETA-001.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "GAME-PRIVATE-HALL-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-PRIVATE-HALL-001.md",
+      "status": "review",
+      "source": "Thiago e Codex",
       "date": "2026-12-30"
     }
   ],

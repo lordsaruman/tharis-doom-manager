@@ -6343,14 +6343,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "000bf5c6ff07673cec46dec83f570a9fb49bb177",
-      "state": "running",
+      "state": "review",
       "scope": "Sala privada PvP desktop",
       "criteria": [
         "Matriz e duelo privado"
       ],
       "dependencies": [
         "GAME-CASTLE-HEAL-001"
-      ]
+      ],
+      "localCommit": "53999ca09b3526756d5aa3f58403918ea948c14b",
+      "evidence": "Sala privada desktop. Matriz aprovada, retrato local e arte para adversário, código, troca de baralho validada na confirmação. Lobby 6/6, TSC, build, Edge isolado dois jogadores até mulligan, captures/room-offer.png. LAN HTTP 200. Sem CI ou teste em segundo PC. PEO 08h21 95% até 09h05, checkpoint."
     }
   ],
   "locks": [
@@ -6401,13 +6403,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-PRIVATE-HALL-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "000bf5c6ff07673cec46dec83f570a9fb49bb177"
     }
   ],
   "audit": [
