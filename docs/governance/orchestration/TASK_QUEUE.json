@@ -6528,13 +6528,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "0e32968599028523af11c2423b741168c84b1132",
-      "state": "claimed",
+      "state": "review",
       "scope": "Animacoes de caracteristicas e estados no desktop, previa visual",
       "criteria": [
         "Estados e identificacao sem mudar regras"
       ],
       "dependencies": [
         "GAME-STATUS-FX-003"
+      ],
+      "localCommit": "d419ba300d9bf8cb0151953652071e805b45c48b",
+      "evidence": [
+        "Chrome 4313/caracteristicas.html 23 selos, 7 estados novos, movimento reduzido. Board fixture HEALED 5 particulas limpeza e clique OK apos timeout. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 14:45 BRT 14% ate 19:34 normal diario indisponivel."
       ]
     }
   ],
@@ -6586,13 +6590,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-STATUS-FX-004",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "0e32968599028523af11c2423b741168c84b1132"
     }
   ],
   "audit": [
