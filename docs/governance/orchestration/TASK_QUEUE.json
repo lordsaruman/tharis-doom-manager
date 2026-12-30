@@ -6578,6 +6578,21 @@
       "evidence": [
         "Chrome galeria 14 exemplos, Eutherpe e Lamentadora Afogada mistRise OK. TSC build OK. PEO 15:10 BRT 25% ate 19:34 normal diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-STATUS-FX-007",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "1c9c8efd844b087513558cf7a9ba9f23943efa5f",
+      "state": "claimed",
+      "scope": "Aplicar e validar efeitos combinados desktop PvP e PvE",
+      "criteria": [
+        "Chrome e motor V6"
+      ],
+      "dependencies": [
+        "GAME-STATUS-FX-006"
+      ]
     }
   ],
   "locks": [
@@ -6628,6 +6643,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-STATUS-FX-007",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "1c9c8efd844b087513558cf7a9ba9f23943efa5f"
     }
   ],
   "audit": [
