@@ -1,0 +1,2 @@
+# GAME-SHOP-008
+Thiago pediu Coleções da Forja na loja local desktop. 47132b54f5b3ea26684b81b43606c8cd0d0ca9a4 Build OK e 8 testes desktop loja e sync OK. Preview 5188 HTTP 200. Biblioteca 8193fd2, 72 aprovadas sem coleção. Prévia ilustrativa local opcional. Sem produção, CI ou alteração de cartas. PEO 30/12 00h19 BRT 86% ciclo 1798612810, semanal 13% ciclo 1799199610, dia parcial, preservar reserva. Revisão pendente.

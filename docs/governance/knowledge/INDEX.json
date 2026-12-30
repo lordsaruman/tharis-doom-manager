@@ -1127,6 +1127,15 @@
       "status": "review",
       "source": "Thiago e Codex",
       "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-SHOP-008",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-SHOP-008.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-30"
     }
   ],
   "existingSources": [

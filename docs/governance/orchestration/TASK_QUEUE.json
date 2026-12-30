@@ -6188,7 +6188,7 @@
       "branch": "codex/shop-factions-001",
       "agent": "codex",
       "base": "b2bb80060484c0a6ac21f5753d19f995da2a2eda",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Coleções desktop na loja"
       ],
@@ -6197,7 +6197,9 @@
       ],
       "dependencies": [
         "GAME-SHOP-007"
-      ]
+      ],
+      "localCommit": "47132b54f5b3ea26684b81b43606c8cd0d0ca9a4",
+      "evidence": "Build OK e 8 testes desktop loja e sync OK. Preview 5188 HTTP 200. Biblioteca 8193fd2, 72 aprovadas sem coleção. Prévia ilustrativa local opcional. Sem produção, CI ou alteração de cartas. PEO 30/12 00h19 BRT 86% ciclo 1798612810, semanal 13% ciclo 1799199610, dia parcial, preservar reserva."
     },
     {
       "id": "GAME-CASTLE-HEAL-001",
@@ -6262,12 +6264,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-SHOP-008",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/shop-factions-001",
       "agent": "codex"
     },
     {
