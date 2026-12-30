@@ -6144,6 +6144,23 @@
       ],
       "localCommit": "0d9145ae4d45ec6cc6c9e48e008fefd62327d830",
       "evidence": "Thiago homologou a arte. V6 desktop em camadas CSS, --castle-skin, runas e vida dinâmicas. TSC, build, Edge PvE 50/50 e simulação visual 20/50 com troca e runa rompida, PvP LAN 2 sessões 1/1. captures/host-v6.png, guest-v6.png. Sem CI ou teste de cura real. PEO 23h02 29% até 03h40."
+    },
+    {
+      "id": "FORJA-COLECAO-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "base": "99cc3b082fc051e4bb6a5b1e304821c0cc847cbf",
+      "state": "claimed",
+      "scope": [
+        "Campo Coleção no editor ativo e identificação da carta; matriz conceitual sem editar cliente"
+      ],
+      "criteria": [
+        "Persistência e independência de regras de baralho"
+      ],
+      "dependencies": [
+        "FORJA-QUICK-001"
+      ]
     }
   ],
   "locks": [
@@ -6193,6 +6210,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-COLECAO-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
