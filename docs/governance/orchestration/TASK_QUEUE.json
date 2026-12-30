@@ -6618,14 +6618,15 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "6fa9bcc70b6c89e95b3570a31ffb4bd8385ea980",
-      "state": "running",
+      "state": "blocked",
       "scope": "Preservação privada P1",
       "criteria": [
         "Backup criptografado e verificação"
       ],
       "dependencies": [
         "BCP-001"
-      ]
+      ],
+      "evidence": "Cofre local criptografado verificado. Cópia externa pendente de login no Google Drive."
     }
   ],
   "locks": [
@@ -6676,13 +6677,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "BCP-001-P1",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "6fa9bcc70b6c89e95b3570a31ffb4bd8385ea980"
     }
   ],
   "audit": [
