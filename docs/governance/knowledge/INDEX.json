@@ -128,7 +128,8 @@
         "PEO-001-V2",
         "BCP-001",
         "BCP-001-P0",
-        "BCP-001-P1"
+        "BCP-001-P1",
+        "BCP-001-P2"
       ]
     },
     {
@@ -1268,6 +1269,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-BETA-002.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "BCP-001-P2",
+      "module": "governance",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BCP-001-P2.md",
+      "status": "review",
+      "source": "Codex",
       "date": "2026-12-30"
     }
   ],

@@ -6653,14 +6653,15 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "37c8a8825add985aecd194031b0869b5f506215a",
-      "state": "running",
+      "state": "review",
       "scope": "BCP incremental local e Drive",
       "criteria": [
         "Execução automática e restauração"
       ],
       "dependencies": [
         "BCP-001-P1"
-      ]
+      ],
+      "evidence": "P2 incremental agendado e testado. Conferir checkpoint."
     }
   ],
   "locks": [
@@ -6711,13 +6712,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "BCP-001-P2",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "37c8a8825add985aecd194031b0869b5f506215a"
     }
   ],
   "audit": [
