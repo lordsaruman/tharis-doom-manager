@@ -1164,6 +1164,24 @@
       "status": "review",
       "source": "Thiago / Codex",
       "date": "2026-12-30"
+    },
+    {
+      "id": "FIRESTORE-PLAYER-001",
+      "module": "manager",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/FIRESTORE-PLAYER-001.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "GAME-AUTH-004",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-AUTH-004.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-30"
     }
   ],
   "existingSources": [

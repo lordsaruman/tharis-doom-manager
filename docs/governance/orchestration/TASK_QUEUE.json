@@ -6263,7 +6263,7 @@
       "branch": "codex/firestore-player-001",
       "agent": "codex",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Regra autorizada de criação do perfil próprio player no Firestore"
       ],
@@ -6272,7 +6272,9 @@
       ],
       "dependencies": [
         "GAME-AUTH-003"
-      ]
+      ],
+      "localCommit": "e454dd292eedd47a9b3b0a8bcea4e8041df6539b",
+      "evidence": "Thiago autorizou publicar regra restrita em tharis-doom-identity após testes. Criação própria verificada só legacyId e role player, inclusive verificados antigos sem perfil. Transação no login desktop. TSC e build OK, 5191 HTTP 200, 14 testes desktop OK, emulador local JRE en_US OK inclusive duas sessões. Sem CI ou cadastro real. Publicação bloqueada por login Google da CLI Firebase pendente. Retomar com nova reserva, comparar regras ativas à base aaf13c77 e publicar somente firestore:rules, conferir release. PEO 30/12 04h47 BRT 22% janela 1798632322, 19% semanal 1799199610, dia >=8pp, economia reforçada."
     },
     {
       "id": "GAME-AUTH-004",
@@ -6280,7 +6282,7 @@
       "branch": "codex/game-auth-002",
       "agent": "codex",
       "base": "cc88b5eda9e679c79eb53343327a3ee30a98fe75",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Ativação persistente Firebase"
       ],
@@ -6289,7 +6291,9 @@
       ],
       "dependencies": [
         "FIRESTORE-PLAYER-001"
-      ]
+      ],
+      "localCommit": "6cdd3e0b7e7912c2f19d988c892ce18d3314f807",
+      "evidence": "Thiago autorizou publicar regra restrita em tharis-doom-identity após testes. Criação própria verificada só legacyId e role player, inclusive verificados antigos sem perfil. Transação no login desktop. TSC e build OK, 5191 HTTP 200, 14 testes desktop OK, emulador local JRE en_US OK inclusive duas sessões. Sem CI ou cadastro real. Publicação bloqueada por login Google da CLI Firebase pendente. Retomar com nova reserva, comparar regras ativas à base aaf13c77 e publicar somente firestore:rules, conferir release. PEO 30/12 04h47 BRT 22% janela 1798632322, 19% semanal 1799199610, dia >=8pp, economia reforçada."
     }
   ],
   "locks": [
@@ -6339,18 +6343,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "FIRESTORE-PLAYER-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "codex/firestore-player-001",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-AUTH-004",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/game-auth-002",
       "agent": "codex"
     }
   ],
