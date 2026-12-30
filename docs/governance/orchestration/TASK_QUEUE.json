@@ -6471,13 +6471,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "2d20ee654415c4a5c39b180b82f9e1d1315881c7",
-      "state": "claimed",
+      "state": "review",
       "scope": "Primeira previa desktop de Barreira e Sombras",
       "criteria": [
         "Movimento reduzido e compatibilidade com Bastiao"
       ],
       "dependencies": [
         "GAME-BASTION-UI-001"
+      ],
+      "localCommit": "8f4d1ca33375277f0e649f74f00cb1b05e6bbf56",
+      "evidence": [
+        "Chrome 1440x900 previa local 4313/efeitos.html simulacao PREVENTED 12 fragmentos, alternancia Sombras, reduced motion, captures/fx.png. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 12:48 BRT 71% ate 14:11 evitar paralelismo diario indisponivel."
       ]
     }
   ],
@@ -6529,13 +6533,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-STATUS-FX-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "2d20ee654415c4a5c39b180b82f9e1d1315881c7"
     }
   ],
   "audit": [
