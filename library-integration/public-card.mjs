@@ -34,6 +34,10 @@ export function publicForgeEnvelope(draft, card) {
  }
  const libraryCard = { id, ...select(card, common) };
  const data = { libraryCardId:id, ...select(draft.data,[...labels,...common,'fieldAppearance','fieldSource']) };
+ const collection=card.collectionName??draft.data['Coleção'];
+ if(typeof collection==='string'&&collection.trim()){
+  data['Coleção']=libraryCard.collectionName=collection.trim().normalize('NFC');
+ }
  for (const [record, keys] of [[libraryCard,['image','fieldImage','galleryImage']],[data,['image','fieldSource']]]) {
   for (const key of keys) {
    if (record[key] && !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(record[key])) {
