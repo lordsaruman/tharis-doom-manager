@@ -6294,6 +6294,24 @@
       ],
       "localCommit": "6cdd3e0b7e7912c2f19d988c892ce18d3314f807",
       "evidence": "Thiago autorizou publicar regra restrita em tharis-doom-identity após testes. Criação própria verificada só legacyId e role player, inclusive verificados antigos sem perfil. Transação no login desktop. TSC e build OK, 5191 HTTP 200, 14 testes desktop OK, emulador local JRE en_US OK inclusive duas sessões. Sem CI ou cadastro real. Publicação bloqueada por login Google da CLI Firebase pendente. Retomar com nova reserva, comparar regras ativas à base aaf13c77 e publicar somente firestore:rules, conferir release. PEO 30/12 04h47 BRT 22% janela 1798632322, 19% semanal 1799199610, dia >=8pp, economia reforçada."
+    },
+    {
+      "id": "FIRESTORE-PLAYER-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firestore-player-001",
+      "agent": "codex",
+      "base": "e454dd292eedd47a9b3b0a8bcea4e8041df6539b",
+      "state": "claimed",
+      "scope": [
+        "Publicar somente firestore:rules de tharis-doom-identity, autorizado por Thiago"
+      ],
+      "criteria": [
+        "Comparar release, verificar 5191"
+      ],
+      "dependencies": [
+        "FIRESTORE-PLAYER-001",
+        "GAME-AUTH-004"
+      ]
     }
   ],
   "locks": [
@@ -6343,6 +6361,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "FIRESTORE-PLAYER-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firestore-player-001",
       "agent": "codex"
     }
   ],
