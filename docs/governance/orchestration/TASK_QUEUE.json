@@ -6079,14 +6079,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94",
-      "state": "running",
+      "state": "review",
       "scope": "Pilhas V6 e PvP desktop",
       "criteria": [
         "Dois jogadores"
       ],
       "dependencies": [
         "GAME-BOARD-LIGHT-001"
-      ]
+      ],
+      "localCommit": "0e16d5d925715fb547db71ab1dd528caa3e6c274",
+      "evidence": "PvP LAN desktop 1440 e 1600 Edge local. Pilhas -10%, overflow clip corrigiu deslocamento de 11,2%. Teste sala privada, guarnição, magia, construção e ataque passou. 20 animações, voos espelhados e pilhas alinhadas nos dois lados. captures/host-v6.png e guest-v6.png. Sem segundo PC, CI ou homologação. PEO 22h43 BRT 3% até 03h40."
     },
     {
       "id": "GAME-SHOP-006",
@@ -6156,13 +6158,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-BOARD-PVP-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94"
     }
   ],
   "audit": [

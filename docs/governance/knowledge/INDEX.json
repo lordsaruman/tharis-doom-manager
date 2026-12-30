@@ -154,7 +154,8 @@
         "GAME-UXB-ART-001",
         "GAME-PVE-HALL-001",
         "GAME-UXB-FIX-002",
-        "GAME-BOARD-LIGHT-001"
+        "GAME-BOARD-LIGHT-001",
+        "GAME-BOARD-PVP-002"
       ]
     }
   ],
@@ -1078,6 +1079,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-SHOP-006.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-29"
+    },
+    {
+      "id": "GAME-BOARD-PVP-002",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-BOARD-PVP-002.md",
+      "status": "review",
+      "source": "Thiago e Codex",
       "date": "2026-12-29"
     }
   ],
