@@ -6115,7 +6115,7 @@
       "branch": "codex/shop-factions-001",
       "agent": "codex",
       "base": "758d9603b1030284e22192599664a3c0ef55cd99",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Cartas Avulsas desktop"
       ],
@@ -6124,7 +6124,9 @@
       ],
       "dependencies": [
         "GAME-SHOP-006"
-      ]
+      ],
+      "localCommit": "b2bb80060484c0a6ac21f5753d19f995da2a2eda",
+      "evidence": "Build OK, Chrome desktop 5188 4/4. 72 cartas, filtros combinados, ordenação, paginação, ampliação e foco. Sem compra, CI ou produção. PEO 22:58 BRT janela 5h 20% ciclo 1798612810, semanal 2% novo ciclo 1799199610, dia parcial, essenciais."
     }
   ],
   "locks": [
@@ -6174,12 +6176,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "GAME-SHOP-007",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],

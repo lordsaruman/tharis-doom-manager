@@ -1,0 +1,2 @@
+# GAME-SHOP-007
+Revisão de GAME-SHOP-006. Thiago: “aplique essa matriz na aba Cartas Avulsas da loja do cliente”. b2bb80060484c0a6ac21f5753d19f995da2a2eda Build OK, Chrome desktop 5188 4/4. 72 cartas, filtros combinados, ordenação, paginação, ampliação e foco. Sem compra, CI ou produção. PEO 22:58 BRT janela 5h 20% ciclo 1798612810, semanal 2% novo ciclo 1799199610, dia parcial, essenciais. Revisão local pendente. captures/singles-1920.png
