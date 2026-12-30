@@ -157,7 +157,8 @@
         "GAME-BOARD-LIGHT-001",
         "GAME-BOARD-PVP-002",
         "GAME-CASTLE-ART-001",
-        "GAME-FIELD-FX-001"
+        "GAME-FIELD-FX-001",
+        "GAME-CASTLE-HEAL-001"
       ]
     }
   ],
@@ -1135,6 +1136,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-SHOP-008.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "GAME-CASTLE-HEAL-001",
+      "module": "combat-ux",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-CASTLE-HEAL-001.md",
+      "status": "review",
+      "source": "Thiago e Codex",
       "date": "2026-12-30"
     }
   ],
