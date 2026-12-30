@@ -6540,6 +6540,21 @@
       "evidence": [
         "Chrome 4313/caracteristicas.html 23 selos, 7 estados novos, movimento reduzido. Board fixture HEALED 5 particulas limpeza e clique OK apos timeout. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 14:45 BRT 14% ate 19:34 normal diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-STATUS-FX-005",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "d419ba300d9bf8cb0151953652071e805b45c48b",
+      "state": "claimed",
+      "scope": "Refino visual desktop preservar barreiras e sombras",
+      "criteria": [
+        "Galeria e movimento reduzido"
+      ],
+      "dependencies": [
+        "GAME-STATUS-FX-004"
+      ]
     }
   ],
   "locks": [
@@ -6590,6 +6605,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-STATUS-FX-005",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "d419ba300d9bf8cb0151953652071e805b45c48b"
     }
   ],
   "audit": [
