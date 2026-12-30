@@ -6407,6 +6407,21 @@
       "evidence": [
         "TSC, build OK. Chrome BattleBoard fixture 3 hover + guardHand e Escape OK. captures/guard-desktop.png. PvP completo inconclusivo (timeout e abertura). Sem CI/deploy. PEO 09:45 BRT 33% ate 14:11 normal, diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-GUARD-PVP-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "a9b54aa49c2773c5965c80d3a51ab1f6e9e8920a",
+      "state": "claimed",
+      "scope": "Testes de guarnição PvP desktop",
+      "criteria": [
+        "Ambos jogadores e tres modos"
+      ],
+      "dependencies": [
+        "GAME-GUARD-UI-001"
+      ]
     }
   ],
   "locks": [
@@ -6457,6 +6472,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-GUARD-PVP-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "a9b54aa49c2773c5965c80d3a51ab1f6e9e8920a"
     }
   ],
   "audit": [
