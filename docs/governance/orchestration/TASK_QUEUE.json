@@ -6445,6 +6445,21 @@
       "evidence": [
         "server/practice-ai.mjs e guard-pve.test.mjs. 14 testes PvE + 6 verificacoes jogador. Simulacao createLobby solo V6: Arquimago 30/30 concluidas 91 trocas, Nimui 30/30 74 trocas. Servidor 75 pass 0 fail 1 skip Firestore. TSC OK. Sem CI/deploy. PEO 10:46 BRT 51% ate 14:11 economia preventiva diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-BASTION-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "08c241e5951dcdd794d5176a3b14648d88b8838a",
+      "state": "claimed",
+      "scope": "Bastiao desktop arte v1",
+      "criteria": [
+        "Vanguarda e retaguarda bilateral"
+      ],
+      "dependencies": [
+        "GAME-GUARD-PVE-001"
+      ]
     }
   ],
   "locks": [
@@ -6495,6 +6510,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-BASTION-UI-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "08c241e5951dcdd794d5176a3b14648d88b8838a"
     }
   ],
   "audit": [
