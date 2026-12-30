@@ -6134,14 +6134,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "0e16d5d925715fb547db71ab1dd528caa3e6c274",
-      "state": "running",
+      "state": "review",
       "scope": "Castelo em camadas desktop",
       "criteria": [
         "PvP e PvE"
       ],
       "dependencies": [
         "GAME-BOARD-PVP-002"
-      ]
+      ],
+      "localCommit": "0d9145ae4d45ec6cc6c9e48e008fefd62327d830",
+      "evidence": "Thiago homologou a arte. V6 desktop em camadas CSS, --castle-skin, runas e vida dinâmicas. TSC, build, Edge PvE 50/50 e simulação visual 20/50 com troca e runa rompida, PvP LAN 2 sessões 1/1. captures/host-v6.png, guest-v6.png. Sem CI ou teste de cura real. PEO 23h02 29% até 03h40."
     }
   ],
   "locks": [
@@ -6192,13 +6194,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-CASTLE-ART-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "0e16d5d925715fb547db71ab1dd528caa3e6c274"
     }
   ],
   "audit": [
