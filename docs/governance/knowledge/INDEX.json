@@ -125,7 +125,9 @@
       ],
       "records": [
         "PEO-001-V3",
-        "PEO-001-V2"
+        "PEO-001-V2",
+        "BCP-001",
+        "BCP-001-P0"
       ]
     },
     {
@@ -1229,6 +1231,24 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-HOME-AUTH-001.md",
       "status": "review",
       "source": "Thiago e Codex",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "BCP-001",
+      "module": "governance",
+      "type": "decision",
+      "path": "docs/governance/orchestration/BCP-001.md",
+      "status": "confirmed",
+      "source": "Thiago instituiu BCP-001",
+      "date": "2026-12-30"
+    },
+    {
+      "id": "BCP-001-P0",
+      "module": "governance",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BCP-001-P0.md",
+      "status": "review",
+      "source": "Auditoria de continuidade",
       "date": "2026-12-30"
     }
   ],

@@ -9,3 +9,6 @@ Consultar [PPC-001](PPC-001.md) e [índice central](../knowledge/INDEX.json) ao 
 
 ## PEO-001 V3 — Tharis Doom TCG
 Aplicar em todas as conversas do projeto o [PEO-001 V3](PEO-001.md), incluindo as faixas de 5h de 40%, 60%, 75%, 85% e 95%, em conjunto com o regime diário. Consultas sob demanda, sem interromper entregas ou validações obrigatórias.
+
+## BCP-001 — Continuidade do Tharis Doom TCG
+Somente no ecossistema Tharis Doom, aplicar permanentemente docs/governance/orchestration/BCP-001.md do manager em governance/multiagent-v1. Conciliar o último ponto de recuperação ao iniciar e registrar no PPC-001 o que permanece local, a última cópia externa verificada e o teste de restauração. Proteger originais antes de ações destrutivas. Sem evidência, marcar como não verificado. Não enviar arquivos privados, ativar rotinas ou gerar despesas sem autorização.
