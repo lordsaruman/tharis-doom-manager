@@ -6414,13 +6414,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "a9b54aa49c2773c5965c80d3a51ab1f6e9e8920a",
-      "state": "claimed",
+      "state": "review",
       "scope": "Testes de guarnição PvP desktop",
       "criteria": [
         "Ambos jogadores e tres modos"
       ],
       "dependencies": [
         "GAME-GUARD-UI-001"
+      ],
+      "localCommit": "cea4f527f80004777728f8bfe10bfeb5187359e1",
+      "evidence": [
+        "Chrome desktop demo local guard-final 2/2 em 59.7s. Trocas e sincronizacao dos 3 modos nos 2 lados. V6 6/6 combate bilateral. TSC OK. Servidor 61 pass 0 fail 1 skip Firestore. Biblioteca remota indisponivel. Sem CI/deploy. PEO 10:06 BRT 39% ate 14:11 normal diario indisponivel."
       ]
     }
   ],
@@ -6472,13 +6476,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-GUARD-PVP-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "a9b54aa49c2773c5965c80d3a51ab1f6e9e8920a"
     }
   ],
   "audit": [
