@@ -6256,6 +6256,40 @@
       ],
       "localCommit": "cc88b5eda9e679c79eb53343327a3ee30a98fe75",
       "evidence": "Primeiro login confirmado desde GAME-AUTH-002. Verificação Firebase e ausência explícita de perfil. SQLite local somente player. node scripts/local-players.mjs ../.collections-forge/identity-v1/firebase-config.mjs em 5190 HTTP 200, POST sem sessão 403. TypeScript e build OK. Desktop 14/14 na repetição após falha isolada de logout. Node 5 OK, 1 ignorado sem emulador. Sem conta real, CI, deploy ou escrita no Firestore. PEO 30/12 04h16 BRT 7% ciclo 1798632322, semanal 16% ciclo 1799199610, dia parcial, essenciais."
+    },
+    {
+      "id": "FIRESTORE-PLAYER-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firestore-player-001",
+      "agent": "codex",
+      "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
+      "state": "claimed",
+      "scope": [
+        "Regra autorizada de criação do perfil próprio player no Firestore"
+      ],
+      "criteria": [
+        "Somente e-mail confirmado, próprio UID e player, sem sobrescrita"
+      ],
+      "dependencies": [
+        "GAME-AUTH-003"
+      ]
+    },
+    {
+      "id": "GAME-AUTH-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-auth-002",
+      "agent": "codex",
+      "base": "cc88b5eda9e679c79eb53343327a3ee30a98fe75",
+      "state": "claimed",
+      "scope": [
+        "Ativação persistente Firebase"
+      ],
+      "criteria": [
+        "Somente e-mail confirmado, próprio UID e player, sem sobrescrita"
+      ],
+      "dependencies": [
+        "FIRESTORE-PLAYER-001"
+      ]
     }
   ],
   "locks": [
@@ -6305,6 +6339,18 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "FIRESTORE-PLAYER-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "codex/firestore-player-001",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-AUTH-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-auth-002",
       "agent": "codex"
     }
   ],
