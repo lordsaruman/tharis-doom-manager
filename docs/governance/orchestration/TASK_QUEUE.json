@@ -6426,6 +6426,21 @@
       "evidence": [
         "Chrome desktop demo local guard-final 2/2 em 59.7s. Trocas e sincronizacao dos 3 modos nos 2 lados. V6 6/6 combate bilateral. TSC OK. Servidor 61 pass 0 fail 1 skip Firestore. Biblioteca remota indisponivel. Sem CI/deploy. PEO 10:06 BRT 39% ate 14:11 normal diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-GUARD-PVE-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "cea4f527f80004777728f8bfe10bfeb5187359e1",
+      "state": "claimed",
+      "scope": "IA PvE guarnicao estrategica sem alterar regras",
+      "criteria": [
+        "Escolha e troca tres modos nos dois bots"
+      ],
+      "dependencies": [
+        "GAME-GUARD-PVP-001"
+      ]
     }
   ],
   "locks": [
@@ -6476,6 +6491,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-GUARD-PVE-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "cea4f527f80004777728f8bfe10bfeb5187359e1"
     }
   ],
   "audit": [
