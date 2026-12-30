@@ -6151,7 +6151,7 @@
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
       "base": "99cc3b082fc051e4bb6a5b1e304821c0cc847cbf",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Campo Coleção no editor ativo e identificação da carta; matriz conceitual sem editar cliente"
       ],
@@ -6160,7 +6160,10 @@
       ],
       "dependencies": [
         "FORJA-QUICK-001"
-      ]
+      ],
+      "localCommit": "c423504fa768827f68571d1d07e30ac6f8a243ff",
+      "commit": "aaf13c77f8c039a11741485cf46c2fd810f21299",
+      "evidence": "Base publicada 222b2beb7c1205191ef399c0066c5dd2637e54ac. Local c423504fa768827f68571d1d07e30ac6f8a243ff preserva foco e magia rápida. HTML idênticos, 16 scripts, 9 testes Node, Chrome isolado nos quatro tipos. Pages confirmado por HTTP e CI verde 52660945398, 52660947514 e 52660947507. PEO 29/12/26 23h14 BRT 55% janela até 03h40 e 9% semanal ciclo 1799199610. Economia reforçada."
     }
   ],
   "locks": [
@@ -6210,12 +6213,6 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
-      "agent": "codex"
-    },
-    {
-      "id": "FORJA-COLECAO-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
