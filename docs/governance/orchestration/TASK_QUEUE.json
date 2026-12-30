@@ -6036,6 +6036,23 @@
       ],
       "localCommit": "dc64fe3b466e9818aa3dd7708daabd083d530a8d",
       "evidence": "Desktop PvP e PvE 4306. Mão, inspeção 410ms, voo, recorte de campo, realce, passes automáticos sem opção legal, molduras V6 sobre cenário preservado. tsc, build, Playwright desktop duels 2/2, Edge solo hover e hold OK. captures/uxfix.png. Sem CI ou homologação. Validar fluidez e recorte visual. PEO 17h08 BRT 97 por cento até 20h43, essenciais."
+    },
+    {
+      "id": "GAME-SHOP-005",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
+      "agent": "codex",
+      "base": "0bf986acc079df3032a17cf585b132c6d564e11e",
+      "state": "claimed",
+      "scope": [
+        "Oito vitrines desktop com Monte Celéstia V4"
+      ],
+      "criteria": [
+        "Ver cartas e servidor local"
+      ],
+      "dependencies": [
+        "GAME-SHOP-004"
+      ]
     }
   ],
   "locks": [
@@ -6085,6 +6102,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-SHOP-005",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/shop-factions-001",
       "agent": "codex"
     }
   ],
