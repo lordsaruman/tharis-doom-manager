@@ -6611,6 +6611,21 @@
       ],
       "dependencies": [],
       "evidence": "Auditoria P0 inicial. 43 áreas Git em quatro projetos confrontadas com branches e tags. Cobertura parcial em três projetos. Cliente com histórico local não publicado, alterações de Forja, arte e bases locais a preservar. 45 verificações rápidas SQLite aprovadas. Inventário restrito local. P1 a P3 pendentes de destino autorizado, implantação e ensaio. Cópia externa integral e restauração não verificadas. PEO 15h39 BRT 76% até 19h34, essenciais. Indicador diário indisponível. Sem CI ou homologação técnica."
+    },
+    {
+      "id": "BCP-001-P1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "base": "6fa9bcc70b6c89e95b3570a31ffb4bd8385ea980",
+      "state": "running",
+      "scope": "Preservação privada P1",
+      "criteria": [
+        "Backup criptografado e verificação"
+      ],
+      "dependencies": [
+        "BCP-001"
+      ]
     }
   ],
   "locks": [
@@ -6661,6 +6676,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "BCP-001-P1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "6fa9bcc70b6c89e95b3570a31ffb4bd8385ea980"
     }
   ],
   "audit": [
