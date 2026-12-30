@@ -6627,6 +6627,23 @@
         "BCP-001"
       ],
       "evidence": "Cofre local criptografado verificado. Cópia externa pendente de login no Google Drive."
+    },
+    {
+      "id": "GAME-BETA-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex",
+      "base": "fa4186199520fe743811b6d9c84c878527a9ec35",
+      "state": "claimed",
+      "scope": [
+        "Publicação autorizada GitHub + Preview Vercel tharis-doom-game-beta"
+      ],
+      "criteria": [
+        "SHA, READY, Firebase, catálogo, acesso externo"
+      ],
+      "dependencies": [
+        "GAME-BETA-001"
+      ]
     }
   ],
   "locks": [
@@ -6684,6 +6701,12 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "0d8ab43de7da7ded474eaaee944c7fb707a262ce"
+    },
+    {
+      "id": "GAME-BETA-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex"
     }
   ],
   "audit": [
