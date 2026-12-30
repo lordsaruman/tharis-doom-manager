@@ -6217,6 +6217,24 @@
       ],
       "localCommit": "000bf5c6ff07673cec46dec83f570a9fb49bb177",
       "evidence": "Biblioteca 8193fd2 Elyndra 10 dano e cura até 10, sem reativar runas. Alinhamento e brilhos desktop. Node 53 passaram, 1 ignorado. TSC/build OK. Edge replay motor PvP e PvE captures/heal6.log e rune6.png, previsão com revide verificada. Sem CI. PEO 00h20 BRT 89% até 03h40, essenciais."
+    },
+    {
+      "id": "GAME-AUTH-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-auth-002",
+      "agent": "codex",
+      "base": "47132b54f5b3ea26684b81b43606c8cd0d0ca9a4",
+      "state": "claimed",
+      "scope": [
+        "Cadastro e login no cliente desktop local"
+      ],
+      "criteria": [
+        "Preservar contas e autorização dos provedores, validar com fixtures"
+      ],
+      "dependencies": [
+        "GAME-SHOP-008",
+        "GAME-AUTH-001"
+      ]
     }
   ],
   "locks": [
@@ -6266,6 +6284,12 @@
       "id": "DEV-HUB-ASSETS-001",
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-AUTH-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-auth-002",
       "agent": "codex"
     }
   ],
