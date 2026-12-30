@@ -1,0 +1,2 @@
+# GAME-SHOP-006
+Revisão de GAME-SHOP-005. Thiago: “aplique as 4 artes na parte inferior da loja”. 758d9603b1030284e22192599664a3c0ef55cd99 Build OK, Chrome desktop 5188 3/3, quatro recortes Ofertas V1 em três resoluções, sem compra, CI ou produção. PEO 22:45 BRT semanal 49%, mínimo diário 48pp, 22:47 5h 6% ciclo 1798612810, essenciais. Revisão local pendente. public/shop/ofertas-v1.png SHA256 5c3094adadf06ebae13d09ed59f6bb94a0b798509082938d19c3c4cdd7647a4b

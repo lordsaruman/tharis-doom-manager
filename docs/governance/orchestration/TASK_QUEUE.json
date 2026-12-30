@@ -6094,7 +6094,7 @@
       "branch": "codex/shop-factions-001",
       "agent": "codex",
       "base": "fcff143af4e83d8ff4e9274877fd126cbbc7b3e9",
-      "state": "claimed",
+      "state": "review",
       "scope": [
         "Quatro ofertas desktop da Loja"
       ],
@@ -6103,7 +6103,9 @@
       ],
       "dependencies": [
         "GAME-SHOP-005"
-      ]
+      ],
+      "localCommit": "758d9603b1030284e22192599664a3c0ef55cd99",
+      "evidence": "Build OK, Chrome desktop 5188 3/3, quatro recortes Ofertas V1 em três resoluções, sem compra, CI ou produção. PEO 22:45 BRT semanal 49%, mínimo diário 48pp, 22:47 5h 6% ciclo 1798612810, essenciais."
     }
   ],
   "locks": [
@@ -6161,12 +6163,6 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "head": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94"
-    },
-    {
-      "id": "GAME-SHOP-006",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/shop-factions-001",
-      "agent": "codex"
     }
   ],
   "audit": [
