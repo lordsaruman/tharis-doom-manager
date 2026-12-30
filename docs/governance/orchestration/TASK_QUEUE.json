@@ -6062,14 +6062,16 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "dc64fe3b466e9818aa3dd7708daabd083d530a8d",
-      "state": "running",
+      "state": "review",
       "scope": "Board V6 arte e iluminação desktop",
       "criteria": [
         "PvE e PvP"
       ],
       "dependencies": [
         "GAME-UXB-FIX-002"
-      ]
+      ],
+      "localCommit": "91c7a9bc38c3bf1cf0c76c9039fa959a8c61cd94",
+      "evidence": "Arte homologada por Thiago. V6 desktop compartilhado PvE e PvP, encaixes e iluminação CSS. Build OK. Edge PvE captures/boardlight.png 20 animações, 0 com movimento reduzido. PvP não repetido, sem CI. PEO 22h40 BRT 11% janela 03h25."
     }
   ],
   "locks": [
@@ -6120,13 +6122,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-BOARD-LIGHT-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "dc64fe3b466e9818aa3dd7708daabd083d530a8d"
     }
   ],
   "audit": [
