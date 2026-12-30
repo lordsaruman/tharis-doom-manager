@@ -6452,13 +6452,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "08c241e5951dcdd794d5176a3b14648d88b8838a",
-      "state": "claimed",
+      "state": "review",
       "scope": "Bastiao desktop arte v1",
       "criteria": [
         "Vanguarda e retaguarda bilateral"
       ],
       "dependencies": [
         "GAME-GUARD-PVE-001"
+      ],
+      "localCommit": "2d20ee654415c4a5c39b180b82f9e1d1315881c7",
+      "evidence": [
+        "Chrome V6 1440x900 ambos lados, Sentinela do Pranto Sagrado move 5->0 e reserva 6, selecao OK captures/bastion-desktop.png. TSC build OK 75 pass 1 skip. Preview 4312 HTTP 200 dois bots. Sem CI/deploy. PEO 12:30 BRT 65% ate 14:11 evitar paralelismo diario indisponivel."
       ]
     }
   ],
@@ -6510,13 +6514,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-BASTION-UI-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "08c241e5951dcdd794d5176a3b14648d88b8838a"
     }
   ],
   "audit": [
