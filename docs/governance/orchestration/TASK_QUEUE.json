@@ -6585,13 +6585,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "1c9c8efd844b087513558cf7a9ba9f23943efa5f",
-      "state": "claimed",
+      "state": "review",
       "scope": "Aplicar e validar efeitos combinados desktop PvP e PvE",
       "criteria": [
         "Chrome e motor V6"
       ],
       "dependencies": [
         "GAME-STATUS-FX-006"
+      ],
+      "localCommit": "507305243bcfa033909b7d06acc1c73ab9c657b7",
+      "evidence": [
+        "node tests/status-effects.mjs OK Chrome V6 lobby PvP e 2 bots Barreira+Sombras, 6 perspectivas preparadas ate 5 estados, cura e 23 selos 42 cartas. captures/status-stack.png. TSC build OK servidor 75 pass 1 skip. Previa local 4313 HTTP 200 bytes OK. Sem CI/deploy. PEO 15:27 BRT 55% ate 19:34 preventivo diario indisponivel."
       ]
     }
   ],
@@ -6643,13 +6647,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-STATUS-FX-007",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "1c9c8efd844b087513558cf7a9ba9f23943efa5f"
     }
   ],
   "audit": [
