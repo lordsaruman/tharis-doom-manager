@@ -6597,6 +6597,19 @@
       "evidence": [
         "node tests/status-effects.mjs OK Chrome V6 lobby PvP e 2 bots Barreira+Sombras, 6 perspectivas preparadas ate 5 estados, cura e 23 selos 42 cartas. captures/status-stack.png. TSC build OK servidor 75 pass 1 skip. Previa local 4313 HTTP 200 bytes OK. Sem CI/deploy. PEO 15:27 BRT 55% ate 19:34 preventivo diario indisponivel."
       ]
+    },
+    {
+      "id": "BCP-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "base": "5fc237cfddcc1367eb0ae6616b4a0539f8b054a6",
+      "state": "running",
+      "scope": "Protocolo de continuidade e auditoria P0 somente leitura",
+      "criteria": [
+        "Inventário privado e lacunas de recuperação"
+      ],
+      "dependencies": []
     }
   ],
   "locks": [
@@ -6647,6 +6660,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "BCP-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "5fc237cfddcc1367eb0ae6616b4a0539f8b054a6"
     }
   ],
   "audit": [
