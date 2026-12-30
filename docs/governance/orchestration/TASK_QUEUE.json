@@ -6502,6 +6502,21 @@
       "evidence": [
         "Chrome 1440x900 4313/efeitos.html: 3 fases antes/depois da quebra, delta 0px, 12 fragmentos e reduced motion OK. captures/blue-fx.png. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 13:13 BRT 74% ate 14:11 evitar paralelismo diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-STATUS-FX-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "ed9cf0adf800ba4eb4bbc54c794792735cbf5e2e",
+      "state": "claimed",
+      "scope": "Sombras desktop entrada e saida",
+      "criteria": [
+        "Transicoes, reduced motion"
+      ],
+      "dependencies": [
+        "GAME-STATUS-FX-002"
+      ]
     }
   ],
   "locks": [
@@ -6552,6 +6567,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-STATUS-FX-003",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "ed9cf0adf800ba4eb4bbc54c794792735cbf5e2e"
     }
   ],
   "audit": [
