@@ -6490,13 +6490,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "8f4d1ca33375277f0e649f74f00cb1b05e6bbf56",
-      "state": "claimed",
+      "state": "review",
       "scope": "Barreira azul e flutuacao desktop",
       "criteria": [
         "Sincronia e impacto"
       ],
       "dependencies": [
         "GAME-STATUS-FX-001"
+      ],
+      "localCommit": "ed9cf0adf800ba4eb4bbc54c794792735cbf5e2e",
+      "evidence": [
+        "Chrome 1440x900 4313/efeitos.html: 3 fases antes/depois da quebra, delta 0px, 12 fragmentos e reduced motion OK. captures/blue-fx.png. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 13:13 BRT 74% ate 14:11 evitar paralelismo diario indisponivel."
       ]
     }
   ],
@@ -6548,13 +6552,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-STATUS-FX-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "8f4d1ca33375277f0e649f74f00cb1b05e6bbf56"
     }
   ],
   "audit": [
