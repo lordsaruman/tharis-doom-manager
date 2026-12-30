@@ -6617,8 +6617,8 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-v1",
       "agent": "codex",
-      "base": "6fa9bcc70b6c89e95b3570a31ffb4bd8385ea980",
-      "state": "blocked",
+      "base": "0d8ab43de7da7ded474eaaee944c7fb707a262ce",
+      "state": "running",
       "scope": "Preservação privada P1",
       "criteria": [
         "Backup criptografado e verificação"
@@ -6677,6 +6677,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "BCP-001-P1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "0d8ab43de7da7ded474eaaee944c7fb707a262ce"
     }
   ],
   "audit": [
