@@ -6521,6 +6521,21 @@
       "evidence": [
         "Chrome 1440x900 4313/efeitos.html opacidade intermediaria 0.48 e 0.56, reversao, Barreira e reduced motion OK. TSC build OK 75 pass 1 skip. Sem CI/deploy. PEO 13:41 BRT 79% ate 14:11 essenciais diario indisponivel."
       ]
+    },
+    {
+      "id": "GAME-STATUS-FX-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "base": "0e32968599028523af11c2423b741168c84b1132",
+      "state": "claimed",
+      "scope": "Animacoes de caracteristicas e estados no desktop, previa visual",
+      "criteria": [
+        "Estados e identificacao sem mudar regras"
+      ],
+      "dependencies": [
+        "GAME-STATUS-FX-003"
+      ]
     }
   ],
   "locks": [
@@ -6571,6 +6586,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-STATUS-FX-004",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/client-modes-001",
+      "agent": "codex",
+      "head": "0e32968599028523af11c2423b741168c84b1132"
     }
   ],
   "audit": [
