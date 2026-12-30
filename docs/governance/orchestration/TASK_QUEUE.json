@@ -6433,13 +6433,17 @@
       "branch": "codex/client-modes-001",
       "agent": "codex",
       "base": "cea4f527f80004777728f8bfe10bfeb5187359e1",
-      "state": "claimed",
+      "state": "review",
       "scope": "IA PvE guarnicao estrategica sem alterar regras",
       "criteria": [
         "Escolha e troca tres modos nos dois bots"
       ],
       "dependencies": [
         "GAME-GUARD-PVP-001"
+      ],
+      "localCommit": "08c241e5951dcdd794d5176a3b14648d88b8838a",
+      "evidence": [
+        "server/practice-ai.mjs e guard-pve.test.mjs. 14 testes PvE + 6 verificacoes jogador. Simulacao createLobby solo V6: Arquimago 30/30 concluidas 91 trocas, Nimui 30/30 74 trocas. Servidor 75 pass 0 fail 1 skip Firestore. TSC OK. Sem CI/deploy. PEO 10:46 BRT 51% ate 14:11 economia preventiva diario indisponivel."
       ]
     }
   ],
@@ -6491,13 +6495,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-GUARD-PVE-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "codex/client-modes-001",
-      "agent": "codex",
-      "head": "cea4f527f80004777728f8bfe10bfeb5187359e1"
     }
   ],
   "audit": [
