@@ -130,7 +130,8 @@
         "BCP-001-P0",
         "BCP-001-P1",
         "BCP-001-P2",
-        "BCP-001-W1"
+        "BCP-001-W1",
+        "BCP-001-ALERT"
       ]
     },
     {
@@ -1306,6 +1307,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-GUARD-UI-002.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "BCP-001-ALERT",
+      "module": "governance",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BCP-001-ALERT.md",
+      "status": "review",
+      "source": "Codex",
       "date": "2026-12-31"
     }
   ],

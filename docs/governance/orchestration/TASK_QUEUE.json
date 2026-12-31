@@ -6741,14 +6741,15 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "db60e1d12bc11e7e183af88341b0fd1d665b10f8",
-      "state": "running",
+      "state": "review",
       "scope": "Avisos silenciosos BCP",
       "criteria": [
         "Persistência e recuperação"
       ],
       "dependencies": [
         "BCP-001-W1"
-      ]
+      ],
+      "evidence": "Aviso silencioso persistente. Ver checkpoint."
     }
   ],
   "locks": [
@@ -6799,13 +6800,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "BCP-001-ALERT",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "db60e1d12bc11e7e183af88341b0fd1d665b10f8"
     }
   ],
   "audit": [
