@@ -6757,14 +6757,15 @@
       "branch": "beta/consolidado",
       "agent": "codex",
       "base": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
-      "state": "claimed",
+      "state": "paused",
       "scope": "Preview colaboradores Vercel somente, sem producao",
       "criteria": [
         "Verificar SHA e link"
       ],
       "dependencies": [
         "GAME-BETA-FX-001"
-      ]
+      ],
+      "result": "Thiago confirmou parada e autorizou troca. Retomada registrada. Executor FX-002 encerrado, ultima verificacao falhou, deploy dpl_99zVG7h9SSDVuiXQXHVB5Zc3KwWv READY 6b6b6e4. Link a verificar."
     },
     {
       "id": "BCP-001-REC",
@@ -6787,7 +6788,7 @@
       "branch": "beta/treino-temporario",
       "agent": "codex",
       "base": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
-      "state": "claimed",
+      "state": "review",
       "scope": "Preview Beta desktop PvE PvP 3 copias temporarias sem alterar inventario",
       "criteria": [
         "tsc",
@@ -6796,6 +6797,23 @@
       ],
       "dependencies": [
         "GAME-BETA-FX-001"
+      ],
+      "result": "5800a94 GitHub, tsc e 6 testes OK, Preview isolado READY sem API por restricao da branch. Integrar no Beta."
+    },
+    {
+      "id": "GAME-BETA-LOAN-002",
+      "branch": "beta/consolidado",
+      "repo": "lordsaruman/tharis-doom-game",
+      "agent": "codex",
+      "base": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
+      "state": "claimed",
+      "scope": "Integracao fast-forward 5800a94 e Preview autorizado de treino",
+      "criteria": [
+        "Preview",
+        "login"
+      ],
+      "dependencies": [
+        "GAME-BETA-LOAN-001"
       ]
     }
   ],
@@ -6849,13 +6867,6 @@
       "agent": "codex"
     },
     {
-      "id": "GAME-BETA-FX-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex",
-      "head": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee"
-    },
-    {
       "id": "BCP-001-REC",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "governance/multiagent-v1",
@@ -6863,9 +6874,9 @@
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
     },
     {
-      "id": "GAME-BETA-LOAN-001",
+      "id": "GAME-BETA-LOAN-002",
       "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/treino-temporario",
+      "branch": "beta/consolidado",
       "agent": "codex",
       "head": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee"
     }
