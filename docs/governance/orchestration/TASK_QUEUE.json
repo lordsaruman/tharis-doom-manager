@@ -6765,6 +6765,21 @@
       "dependencies": [
         "GAME-BETA-FX-001"
       ]
+    },
+    {
+      "id": "BCP-001-REC",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "base": "04791c9e5ab19debb84c3c8d2f81da52786d231f",
+      "state": "running",
+      "scope": "Auditoria de reconstrução pré-formatação",
+      "criteria": [
+        "Inventário e preservação"
+      ],
+      "dependencies": [
+        "BCP-001-ALERT"
+      ]
     }
   ],
   "locks": [
@@ -6822,6 +6837,13 @@
       "branch": "beta/consolidado",
       "agent": "codex",
       "head": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee"
+    },
+    {
+      "id": "BCP-001-REC",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
     }
   ],
   "audit": [
