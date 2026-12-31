@@ -6669,14 +6669,15 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "base": "2c7c9fa72c24d6950ee538a8fce695623deda1f3",
-      "state": "running",
+      "state": "review",
       "scope": "Cópia semanal independente e teste de recuperação",
       "criteria": [
         "Cofre separado e restauração"
       ],
       "dependencies": [
         "BCP-001-P2"
-      ]
+      ],
+      "evidence": "Cofre semanal independente e teste local. Ver checkpoint."
     },
     {
       "id": "GAME-BETA-003",
@@ -6779,13 +6780,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "BCP-001-W1",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "governance/multiagent-v1",
-      "agent": "codex",
-      "head": "2c7c9fa72c24d6950ee538a8fce695623deda1f3"
     },
     {
       "id": "GAME-BETA-FX-001",

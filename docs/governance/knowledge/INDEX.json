@@ -129,7 +129,8 @@
         "BCP-001",
         "BCP-001-P0",
         "BCP-001-P1",
-        "BCP-001-P2"
+        "BCP-001-P2",
+        "BCP-001-W1"
       ]
     },
     {
@@ -1287,6 +1288,15 @@
       "path": "docs/governance/knowledge/checkpoints/GAME-BETA-003.md",
       "status": "review",
       "source": "Thiago / Codex",
+      "date": "2026-12-31"
+    },
+    {
+      "id": "BCP-001-W1",
+      "module": "governance",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/BCP-001-W1.md",
+      "status": "review",
+      "source": "Codex",
       "date": "2026-12-31"
     }
   ],
