@@ -6704,7 +6704,7 @@
       "branch": "beta/consolidado",
       "agent": "codex",
       "base": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd",
-      "state": "claimed",
+      "state": "blocked",
       "scope": "Integrar efeitos desktop aprovados 5073052 no cliente oficial",
       "criteria": [
         "Build e testes Arena"
@@ -6712,7 +6712,9 @@
       "dependencies": [
         "GAME-BETA-003",
         "GAME-STATUS-FX-007"
-      ]
+      ],
+      "commit": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
+      "evidence": "PPC-001 Desktop beta/consolidado local 5200 HTTP 200 bundle e PNGs validados. Chrome tests/status-effects.mjs PvP e 2 bots, matriz preparada e 42 cartas; tsc OK, servidor 57 pass 1 skip. Sem contas reais ou CI. BCP GitHub 6b6b6e4 verificado por ls-remote e fetch, fsck local; backup do build cb47b08 local, restauracao e dados nao verificados. Preview externo ainda cb47b08; target preview recusado pela API, sem target bloqueado por revisao automatica por risco de producao. Nenhuma mudanca em producao. Governanca via clone isolado devido a ref local invalida. PEO 11:26 BRT 78% ate 15:52 essenciais diario indisponivel."
     },
     {
       "id": "GAME-GUARD-UI-002",
@@ -6780,13 +6782,6 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
-    },
-    {
-      "id": "GAME-BETA-FX-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex",
-      "head": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd"
     },
     {
       "id": "GAME-GUARD-UI-002",
