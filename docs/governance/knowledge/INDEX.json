@@ -1279,6 +1279,15 @@
       "status": "review",
       "source": "Codex",
       "date": "2026-12-30"
+    },
+    {
+      "id": "GAME-BETA-003",
+      "module": "game",
+      "type": "checkpoint",
+      "path": "docs/governance/knowledge/checkpoints/GAME-BETA-003.md",
+      "status": "review",
+      "source": "Thiago / Codex",
+      "date": "2026-12-31"
     }
   ],
   "existingSources": [
