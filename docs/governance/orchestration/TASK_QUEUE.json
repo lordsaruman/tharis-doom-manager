@@ -6750,6 +6750,21 @@
         "BCP-001-W1"
       ],
       "evidence": "Aviso silencioso persistente. Ver checkpoint."
+    },
+    {
+      "id": "GAME-BETA-FX-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex",
+      "base": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
+      "state": "claimed",
+      "scope": "Preview colaboradores Vercel somente, sem producao",
+      "criteria": [
+        "Verificar SHA e link"
+      ],
+      "dependencies": [
+        "GAME-BETA-FX-001"
+      ]
     }
   ],
   "locks": [
@@ -6800,6 +6815,13 @@
       "branch": "codex/dev-hub-assets-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "agent": "codex"
+    },
+    {
+      "id": "GAME-BETA-FX-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex",
+      "head": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee"
     }
   ],
   "audit": [
