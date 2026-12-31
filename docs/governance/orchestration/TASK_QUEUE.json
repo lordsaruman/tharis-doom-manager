@@ -6816,6 +6816,22 @@
         "GAME-BETA-LOAN-001"
       ],
       "result": "PPC-001 31/12 17h06 BRT. Beta desktop 5800a942f759cfe6c3d7f0eacda271c19d756d3e GitHub push confirmado e Vercel staging dpl_45PK2bLTtWzZsY8Rs2kosBhkVyMn READY. Emprestimo temporario completa 3, sem gravar inventario, reverter alteracoes em src/practice.ts e vercel.json para retirar. Tsc, 6 testes, isolamento Preview/producao e simulacao local PvE/PvP Monte Celestia e Moiras OK. CI, revisao, contas reais e consumo pendentes. BCP sem codigo exclusivo local, restauracao desta revisao e dados nao verificados. PEO 8% ciclo 1798765138, diario parcial >=15pp, essenciais."
+    },
+    {
+      "id": "GAME-BETA-FAST-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex",
+      "base": "5800a942f759cfe6c3d7f0eacda271c19d756d3e",
+      "state": "claimed",
+      "scope": "Pular resposta sem magia rapida valida e medir PvE",
+      "criteria": [
+        "testes",
+        "Preview"
+      ],
+      "dependencies": [
+        "GAME-BETA-LOAN-002"
+      ]
     }
   ],
   "locks": [
@@ -6873,6 +6889,13 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "GAME-BETA-FAST-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "agent": "codex",
+      "head": "5800a942f759cfe6c3d7f0eacda271c19d756d3e"
     }
   ],
   "audit": [
