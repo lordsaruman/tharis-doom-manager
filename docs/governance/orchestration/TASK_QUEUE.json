@@ -6732,6 +6732,21 @@
       "dependencies": [
         "GAME-BETA-003"
       ]
+    },
+    {
+      "id": "BCP-001-ALERT",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "base": "db60e1d12bc11e7e183af88341b0fd1d665b10f8",
+      "state": "running",
+      "scope": "Avisos silenciosos BCP",
+      "criteria": [
+        "Persistência e recuperação"
+      ],
+      "dependencies": [
+        "BCP-001-W1"
+      ]
     }
   ],
   "locks": [
@@ -6789,6 +6804,13 @@
       "branch": "codex/game-guard-ui-002",
       "agent": "codex",
       "head": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd"
+    },
+    {
+      "id": "BCP-001-ALERT",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "governance/multiagent-v1",
+      "agent": "codex",
+      "head": "db60e1d12bc11e7e183af88341b0fd1d665b10f8"
     }
   ],
   "audit": [
