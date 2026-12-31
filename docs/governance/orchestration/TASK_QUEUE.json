@@ -6712,6 +6712,23 @@
         "GAME-BETA-003",
         "GAME-STATUS-FX-007"
       ]
+    },
+    {
+      "id": "GAME-GUARD-UI-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-guard-ui-002",
+      "agent": "codex",
+      "base": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd",
+      "state": "running",
+      "scope": [
+        "N1 desktop guarnições board escudo com ameias"
+      ],
+      "criteria": [
+        "Remover marcação anterior e preservar interação"
+      ],
+      "dependencies": [
+        "GAME-BETA-003"
+      ]
     }
   ],
   "locks": [
@@ -6774,6 +6791,13 @@
       "id": "GAME-BETA-FX-001",
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
+      "agent": "codex",
+      "head": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd"
+    },
+    {
+      "id": "GAME-GUARD-UI-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "codex/game-guard-ui-002",
       "agent": "codex",
       "head": "cb47b088e719aa99fcc35bd5c906ddd3ed36aefd"
     }
