@@ -6806,7 +6806,7 @@
       "repo": "lordsaruman/tharis-doom-game",
       "agent": "codex",
       "base": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee",
-      "state": "claimed",
+      "state": "review",
       "scope": "Integracao fast-forward 5800a94 e Preview autorizado de treino",
       "criteria": [
         "Preview",
@@ -6814,7 +6814,8 @@
       ],
       "dependencies": [
         "GAME-BETA-LOAN-001"
-      ]
+      ],
+      "result": "PPC-001 31/12 17h06 BRT. Beta desktop 5800a942f759cfe6c3d7f0eacda271c19d756d3e GitHub push confirmado e Vercel staging dpl_45PK2bLTtWzZsY8Rs2kosBhkVyMn READY. Emprestimo temporario completa 3, sem gravar inventario, reverter alteracoes em src/practice.ts e vercel.json para retirar. Tsc, 6 testes, isolamento Preview/producao e simulacao local PvE/PvP Monte Celestia e Moiras OK. CI, revisao, contas reais e consumo pendentes. BCP sem codigo exclusivo local, restauracao desta revisao e dados nao verificados. PEO 8% ciclo 1798765138, diario parcial >=15pp, essenciais."
     }
   ],
   "locks": [
@@ -6872,13 +6873,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-BETA-LOAN-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex",
-      "head": "6b6b6e4d7e33a37d206b18b43ed0a88ee5626bee"
     }
   ],
   "audit": [
