@@ -1,0 +1,2 @@
+# GAME-BETA-FAST-001
+PPC-001 31/12 18h43 BRT. GitHub 60ffd9343653e6c6fd1515446b6cc0f5ad057d6e push confirmado e Preview dpl_3pFs3noJ6kHbPwVWfoegqoEzv6tf READY. PvE e PvP pulam prioridades sem magia legal; 60 testes OK, 1 ignorado. CI, revisao e nova partida real pendentes. Medicao anterior 18h24-38 BRT Firestore duelos 374 leituras 124 gravacoes, identidade 4 leituras; Vercel invocacoes estimadas, CPU e trafego indisponiveis. BCP sem codigo exclusivo local, restauracao nao verificada. PEO 27% ciclo 1798765138, diario parcial >=15pp, essenciais.

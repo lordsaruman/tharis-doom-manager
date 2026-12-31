@@ -6823,7 +6823,7 @@
       "branch": "beta/consolidado",
       "agent": "codex",
       "base": "5800a942f759cfe6c3d7f0eacda271c19d756d3e",
-      "state": "claimed",
+      "state": "review",
       "scope": "Pular resposta sem magia rapida valida e medir PvE",
       "criteria": [
         "testes",
@@ -6831,7 +6831,8 @@
       ],
       "dependencies": [
         "GAME-BETA-LOAN-002"
-      ]
+      ],
+      "result": "PPC-001 31/12 18h43 BRT. GitHub 60ffd9343653e6c6fd1515446b6cc0f5ad057d6e push confirmado e Preview dpl_3pFs3noJ6kHbPwVWfoegqoEzv6tf READY. PvE e PvP pulam prioridades sem magia legal; 60 testes OK, 1 ignorado. CI, revisao e nova partida real pendentes. Medicao anterior 18h24-38 BRT Firestore duelos 374 leituras 124 gravacoes, identidade 4 leituras; Vercel invocacoes estimadas, CPU e trafego indisponiveis. BCP sem codigo exclusivo local, restauracao nao verificada. PEO 27% ciclo 1798765138, diario parcial >=15pp, essenciais."
     }
   ],
   "locks": [
@@ -6889,13 +6890,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-BETA-FAST-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex",
-      "head": "5800a942f759cfe6c3d7f0eacda271c19d756d3e"
     }
   ],
   "audit": [
