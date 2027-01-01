@@ -1,0 +1,3 @@
+# GAME-BETA-ROOM-001
+
+PPC-001 01/01/2027 20h51 BRT. GitHub beta/consolidado 36a7a39e74bafc09ecf542190b9ac91636e85e87, Preview dpl_DoUBYbEap5TPFaSVcjLz3Vt9KpTn READY e alias verificado. Sala desktop, arte ecf5bc7, foto local, rival ilustrado, troca de baralho revalidada. Node lobby+hosted 6/6, build hosted, diff check, Chrome desktop 1440x900 dois clientes ate retomada e fila casual OK em execucao isolada apos falha intermitente de confirmacao. Login real, CI, revisao e homologacao pendentes. BCP codigo externo GitHub, restauracao nao verificada. Capturas, dfc4ac8 e CSV permanecem locais, reconciliar antes de novo push. PEO janela 18% 20h51 ciclo 1798864967 normal, diario indisponivel. Edicao encerrada.
