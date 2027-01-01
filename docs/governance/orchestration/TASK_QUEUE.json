@@ -6866,9 +6866,10 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "base": "b2f22cbab64b2024fc612ed9a1ea584c8c6c6790",
-      "scope": "Thiago autorizou beta/consolidado. Habilidades homologadas, silencio e testes locais. Sem deploy."
+      "scope": "Thiago autorizou beta/consolidado. Habilidades homologadas, silencio e testes locais. Sem deploy.",
+      "result": "PPC-001 01/01 15:52 BRT. Local ac9d157defb0ada08be270c0c62c0791cf3b5aef e CSV local sem commit. 14 cartas com efeitos adicionais, cobertura parcial. node --test server/abilities.test.mjs server/spells.test.mjs server/castle-heal.test.mjs server/uxb.test.mjs 70 OK. diff check OK. 23 pendentes e efeitos parciais em HABILIDADES-72.md. UI, equipamentos, revisao e CI pendentes. BCP base externa b883250 verificada, sem copia externa do lote ou restauracao verificada. Janela 10%, renova 20:42 BRT, diario indisponivel. Sem deploy. Executor parado."
     }
   ],
   "locks": [
@@ -6926,12 +6927,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-ABILITY-072-002",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex"
     }
   ],
   "audit": [
