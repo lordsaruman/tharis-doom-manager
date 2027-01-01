@@ -6910,6 +6910,15 @@
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
       "scope": "Forja desktop desmarcar faccao e testes locais. Sem deploy ou mudanca de credenciais.",
       "result": "PPC-001 01/01 17:55 BRT. Local codex/forja-faccao-002 c1ff797d4f55d91fd1c056380254186f03987062. HTML iguais, 16 scripts validos, 6 testes node OK, Chrome desktop Kalassiria -> vazio OK. Git geometric-repack falhou, show --check OK. CI/revisao pendentes. Sem deploy nem credenciais. BCP base externa aaf13c7, lote sem copia externa ou restauracao verificada. Janela 84%, renova 20:42, semanal 11%, diario >=9pp, economia reforcada. Executor parado."
+    },
+    {
+      "id": "FORJA-GITHUB-APP-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "state": "running",
+      "base": "c1ff797d4f55d91fd1c056380254186f03987062",
+      "scope": "Autorizacao persistente GitHub App local, sem deploy nem segredos reais."
     }
   ],
   "locks": [
@@ -6967,6 +6976,12 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "FORJA-GITHUB-APP-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
     }
   ],
   "audit": [
