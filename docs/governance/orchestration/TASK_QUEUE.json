@@ -6916,9 +6916,10 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "base": "c1ff797d4f55d91fd1c056380254186f03987062",
-      "scope": "Autorizacao persistente GitHub App local, sem deploy nem segredos reais."
+      "scope": "Autorizacao persistente GitHub App local, sem deploy nem segredos reais.",
+      "result": "PPC-001 01/01/2027 18h11 BRT. Local codex/forja-faccao-002 b794ffde e dcc6b5002b85ae55570851a3f9cba499c9331a65. GitHub App local. 15 testes passam, 1 privado ignorado, Chrome legado OK, HTML iguais. CI/revisao e ativacao real pendentes. BCP base externa aaf13c7, lote sem copia externa ou restauracao verificada. Janela 96%, renova 20h42 BRT, semanal 15%, diario >=13pp, somente essenciais. Sem deploy nem segredos reais. Executor parado."
     }
   ],
   "locks": [
@@ -6976,12 +6977,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "FORJA-GITHUB-APP-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
     }
   ],
   "audit": [
