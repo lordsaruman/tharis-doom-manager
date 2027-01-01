@@ -6886,9 +6886,10 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "base": "3889783a42612ebc58c1f6ed28f468b456588992",
-      "scope": "Regras 13-34, testes locais desktop e proposta. Sem deploy."
+      "scope": "Regras 13-34, testes locais desktop e proposta. Sem deploy.",
+      "result": "PPC-001 01/01 16:17 BRT. Lote 4 local 4639146d298d529648d1f5f05af4b2bddc1b54fd, CSV local sem commit. 97 testes node (abilities, spells, castle-heal, uxb, lobby), tsc --noEmit e diff check OK. Propostas pendentes em PROPOSTA-CARTAS-12.md, fichas inativas. UI real, CI e revisao pendentes. BCP base externa b883250, lote sem copia externa ou restauracao verificada. Janela 32%, renova 20:42 BRT, semanal ultima leitura 2%, diario indisponivel. Sem deploy. Executor parado."
     }
   ],
   "locks": [
@@ -6946,12 +6947,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-ABILITY-072-004",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "agent": "codex"
     }
   ],
   "audit": [
