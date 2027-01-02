@@ -7076,6 +7076,18 @@
         "Ordenar cartas privadas e confirmar no beta"
       ],
       "result": "PPC-001 02/01/2027. GitHub 72187b8439b686e7a4a2a9c4901da883839ac95b, Preview dpl_FkzbTfXXTYDoLHAz82Sngzt5eSzk READY alias confirmado. Build passou. Node 134 passaram, 1 skip Firestore. Chrome local arraste, restauração, troca por clique, confirmação e ordem real. CI, revisão e duas contas reais pendentes. BCP GitHub confirmado, oracle-ui.mjs e logs locais, restauração não verificada. PEO 09h00 BRT 92% ciclo 1798906151 reserva operacional, diário indisponível. Executor encerrado."
+    },
+    {
+      "id": "GAME-COMBAT-POLISH-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "base": "72187b8439b686e7a4a2a9c4901da883839ac95b",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": "Polimento visual de combate desktop PvP/PvE",
+      "criteria": [
+        "Arte integral, tempo e impacto no castelo"
+      ]
     }
   ],
   "locks": [
@@ -7133,6 +7145,13 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "GAME-COMBAT-POLISH-002",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "head": "72187b8439b686e7a4a2a9c4901da883839ac95b",
+      "agent": "codex"
     }
   ],
   "audit": [
