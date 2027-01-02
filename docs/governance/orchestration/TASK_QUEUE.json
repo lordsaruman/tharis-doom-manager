@@ -6943,11 +6943,12 @@
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
-      "state": "claimed",
+      "state": "review",
       "scope": "Perfis, administração e autoria Firebase desktop local",
       "criteria": [
         "Testes sintéticos, sem produção"
-      ]
+      ],
+      "result": "PPC-001 01/01/27 21h14 BRT codex/forja-fb-001 local fb28715fb5ce179f26ffc251cab64a93737a4994 base externa GitHub aaf13c77. Perfis sincronizados no login, consulta administrativa e autoria privada após publicação, sem atribuição presumida a legados. Node 167 passou 1 skip privado, Chrome perfil/publicação e Forja completa e Biblioteca OK, emulador demo-tharis regras OK, HTML iguais 16 scripts e diff check. Sem deploy, CI, revisão ou homologação. Implantar regras antes do cliente após autorização. Pendentes convites/cargos, mensagens, histórico completo, reconciliação se GitHub concluir sem Firestore. BCP commit somente local, restauração não verificada. Ref local governance quebrada afeta repack. PEO 59% ciclo 1798864967 economia, diário indisponível. Edição encerrada."
     },
     {
       "id": "IDENTITY-REC-001",
@@ -7018,12 +7019,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "FORJA-FB-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -10576,6 +10571,13 @@
       "agent": "codex",
       "date": "2027-01-01T23:58:08.152Z",
       "released": false
+    },
+    {
+      "event": "review",
+      "id": "FORJA-FB-001",
+      "agent": "codex",
+      "date": "2027-01-02T00:15:39.785Z",
+      "released": true
     }
   ],
   "protectedBranches": [
