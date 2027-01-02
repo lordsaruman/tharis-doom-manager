@@ -7056,12 +7056,13 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "base": "eb1514b72a6411fdb421bf49e0fa74a4e23cb3cc",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": "Combate desktop PvP e PvE, fluidez, retaliação, inspeção, câmera e confirmação de troca",
       "criteria": [
         "Sincronizar animações e ações, preservar sigilo e regras"
-      ]
+      ],
+      "result": "PPC-001 02/01/2027. GitHub 23ad516f36814dc30edf24755dd7a1ed9356b3bf, Preview dpl_ATYAs8dQsh5W9HiVjiTC7Vzx4uUy READY alias confirmado. Desktop BattleBoard PvP/PvE. Build passou. Node 134 passaram, 1 skip Firestore local. Chrome local abertura, invocação, inspeção, troca aceita/cancelada, câmera, duas mortes Acólita com dano e retaliação, runa e compra. CI, revisão, homologação e duas contas reais pendentes. BCP GitHub confirmado, flow-ui.mjs e logs locais, restauração não verificada. PEO 08h54 BRT 88% ciclo 1798906151 reserva operacional, diário indisponível. Executor encerrado."
     }
   ],
   "locks": [
@@ -7119,13 +7120,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-COMBAT-FLOW-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "head": "eb1514b72a6411fdb421bf49e0fa74a4e23cb3cc",
-      "agent": "codex"
     }
   ],
   "audit": [
