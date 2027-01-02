@@ -7050,6 +7050,18 @@
         "Ativação autorizada de login por link e senha, regras e Pages"
       ],
       "result": "PPC-001 02/01/27 08h35 BRT. Thiago autorizou Auth link mantendo senha, Firestore e Pages. Email enabled e passwordRequired false relidos, domínio autorizado. Firestore b4d8c342-65f2-4a1a-bd95-f10099216c25 para 07f7c970-fcea-40a9-945b-aafda091f120 relido igual. GitHub preview/ajustes-gerenciador 5edeb62ba037cb338f3432b73e6635be5ab6b089. Pages 53291309133, perfil 53291310175 e regressão 53291310168 sucesso. Link original, convite e módulos HTTP 200 idênticos. Evidência local do mesmo lote Auth/Firestore emulados OK. Sem e-mail real, revisão e homologação pendentes. BCP cópia externa GitHub verificada, regras anteriores também locais, restauração não testada. Janela 67% ciclo 1798906151 economia máxima, diário indisponível. Encerrado."
+    },
+    {
+      "id": "GAME-COMBAT-FLOW-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "base": "eb1514b72a6411fdb421bf49e0fa74a4e23cb3cc",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": "Combate desktop PvP e PvE, fluidez, retaliação, inspeção, câmera e confirmação de troca",
+      "criteria": [
+        "Sincronizar animações e ações, preservar sigilo e regras"
+      ]
     }
   ],
   "locks": [
@@ -7107,6 +7119,13 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "GAME-COMBAT-FLOW-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "head": "eb1514b72a6411fdb421bf49e0fa74a4e23cb3cc",
+      "agent": "codex"
     }
   ],
   "audit": [
