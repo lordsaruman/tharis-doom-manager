@@ -6948,6 +6948,18 @@
       "criteria": [
         "Testes sintéticos, sem produção"
       ]
+    },
+    {
+      "id": "IDENTITY-REC-001",
+      "branch": "preview/identity-firebase-v1",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "base": "d986da9bc6ca66bf064a3c8630c5243eeb28af9f",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": "Recuperação individual de identidade autorizada por Thiago. Sem alteração de código, regras ou Supabase.",
+      "criteria": [
+        "Conferir papel e vínculo legado sem registrar dados pessoais"
+      ]
     }
   ],
   "locks": [
@@ -7010,6 +7022,13 @@
       "id": "FORJA-FB-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
+    },
+    {
+      "id": "IDENTITY-REC-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/identity-firebase-v1",
+      "head": "d986da9bc6ca66bf064a3c8630c5243eeb28af9f",
       "agent": "codex"
     }
   ],
