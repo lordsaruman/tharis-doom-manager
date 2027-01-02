@@ -6992,11 +6992,12 @@
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
-      "state": "claimed",
+      "state": "review",
       "scope": "Perfis, administração e autoria Firebase e remoção de facção no Pages",
       "criteria": [
         "Implantar Firestore e Pages conforme Thiago, verificar"
-      ]
+      ],
+      "result": "PPC-001 01/01/27. Thiago autorizou Firestore e Pages. Publicado preview/ajustes-gerenciador 1b2014f4a15a4d70b65888a66b49764504e86cbf incluindo fb28715f e facção 177583d0. Firestore tharis-doom-identity de c1202dea-0eb6-4e7f-afdc-7b3d06a7e7e8 para b4d8c342-65f2-4a1a-bd95-f10099216c25 relido, cadastro player preservado. Emulador OK. CI inicial falhou teste antigo corrigido. Node 168 OK 1 skip. Pages 53222847027, perfil 53222848279 e regressão 53222848305 OK, link v=2f90898 e seis módulos HTTP 200 iguais. BCP GitHub verificado, regras anteriores locais .fb001 e versão Firebase, restauração não testada. Revisão e homologação reais pendentes. PEO última leitura 21h26 BRT 90% ciclo 1798864967 reserva operacional, diário indisponível. Edição encerrada."
     }
   ],
   "locks": [
@@ -7054,12 +7055,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "FORJA-FB-DEPLOY-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -10626,6 +10621,13 @@
       "agent": "codex",
       "date": "2027-01-02T00:25:42.573Z",
       "released": false
+    },
+    {
+      "event": "review",
+      "id": "FORJA-FB-DEPLOY-001",
+      "agent": "codex",
+      "date": "2027-01-02T00:31:31.456Z",
+      "released": true
     }
   ],
   "protectedBranches": [
