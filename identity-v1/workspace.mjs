@@ -1,5 +1,6 @@
+import {accounts} from './accounts.mjs'
 import {directory} from './directory.mjs'
-// Use new documents only. Migrated snapshots, roles, balances and inventory remain read-only.
+// Only the audited admin batch can change a non-admin role. Wallets and inventory remain read-only.
 export function workspace(client,identity,valid){
  const {uid,profile}=identity
  const {db,firestore:s}=client
@@ -36,6 +37,7 @@ export function workspace(client,identity,valid){
  return {
   uid,staff,admin,profile,valid,
   ...directory(client,identity,assert),
+  ...accounts(client,identity,assert),
   async shop(defaults){
    const published=await read('storefront/published',defaults)
    const draft=staff?await read('storefront/draft',structuredClone(published)):[]

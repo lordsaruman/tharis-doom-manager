@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<title>Convite à Forja · Tharis Doom</title>
+<style>
+body{background:#100f11;color:#eee2c9;font:17px/1.5 Georgia,serif;display:grid;place-items:center;min-height:95vh}
+main{width:420px;padding:42px;background:#1b1919;border:1px solid #987542}
+h1,a{color:#e6c58a}input,button{display:block;box-sizing:border-box;width:100%;padding:12px;margin:8px 0 18px;font-size:16px}
+input{color:#fff;background:#111;border:1px solid #988666}button{cursor:pointer;background:#dab778;border:0}button:disabled{opacity:.6}
+</style></head><body><main>
+<h1>Convite à Forja</h1>
+<form id="accept"><label>Confirme o e-mail que recebeu o convite<input type="email" required maxlength="254" autocomplete="email"></label>
+<button disabled>Confirmar meu cadastro</button></form>
+<form id="password" hidden><label>Crie sua senha (mínimo de 12 caracteres)<input type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+<button>Salvar senha</button></form>
+<p role="status" id="status">Verificando o link…</p>
+<a href="./">Voltar ao Gerenciador</a>
+</main><script type="module" src="./identity-v1/accept.mjs"></script></body></html>

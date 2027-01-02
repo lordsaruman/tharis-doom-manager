@@ -21,6 +21,54 @@ service cloud.firestore {
    return d.keys().hasOnly(['payload','revision']) && d.payload is string
     && d.payload.size() > 0 && d.payload.size() < 950000 && nextVersion();
   }
+  function mutableRole(uid,before,after) {
+   return admin() && uid != request.auth.uid && before != after
+    && before in ['player','collaborator'] && after in ['player','collaborator'];
+  }
+  function changed(uid,before,after) {
+   let directory = /databases/$(database)/documents/forgeDirectory/$(uid);
+   let entry = getAfter(directory).data;
+   let log = /databases/$(database)/documents/forgeRoleChanges/$(entry.change);
+   return mutableRole(uid,before,after) && entry.role == after
+    && get(directory).data.role == before && !exists(log) && getAfter(log).data.target == uid;
+  }
+  match /forgeRoleChanges/{id} {
+   allow read: if admin();
+   allow create: if validChange();
+   function validChange() {
+    let d = request.resource.data;
+    let p = /databases/$(database)/documents/identityProfiles/$(d.target);
+    return d.keys().hasOnly(['by','target','from','to','at'])
+     && mutableRole(d.target,d.from,d.to) && d.by == request.auth.uid && d.at == request.time
+     && get(p).data.role == d.from && getAfter(p).data.role == d.to
+     && getAfter(/databases/$(database)/documents/forgeDirectory/$(d.target)).data.change == id;
+   }
+  }
+  match /forgeInvites/{id} {
+   function recipient() {
+    return request.auth != null && owner(request.auth.uid)
+     && request.auth.token.email.lower() == resource.data.email
+     && resource.data.state == 'pending' && request.time < resource.data.created + duration.value(7,'d');
+   }
+   function validInvite() {
+    let d = request.resource.data;
+    return id.matches('[-a-f0-9]{36}') && d.keys().hasOnly(['by','created','state','name','email'])
+     && d.by == request.auth.uid && d.created == request.time && d.state == 'pending'
+     && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+     && d.email is string && d.email.size() <= 254 && d.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+');
+   }
+   allow create: if admin() && validInvite();
+   allow list: if admin();
+   allow get: if admin() || recipient();
+   allow update: if resource.data.state == 'pending' && admin()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state'])
+    && request.resource.data.state == 'cancelled';
+   allow update: if recipient()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','uid','accepted'])
+    && request.resource.data.state == 'accepted' && request.resource.data.uid == request.auth.uid
+    && request.resource.data.accepted == request.time
+    && getAfter(/databases/$(database)/documents/identityProfiles/$(request.auth.uid)).data.legacyId == request.auth.uid;
+  }
   match /identityProfiles/{uid} {
    allow get: if owner(uid);
    allow create: if owner(uid)
@@ -28,7 +76,10 @@ service cloud.firestore {
      && request.resource.data.keys().hasOnly(['legacyId','role'])
      && request.resource.data.legacyId == uid
      && request.resource.data.role == 'player';
-   allow list, update, delete: if false;
+   allow list, delete: if false;
+   allow update: if resource.data.legacyId == uid
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+    && changed(uid,resource.data.role,request.resource.data.role);
    match /notifications/{id} {
     allow get, list: if owner(uid);
     allow update: if owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])
@@ -49,6 +100,10 @@ service cloud.firestore {
     && request.resource.data.payload == getAfter(/databases/$(database)/documents/storefront/draft).data.payload;
   }
   match /forgeDirectory/{uid} {
+   allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','change'])
+    && mutableRole(uid,resource.data.role,request.resource.data.role)
+    && getAfter(/databases/$(database)/documents/identityProfiles/$(uid)).data.role == request.resource.data.role
+    && changed(uid,resource.data.role,request.resource.data.role);
    allow get: if owner(uid) || admin();
    allow list: if admin();
    allow create, update: if owner(uid)

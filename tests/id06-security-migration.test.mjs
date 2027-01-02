@@ -32,12 +32,14 @@ test('profile and Storage remain protected with scoped workspace access',async()
  assert.match(firestore,/request\.auth\.uid == uid/);
  assert.match(firestore,/request\.auth\.token\.email_verified == true/);
  const profile=firestore.split('match /identityProfiles/{uid} {')[1].split('match /notifications')[0];
- assert.match(profile,/allow list, update, delete: if false/);
+ assert.match(profile,/allow list, delete: if false/);
  assert.ok(profile.includes('allow create: if owner(uid)'));
  for(const guard of ["request.auth.token.firebase.sign_in_provider != 'anonymous'","request.resource.data.keys().hasOnly(['legacyId','role'])","request.resource.data.legacyId == uid","request.resource.data.role == 'player'"]){
   assert.ok(profile.includes('&& '+guard),guard);
  }
- assert.equal(profile.split('allow ').length,4);
+ assert.ok(profile.includes("affectedKeys().hasOnly(['role'])"));
+ assert.ok(profile.includes('changed(uid,resource.data.role,request.resource.data.role)'));
+ assert.equal(profile.split('allow ').length,5);
  assert.match(firestore,/match \/\{document=\*\*\}/);
  assert.match(storage,/allow read, write: if false/);
  assert.doesNotMatch(firestore,/allow write: if true|request\.auth\.token\.admin/);

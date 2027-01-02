@@ -1,3 +1,4 @@
+import {registration,roleControl} from './account-controls.mjs'
 let current, generation=0
 const panels=()=>document.querySelectorAll('[data-forge-admin]')
 const roles={admin:'Administrador',collaborator:'Colaborador',player:'Jogador'}
@@ -32,6 +33,7 @@ async function refresh(session){
   panel.append(title,list)
   action('Atualizar',()=>refresh(session))
   if(['overview','tools','team'].includes(page))action('Revisar cartas',()=>document.getElementById('tdFirebaseReviews').click())
+  if(page==='players'&&matchMedia('(min-width: 1024px)').matches)registration(session,panel,valid)
   target.prepend(panel)
  }
  const [members,authors]=await Promise.allSettled([
@@ -67,6 +69,8 @@ async function refresh(session){
      :row.name+' · '+roles[row.role]+' · '+row.id.slice(0,6)+(page==='access'?' · '+new Date(row.lastSeen.seconds*1000).toLocaleString('pt-BR'):'')
     if(!text.toLowerCase().includes(search.value.trim().toLowerCase()))continue
     const p=document.createElement('p');p.textContent=text;list.append(p)
+    if(['team','players'].includes(page)&&matchMedia('(min-width: 1024px)').matches)
+     roleControl(session,row,p,valid,()=>refresh(session))
    }
    if(!list.childElementCount)list.textContent='Nenhum registro encontrado.'
   }
