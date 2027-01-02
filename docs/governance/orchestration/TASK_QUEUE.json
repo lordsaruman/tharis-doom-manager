@@ -7004,12 +7004,13 @@
       "branch": "beta/consolidado",
       "repo": "lordsaruman/tharis-doom-game",
       "base": "2051363c013a02a56b27fd1d246012b3a3dcf3a8",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": "Noviça, Oráculo do Pranto e Acólita no beta",
       "criteria": [
         "Efeitos publicados, sigilo do grimório"
-      ]
+      ],
+      "result": "PPC-001 02/01/2027. GitHub 709b15227d824f07400df793243b1f04d9fed961, Preview dpl_A2it3X9ZqBQboqJVMLHgWhF46CSn READY alias confirmado. Noviça: inspeção privada. Oráculo: ordem privada de até 3. Acólita: compra na destruição. Node 73 passaram, 1 ignorado. Build hospedado, diff check, Chrome desktop 1440x900 com estado do motor, inspeção e reordenação OK. Duas contas reais, CI e revisão pendentes. BCP GitHub verificado, roteiro de UI e dfc4ac8 locais, restauração independente não verificada. PEO 08h14 BRT 20% ciclo 1798906151 normal, diário indisponível. Executor encerrado."
     },
     {
       "id": "FORJA-ADMIN-FB-002",
@@ -7079,13 +7080,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-BETA-MOIRAS-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "head": "2051363c013a02a56b27fd1d246012b3a3dcf3a8",
-      "agent": "codex"
     },
     {
       "id": "FORJA-ADMIN-FB-002",
