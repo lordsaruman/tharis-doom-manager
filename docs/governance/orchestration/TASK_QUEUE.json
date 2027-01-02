@@ -6984,6 +6984,18 @@
       "criteria": [
         "Preservar identidade, colecao e regras autorizadas"
       ]
+    },
+    {
+      "id": "FORJA-FB-DEPLOY-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
+      "state": "claimed",
+      "scope": "Perfis, administração e autoria Firebase e remoção de facção no Pages",
+      "criteria": [
+        "Implantar Firestore e Pages conforme Thiago, verificar"
+      ]
     }
   ],
   "locks": [
@@ -7047,6 +7059,12 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "head": "36a7a39e74bafc09ecf542190b9ac91636e85e87",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-FB-DEPLOY-001",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
@@ -10607,6 +10625,13 @@
       "agent": "codex",
       "date": "2027-01-02T00:15:39.785Z",
       "released": true
+    },
+    {
+      "event": "claimed",
+      "id": "FORJA-FB-DEPLOY-001",
+      "agent": "codex",
+      "date": "2027-01-02T00:25:42.573Z",
+      "released": false
     }
   ],
   "protectedBranches": [
