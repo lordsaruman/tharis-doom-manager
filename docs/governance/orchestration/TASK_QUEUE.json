@@ -6962,6 +6962,15 @@
         "Conferir papel e vínculo legado sem registrar dados pessoais"
       ],
       "result": "PPC-001 01/01/2027 21h14 BRT. Recuperação individual autorizada. Origem Supabase somente leitura, duas leituras iguais. Firebase Auth e Firestore criados sem sobrescrita. Comparação integral do perfil migrado, papel e vínculo conferidos antes e após ativação. Gerenciador publicado HTTP 200 com Redefinir senha. Sem envio, login pessoal e partida pendentes. Sem alteração de código, políticas ou main. BCP origem externa preservada e destino relido, sem nova cópia privada local de backup, restauração independente não verificada. PEO 57% ciclo 1798864967 economia preventiva, diário indisponível. Operação encerrada."
+    },
+    {
+      "id": "FORJA-GITHUB-APP-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "state": "running",
+      "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
+      "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção."
     }
   ],
   "locks": [
@@ -7019,6 +7028,12 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "FORJA-GITHUB-APP-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
     }
   ],
   "audit": [
