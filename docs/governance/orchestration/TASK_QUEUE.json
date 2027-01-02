@@ -7069,12 +7069,13 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "base": "23ad516f36814dc30edf24755dd7a1ed9356b3bf",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": "Oráculo visual desktop PvP/PvE",
       "criteria": [
         "Ordenar cartas privadas e confirmar no beta"
-      ]
+      ],
+      "result": "PPC-001 02/01/2027. GitHub 72187b8439b686e7a4a2a9c4901da883839ac95b, Preview dpl_FkzbTfXXTYDoLHAz82Sngzt5eSzk READY alias confirmado. Build passou. Node 134 passaram, 1 skip Firestore. Chrome local arraste, restauração, troca por clique, confirmação e ordem real. CI, revisão e duas contas reais pendentes. BCP GitHub confirmado, oracle-ui.mjs e logs locais, restauração não verificada. PEO 09h00 BRT 92% ciclo 1798906151 reserva operacional, diário indisponível. Executor encerrado."
     }
   ],
   "locks": [
@@ -7132,13 +7133,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-ORACLE-UI-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "head": "23ad516f36814dc30edf24755dd7a1ed9356b3bf",
-      "agent": "codex"
     }
   ],
   "audit": [
