@@ -7044,11 +7044,12 @@
       "branch": "preview/ajustes-gerenciador",
       "agent": "codex",
       "base": "1b2014f4a15a4d70b65888a66b49764504e86cbf",
-      "state": "claimed",
+      "state": "review",
       "scope": "Cadastro, convites e cargos desktop Firebase",
       "criteria": [
         "Ativação autorizada de login por link e senha, regras e Pages"
-      ]
+      ],
+      "result": "PPC-001 02/01/27 08h35 BRT. Thiago autorizou Auth link mantendo senha, Firestore e Pages. Email enabled e passwordRequired false relidos, domínio autorizado. Firestore b4d8c342-65f2-4a1a-bd95-f10099216c25 para 07f7c970-fcea-40a9-945b-aafda091f120 relido igual. GitHub preview/ajustes-gerenciador 5edeb62ba037cb338f3432b73e6635be5ab6b089. Pages 53291309133, perfil 53291310175 e regressão 53291310168 sucesso. Link original, convite e módulos HTTP 200 idênticos. Evidência local do mesmo lote Auth/Firestore emulados OK. Sem e-mail real, revisão e homologação pendentes. BCP cópia externa GitHub verificada, regras anteriores também locais, restauração não testada. Janela 67% ciclo 1798906151 economia máxima, diário indisponível. Encerrado."
     }
   ],
   "locks": [
@@ -7106,12 +7107,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "FORJA-ADMIN-DEPLOY-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
     }
   ],
   "audit": [
@@ -10706,6 +10701,13 @@
       "agent": "codex",
       "date": "2027-01-02T11:32:02.427Z",
       "released": false
+    },
+    {
+      "event": "review",
+      "id": "FORJA-ADMIN-DEPLOY-002",
+      "agent": "codex",
+      "date": "2027-01-02T11:35:31.458Z",
+      "released": true
     }
   ],
   "protectedBranches": [
