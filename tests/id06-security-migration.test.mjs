@@ -31,7 +31,13 @@ test('profile and Storage remain protected with scoped workspace access',async()
  const storage=await readFile(new URL('../firebase/storage.rules',import.meta.url),'utf8');
  assert.match(firestore,/request\.auth\.uid == uid/);
  assert.match(firestore,/request\.auth\.token\.email_verified == true/);
- assert.match(firestore,/allow list, create, update, delete: if false/);
+ const profile=firestore.split('match /identityProfiles/{uid} {')[1].split('match /notifications')[0];
+ assert.match(profile,/allow list, update, delete: if false/);
+ assert.ok(profile.includes('allow create: if owner(uid)'));
+ for(const guard of ["request.auth.token.firebase.sign_in_provider != 'anonymous'","request.resource.data.keys().hasOnly(['legacyId','role'])","request.resource.data.legacyId == uid","request.resource.data.role == 'player'"]){
+  assert.ok(profile.includes('&& '+guard),guard);
+ }
+ assert.equal(profile.split('allow ').length,4);
  assert.match(firestore,/match \/\{document=\*\*\}/);
  assert.match(storage,/allow read, write: if false/);
  assert.doesNotMatch(firestore,/allow write: if true|request\.auth\.token\.admin/);
