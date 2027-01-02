@@ -2346,6 +2346,7 @@ function tdAdminSelect(page){
   document.querySelectorAll('#adminStaffView>[data-td-admin-page]').forEach(p=>{p.hidden=p.dataset.tdAdminPage!==page});
   // Firebase-only administrators may browse, but never invoke legacy Supabase actions.
   document.querySelectorAll('#adminStaffView button,#adminStaffView input,#adminStaffView select,#adminStaffView textarea').forEach(el=>{
+   if(el.closest('[data-forge-admin]'))return;
    if(el.matches('#tdAdminNav [data-td-admin-tab],#tdAdmOverview [data-td-adm-go]'))return;
    el.disabled=true;
   });
@@ -2735,7 +2736,25 @@ async function newIdentityDeck(name){
  const id=crypto.randomUUID();
  await commitDecks([...cachedPlayerDecks,{id,name:name.trim().slice(0,60),cards:[]}],id)
 }
+let firebaseAuthors=new Map(),firebaseNames=new Map();
+window.tdShowAuthors=(session,links,names)=>{
+ if(identity!==session||!session?.admin||!session.valid())return;
+ firebaseAuthors=new Map(links.map(r=>[r.id,r.author]));
+ firebaseNames=names;render();
+};
+function cardCreator(card){return firebaseAuthors.get(card.id)||card.createdBy}
+window.tdPrepareAuthor=async id=>{
+ const session=identity;
+ if(!session?.admin)throw Error('Entre com o administrador Firebase.');
+ const save=await session.prepareAuthor(id);
+ return async (sha,isNew)=>{
+  const creator=await save(sha,isNew);
+  if(identity!==session)throw Error('Sessão alterada.');
+  firebaseAuthors.set(id,creator);
+ };
+};
 window.tdBindIdentity=session=>{
+ firebaseAuthors.clear();firebaseNames.clear();if(identity?.admin)render();
  identity=session;shopReady=decksReady=false;
  closeStoreEditor();closeDeckBuilder();$('tdVisualDeckBuilder').classList.remove('open');$('playerDeckEditor').replaceChildren();$('playerDecksList').replaceChildren();
  cachedPlayerDecks=[];activePlayerDeckId=null;playerCollection=new Map();libraryView='library';
@@ -3645,7 +3664,7 @@ function render(){
   if($('collectionFilter'))$('collectionFilter').checked=collectionHighlight;
   const sort=$('sort').value;if(sort==='new-first')list.sort((a,b)=>(Number(!!b.isNew)-Number(!!a.isNew))||(a.name||'').localeCompare(b.name||''));if(sort==='name')list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));if(sort==='newest')list.sort((a,b)=>(b.updated||0)-(a.updated||0));if(sort==='cost')list.sort((a,b)=>(+a.cost||0)-(+b.cost||0));
  $('resultCount').textContent=libraryView==='collection'?`${list.length} cartas na sua coleção`:`${list.length} de ${cards.length} cartas`;
- $('library').innerHTML=list.length?list.map(c=>{const qty=playerCollection.get(c.id)||0,unowned=collectionHighlight&&!qty;return `<article class="cardtile ${unowned?'is-unowned':''}" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${c.createdBy?'':'unknown'}" title="${escapeHtml(creatorLabel(c.createdBy))}">${escapeHtml(creatorMark(c.createdBy))}</span></div>${qty?`<div class="collection-owned-badge">✦ Na coleção · ${qty}x</div>`:''}${c.approvalStatus&&c.approvalStatus!=='approved'?`<div class="td-review-badge">${c.approvalStatus==='pending'?'Aguardando aprovação':'Rejeitada'}</div>`:''}${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${libraryView==='collection'?'Você ainda não possui cartas nesta coleção.':'Nenhuma carta encontrada.'}</div>`;
+ $('library').innerHTML=list.length?list.map(c=>{const qty=playerCollection.get(c.id)||0,unowned=collectionHighlight&&!qty;return `<article class="cardtile ${unowned?'is-unowned':''}" data-id="${c.id}"><div class="thumb"><canvas width="408" height="771" data-card="${c.id}"></canvas></div><div class="tile-title">${escapeHtml(c.name||'Sem nome')}<span class="creator-signature ${cardCreator(c)?'':'unknown'}" title="${escapeHtml(creatorLabel(cardCreator(c)))}">${escapeHtml(creatorMark(cardCreator(c)))}</span></div>${qty?`<div class="collection-owned-badge">✦ Na coleção · ${qty}x</div>`:''}${c.approvalStatus&&c.approvalStatus!=='approved'?`<div class="td-review-badge">${c.approvalStatus==='pending'?'Aguardando aprovação':'Rejeitada'}</div>`:''}${c.isNew?`<div class="new-card-badge tile-new-flag">✦ Carta nova</div>`:''}<div class="tile-meta"><span>${escapeHtml(c.type||'')}</span><span>${escapeHtml(c.rarity||'')}</span></div>${c.type==='Magias'?`<div class="tile-stats magic-stats"><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span></div>`:`<div class="tile-stats"><span><small>VIDA</small><b>${escapeHtml(c.life??'—')}</b></span><span><small>CUSTO</small><b>${escapeHtml(c.cost??0)}</b></span><span><small>ATAQUE</small><b>${escapeHtml(c.power??'—')}</b></span><span><small>DEFESA</small><b>${escapeHtml(c.defense??'—')}</b></span></div>`}<div class="faction-line">${sigil(c.faction,20,c.type)}<span>${escapeHtml(c.faction||c.type||'Sem facção')}</span></div></article>`}).join(''):`<div class="empty" style="grid-column:1/-1">${libraryView==='collection'?'Você ainda não possui cartas nesta coleção.':'Nenhuma carta encontrada.'}</div>`;
  document.querySelectorAll('canvas[data-card]').forEach(cv=>{const c=cards.find(x=>x.id===cv.dataset.card);if(c)drawCard(cv,c)});
  if(!list.some(x=>x.id===selectedCardId))selectedCardId=list[0]?.id||null;
  document.querySelectorAll('.cardtile[data-id]').forEach(tile=>tile.classList.toggle('is-selected',tile.dataset.id===selectedCardId));
@@ -5235,7 +5254,7 @@ function creatorMark(id){
 }
 function creatorLabel(id){
  if(!id)return 'Autoria não registrada';
- return collaboratorDirectory[id]?.display_name||('Colaborador · '+id.slice(0,6).toUpperCase());
+ return firebaseNames.get(id)||collaboratorDirectory[id]?.display_name||('Colaborador · '+id.slice(0,6).toUpperCase());
 }
 
 let sharedNotes=[];
@@ -7729,8 +7748,14 @@ if(location.protocol==='https:'&&location.hostname==='lordsaruman.github.io'){
  const galleryImage=await window.tdCardRenderer.galleryPNG(card);
  const {beforeReview}=await import('./identity-v1/reviews.mjs');
  const reviewed=await beforeReview(v.data.libraryCardId);
+ const saveAuthor=await window.tdPrepareAuthor(v.data.libraryCardId);
  const result=await sendToLibrary(v,{...card,id:v.data.libraryCardId,...(fieldImage?{fieldImage}:{}),galleryImage,renderVersion:window.tdCardRenderer.version});
+ let linked=false;
+ try{
+  await saveAuthor(result.sha,result.isNew);linked=true;
+ }catch{}
  window.tdRefreshPublishedLibraryCard(result.card);
+ if(!linked){status('Publicada no GitHub · '+result.sha+'. Autoria e revisão pendentes de conciliação. Não reenvie.');return}
  if(reviewed)try{await reviewed(result.sha)}catch{status('Publicada no GitHub · '+result.sha.slice(0,7)+'. Revisão pendente de conciliação. Não reenvie.');return}
  status('Carta salva na Biblioteca central · '+result.sha.slice(0,7));return;
  }

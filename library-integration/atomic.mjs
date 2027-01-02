@@ -12,5 +12,6 @@ export function stagePublication(catalog,envelope,{approved=false}={}){
 export async function publishAtomic(adapter,envelope,options){
  const snapshot=await adapter.snapshot();
  const files=stagePublication(snapshot.catalog,envelope,options);
+ options?.onStage?.(!snapshot.catalog.cards.some(c=>c.id===envelope.data.libraryCardId));
  return adapter.commit({expectedHead:snapshot.head,files:[...files,...(options?.assets??[])]});
 }

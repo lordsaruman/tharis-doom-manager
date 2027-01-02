@@ -47,5 +47,24 @@ try{
  await no(updateDoc(doc(a,r),{...review,payload:'changed'}))
  await yes(updateDoc(doc(a,r),review))
  await no(updateDoc(doc(a,r),{...review,status:'rejected',sha:''}))
+ const member={role:'player',name:'Jogador',lastSeen:serverTimestamp()},path='forgeDirectory/player'
+ await no(put(p,path,{...member,role:'admin'}))
+ await no(put(p,path,{...member,email:'private'}))
+ await no(put(p,path,{...member,lastSeen:null}))
+ await yes(put(p,path,member))
+ await yes(get(a,path))
+ await no(get(c,path))
+ await no(put(a,path,member))
+ const record={author:'collaborator',editor:'admin',sha:review.sha,updatedAt:serverTimestamp()}
+ const link='forgeAuthorship/fixture'
+ await no(put(c,link,record))
+ await no(put(a,link,{...record,author:'admin'}))
+ await yes(put(a,link,record))
+ await no(get(p,link))
+ await no(put(a,link,{...record,author:null}))
+ await yes(put(a,link,{...record,sha:'b'.repeat(40)}))
+ await no(put(a,'forgeAuthorship/direct',record))
+ await yes(put(a,'forgeAuthorship/direct',{...record,author:'admin'}))
+ await yes(put(a,'forgeAuthorship/legacy',{...record,author:null}))
  console.log('Firestore isolation passed')
 }finally{await env.cleanup()}

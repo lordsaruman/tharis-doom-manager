@@ -1,3 +1,4 @@
+import {bindAdmin} from './admin.mjs';
 import {bindReviews} from './reviews.mjs';
 import {workspace} from './workspace.mjs';
 let account=null;
@@ -56,7 +57,8 @@ function setActive(result){
  active=result;
  account=active?.status==='ready'?workspace(client,result,()=>active===result&&client.a.currentUser?.uid===result.uid):null;
  announceForge();
- window.tdBindIdentity(account);bindReviews(account);
+ if(account)account.synced=account.syncName(true).then(()=>true,()=>false);
+ window.tdBindIdentity(account);bindReviews(account);bindAdmin(account);
 }
 
 async function saveFirebaseName(){
@@ -67,7 +69,8 @@ async function saveFirebaseName(){
  try{const c=await connect();if(active?.uid!==uid||c.a.currentUser?.uid!==uid)throw Error('Sessão alterada');
   await c.auth.updateProfile(c.a.currentUser,{displayName:value});
   if(active?.uid!==uid)return;
-  paintHeader();window.dispatchEvent(new Event('td-firebase-profile-change'));put('playerWelcome',value);status.textContent='Nome salvo na conta Firebase.'
+  paintHeader();window.dispatchEvent(new Event('td-firebase-profile-change'));put('playerWelcome',value);status.textContent='Nome salvo na conta Firebase.';
+  if(!await account.syncName().then(()=>true,()=>false))status.textContent+=' Diretório pendente.'
  }catch(error){status.textContent='Não foi possível salvar o nome: '+(error?.code||error?.message||'falha')}
  finally{button.disabled=false}
 }

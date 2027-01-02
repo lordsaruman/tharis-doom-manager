@@ -65,11 +65,12 @@ export async function publishVerified(adapter,draft,card,{approved=false}={}){
  if(new TextEncoder().encode(JSON.stringify(stored,null,2)).length>900000){
   throw Error('Os metadados da carta excedem 900 kB.');
  }
- const sha=await publishAtomic(adapter,stored,{approved,assets});
+ let isNew=false;
+ const sha=await publishAtomic(adapter,stored,{approved,assets,onStage:value=>{isNew=value}});
  const readback=await adapter.readPublished(envelope.data.libraryCardId,sha);
  if(JSON.stringify(readback)!==JSON.stringify(stored))throw Error('A releitura da carta publicada divergiu.');
  const reopened=await hydrateAssets(readback,path=>adapter.readAsset(path,sha));
- return {sha,card:{...reopened.libraryCard,forgeData:reopened.data,approvalStatus:'approved'}};
+ return {sha,isNew,card:{...reopened.libraryCard,forgeData:reopened.data,approvalStatus:'approved'}};
 }
 
 export async function publishForgeCard(v,card,{approved=false}={}){

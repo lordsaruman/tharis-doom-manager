@@ -1,3 +1,4 @@
+import {directory} from './directory.mjs'
 // Use new documents only. Migrated snapshots, roles, balances and inventory remain read-only.
 export function workspace(client,identity,valid){
  const {uid,profile}=identity
@@ -34,6 +35,7 @@ export function workspace(client,identity,valid){
  }
  return {
   uid,staff,admin,profile,valid,
+  ...directory(client,identity,assert),
   async shop(defaults){
    const published=await read('storefront/published',defaults)
    const draft=staff?await read('storefront/draft',structuredClone(published)):[]
@@ -56,7 +58,7 @@ export function workspace(client,identity,valid){
    assert()
    const snapshot=await s.getDocs(s.query(s.collection(db,'cardReviews'),s.where('status','==','pending'),s.limit(50)))
    assert()
-   return snapshot.docs.map(d=>({id:d.id,payload:d.data().payload}))
+   return snapshot.docs.map(d=>({id:d.id,author:d.data().author,payload:d.data().payload}))
   },
   async submit(data){
    assert()

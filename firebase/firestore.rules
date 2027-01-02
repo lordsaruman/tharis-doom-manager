@@ -43,6 +43,32 @@ service cloud.firestore {
    allow create, update: if admin() && validPayload()
     && request.resource.data.payload == getAfter(/databases/$(database)/documents/storefront/draft).data.payload;
   }
+  match /forgeDirectory/{uid} {
+   allow get: if owner(uid) || admin();
+   allow list: if admin();
+   allow create, update: if owner(uid)
+    && request.resource.data.keys().hasOnly(['name','role','lastSeen'])
+    && request.resource.data.lastSeen == request.time
+    && request.resource.data.name is string && request.resource.data.name.size() > 0
+    && request.resource.data.name.size() <= 80 && role([request.resource.data.role]);
+  }
+  match /forgeAuthorship/{id} {
+   function validRecord() {
+    let r = request.resource.data;
+    return id.matches('[a-zA-Z0-9_-]{1,128}')
+     && r.keys().hasOnly(['author','editor','sha','updatedAt'])
+     && r.editor == request.auth.uid && r.updatedAt == request.time
+     && r.sha.matches('[a-f0-9]{40}');
+   }
+   function verifiedAuthor() {
+    let path = /databases/$(database)/documents/cardReviews/$(id);
+    return exists(path) ? request.resource.data.author == get(path).data.author
+     : request.resource.data.author == null || request.resource.data.author == request.auth.uid;
+   }
+   allow read: if admin();
+   allow create: if admin() && validRecord() && verifiedAuthor();
+   allow update: if admin() && validRecord() && request.resource.data.author == resource.data.author;
+  }
   match /cardReviews/{id} {
    allow get, list: if staff();
    allow create: if staff() && id.matches('[a-zA-Z0-9_-]{1,128}')
