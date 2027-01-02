@@ -6954,12 +6954,13 @@
       "branch": "preview/identity-firebase-v1",
       "repo": "lordsaruman/tharis-doom-manager",
       "base": "d986da9bc6ca66bf064a3c8630c5243eeb28af9f",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": "Recuperação individual de identidade autorizada por Thiago. Sem alteração de código, regras ou Supabase.",
       "criteria": [
         "Conferir papel e vínculo legado sem registrar dados pessoais"
-      ]
+      ],
+      "result": "PPC-001 01/01/2027 21h14 BRT. Recuperação individual autorizada. Origem Supabase somente leitura, duas leituras iguais. Firebase Auth e Firestore criados sem sobrescrita. Comparação integral do perfil migrado, papel e vínculo conferidos antes e após ativação. Gerenciador publicado HTTP 200 com Redefinir senha. Sem envio, login pessoal e partida pendentes. Sem alteração de código, políticas ou main. BCP origem externa preservada e destino relido, sem nova cópia privada local de backup, restauração independente não verificada. PEO 57% ciclo 1798864967 economia preventiva, diário indisponível. Operação encerrada."
     }
   ],
   "locks": [
@@ -7022,13 +7023,6 @@
       "id": "FORJA-FB-001",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
-      "agent": "codex"
-    },
-    {
-      "id": "IDENTITY-REC-001",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/identity-firebase-v1",
-      "head": "d986da9bc6ca66bf064a3c8630c5243eeb28af9f",
       "agent": "codex"
     }
   ],
