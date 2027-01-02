@@ -6971,6 +6971,18 @@
       "state": "running",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
       "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção."
+    },
+    {
+      "id": "GAME-BETA-CATALOG-001",
+      "branch": "beta/consolidado",
+      "repo": "lordsaruman/tharis-doom-game",
+      "base": "36a7a39e74bafc09ecf542190b9ac91636e85e87",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": "Beta desktop: magias, baralhos e sincronia com Biblioteca central",
+      "criteria": [
+        "Preservar identidade, colecao e regras autorizadas"
+      ]
     }
   ],
   "locks": [
@@ -7033,6 +7045,13 @@
       "id": "FORJA-GITHUB-APP-002",
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
+    },
+    {
+      "id": "GAME-BETA-CATALOG-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "head": "36a7a39e74bafc09ecf542190b9ac91636e85e87",
       "agent": "codex"
     }
   ],
