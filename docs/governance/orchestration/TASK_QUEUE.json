@@ -7010,6 +7010,18 @@
       "criteria": [
         "Efeitos publicados, sigilo do grimório"
       ]
+    },
+    {
+      "id": "FORJA-ADMIN-FB-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "base": "1b2014f4a15a4d70b65888a66b49764504e86cbf",
+      "state": "claimed",
+      "scope": "Cadastro, convites e cargos desktop Firebase",
+      "criteria": [
+        "Testes locais sem produção"
+      ]
     }
   ],
   "locks": [
@@ -7073,6 +7085,12 @@
       "repo": "lordsaruman/tharis-doom-game",
       "branch": "beta/consolidado",
       "head": "2051363c013a02a56b27fd1d246012b3a3dcf3a8",
+      "agent": "codex"
+    },
+    {
+      "id": "FORJA-ADMIN-FB-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
       "agent": "codex"
     }
   ],
@@ -10647,6 +10665,13 @@
       "agent": "codex",
       "date": "2027-01-02T00:31:31.456Z",
       "released": true
+    },
+    {
+      "event": "claimed",
+      "id": "FORJA-ADMIN-FB-002",
+      "agent": "codex",
+      "date": "2027-01-02T11:14:59.499Z",
+      "released": false
     }
   ],
   "protectedBranches": [
