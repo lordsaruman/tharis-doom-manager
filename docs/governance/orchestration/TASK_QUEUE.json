@@ -6978,12 +6978,13 @@
       "branch": "beta/consolidado",
       "repo": "lordsaruman/tharis-doom-game",
       "base": "36a7a39e74bafc09ecf542190b9ac91636e85e87",
-      "state": "claimed",
+      "state": "review",
       "agent": "codex",
       "scope": "Beta desktop: magias, baralhos e sincronia com Biblioteca central",
       "criteria": [
         "Preservar identidade, colecao e regras autorizadas"
-      ]
+      ],
+      "result": "PPC-001 01/01/2027. GitHub beta/consolidado 2051363c013a02a56b27fd1d246012b3a3dcf3a8, Preview dpl_D7i92aXqr2UCFpZq7errhCmidH3w READY e alias confirmado. API revisão 7a594b6: 74 IDs e versões conferidos, 73 jogáveis. Calamidade excluída dos baralhos por Thiago. Curar II e Luz do Sol. 18/18 presets, Node 64 passaram e 1 ignorado, desktop 7 cenários incluindo Firebase simulado e partida, build OK. CI, revisão e contas reais pendentes. BCP código externo conferido, dfc4ac8 e CSV separados locais, restauração não verificada. PEO 21h26 BRT 90% ciclo 1798864967 reserva operacional, diário indisponível. Executor encerrado."
     },
     {
       "id": "FORJA-FB-DEPLOY-001",
@@ -7053,13 +7054,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "GAME-BETA-CATALOG-001",
-      "repo": "lordsaruman/tharis-doom-game",
-      "branch": "beta/consolidado",
-      "head": "36a7a39e74bafc09ecf542190b9ac91636e85e87",
-      "agent": "codex"
     },
     {
       "id": "FORJA-FB-DEPLOY-001",
