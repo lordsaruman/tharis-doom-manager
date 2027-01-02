@@ -1,0 +1,7 @@
+data/drafts/
+docs/
+tests/
+domestic-agent/
+*.pem
+.env*
+dist/

@@ -181,3 +181,8 @@ out.onclick=run(async c=>{await c.session.signOut();setActive(null);paintAvatar(
 
 // Restore only a freshly verified owner profile, never cached roles.
 connect().then(async c=>{await c.a.authStateReady();if(c.a.currentUser&&!active){const result=await c.session.readProfile(c.a.currentUser);if(result?.status==='ready'){setActive(result);out.style.display='inline-block';show()}}}).catch(()=>{});
+
+export async function libraryIdentityToken(){
+ if(!canEditForge())throw Error('Entre como administrador da Forja.')
+ return client.a.currentUser.getIdToken()
+}

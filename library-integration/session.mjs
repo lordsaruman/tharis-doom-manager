@@ -35,9 +35,26 @@ async function askToken(){
  }finally{input.value='';dialog.remove()}
 }
 
+async function previewRequest(body){
+ const {libraryIdentityToken}=await import('../identity-v1/profile-ui.mjs')
+ const payload=JSON.stringify(body)
+ if(new TextEncoder().encode(payload).length>4000000)throw Error('Carta acima do limite de 4 MB do Preview. Rascunho preservado.')
+ const response=await fetch('/api/library-app',{method:'POST',mode:'same-origin',redirect:'error',credentials:'same-origin',
+  headers:{Authorization:'Bearer '+await libraryIdentityToken(),'Content-Type':'application/json'},body:payload})
+ if(response.status===409)throw Error('Preview em modo de teste. Nenhuma carta enviada.')
+ if(!response.ok)throw Error('Falha na autorização do Preview. Confira o acesso e o catálogo antes de repetir o envio.')
+ return response.json()
+}
+
 export async function connectSession(){
  if(session)return session.login;
  if(!connecting)connecting=(async()=>{
+  if(globalThis.location?.protocol==='https:'&&location.hostname.endsWith('.vercel.app')&&document.querySelector('meta[name=td-library-preview]')){
+   const verifyAdminAccess=async()=> (await previewRequest({action:'authorize'})).login
+   const login=await verifyAdminAccess()
+   session={login,adapter:{verifyAdminAccess,publishPreview:envelope=>previewRequest({action:'publish',approved:true,envelope})}}
+   return login
+  }
   const token=await askToken();
   if(!token)throw Error('Autorização cancelada. Rascunho preservado.');
   const adapter=githubAdapter(token), login=await adapter.verifyWriteAccess();
@@ -61,6 +78,7 @@ export async function connectAdminSession(){
 export async function publishVerified(adapter,draft,card,{approved=false}={}){
  if(approved!==true)throw Error('A publicação exige aprovação explícita.');
  const envelope=publicForgeEnvelope(draft,card);
+ if(adapter.publishPreview)return adapter.publishPreview(envelope);
  const {stored,assets}=await externalizeAssets(envelope);
  if(new TextEncoder().encode(JSON.stringify(stored,null,2)).length>900000){
   throw Error('Os metadados da carta excedem 900 kB.');

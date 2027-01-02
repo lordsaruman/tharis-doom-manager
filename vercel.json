@@ -1,0 +1,9 @@
+{
+  "buildCommand": "node build-preview.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/library-app.mjs": {
+      "maxDuration": 60
+    }
+  }
+}
