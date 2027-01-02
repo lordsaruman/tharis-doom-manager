@@ -7024,6 +7024,18 @@
         "Testes locais sem produção"
       ],
       "result": "PPC-001 02/01/27 08h20 BRT. Local codex/forja-admin-fb-002 5edeb62ba037cb338f3432b73e6635be5ab6b089. Cadastro por convite, reenvio, cancelamento e cargos jogador/colaborador com log atômico. Chrome desktop painel e aceite, Auth e Firestore emulados OK, 168 Node OK 1 skip, 16 scripts, HTML iguais, diff check. Auth emulador recompõe retorno. Produção não alterada. Domínio autorizado mas passwordRequired true. Autorizar login por link no projeto compartilhado e implantação, homologar envio e retorno. docs/identity/ADMIN-FB-002.md. CI/revisão pendentes. BCP base externa GitHub 1b2014f4, lote somente local, restauração não verificada. PEO 36% ciclo 1798906151 economia máxima, diário indisponível. Edição encerrada."
+    },
+    {
+      "id": "GAME-BETA-ABILITIES-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "base": "709b15227d824f07400df793243b1f04d9fed961",
+      "state": "claimed",
+      "agent": "codex",
+      "scope": "Integrar habilidades existentes da biblioteca central sem liberar colecionáveis locais",
+      "criteria": [
+        "Preservar beta e testar efeitos e privacidade"
+      ]
     }
   ],
   "locks": [
@@ -7081,6 +7093,13 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "GAME-BETA-ABILITIES-001",
+      "repo": "lordsaruman/tharis-doom-game",
+      "branch": "beta/consolidado",
+      "head": "709b15227d824f07400df793243b1f04d9fed961",
+      "agent": "codex"
     }
   ],
   "audit": [
