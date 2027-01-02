@@ -7037,6 +7037,18 @@
         "Preservar beta e testar efeitos e privacidade"
       ],
       "result": "PPC-001 02/01/2027. GitHub eb1514b72a6411fdb421bf49e0fa74a4e23cb3cc, Preview dpl_GTXeTPtxF3tFxrqrMTx4kUc28L2y READY alias conferido. API duels GET 405 esperado. Biblioteca c3f5f2e 74 cartas, Curar II atualizada. 35 integrações adicionais por ID, 5 fichas internas provisórias. Dependências ausentes: itens, Exordium, Guardião de Platina, Altar de Sacrifício e Coluna de Chamas. Node 133 passaram, Firestore emulador ignorado. V6 38 entradas, build, Chrome desktop Firebase simulado, privacidade, sincronização, Presságio e Oráculo OK. CI, revisão e duas contas reais pendentes. BCP GitHub confirmado, relatório e expansão dfc4ac8 locais, restauração independente não verificada. PEO 08h29 BRT 60% ciclo 1798906151 sem paralelismo extra, diário indisponível. Executor encerrado."
+    },
+    {
+      "id": "FORJA-ADMIN-DEPLOY-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex",
+      "base": "1b2014f4a15a4d70b65888a66b49764504e86cbf",
+      "state": "claimed",
+      "scope": "Cadastro, convites e cargos desktop Firebase",
+      "criteria": [
+        "Ativação autorizada de login por link e senha, regras e Pages"
+      ]
     }
   ],
   "locks": [
@@ -7094,6 +7106,12 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
+    },
+    {
+      "id": "FORJA-ADMIN-DEPLOY-002",
+      "repo": "lordsaruman/tharis-doom-manager",
+      "branch": "preview/ajustes-gerenciador",
+      "agent": "codex"
     }
   ],
   "audit": [
@@ -10681,6 +10699,13 @@
       "agent": "codex",
       "date": "2027-01-02T11:21:02.238Z",
       "released": true
+    },
+    {
+      "event": "claimed",
+      "id": "FORJA-ADMIN-DEPLOY-002",
+      "agent": "codex",
+      "date": "2027-01-02T11:32:02.427Z",
+      "released": false
     }
   ],
   "protectedBranches": [
