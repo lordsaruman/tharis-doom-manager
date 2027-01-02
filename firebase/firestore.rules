@@ -23,7 +23,12 @@ service cloud.firestore {
   }
   match /identityProfiles/{uid} {
    allow get: if owner(uid);
-   allow list, create, update, delete: if false;
+   allow create: if owner(uid)
+     && request.auth.token.firebase.sign_in_provider != 'anonymous'
+     && request.resource.data.keys().hasOnly(['legacyId','role'])
+     && request.resource.data.legacyId == uid
+     && request.resource.data.role == 'player';
+   allow list, update, delete: if false;
    match /notifications/{id} {
     allow get, list: if owner(uid);
     allow update: if owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt'])

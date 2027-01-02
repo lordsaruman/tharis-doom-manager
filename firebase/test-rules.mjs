@@ -26,6 +26,11 @@ try{
  batch.set(doc(a,pub),data)
  await yes(batch.commit())
  await yes(get(p,pub))
+ const fresh=env.authenticatedContext('newuser',{email_verified:true,firebase:{sign_in_provider:'password'}}).firestore()
+ const initial={legacyId:'newuser',role:'player'}
+ await no(put(fresh,'identityProfiles/newuser',{...initial,role:'admin'}))
+ await yes(put(fresh,'identityProfiles/newuser',initial))
+ await no(put(fresh,'identityProfiles/newuser',{...initial,role:'collaborator'}))
  const decks='identityProfiles/player/preferences/decks'
  await yes(put(p,decks))
  await no(get(a,decks))
