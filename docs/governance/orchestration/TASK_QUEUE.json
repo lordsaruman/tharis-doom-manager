@@ -6966,11 +6966,11 @@
     {
       "id": "FORJA-GITHUB-APP-002",
       "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
+      "branch": "preview/forja-github-app-002",
       "agent": "codex",
       "state": "running",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
-      "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção."
+      "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção. Base preview/ajustes-gerenciador sem edicao direta."
     },
     {
       "id": "GAME-BETA-CATALOG-001",
@@ -7044,7 +7044,7 @@
     {
       "id": "FORJA-GITHUB-APP-002",
       "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/ajustes-gerenciador",
+      "branch": "preview/forja-github-app-002",
       "agent": "codex"
     },
     {
