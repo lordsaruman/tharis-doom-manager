@@ -6968,9 +6968,10 @@
       "repo": "lordsaruman/tharis-doom-manager",
       "branch": "preview/forja-github-app-002",
       "agent": "codex",
-      "state": "running",
+      "state": "review",
       "base": "aaf13c77f8c039a11741485cf46c2fd810f21299",
-      "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção. Base preview/ajustes-gerenciador sem edicao direta."
+      "scope": "GitHub App Vercel Preview isolado, reaproveitar dcc6b500 sem misturar FB-001. Sem produção. Base preview/ajustes-gerenciador sem edicao direta.",
+      "result": "PPC-001 01/01/27 21h24 BRT. Base aaf13c77, HEAD 767228c46df98baa2fa04a24c4b1810b92f972c4 verificado no GitHub, BCP restauracao nao testada. API GitHub App Preview, build filtra rascunhos, bloqueia producao e gravacoes por padrao, limite 4 MB. Node 15 OK 1 privado skip, Chrome legado OK, build Preview e bloqueio producao OK. Vercel tharis-doom-forja-preview criado com SSO Preview verificado, sem deploy ou credenciais. Revisao automatica bloqueou deploy por risco de envio do repositorio e exposicao de rascunhos. Aguardando autorizacao, CI e revisao. Sem producao. Janela 78% renova 01h42 BRT reset 1798864967 essenciais, diario indisponivel. Executor parado."
     },
     {
       "id": "GAME-BETA-CATALOG-001",
@@ -7040,12 +7041,6 @@
       "branch": "governance/multiagent-v1",
       "agent": "codex",
       "head": "04791c9e5ab19debb84c3c8d2f81da52786d231f"
-    },
-    {
-      "id": "FORJA-GITHUB-APP-002",
-      "repo": "lordsaruman/tharis-doom-manager",
-      "branch": "preview/forja-github-app-002",
-      "agent": "codex"
     },
     {
       "id": "GAME-BETA-CATALOG-001",
